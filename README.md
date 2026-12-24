@@ -70,7 +70,7 @@ The Black Ledger is an independent game project created and maintained by **Atla
 
 [License](LICENSE.md) · [Contribution guidelines](CONTRIBUTING.md) · [Contributor license agreement](CONTRIBUTOR_AGREEMENT.md)
 
-For technical development, read the [agent and engineering handbook](AGENTS.md), select an unclaimed task from the [current queue](docs/development-status.md#current-queue) or [open issues](../../issues), work on an isolated branch and record evidence in [DEVLOG.md](DEVLOG.md). Do not merge without approval.
+For technical development, read the [agent and engineering handbook](AGENTS.md), request a claim on the [public issue board](https://github.com/atlasindeed/The-Black-Ledger/issues) before implementing (Atlas-directed work takes priority), work on an isolated branch and record evidence in [DEVLOG.md](DEVLOG.md). Do not merge without approval.
 
 <details>
 <summary><b>Maintain the visual dashboard</b></summary>
