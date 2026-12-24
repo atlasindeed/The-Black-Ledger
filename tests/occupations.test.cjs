@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {fresh,available,act,total,actions}=require('../src/simulation/simulation.js');
+const s=fresh({name:'Jane',background:'clerk'});
+assert.equal(Object.values(actions).filter(a=>a.pay&&!a.risk).length,8);
+assert.equal(Object.values(actions).filter(a=>a.risk).length,6);
+assert.equal(available(s,0,'clerk'),true);
+assert.equal(available(s,0,'fence'),false);
+const initial=total(s);
+assert.equal(act(s,0,'clerk'),true);
+assert.equal(s.people[0].cash,96);
+assert.equal(total(s),initial);
+console.log('Occupation registry checks passed');

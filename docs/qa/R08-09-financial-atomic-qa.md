@@ -1,0 +1,3 @@
+# R08-09: financial settlement and loan atomicity
+Target main 288aad77e0f208092cb85d7fffe8c0121532a9f5. Reproduced two native defects: an unfunded first loan created an empty obligations array despite returning false, and a malformed settlement log caused transfer to throw after changing both balances. Fund and log validation now precedes obligation creation or cash changes; malformed obligation ledger and negative recipient balances rejected.
+Four new tests passed; existing agreement, obligation, transport, journey and delivered trade suites passed (9/9 local test results). No balance rules or snapshot schema changes. No hosted CI. Combined deterministic audit checks normal seeded behavior.

@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),a=require('../src/simulation/simulation.js');const s=a.fresh(),p='person:player',q='enterprise:dock-company',b=a.resolveEntity(s,q);const t=a.total(s);
+assert.ok(a.configureCohort(s,{district:1,population:100,labor:50,housing:100}));
+assert.ok(a.setStaffing(s,{enterprise:'dock-company',district:1,workers:5,wage:1}));
+assert.ok(a.registerAsset(s,{id:'site',kind:'property',owner:p}));
+assert.ok(a.startProject(s,{id:'works',asset:'site',sponsor:p,contractor:q,name:'Works',stages:[{name:'build',cost:10,days:3,materials:{timber:4},workers:3}]}));
+a.advanceProjects(s);assert.equal(s.projects[0].status,'pending');
+a.settleCohorts(s);a.advanceProjects(s);assert.equal(s.projects[0].status,'pending');
+b.inventory.timber=8;a.advanceProjects(s);assert.equal(s.projects[0].status,'building');assert.equal(b.inventory.timber,4);
+assert.ok(a.registerAsset(s,{id:'site2',kind:'property',owner:p}));
+assert.ok(a.startProject(s,{id:'works2',asset:'site2',sponsor:p,contractor:q,name:'Works 2',stages:[{name:'build',cost:10,days:3,materials:{timber:4},workers:3}]}));
+a.advanceProjects(s);assert.equal(s.projects[1].status,'pending');assert.equal(b.inventory.timber,4);
+s.day=3;a.advanceProjects(s);assert.equal(s.projects[0].status,'complete');assert.equal(s.projects[1].status,'building');assert.equal(b.inventory.timber,0);assert.equal(a.total(s),t);assert.ok(a.validProjects(a.migrateSave(s)));

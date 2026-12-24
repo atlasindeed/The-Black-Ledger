@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),a=require('../src/simulation/simulation.js');
+const s=a.fresh(),p='person:player',q='person:citizen-1',t=a.total(s);
+assert.ok(a.registerAsset(s,{id:'bridge',kind:'property',owner:q}));
+assert.ok(a.registerFacility(s,{id:'crossing',asset:'bridge',kind:'bridge',capacity:10,upkeep:5}));
+assert.equal(a.registerFacility(s,{id:'duplicate',asset:'bridge',kind:'bridge',capacity:10}),false);
+assert.ok(a.useFacility(s,'crossing',p,3,2));
+assert.equal(s.people[0].cash,36);assert.equal(s.people[1].cash,86);
+assert.equal(a.facilityAvailable(s,'crossing'),7);
+assert.equal(a.useFacility(s,'crossing',p,8,1),false);
+assert.equal(a.useFacility(s,'crossing',p,1,1000),false);
+assert.equal(a.facilityAvailable(s,'crossing'),7);
+assert.ok(a.transferTitle(s,'bridge',q,p));
+assert.ok(a.useFacility(s,'crossing',q,1,2));
+assert.equal(s.people[0].cash,38);
+assert.equal(a.total(s),t);
+s.day=30;assert.equal(a.facilityAvailable(s,'crossing'),10);
+assert.ok(a.validFacilities(a.migrateSave(s)));
+s.facilities[0].condition=101;assert.throws(()=>a.migrateSave(s));

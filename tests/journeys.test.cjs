@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),a=require('../src/simulation/simulation.js');const s=a.fresh(),p='person:player',q='person:citizen-1',t=a.total(s);
+for(const [id,from,to,fee,capacity] of [['a',0,1,2,3],['b',1,2,3,3],['c',0,2,9,10]]){assert.ok(a.registerAsset(s,{id,kind:'property',owner:q}));assert.ok(a.registerFacility(s,{id,asset:id,kind:'rail',capacity}));assert.ok(a.registerTransportLink(s,{id,facility:id,from,to,fee}));}
+assert.equal(a.planTransport(s,0,2).cost,5);assert.equal(a.planTransport(s,0,2).links.join(','),'a,b');assert.equal(a.planTransport(s,2,0).cost,5);assert.equal(a.planTransport(s,0,7),null);
+const before=JSON.stringify(s);assert.equal(a.purchaseJourney(s,p,0,2,5),null);assert.equal(JSON.stringify(s),before);
+assert.equal(a.purchaseJourney(s,p,0,2,3).cost,15);assert.equal(s.people[0].cash,27);assert.equal(a.facilityAvailable(s,'a'),0);assert.equal(a.facilityAvailable(s,'b'),0);assert.equal(a.planTransport(s,0,2).cost,9);assert.equal(a.total(s),t);assert.ok(a.validTransport(a.migrateSave(s)));

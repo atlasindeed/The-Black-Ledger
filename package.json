@@ -1,0 +1,9 @@
+{
+  "name": "black-ledger",
+  "private": true,
+  "scripts": {
+    "test": "node --test && node tools/render-development-ledger.cjs --check",
+    "tracker": "node tools/render-development-ledger.cjs"
+  },
+  "engines": { "node": ">=22" }
+}

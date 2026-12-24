@@ -1,0 +1,3 @@
+# R08-06: explicit seeded campaign test entry
+Stack on R08-04. The existing UI always invoked fresh(), while endurance tests used freshCampaign(); a short ordinary playtest could never exercise the currently seeded aggregate economy. Add an opt-in, clearly marked experimental checkbox to the creation dialog; default remains the original fixture. No economic balance or default-release behavior change.
+Native Node 24.24.0: two tests passed: run the actual creation handler under a small DOM contract double in both modes, and check all five authored backgrounds can create a seeded campaign, advance and migrate the save. Browser interaction remains unverified. This is intended to ease the disposable-origin real Save/Load QA.

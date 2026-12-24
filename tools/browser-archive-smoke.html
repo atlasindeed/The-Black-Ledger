@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Black Ledger isolated archive smoke</title>
+<h1>Isolated archive persistence smoke</h1>
+<p>Uses one uniquely named synthetic test database. No game slots or existing archives are opened or changed.</p>
+<button id="run">Run test</button><pre id="out" role="status"></pre>
+<script src="../src/persistence/history-archive.js"></script><script src="../src/persistence/history-archive-store.js"></script>
+<script>
+'use strict';
+document.getElementById('run').onclick=async function(){
+ this.disabled=true;
+ const out=document.getElementById('out'),logs=[],report=s=>{logs.push(s);out.textContent=logs.join('\n')};
+ try{
+  const databaseName='vcs-history-archive-smoke-'+crypto.randomUUID();
+  let count=0;
+  const {createHistoryArchiveStore}=BlackLedgerHistoryArchiveStore;
+  const {partitionHistory}=BlackLedgerHistoryArchive;
+  const config={indexedDB,databaseName,generationId:()=>String(++count)};
+  const snap=day=>({day,ledger:Array.from({length:day+1},(_,day)=>({day,amount:day})),events:[{day:0,text:'Synthetic'}]});
+  const first=snap(5),second=snap(8);
+  const store=createHistoryArchiveStore(config);
+  let a=await store.write(await partitionHistory(first,{keepDays:2,chunkRows:2}));
+  let b=await store.write(await partitionHistory(second,{keepDays:2,chunkRows:2}));
+  const reopened=createHistoryArchiveStore(config);
+  function check(actual,expected,message){if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error(message);report('PASS '+message)}
+  check(await reopened.read(),{generation:b,snapshot:second},'Current generation restored');
+  check(await reopened.read(a),{generation:a,snapshot:first},'Old generation retained');
+  const duplicate=createHistoryArchiveStore({...config,generationId:()=>a});
+  let failed=false;
+  try{await duplicate.write(await partitionHistory(snap(9),{keepDays:2,chunkRows:2}))}catch{failed=true}
+  if(!failed)throw Error('Duplicate generation unexpectedly succeeded');
+  check(await reopened.read(),{generation:b,snapshot:second},'Aborted duplicate write preserved current generation');
+  report('PASS isolated browser smoke. Test database retained: '+databaseName);
+ }catch(e){report('FAIL '+e.message)}finally{this.disabled=false;}
+};
+</script>

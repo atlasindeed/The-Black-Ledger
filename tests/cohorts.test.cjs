@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),a=require('../src/simulation/simulation.js');
+const s=a.fresh(),total=a.total(s),count=s.people.length;
+assert.ok(a.configureCohort(s,{district:1,population:10000,labor:5000,housing:9000}));
+assert.ok(a.setStaffing(s,{enterprise:'dock-company',district:1,workers:100,wage:10}));
+assert.equal(a.setStaffing(s,{enterprise:'dock-company',district:1,workers:5001,wage:10}),false);
+assert.equal(a.configureCohort(s,{district:1,population:10000,labor:99,housing:9000}),false);
+const b=s.enterprises.find(b=>b.id==='dock-company'),cash=s.funds[b.account],market=s.funds.market;
+a.settleCohorts(s);
+const c=a.cohortMetrics(s,1);
+assert.equal(c.employed,100);assert.equal(c.unemployed,4900);assert.equal(c.housingShortfall,1000);
+assert.equal(c.income,1000);assert.equal(c.consumption,800);assert.equal(c.savings,200);
+assert.equal(s.funds[b.account],cash-1000);assert.equal(s.funds.market,market+800);
+assert.equal(s.people.length,count);assert.equal(a.total(s),total);
+s.funds.employers+=s.funds[b.account]-25;s.funds[b.account]=25;
+a.settleCohorts(s);assert.equal(s.staffing[0].paidWorkers,2);assert.equal(s.funds[b.account],5);
+assert.equal(a.total(s),total);assert.ok(a.validCohorts(a.migrateSave(s)));
+s.staffing[0].workers=6000;assert.throws(()=>a.migrateSave(s));

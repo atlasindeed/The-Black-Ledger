@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),a=require('../src/simulation/simulation.js');const s=a.fresh(),seller='enterprise:rookery-shops',buyer='enterprise:dock-company',owner='person:player',t=a.total(s);
+assert.ok(a.registerAsset(s,{id:'rail',kind:'property',owner}));
+assert.ok(a.registerFacility(s,{id:'rail',asset:'rail',kind:'rail',capacity:5}));
+assert.ok(a.registerTransportLink(s,{id:'rail',facility:'rail',from:1,to:2,fee:3}));
+assert.equal(a.deliveredQuote(s,seller,buyer,'flour',2,4).total,14);
+assert.equal(a.tradeDelivered(s,seller,buyer,'flour',2,4).freight,6);
+assert.equal(a.resolveEntity(s,seller).inventory.flour,18);
+assert.equal(a.resolveEntity(s,buyer).inventory.flour,2);
+assert.equal(s.funds['business:dock-company'],3986);
+assert.equal(s.funds['business:rookery-shops'],4008);
+assert.equal(s.people[0].cash,48);
+assert.equal(a.total(s),t);
+const before=JSON.stringify(s);assert.equal(a.tradeDelivered(s,seller,buyer,'flour',4,4),null);assert.equal(JSON.stringify(s),before);
+assert.equal(a.tradeDelivered(s,seller,buyer,'flour',1,3985),null);assert.equal(JSON.stringify(s),before);
+assert.ok(a.validTransport(a.migrateSave(s)));

@@ -1,0 +1,5 @@
+# R08-02: bounded transport transaction copies
+Target private development main at 288aad77e0f208092cb85d7fffe8c0121532a9f5.
+CPU profile: 12.92s of about 15s sampled elapsed in tradeDelivered, which serialized the entire growing save for every transaction. Restrict transactional clones to fields changed by transport settlement, stage append-only records separately, commit only after all legs succeed. No save schema or simulation rules changed. Preserve existing history verbatim.
+Native Node 24.24.0: same seeded 365-day action script, reference unprofiled 17,583ms and 14,761ms, candidate 986ms and 1,448ms. Every run produced SHA-256 3658be78bc213799d1b729f183a52b2643fd4549b65cd8377cf3db031ff125de and 5,612,010 serialized bytes, accounting total 55,222d. Timing is environment-specific. Four new atomicity tests passed (late-leg failures, successful appends, zero-fee history), original 26/27 (separate stale test).
+Next: archival retention and economy constraints; no hosted CI or physical browser test.

@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),a=require('../src/simulation/simulation.js');
+const s=a.fresh(),total=a.total(s);
+assert.equal(a.activeCast(s).length,31);
+const child=a.addBackgroundPerson(s,{name:'Edith',birthDay:0,place:2});
+assert.ok(child);assert.equal(a.promotePerson(s,child),false);
+assert.equal(a.personAge(s,child),0);
+for(let i=0;i<19;i++){const ref=a.addBackgroundPerson(s,{name:'Adult '+i,birthDay:-25*365,place:2});assert.ok(a.promotePerson(s,ref));}
+assert.equal(a.activeCast(s).length,50);
+const ref=a.addBackgroundPerson(s,{name:'Manager',birthDay:-35*365,place:2});
+assert.equal(a.promotePerson(s,ref),false);
+assert.equal(a.promotePerson(s,ref,'person:player'),false);
+assert.ok(a.promotePerson(s,ref,'person:citizen-1'));
+assert.equal(a.activeCast(s).length,50);
+assert.equal(a.resolveEntity(s,'person:citizen-1').tier,'background');
+assert.equal(a.total(s),total);
+assert.ok(a.act(s,0,'shelter'));
+assert.equal(a.resolveEntity(s,child).cash,0);
+assert.ok(a.validCast(a.migrateSave(s)));
+while(a.backgroundCast(s).length<300)a.addBackgroundPerson(s,{name:'Background',birthDay:-25*365,place:2});
+assert.equal(a.addBackgroundPerson(s,{name:'Overflow',birthDay:0,place:2}),null);
+assert.equal(a.backgroundCast(s).length,300);
+assert.ok(a.validCast(a.migrateSave(s)));

@@ -1,0 +1,3 @@
+# Port-city direction
+
+Blackwater has an eastern ocean and a river through the city. Never settle its national identity. Historical reference: Liverpool's enclosed docks, warehouses, customs, exchanges, rail connections and civic buildings (https://whc.unesco.org/en/list/1150/). Additional design references to investigate: Boston's projecting wharves, Baltimore's inner harbor, Bristol's floating harbor, London dock basins. These are inspirations, not a mandate to copy geography. Prioritize functional quays, dock basins, warehouse blocks, rail freight and mixed waterfront neighborhoods. Preserve canonical property IDs during refinement.

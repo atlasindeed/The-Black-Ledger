@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {fresh,act,relationship,total,validSave}=require('../src/simulation/simulation.js');
+const s=fresh(),initial=total(s);
+assert.equal(s.people.length,31);
+assert.equal(new Set(s.people.map(p=>p.id)).size,31);
+assert.equal(act(s,0,'social'),true);
+assert.equal(s.people[0].contacts,1);
+const j=s.people.findIndex((p,i)=>i>0&&relationship(s,0,i));
+assert.ok(j>0);
+assert.equal(relationship(s,0,j).familiarity,1);
+assert.deepEqual(relationship(s,0,j),relationship(s,j,0));
+assert.equal(total(s),initial);
+const copy=JSON.parse(JSON.stringify(s));
+assert.ok(validSave(copy));
+assert.deepEqual(relationship(copy,0,j),relationship(s,0,j));
+console.log('Population and relationship regression passed');

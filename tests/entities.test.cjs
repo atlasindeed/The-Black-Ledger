@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const a=require('../src/simulation/simulation.js');
+const s=a.fresh(), initial=a.total(s);
+assert.ok(a.validIdentities(s));
+assert.equal(a.resolveEntity(s,a.entityRef('person','player')),s.people[0]);
+assert.equal(a.resolveEntity(s,'enterprise:dock-company'),s.enterprises.find(b=>b.id==='dock-company'));
+assert.equal(a.resolveEntity(s,'person:missing'),null);
+assert.throws(()=>a.entityRef('unknown','x'));
+const old=JSON.parse(JSON.stringify(s));old.people.forEach(p=>delete p.id);
+const migrated=a.migrateSave(old);
+assert.ok(a.validIdentities(migrated));assert.equal(a.total(migrated),initial);assert.equal(old.people[0].id,undefined);
+migrated.people[1].id='player';assert.throws(()=>a.migrateSave(migrated));
+s.funds.extra=-1;assert.equal(a.validSave(s),false);delete s.funds.extra;
+a.initializeUnderworld(s);assert.ok(a.validIdentities(s));assert.equal(a.total(s),initial);
+s.crews[0].members.push('missing');assert.equal(a.validIdentities(s),false);
+console.log('13 entity contract assertions passed');

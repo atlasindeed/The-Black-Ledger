@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><title>Black Ledger disposable browser save smoke</title>
+<h1>Black Ledger browser save smoke</h1>
+<p>This creates a uniquely named test database and legacy key using synthetic state. It never reads, opens, or alters the game's real saved campaign. Results below are local; no network requests beyond local scripts.</p>
+<button id="run">Run isolated browser checks</button><pre id="output" aria-live="polite"></pre>
+<script src="../src/simulation/entities.js"></script><script src="../src/simulation/finance.js"></script><script src="../src/simulation/social.js"></script><script src="../src/simulation/agreements.js"></script><script src="../src/simulation/transport.js"></script><script src="../src/simulation/infrastructure.js"></script><script src="../src/simulation/commodities.js"></script><script src="../src/simulation/markets.js"></script><script src="../src/simulation/regional.js"></script>
+<script src="../src/simulation/regional-budget-plan.js"></script>
+<script src="../src/simulation/funded-regional.js"></script><script src="../src/simulation/enterprises.js"></script><script src="../src/simulation/workforce.js"></script><script src="../src/simulation/population.js"></script><script src="../src/simulation/law.js"></script><script src="../src/simulation/simulation.js"></script><script src="../src/persistence/save-store.js"></script><script src="../src/persistence/save-backup.js"></script>
+<script>
+'use strict';
+const output=document.getElementById('output');
+const log=s=>{output.textContent+=s+'\n'};
+const assert=(v,label)=>{if(!v)throw new Error(label);log('PASS '+label)};
+function open(name){
+ return new Promise((resolve,reject)=>{
+  const r=indexedDB.open(name,1);
+  r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+ });
+}
+async function abortOverwrite(name){
+ const db=await open(name);
+ try{
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction('snapshots','readwrite');
+   const r=tx.objectStore('snapshots').put('aborted replacement','primary');
+   r.onsuccess=()=>tx.abort();
+   tx.onabort=()=>resolve();tx.oncomplete=()=>reject(Error('Test overwrite unexpectedly committed.'));
+   r.onerror=()=>reject(r.error);
+  });
+ }finally{db.close();}
+}
+document.getElementById('run').onclick=async()=>{
+ const button=document.getElementById('run');button.disabled=true;output.textContent='';
+ const suffix=crypto.randomUUID(),name='vcs-smoke-'+suffix,key='vcs-smoke-legacy-'+suffix;
+ const legacy={getItem:()=>localStorage.getItem(key),setItem:(_,json)=>localStorage.setItem(key,json)};
+ const factory={open:(_,version)=>indexedDB.open(name,version)};
+ const make=()=>BlackLedgerSaves.createSaveStore({indexedDB:factory,legacyStorage:legacy,primaryCodec:BlackLedgerBackups.createPrimaryCodec()});
+ try{
+  const old=JSON.stringify(fresh());legacy.setItem(null,old);
+  assert((await make().read()).json===old,'legacy fallback without primary');
+  const s=freshCampaign();
+  for(let i=0;i<365;i++)if(!act(s,0,'shelter'))throw Error('Seeded action failed at '+i);
+  const json=JSON.stringify(s),bytes=new Blob([json]).size;
+  log('One-year synthetic save: '+bytes+' bytes');
+  assert(bytes>5*1024*1024,'fixture exceeds typical localStorage quota');
+  assert(await make().write(json)==='indexeddb','real IndexedDB committed save');
+  const loaded=await make().read();
+  assert(loaded.json===json,'fresh adapter reads exact bytes');
+  assert(migrateSave(JSON.parse(loaded.json)).day===365,'restored seeded day');
+  assert(legacy.getItem()===old,'legacy bytes untouched');
+  await abortOverwrite(name);
+  assert((await make().read()).json===json,'real aborted overwrite leaves prior primary');
+  const backup=await BlackLedgerBackups.encode(json);
+  assert(await BlackLedgerBackups.decode(backup.blob)===json,'portable backup exact round trip');
+  log('ALL CHECKS PASSED');
+ }catch(err){log('FAIL '+(err?.message||err));}
+ finally{
+  try{localStorage.removeItem(key);}catch{}
+  try{indexedDB.deleteDatabase(name);}catch{}
+  button.disabled=false;
+ }
+};
+</script>
