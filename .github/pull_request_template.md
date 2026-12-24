@@ -1,6 +1,7 @@
 ## Change
 
-- Affected issue/requirement IDs:
+- Confirmed claim issue and requirement IDs:
+- Claim confirmed by (or Atlas-directed reservation):
 - What changed:
 - Tests run and results:
 - Known limitations or migration concerns:
