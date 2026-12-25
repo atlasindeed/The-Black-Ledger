@@ -37,12 +37,12 @@ The visual source kit contains one integrated player workspace, the exact verifi
 ## A city drawn in ink
 
 <table>
-<tr><td width="55%"><a href="docs/previews/waterfront.webp"><img src="docs/previews/waterfront.webp" alt="Three modeled views of Blackwater waterfront" width="100%"/></a><br/><em>The waterfront</em></td><td><a href="docs/previews/blackwater-home-day.jpg"><img src="docs/previews/blackwater-home-day.jpg" alt="An illustrated, verified home-to-work day" width="100%"/></a><br/><em>Home, work and travel</em></td></tr>
+<tr><td width="55%"><a href="docs/previews/blackwater-waterfront.jpg"><img src="docs/previews/blackwater-waterfront.jpg" alt="Modeled Blackwater waterfront with articulated anonymous extras" width="100%"/></a><br/><em>The waterfront</em> · <a href="docs/previews/blackwater-waterfront-close.jpg">Closer view</a></td><td><a href="docs/previews/blackwater-home-day.jpg"><img src="docs/previews/blackwater-home-day.jpg" alt="An illustrated, verified home-to-work day" width="100%"/></a><br/><em>Home, work and travel</em></td></tr>
 <tr><td><a href="docs/previews/blackwater-family.jpg"><img src="docs/previews/blackwater-family.jpg" alt="Actual relationship and family replay with illustrated character views" width="100%"/></a><br/><em>Relationships and consequences</em></td><td><a href="docs/previews/blackwater-career.jpg"><img src="docs/previews/blackwater-career.jpg" alt="Paid education and career progression" width="100%"/></a><br/><em>Education and careers</em></td></tr>
 <tr><td><a href="docs/previews/blackwater-enterprise.jpg"><img src="docs/previews/blackwater-enterprise.jpg" alt="Business ownership and construction evidence" width="100%"/></a><br/><em>Enterprise and funded construction</em></td><td><a href="docs/previews/blackwater-inventory.jpg"><img src="docs/previews/blackwater-inventory.jpg" alt="Actual purchase, depletion and replenishment of inventory" width="100%"/></a><br/><em>Inventory and goods</em></td></tr>
 </table>
 
-[Observed residents: anonymous and known 3D presence](docs/previews/blackwater-society.jpg) · [A complete day with real time, fare and wages](docs/previews/blackwater-home-day.jpg).
+[Observed residents: anonymous and known 3D presence](docs/previews/blackwater-society.jpg) · [A complete day with real time, fare and wages](docs/previews/blackwater-home-day.jpg) · [Staged bakery shift](docs/previews/blackwater-bakery-shift.jpg).
 
 These are development renders and illustrated saved-state replay evidence, not screenshots from a finished graphical campaign. The Godot player workspace reads actual simulation state; geometry and some camera anchors remain illustrative.
 
