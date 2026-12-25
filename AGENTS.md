@@ -15,11 +15,11 @@ External contributors work from their own forks and use isolated branches. Only 
 
 ## Workflow
 
-1. Confirm the claim or reservation above, record ownership, branch `task/<ID>-<slug>` from current main (or explicitly agreed integration base). Never merge main without Atlas approval.
+1. Confirm the claim or reservation above and record ownership. This repository maintains exactly two long-lived branches: `main` (verified baseline) and `dev` (shared development integration). Atlas-directed changes go through `dev`; coordinate concurrent edits and do not create permanent task branches. External contributors can use branches in their own forks. Never promote `dev` to `main` without Atlas approval.
 2. Identify acceptance conditions and relevant tests; reproduce bugs on disposable state before fixing them. Keep changes focused, protect unrelated work, coordinate shared schema/resolver/save changes, and version breaking saves with migrations.
 3. Preserve deterministic core, integer pennies, validated atomic actions, stable IDs, explicit sources/sinks, persistent events and fixed canonical geography. Model class, knowledge, liabilities and genuine failure; no automatic player rescue. No runtime AI, external services or commissioned art. New dependencies need rationale.
 4. Add or update tests, run `npm test` from root, and exercise the actual terminal and saved-world paths. Run `npm run test:long` when changing long-run simulation behavior; state any unrun checks honestly.
-5. Record the relevant milestone, evidence, scope changes and blockers in [DEVLOG](DEVLOG.md); open a PR with branch/base/head, changed files, acceptance, commands/results, limitations, migration implications and next action. No force pushes or destructive rewrites.
+5. Record the relevant milestone, evidence, scope changes and blockers in [DEVLOG](DEVLOG.md). Keep `dev` buildable; review and promote via a single `dev` → `main` PR or an explicitly approved fast-forward. Include changed files, acceptance, checks, limitations and save migration implications. No force pushes, destructive rewrites, or additional persistent branches.
 6. Keep the roadmap, status page and development map accurate at meaningful milestones. Update only the affected scoped unit in `docs/development-map.json` with its evidence; run `npm run map` to refresh both views and `npm run map:check` to check them. Area is the number of scoped units, not an effort estimate.
 
 ## Universal simulation clock

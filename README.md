@@ -61,6 +61,8 @@ The visual direction is an illustrated, explorable waterfront with period archit
 
 Each area is made of real, scoped acceptance units. Color and text show the current evidence state; parent counts roll up from their children. The map reflects the integrated build and links to reproducible local evidence. It is not a percentage of the full game. [Read the scope and evidence](docs/development-map.md) or [view the current priorities](ROADMAP.md).
 
+Development follows two branches: `main` is the verified playable baseline; `dev` is the shared development integration. Historical branches are retained in an annotated archival tag rather than in the active branch list.
+
 The game is a prototype, not a release. The test harness checks accounting and continuity, but a technically stable long run does not yet mean a healthy economy. The [roadmap](ROADMAP.md) identifies the current development priorities.
 
 ### A living campaign
