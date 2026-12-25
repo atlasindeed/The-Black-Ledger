@@ -78,9 +78,9 @@ The development gallery includes newer artwork and replay studies beyond the dow
 <tr><td width="50%"><a href="docs/previews/blackwater-career-interiors.jpg"><img src="docs/previews/blackwater-career-interiors.jpg" alt="Six original reusable three-dimensional venue interiors" width="100%"/></a><br/><em>Six reusable rooms</em></td><td><a href="docs/previews/blackwater-venue-silhouettes.jpg"><img src="docs/previews/blackwater-venue-silhouettes.jpg" alt="Five distinct building silhouettes including a corner tavern, hall, narrow shop, warehouse and public office" width="100%"/></a><br/><em>Distinct street-facing venues</em></td></tr>
 </table>
 
-[Thirty-three separate 3D props](docs/previews/blackwater-career-props.jpg) · [Room details](docs/previews/blackwater-career-room-details.jpg) · [Closer frontage details](docs/previews/blackwater-venue-silhouette-details.jpg) · [Four actual ordinary career branches](docs/previews/blackwater-career-roles.jpg).
+[Thirty-three separate 3D props](docs/previews/blackwater-career-props.jpg) · [Room details](docs/previews/blackwater-career-room-details.jpg) · [Closer frontage details](docs/previews/blackwater-venue-silhouette-details.jpg) · [Four actual ordinary career branches](docs/previews/blackwater-career-roles.jpg) · [Five additional actual career days](docs/previews/blackwater-expanded-career-days.jpg).
 
-The role evidence includes two actual paid jobs and two independent refusals, all using the same acquired-offer and assignment controls. The venue cabinet is reusable art; its location and occupancy depend on actual simulation knowledge.
+The newer development studies include five additional full-length career days. Seven actual paid work branches and two independent refusal branches use acquired-offer and assignment controls; the illustrations are staged from verified simulation states, beyond the pinned download. The venue cabinet is reusable art; its location and occupancy depend on actual simulation knowledge.
 
 ## Development at a glance
 
