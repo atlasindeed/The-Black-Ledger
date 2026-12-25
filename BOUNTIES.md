@@ -1,52 +1,47 @@
 # The Black Ledger — Contributor bounty board
 
-[Home](README.md) · [Roadmap](ROADMAP.md) · [Development map](docs/development-map.md) · [Live issue board](https://github.com/atlasindeed/The-Black-Ledger/issues)
+[Home](README.md) · [Roadmap](ROADMAP.md) · [Development map](docs/development-map.md) · [Live issues](https://github.com/atlasindeed/The-Black-Ledger/issues/)
 
-These are **voluntary engineering challenges**, not financial rewards or guaranteed acceptance. The current playable baseline includes the Node.js terminal campaign in `reboot/` and the [Godot source preview](presentation/release-preview/README.md). The previous browser prototype and historical requirement index are not the active campaign. Contributor claims should pin the publicly downloadable 107-test baseline. Newer [development gallery](README.md#a-city-drawn-in-ink) studies are distinct from that downloadable source.
+Voluntary engineering challenges, not paid rewards or promises of acceptance. **The live issue is the authoritative claim, scope and status; this page is its short index.**
 
-## Status at 25 December 2026
+## Start here
 
-**Public build:** Engine107, 107/107 ordinary checks and a separate 200-year regression. The [downloadable source](presentation/release-preview/README.md) remains pinned to that baseline. The [development gallery](README.md#a-city-drawn-in-ink) shows newer original 3D work and replay studies, not an upgraded public runtime.
-
-**Open economic evidence:** the accepted audit conserves 6,033,006d but records 31,291 reopenings. Long-run affordability, viable firms and paid work remain open. Owner-side follow-up research has identified purchasing-account disconnects and genuine wealth concentration; proposed changes are not presumed integrated. [Development status](docs/development-status.md).
-
-## Available for a contributor claim
-
-The queue is ordered by value to the actual playable game. Diagnose and reproduce a real failure first, or deliver a bounded reusable improvement; no speculative feature proposals or disconnected prototypes. Pin the currently published build. Owner-reserved development remains separate.
-
-| Priority | Challenge | Concrete deliverable |
-|---|---|---|
-| P0 — economy | [#16: Late-century cash and business churn](https://github.com/atlasindeed/The-Black-Ledger/issues/16) | Reconcile stranded purchasing funds and repeated business lifecycles on a pinned revision; one measured correction proposal. |
-| P0 — accounting | [#19: Estate, title and recurring payment audit](https://github.com/atlasindeed/The-Black-Ledger/issues/19) | Reproduce or disprove payments stranded after death; reconcile share/title ownership, estate balances and repeat settlement. |
-| P0 — player QA | [#3: Clean Godot launch and save/reopen](https://github.com/atlasindeed/The-Black-Ledger/issues/3) | Actual Windows preferred, verify kit and complete an ordinary day, save/reopen, check own/unknown balances and report real screenshots. |
-| P1 — livelihoods | [#20: Named household affordability and work transitions](https://github.com/atlasindeed/The-Black-Ledger/issues/20) | Audit actual household support, work and costs across different starting circumstances; isolate one real bottleneck and regression case. |
-| P1 — fair NPCs | [#9: Counterfactual actor knowledge audit](https://github.com/atlasindeed/The-Black-Ledger/issues/9) | Test one real, equivalent NPC/player decision against acquired versus hidden information; no scheduler rewrite. |
-| P1 — reusable visuals | [#21: 3D scene and asset portability](https://github.com/atlasindeed/The-Black-Ledger/issues/21) | Fresh-import one representative scene, reproduce scale/material/anchor/clipping defects and propose a bounded reusable asset improvement. |
-| P2 — runtime | [#7: Generational runtime and determinism](https://github.com/atlasindeed/The-Black-Ledger/issues/7) | Reusable non-mutating checkpoint reporter for time/memory/save growth and deterministic state, using the ordinary campaign. |
-
-**Retired standalone bounties:** [#4: Terminal account display](https://github.com/atlasindeed/The-Black-Ledger/issues/4) is consolidated into #3; [#5: General service contract proposal](https://github.com/atlasindeed/The-Black-Ledger/issues/5) is superseded by tested development order workflows and the existing production/employment tracks (#12, #10). Both histories are preserved as closed/superseded, not marked fully implemented.
-
-## Owner-reserved work
-
-These are not available for parallel outside implementations unless Atlas explicitly splits or releases a scope.
-
-| Scope | Status |
+| Build | Verified baseline and scope |
 |---|---|
-| [#17: Universal 15-minute physical clock](https://github.com/atlasindeed/The-Black-Ledger/issues/17) | Shared 96-unit day and ordinary travel/work/shop/rest replay verified; comprehensive NPC attendance, equivalent eligibility and location/knowledge remain open. |
-| [#1: Sustainable economic circulation](https://github.com/atlasindeed/The-Black-Ledger/issues/1) | Partial; late-century liquidity and recurring demand remain open. Newer development studies include funded orders and local provisions; current public source is still pinned. |
-| [#10: Sustainable employment and careers](https://github.com/atlasindeed/The-Black-Ledger/issues/10) | Partial in public source; paid named jobs and training. Newer development studies demonstrate timed roles and household choices; durable hiring, payroll, mobility, and broader fictional career stories remain. |
-| [#12: Physical production and services](https://github.com/atlasindeed/The-Black-Ledger/issues/12) · [#13: Livestock chain](https://github.com/atlasindeed/The-Black-Ledger/issues/13) | Partial; six representative chains, broader durable output and actual demand remain. |
-| [#8: Families and bounded generational turnover](https://github.com/atlasindeed/The-Black-Ledger/issues/8) · [#2: Reliable saves and bounded history](https://github.com/atlasindeed/The-Black-Ledger/issues/2) | Partial; meaningful generations and deterministic replay proven; workload/history growth remain to measure. |
-| [#14: Infrastructure and ownership](https://github.com/atlasindeed/The-Black-Ledger/issues/14) | Partial; operating transport and named mandates verified, larger concession economy remains. |
-| [#18: Living city visuals and property lifecycle](https://github.com/atlasindeed/The-Black-Ledger/issues/18) | Public source preview has named characters and recorded actions; [newer gallery](README.md#a-city-drawn-in-ink) adds original modular 3D goods, rooms, rural/market scenes and funded building-upgrade studies. Persistent parcels/tenants and desktop graphical QA remain. |
+| Public source / external claims | [Engine107, exact pinned source](https://github.com/atlasindeed/The-Black-Ledger/tree/8d87cfff1d00d354f237ad9f0d7f02ad8f384783); 107/107 native tests, separate 200-year regression. [Godot source preview](presentation/release-preview/README.md). |
+| Development gallery | Original newer 3D studies are previews, not a promise that they are included in the downloadable runtime. |
 
-The scoped integrated-campaign milestone [#15](https://github.com/atlasindeed/The-Black-Ledger/issues/15) is complete. The old-browser fixture defect [#11](https://github.com/atlasindeed/The-Black-Ledger/issues/11) has been retired as historical, **not** declared fixed. Follow the live issue state rather than treating this index as an assignment.
+Give the exact source revision, seed, horizon, Node/Godot version, and commands with every report. **Do not compare different revisions or horizons as though they were the same run.** A passing conservation test does not establish a healthy economy. The [development status](docs/development-status.md) records the relevant measured outcomes for this branch.
 
-## How to claim work
+## Available challenges
 
-1. Read the issue's latest status, existing comments, assignee and linked PRs. Comment `Claim: @GitHub-handle | proposed scope | estimated handoff`.
-2. Wait for Atlas or an authorized maintainer to confirm the claim. Do not begin competing implementation on an occupied issue.
-3. Use your own fork; coordinate the target against the project's single `dev` branch. Pin the revision, write a measured acceptance case and run applicable native checks on disposable state.
-4. Submit a focused PR with observed evidence, limitations, source/license provenance and save migration implications. Only the maintainer decides if it enters `dev` and is promoted to `main`.
+| Priority | Claimable issue | Deliverable |
+|---|---|---|
+| P0 — economic correctness | [#22: Fixed-demand accounting](https://github.com/atlasindeed/The-Black-Ledger/issues/22) | Reproduce whether the legacy quota actually binds; compare funded demand, receipt and closure outcomes on matched runs. |
+| P0 — playable build | [#3: Windows launch and save/reopen](https://github.com/atlasindeed/The-Black-Ledger/issues/3) | Actual graphical install, representative scene import, one ordinary day, and identical resume. |
+| P1 — reproducible measurement | [#7: Revision-pinned century audit](https://github.com/atlasindeed/The-Black-Ledger/issues/7) | Configurable checkpoint tool, build identity, state hashes, resource and ledger metrics. |
+| P1 — information parity | [#9: Observer-scoped terminal news](https://github.com/atlasindeed/The-Black-Ledger/issues/9) | Reproduce raw event disclosure; show public/acquired facts only, with the same observer rules. |
+| P1 — livelihoods | [#20: Actual household support](https://github.com/atlasindeed/The-Black-Ledger/issues/20) | Trace received wages/provisions versus merely assigned employment or potential family support. |
+
+These are the active outside claims. Reproduce the current issue first; no implementation without a confirmed claim. A negative result is useful, but do not invent a flaw or start an unrelated redesign.
+
+## Owner-reserved development
+
+Separate from the above claims: sustainable circulation [#1](https://github.com/atlasindeed/The-Black-Ledger/issues/1), shared physical time [#17](https://github.com/atlasindeed/The-Black-Ledger/issues/17), real careers [#10](https://github.com/atlasindeed/The-Black-Ledger/issues/10), production [#12](https://github.com/atlasindeed/The-Black-Ledger/issues/12)/[#13](https://github.com/atlasindeed/The-Black-Ledger/issues/13), families and persistence [#8](https://github.com/atlasindeed/The-Black-Ledger/issues/8)/[#2](https://github.com/atlasindeed/The-Black-Ledger/issues/2), infrastructure [#14](https://github.com/atlasindeed/The-Black-Ledger/issues/14), and the living city/visual asset system [#18](https://github.com/atlasindeed/The-Black-Ledger/issues/18). See the roadmap and linked issues for progress; no competing implementation unless Atlas expressly releases a bounded scope.
+
+
+## Recently retired
+
+- [#16](https://github.com/atlasindeed/The-Black-Ledger/issues/16): broad economy diagnosis superseded by #22 and reproducible measurement #7.
+- [#19](https://github.com/atlasindeed/The-Black-Ledger/issues/19): heirless transit payment defect corrected; three focused tests pass.
+- [#21](https://github.com/atlasindeed/The-Black-Ledger/issues/21): generic old-art portability superseded by #3 and owner visual work.
+- Earlier #4, #5, #11 and completed #15 remain closed; do not reclaim obsolete work.
+
+
+## Claim and submit
+
+1. Check the live issue, comments, claims and linked PRs. Comment `Claim: @handle | scope | estimated handoff` and await Atlas or an authorized maintainer.
+2. Use a fork and disposable saves. Pin the revision, write a measurable acceptance test, and run applicable native checks.
+3. Open a focused PR with evidence, limitations, license/provenance and save implications. The maintainer determines integration into the single development branch and release to main.
 
 [Contributor guidelines](CONTRIBUTING.md) · [Engineering handbook](AGENTS.md) · [Contributor agreement](CONTRIBUTOR_AGREEMENT.md)
