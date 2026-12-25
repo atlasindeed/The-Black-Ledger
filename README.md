@@ -50,9 +50,19 @@ These are development renders and illustrated saved-state replay evidence, not s
 
 A genuine campaign records paid construction and the resulting level-two property expansion. The corresponding scene changes while the actual project is underway and after completion. [See the property lifecycle evidence](docs/previews/property-lifecycle.md).
 
-![Modular Victorian character render sheet](docs/previews/people.webp)
+### The people and their places
 
-The modular cast and reusable paper objects let the city reflect the people, businesses and goods already recorded by the simulation. The visual presentation does not invent economic outcomes.
+![A staged reading room with articulated 3D residents](docs/previews/blackwater-reading-room-3d.jpg)
+
+*The reading room — modeled furniture, bookshelves, and volumetric characters with an illustrated ink finish.*
+
+<table>
+<tr><td width="50%"><a href="docs/previews/blackwater-architecture-cabinet.jpg"><img src="docs/previews/blackwater-architecture-cabinet.jpg" alt="Modular houses, workshops, railway station, and three furnished rooms" width="100%"/></a><br/><em>Modular buildings and interiors</em></td><td><a href="docs/previews/blackwater-working-shop.jpg"><img src="docs/previews/blackwater-working-shop.jpg" alt="Verified bakery expansion, paid construction, stock and lodging changes" width="100%"/></a><br/><em>A working shop — state-driven replay</em></td></tr>
+</table>
+
+Characters are built from articulated three-dimensional components, with swappable clothing, hairstyles, body shapes and stable visual identity. Buildings have distinct purposes, reusable interiors, and construction states. These development renders show the direction of the visual layer; the artwork does not invent economic outcomes.
+
+The development gallery includes newer artwork and replay studies beyond the downloadable baseline. The [Godot source preview](presentation/release-preview/README.md) remains pinned to its verified release.
 
 ## Development at a glance
 
