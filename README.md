@@ -60,9 +60,17 @@ A genuine campaign records paid construction and the resulting level-two propert
 <tr><td width="50%"><a href="docs/previews/blackwater-architecture-cabinet.jpg"><img src="docs/previews/blackwater-architecture-cabinet.jpg" alt="Modular houses, workshops, railway station, and three furnished rooms" width="100%"/></a><br/><em>Modular buildings and interiors</em></td><td><a href="docs/previews/blackwater-working-shop.jpg"><img src="docs/previews/blackwater-working-shop.jpg" alt="Verified bakery expansion, paid construction, stock and lodging changes" width="100%"/></a><br/><em>A working shop — state-driven replay</em></td></tr>
 </table>
 
+<table>
+<tr><td width="50%"><a href="docs/previews/blackwater-3d-portraits.jpg"><img src="docs/previews/blackwater-3d-portraits.jpg" alt="Distinct adults with fitted hats and expressive three-dimensional faces" width="100%"/></a><br/><em>Character portraits</em></td><td><a href="docs/previews/blackwater-3d-youth.jpg"><img src="docs/previews/blackwater-3d-youth.jpg" alt="Age-specific physical youth bodies and clothing" width="100%"/></a><br/><em>Childhood and adolescence</em></td></tr>
+</table>
+
+[Explore the wardrobe and body variants](docs/previews/blackwater-3d-wardrobe.jpg) · [Fitted bonnet and articulated head](docs/previews/blackwater-3d-bonnet-fit.jpg).
+
 Characters are built from articulated three-dimensional components, with swappable clothing, hairstyles, body shapes and stable visual identity. Buildings have distinct purposes, reusable interiors, and construction states. These development renders show the direction of the visual layer; the artwork does not invent economic outcomes.
 
 The development gallery includes newer artwork and replay studies beyond the downloadable baseline. The [Godot source preview](presentation/release-preview/README.md) remains pinned to its verified release.
+
+[Visual acceptance sequence: one complete day](docs/previews/scene-sequence.md).
 
 ## Development at a glance
 
