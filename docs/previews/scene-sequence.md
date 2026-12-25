@@ -46,6 +46,10 @@ Reuse the six established gallery subjects (waterfront; home and travel; relatio
 
 ## Second illustrated day: the boss's hired muscle
 
+[![Planned duty-day, reusable screen templates](blackwater-duty-day-planned.jpg)](blackwater-duty-day-planned.jpg)
+
+*Planned scene sequence; clock, cash, and event results remain unfilled until verified gameplay is integrated.*
+
 A second connected sequence follows an adult employee of a fictional local boss. Use the same underlying day planner, travel, condition, wage, shopping and home interfaces. The setting and role change, not the rules. A generic street-duty assignment and a tense, disputed shopfront encounter are narrative events resolved through the game’s existing abstract relationship, risk and legal-consequence systems. Do not invent a fulfilled task, payment, target or outcome where a real gameplay command is missing.
 
 | Frame | Scene / contextual menu | Required authoritative evidence |
