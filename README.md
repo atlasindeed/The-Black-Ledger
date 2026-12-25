@@ -72,6 +72,16 @@ The development gallery includes newer artwork and replay studies beyond the dow
 
 [Visual acceptance sequences: two lives in Blackwater](docs/previews/scene-sequence.md) · [Actual duty day](docs/previews/blackwater-duty-day.jpg) · [Acquired employment and independent refusal](docs/previews/blackwater-acquired-work.jpg).
 
+### The workplaces
+
+<table>
+<tr><td width="50%"><a href="docs/previews/blackwater-career-interiors.jpg"><img src="docs/previews/blackwater-career-interiors.jpg" alt="Six original reusable three-dimensional venue interiors" width="100%"/></a><br/><em>Six reusable rooms</em></td><td><a href="docs/previews/blackwater-career-fronts.jpg"><img src="docs/previews/blackwater-career-fronts.jpg" alt="Five modular storefront and public-building fronts" width="100%"/></a><br/><em>Street-facing venues</em></td></tr>
+</table>
+
+[Thirty-three separate 3D props](docs/previews/blackwater-career-props.jpg) · [Room details](docs/previews/blackwater-career-room-details.jpg) · [Front details](docs/previews/blackwater-career-front-details.jpg) · [Four actual ordinary career branches](docs/previews/blackwater-career-roles.jpg).
+
+The role evidence includes two actual paid jobs and two independent refusals, all using the same acquired-offer and assignment controls. The venue cabinet is reusable art; its location and occupancy depend on actual simulation knowledge.
+
 ## Development at a glance
 
 [![Development map](docs/development-map.svg)](docs/development-map.md)
