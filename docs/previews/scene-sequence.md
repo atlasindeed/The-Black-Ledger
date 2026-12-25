@@ -43,3 +43,21 @@ Use actual Blender and imported 3D geometry: modular buildings, furnished interi
 Reuse the six established gallery subjects (waterfront; home and travel; relationships; education and careers; enterprise/construction; inventory and goods) with current artwork and the same recorded evidence. Preserve previous images as archival stages until new matched renders exist. The day sequence becomes a visible acceptance template: label frames as verified replay, illustrative still, under-development menu, or missing gameplay. A staged or offline render is never presented as a live Godot screenshot. Publish the final collection with the actual source/replay pin and state-diff evidence.
 
 **Implementation status:** This is the acceptance and art shot list. The earlier working-shop overlay already verifies real construction phases, stock and rented room scenes; standalone articulated 3D assets and headless model/shader import are backed. Connected 3D-character scene binding and the complete day/menu replay are in development.
+
+## Second illustrated day: the boss's hired muscle
+
+A second connected sequence follows an adult employee of a fictional local boss. Use the same underlying day planner, travel, condition, wage, shopping and home interfaces. The setting and role change, not the rules. A generic street-duty assignment and a tense, disputed shopfront encounter are narrative events resolved through the game’s existing abstract relationship, risk and legal-consequence systems. Do not invent a fulfilled task, payment, target or outcome where a real gameplay command is missing.
+
+| Frame | Scene / contextual menu | Required authoritative evidence |
+|---|---|---|
+| 01 | Wake in the worker's room; prepare and step outside | Actual lodging, funds and time |
+| 02 | Local street or public transport to the district | Actual chosen route, fare and time |
+| 03 | Meet the fictional boss in a venue / check in | Actual known employer, presence and accepted role |
+| 04 | Street-watch duty, view of occupied storefronts | Actual time-reserved abstract duty with known place; no fabricated work |
+| 05 | Disputed shopfront encounter | Fictional event record, independent NPC reaction, abstract risk and legal/social consequences; no depiction of coercive procedures |
+| 06 | Return to the boss / finish the shift | Actual outcome or pending result, no manufactured success |
+| 07 | Review wage in the daily ledger | Actual credited amount and payment time, no duplicate pay |
+| 08 | Purchase supper and household goods, then travel home | Genuine inventory, cost, and travel |
+| 09 | Eat / rest and next morning's recap | Actual condition, clock, ledger and save/reload parity |
+
+This is a separate acceptance story, not a verified replay until the abstract role/knowledge/duty can be taken via ordinary play. Use lived-in street and shop scenes, anonymous observable crowds, expressive adult figures and coherent camera changes. If the existing game lacks an ordinary route into the role, show the missing screen explicitly and keep the other verified daily scenes intact.

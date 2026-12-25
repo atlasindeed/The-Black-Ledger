@@ -52,16 +52,16 @@ A genuine campaign records paid construction and the resulting level-two propert
 
 ### The people and their places
 
-![A staged reading room with articulated 3D residents](docs/previews/blackwater-reading-room-3d.jpg)
+![A staged reading room with articulated 3D residents](docs/previews/blackwater-atelier-iv-room.jpg)
 
-*The reading room — modeled furniture, bookshelves, and volumetric characters with an illustrated ink finish.*
+*The reading room — modeled furniture, bookshelves, articulated residents and selectively softened portrait ink.*
 
 <table>
 <tr><td width="50%"><a href="docs/previews/blackwater-architecture-cabinet.jpg"><img src="docs/previews/blackwater-architecture-cabinet.jpg" alt="Modular houses, workshops, railway station, and three furnished rooms" width="100%"/></a><br/><em>Modular buildings and interiors</em></td><td><a href="docs/previews/blackwater-working-shop.jpg"><img src="docs/previews/blackwater-working-shop.jpg" alt="Verified bakery expansion, paid construction, stock and lodging changes" width="100%"/></a><br/><em>A working shop — state-driven replay</em></td></tr>
 </table>
 
 <table>
-<tr><td width="50%"><a href="docs/previews/blackwater-3d-portraits.jpg"><img src="docs/previews/blackwater-3d-portraits.jpg" alt="Distinct adults with fitted hats and expressive three-dimensional faces" width="100%"/></a><br/><em>Character portraits</em></td><td><a href="docs/previews/blackwater-3d-youth.jpg"><img src="docs/previews/blackwater-3d-youth.jpg" alt="Age-specific physical youth bodies and clothing" width="100%"/></a><br/><em>Childhood and adolescence</em></td></tr>
+<tr><td width="50%"><a href="docs/previews/blackwater-atelier-iv-wardrobes.jpg"><img src="docs/previews/blackwater-atelier-iv-wardrobes.jpg" alt="Seven adult wardrobe silhouettes and softly rendered faces" width="100%"/></a><br/><em>Seven walks of life</em></td><td><a href="docs/previews/blackwater-3d-youth.jpg"><img src="docs/previews/blackwater-3d-youth.jpg" alt="Age-specific physical youth bodies and clothing" width="100%"/></a><br/><em>Childhood and adolescence</em></td></tr>
 </table>
 
 [Explore the wardrobe and body variants](docs/previews/blackwater-3d-wardrobe.jpg) · [Fitted bonnet and articulated head](docs/previews/blackwater-3d-bonnet-fit.jpg).
