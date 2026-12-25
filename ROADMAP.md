@@ -6,7 +6,7 @@ The goal is a crime-first Victorian life sandbox in a persistent, independently 
 
 ## Current development direction
 
-The verified playable baseline uses a universal quarter-hour clock, actual paid production, family and civil careers, and a connected Godot player preview. The accepted engine passes 107/107 ordinary and separate 200-year checks; see the [shared civic eligibility repair](reboot/civic-closed-school-report.md) and [development status](docs/development-status.md). Regional and new-industry experiments remain separate until they show sustainable outcomes, rather than merely conserving cash.
+The verified playable baseline uses a universal quarter-hour clock, actual paid production, family and civil careers, and a connected Godot player preview. The publicly downloadable engine passes 107/107 ordinary and separate 200-year checks; see the [shared civic eligibility repair](reboot/civic-closed-school-report.md) and [development status](docs/development-status.md). Regional and new-industry experiments remain separate until they show sustainable outcomes, rather than merely conserving cash. Newer development visual studies are shown in the [gallery](README.md#a-city-drawn-in-ink); the downloadable preview remains pinned to the earlier verified engine.
 
 ## Current queue
 

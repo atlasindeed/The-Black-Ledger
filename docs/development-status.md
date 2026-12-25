@@ -2,9 +2,9 @@
 
 [Home](../README.md) · [Roadmap](../ROADMAP.md) · [Source map](architecture.md) · [Bounty board](../BOUNTIES.md) · [Development map](development-map.md)
 
-**Status: playable development prototype (terminal + Godot source preview).**
+**Status: playable development prototype (terminal + Godot source preview).** The public source is pinned to the verified107-test engine; newer [development gallery](../README.md#a-city-drawn-in-ink) studies show ongoing separate work on shared job/family decisions, modular original 3D assets, local observation and scene interactions. They are not a claim that the pinned engine includes all newer features.
 
-## Verified baseline
+## Verified public baseline
 
 - 107/107 native ordinary tests and separate 200-year checks; five map checks. The latest isolated [civic eligibility correction](../reboot/civic-closed-school-report.md) keeps all 11 canonical city state samples identical and prevents autonomous study at a closed school.
 - A shared [15-minute clock](../reboot/quarter-hour-report.md) with 96 units per day. Ordinary commute/work/shop/rest and reload are verified; fuller actor location and legacy wage integration remain open.

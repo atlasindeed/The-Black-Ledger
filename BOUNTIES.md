@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Roadmap](ROADMAP.md) · [Development map](docs/development-map.md) · [Live issue board](https://github.com/atlasindeed/The-Black-Ledger/issues)
 
-These are **voluntary engineering challenges**, not financial rewards or guaranteed acceptance. The current playable baseline includes the Node.js terminal campaign in `reboot/` and the [Godot source preview](presentation/release-preview/README.md). The previous browser prototype and historical requirement index are not the active campaign.
+These are **voluntary engineering challenges**, not financial rewards or guaranteed acceptance. The current playable baseline includes the Node.js terminal campaign in `reboot/` and the [Godot source preview](presentation/release-preview/README.md). The previous browser prototype and historical requirement index are not the active campaign. Contributor claims should pin the publicly downloadable 107-test baseline. Newer [development gallery](README.md#a-city-drawn-in-ink) studies are distinct from that downloadable source.
 
 ## Available for a contributor claim
 
@@ -22,12 +22,12 @@ These are not available for parallel outside implementations unless Atlas explic
 | Scope | Status |
 |---|---|
 | [#17: Universal 15-minute physical clock](https://github.com/atlasindeed/The-Black-Ledger/issues/17) | Verified shared 15-minute clock; fuller location and equal actor eligibility remain scoped. |
-| [#1: Sustainable economic circulation](https://github.com/atlasindeed/The-Black-Ledger/issues/1) | Partial; correction of funded orders and food settlement verified, late-century liquidity and recurrent demand remain weak. |
+| [#1: Sustainable economic circulation](https://github.com/atlasindeed/The-Black-Ledger/issues/1) | Partial; late-century liquidity and recurring demand remain open. Newer development studies include funded orders and local provisions; current public source is still pinned. |
 | [#10: Sustainable employment and careers](https://github.com/atlasindeed/The-Black-Ledger/issues/10) | Partial; named opening jobs and training work, long-run mobility and viable payroll remain. |
 | [#12: Physical production and services](https://github.com/atlasindeed/The-Black-Ledger/issues/12) · [#13: Livestock chain](https://github.com/atlasindeed/The-Black-Ledger/issues/13) | Partial; six representative chains, broader durable output and actual demand remain. |
 | [#8: Families and bounded generational turnover](https://github.com/atlasindeed/The-Black-Ledger/issues/8) · [#2: Reliable saves and bounded history](https://github.com/atlasindeed/The-Black-Ledger/issues/2) | Partial; meaningful generations and deterministic replay proven; workload/history growth remain to measure. |
 | [#14: Infrastructure and ownership](https://github.com/atlasindeed/The-Black-Ledger/issues/14) | Partial; operating transport and named mandates verified, larger concession economy remains. |
-| [#18: Living city visuals and property lifecycle](https://github.com/atlasindeed/The-Black-Ledger/issues/18) | Integrated player source preview with named characters and real saved actions; parcel/tenant identity and broader interactions remain. |
+| [#18: Living city visuals and property lifecycle](https://github.com/atlasindeed/The-Black-Ledger/issues/18) | Integrated player source preview with named characters and real saved actions. Newer gallery studies show modular 3D rural/market, interiors, property variants and timed state-linked role/household interactions; parcel and full graphical QA remain open. |
 
 The scoped integrated-campaign milestone [#15](https://github.com/atlasindeed/The-Black-Ledger/issues/15) is complete. The old-browser fixture defect [#11](https://github.com/atlasindeed/The-Black-Ledger/issues/11) has been retired as historical, **not** declared fixed. Follow the live issue state rather than treating this index as an assignment.
 
