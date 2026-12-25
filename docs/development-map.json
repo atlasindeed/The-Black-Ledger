@@ -226,8 +226,8 @@
           "name": "Visual city & ledger",
           "status": "partial",
           "scope": "An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs.",
-          "evidence": "A separately verified developer-only Godot prototype combines an actual Node snapshot viewer and live local Godot action bridge, with clean extracted tests. It is not merged game presentation or a finished integrated player UI; the roadmap still reserves graphical campaign presentation, accessibility and polish.",
-          "source": "../ROADMAP.md",
+          "evidence": "A verified developer-only Godot/Node bridge reads a genuine saved campaign and renders scaffolding and a completed shopfront from actual funded property state. The same business identity persists. It is not a shipped player UI or canonical parcel model.",
+          "source": "../docs/previews/property-lifecycle.md",
           "developerPrototype": true
         },
         {

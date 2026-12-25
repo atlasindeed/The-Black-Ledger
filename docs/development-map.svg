@@ -197,7 +197,7 @@
 <text x="658" y="721.962" font-size="17" font-weight="700">Playable terminal</text>
 <text x="658" y="753" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
 </g>
-<g id="unit-visual"><title>Visual city &amp; ledger — Partial. An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs. Evidence: A separately verified developer-only Godot prototype combines an actual Node snapshot viewer and live local Godot action bridge, with clean extracted tests. It is not merged game presentation or a finished integrated player UI; the roadmap still reserves graphical campaign presentation, accessibility and polish.</title>
+<g id="unit-visual"><title>Visual city &amp; ledger — Partial. An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs. Evidence: A verified developer-only Godot/Node bridge reads a genuine saved campaign and renders scaffolding and a completed shopfront from actual funded property state. The same business identity persists. It is not a shipped player UI or canonical parcel model.</title>
 <rect x="852.333" y="684.923" width="199.333" height="78.077" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="861.333" y="701.923" font-size="11" font-weight="700" fill="#e5ded0">DEV ONLY</text>
 <text x="861.333" y="720.962" font-size="15" font-weight="700">Visual city &amp; ledger</text>

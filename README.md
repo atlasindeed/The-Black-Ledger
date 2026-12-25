@@ -51,6 +51,12 @@ The visual direction is an illustrated, explorable waterfront with period archit
 <tr><td width="50%"><a href="docs/previews/waterfront.webp"><img src="docs/previews/waterfront.webp" alt="Three rendered camera angles of Blackwater's working waterfront" width="100%"/></a></td><td width="50%"><a href="docs/previews/live-campaign.webp"><img src="docs/previews/live-campaign.webp" alt="Live developer inspector showing a real saved campaign and verified ordinary actions" width="100%"/></a><br/><em>Development proof: a Godot camera and live Node simulator bridge. Architecture and camera anchors are illustrative; the status and ordinary actions are real. This is not the distributed player UI.</em></td></tr>
 </table>
 
+### The city changes with the simulation
+
+[![Cobb Bakery before, during and after funded expansion](docs/previews/bakery-construction.jpg)](docs/previews/property-lifecycle.md)
+
+One genuine saved campaign: Kit acquired the bakery and commissioned works for 120d and four timber. The scene displays scaffolding while the actual project is pending and a new shopfront when the engine records level-two completion. [Read the test evidence and limitations](docs/previews/property-lifecycle.md). This is an illustrated development proof, not a finished gameplay interface.
+
 ![Modular Victorian character render sheet](docs/previews/people.webp)
 
 *Modular character study: independent clothing, hair, headwear, age, condition and pose.*

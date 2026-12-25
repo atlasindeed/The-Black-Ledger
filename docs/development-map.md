@@ -56,7 +56,7 @@ Edit only [development-map.json](development-map.json), recording the evidence a
 | Scoped unit | Evidence state | Scope and acceptance evidence |
 |---|---|---|
 | Playable terminal | Verified slice | An ordinary new game exposes commands, contextual views and meaningful decisions. The 96-action terminal acceptance replay performs the same ordinary actions and reloads exactly. [Evidence](../reboot/transport-report.md) |
-| Visual city & ledger | Partial | An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs. A separately verified developer-only Godot prototype combines an actual Node snapshot viewer and live local Godot action bridge, with clean extracted tests. It is not merged game presentation or a finished integrated player UI; the roadmap still reserves graphical campaign presentation, accessibility and polish. [Evidence](../ROADMAP.md) |
+| Visual city & ledger | Partial | An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs. A verified developer-only Godot/Node bridge reads a genuine saved campaign and renders scaffolding and a completed shopfront from actual funded property state. The same business identity persists. It is not a shipped player UI or canonical parcel model. [Evidence](../docs/previews/property-lifecycle.md) |
 | Release polish | Planned | Accessibility, packaging, presentation breadth and release checks for a finished game. The current roadmap explicitly reserves breadth and release polish for later; prototype evidence is not release readiness. [Evidence](../ROADMAP.md) |
 
 
