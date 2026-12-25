@@ -14,6 +14,8 @@ This checkpoint incorporates the simulator expansion and source Godot presentati
 
 ## Extended test status
 
-The previous exact 255-test checkpoint passed 200 years with annual invariants, periodic save/reload hashes, and total money 6,033,006d. That old result is not a test of this newer world. The final full-world 100-year audit with year-50 save/reload, and the current ordinary 200-year campaign test, are in progress. Their measured results will be added before declaring the extended gate complete.
+**Current ordinary 200-year native regression passed.** Exact consolidated runtime reached week 10,401, conserved 6,033,006d, retained valid living titleholders and archived estates, and recorded 1,160 births, 170 deaths, 647 marriages, 38,782 reopenings, 1,918,982d town purchasing cash and 271,723d municipal cash. Dead-person cash was zero. This is an actual invariant test, not a stable economy; churn is higher than the prior exact 255-test checkpoint.
+
+The full-world 100-year unattended audit passed all 101 annual checkpoints and the exact year-50 save/reload. At year 100: 43,765 population, 400 named residents, 50 detailed actors, 261 named jobs, 242 foundings, 256 recorded firms, 10 open firms, 3,499 reopenings, 3,711,069d town cash, and 6,033,006d conserved across accounts. This is a different starting policy from the ordinary 200-year test; neither result establishes economic health. [Machine-readable summary](qa/consolidation-extended-summary.json).
 
 The [connected client verification](../presentation/living/connected-verification.md) includes the visual constraints. Its preview packets were captured from actual saved states. The new diagrams and Blender print-style proofs are not Godot viewport screenshots.

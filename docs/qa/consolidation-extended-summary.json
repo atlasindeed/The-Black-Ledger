@@ -1,0 +1,33 @@
+{
+  "ordinaryNative": 285,
+  "focused": 22,
+  "map": 5,
+  "runtimeTree": "090199172c97d8761e55bd170f9545c5676581c7",
+  "ordinary200": {
+    "passed": true,
+    "week": 10401,
+    "money": 6033006,
+    "town": 1918982,
+    "municipal": 271723,
+    "reopenings": 38782,
+    "deadCash": 0
+  },
+  "fullWorld100": {
+    "year": 100,
+    "hash": "1b1b89d86a741d57598ff1824bcaf80892963b8d9ab1efea84634e8217115ee8",
+    "population": 43765,
+    "named": 400,
+    "detailed": 50,
+    "namedJobs": 261,
+    "openBusinesses": 10,
+    "businesses": 256,
+    "reopenings": 3499,
+    "foundings": 242,
+    "money": 6033006,
+    "town": 3711069,
+    "region": 9602,
+    "snapshots": 101,
+    "saveReloadYear": 50,
+    "auditSha256": "fcc8e9fd3da45aab7f1685b353deacb57fbd07454ecb94732c098377dfe90d02"
+  }
+}

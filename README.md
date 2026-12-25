@@ -63,7 +63,7 @@ The connected scenes show actual registered premises and present people. The dia
 
 Every tile represents a scoped acceptance unit. Color reflects evidence, not invented percentages of the entire project. See the [roadmap](ROADMAP.md), [development status](docs/development-status.md), [release verification](docs/release-consolidation.md) and [architecture](docs/architecture.md).
 
-The integrated candidate passed **285 ordinary native tests**, **22 combined focused startup, presence and presentation checks**, and **five development-map checks**. Ordinary Godot replays and the shared world startup are verified on Linux. Extended audits and all limitations are recorded in the release verification. Conservation is not proof of a healthy economy.
+The integrated source baseline passed **285 ordinary native tests**, **22 combined focused startup, presence and presentation checks**, and **five development-map checks**. Ordinary Godot replays and the shared world startup are verified on Linux. The ordinary 200-year invariant test and full-world 100-year audit (including year-50 save/reload) both passed. See the release verification for measured outcomes and limitations. Conservation is not proof of a healthy economy.
 
 ```sh
 npm test

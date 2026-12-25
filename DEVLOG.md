@@ -3,6 +3,7 @@
 ## December 25 — Consolidated living-world source
 
 - The active runtime and its full-world startup are synchronized with the source Godot client. 285 native ordinary checks, 22 combined focused checks, five map checks, actual Linux headless Godot replays, and a verified prepared public art archive.
+- Both extended audits passed: ordinary 200 years and full-world 100 years (all 101 annual checkpoints and exact year-50 save/reload). Economic churn remains unresolved.
 - Seven actual scene bindings, one continuous life, 64-shell public diagram, expanded fictional market, property, organizational and institutional consequences. See [release verification](docs/release-consolidation.md) and [Current status](docs/development-status.md).
 
 ## Earlier public history (historical baselines)

@@ -46,3 +46,7 @@ accepted scene behavior until its underlying game checks pass.
   fabricate occupants to fill a room, or imply ward-level records are room coordinates.
 - Additional actual actor purposes, coarse actor chronological presence, and
   precise street navigation are ongoing simulation work, not visual-compositor authority.
+
+## Integrated source client
+
+The current full-world campaign supplies the same versioned frame and an additive actor-scoped contextual command projection. Presence, registered site, acquired identities and clock remain authoritative. The source client has seven reusable authored venue/workplace plates, a present-people selector and a public city-diagram packet. The diagram selects public commercial shells and actually acquired signs; stale signs do not disclose current hidden occupancy. Inspection is timeless and actual travel uses the shared command clock. New fictional contextual commands are not yet all exposed in the graphical client. See [current release verification](release-consolidation.md).

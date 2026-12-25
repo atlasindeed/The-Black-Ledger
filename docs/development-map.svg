@@ -23,7 +23,7 @@
 <text x="34" y="235.65" font-size="22" font-weight="700">World clock</text>
 <text x="34" y="292.3" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
 </g>
-<g id="unit-persistence"><title>Save &amp; replay — Verified slice. Terminal commands save, recover and replay the same deterministic world. Evidence: The ordinary transport scenario and saved-world replay agree.</title>
+<g id="unit-persistence"><title>Save &amp; replay — Verified slice. Terminal commands save, recover and replay the same deterministic world. Evidence: Ordinary transport/save replay, 200-year native invariant gate and all 101 annual full-world checkpoints including exact year-50 save/reload passed.</title>
 <rect x="25" y="306.3" width="169.515" height="134.3" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="361.45" font-size="22" font-weight="700">Save &amp;</text>
 <text x="34" y="386.45" font-size="22" font-weight="700">replay</text>
@@ -219,7 +219,7 @@
 <text x="1003.379" y="758.052" font-size="20" font-weight="700">&amp; credit</text>
 <text x="1003.379" y="845.026" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
 </g>
-<g id="unit-criminal-campaigns"><title>Emergent crime stories — Partial. Independently motivated ordinary actor careers and shared cross-system outcomes. Evidence: Actual syndicate/venue, financial failure, competing obligations and unrelated ordinary lives pass; broader NPC and long-run balance remain open.</title>
+<g id="unit-criminal-campaigns"><title>Emergent crime stories — Partial. Independently motivated ordinary actor careers and shared cross-system outcomes. Evidence: Actual syndicate/venue, financial failure, competing obligations and unrelated ordinary lives pass; broader NPC and long-run balance remain open. Full-world 100-year invariant audit passed; breadth and economic viability remain partial.</title>
 <rect x="873.03" y="859.026" width="238.698" height="105.974" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="882.03" y="900.013" font-size="22" font-weight="700">Emergent crime</text>
 <text x="882.03" y="925.013" font-size="22" font-weight="700">stories</text>
