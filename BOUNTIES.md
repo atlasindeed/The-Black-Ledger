@@ -12,14 +12,19 @@ These are **voluntary engineering challenges**, not financial rewards or guarant
 
 ## Available for a contributor claim
 
-| Priority | Challenge | Deliverable / boundary |
+The queue is ordered by value to the actual playable game. Diagnose and reproduce a real failure first, or deliver a bounded reusable improvement; no speculative feature proposals or disconnected prototypes. Pin the currently published build. Owner-reserved development remains separate.
+
+| Priority | Challenge | Concrete deliverable |
 |---|---|---|
-| P0 | [#16: Diagnose late-century cash and churn](https://github.com/atlasindeed/The-Black-Ledger/issues/16) | Evidence-led economic investigation and one proposed fix; reconcile the current pinned baseline, distinguish real wealth concentration from stalled purchases, trace remaining reopenings and verify estate/dividend accounting. Diagnosis only; no shared-settlement implementation. |
-| P1 | [#9: Counterfactual actor knowledge audit](https://github.com/atlasindeed/The-Black-Ledger/issues/9) | Prove a specific legitimate decision is bounded by actually acquired information; proposal/audit first. |
-| P2 | [#7: Generational runtime and determinism](https://github.com/atlasindeed/The-Black-Ledger/issues/7) | Native checkpoints for resource growth, save size, determinism and actual economy; no runtime rewrite. |
-| P2 | [#5: Lawful service contract acceptance](https://github.com/atlasindeed/The-Black-Ledger/issues/5) | Minimal general-purpose contract and acceptance proposal; implementation only if confirmed. |
-| QA | [#3: Fresh terminal save and reopen](https://github.com/atlasindeed/The-Black-Ledger/issues/3) | Reproducible disposable-save test and report. |
-| Good first issue | [#4: Terminal account display](https://github.com/atlasindeed/The-Black-Ledger/issues/4) | Focused display and no-hidden-data test, no economic changes. |
+| P0 — economy | [#16: Late-century cash and business churn](https://github.com/atlasindeed/The-Black-Ledger/issues/16) | Reconcile stranded purchasing funds and repeated business lifecycles on a pinned revision; one measured correction proposal. |
+| P0 — accounting | [#19: Estate, title and recurring payment audit](https://github.com/atlasindeed/The-Black-Ledger/issues/19) | Reproduce or disprove payments stranded after death; reconcile share/title ownership, estate balances and repeat settlement. |
+| P0 — player QA | [#3: Clean Godot launch and save/reopen](https://github.com/atlasindeed/The-Black-Ledger/issues/3) | Actual Windows preferred, verify kit and complete an ordinary day, save/reopen, check own/unknown balances and report real screenshots. |
+| P1 — livelihoods | [#20: Named household affordability and work transitions](https://github.com/atlasindeed/The-Black-Ledger/issues/20) | Audit actual household support, work and costs across different starting circumstances; isolate one real bottleneck and regression case. |
+| P1 — fair NPCs | [#9: Counterfactual actor knowledge audit](https://github.com/atlasindeed/The-Black-Ledger/issues/9) | Test one real, equivalent NPC/player decision against acquired versus hidden information; no scheduler rewrite. |
+| P1 — reusable visuals | [#21: 3D scene and asset portability](https://github.com/atlasindeed/The-Black-Ledger/issues/21) | Fresh-import one representative scene, reproduce scale/material/anchor/clipping defects and propose a bounded reusable asset improvement. |
+| P2 — runtime | [#7: Generational runtime and determinism](https://github.com/atlasindeed/The-Black-Ledger/issues/7) | Reusable non-mutating checkpoint reporter for time/memory/save growth and deterministic state, using the ordinary campaign. |
+
+**Retired standalone bounties:** [#4: Terminal account display](https://github.com/atlasindeed/The-Black-Ledger/issues/4) is consolidated into #3; [#5: General service contract proposal](https://github.com/atlasindeed/The-Black-Ledger/issues/5) is superseded by tested development order workflows and the existing production/employment tracks (#12, #10). Both histories are preserved as closed/superseded, not marked fully implemented.
 
 ## Owner-reserved work
 
