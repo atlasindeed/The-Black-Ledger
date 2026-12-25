@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {start,advanceWorld,act,census} from './game.mjs';import {footwearView} from './industry.mjs';
+const shop=s=>s.industry.facilities.find(f=>f.chain==='footwear');
+test('closed funded and stocked cobbler cannot procure, pay, sell, distribute or claim availability; ordinary clock still advances',()=>{
+ const s=start(),p=s.people[0],money=census(s).money;act(s,'work 10');for(let i=0;i<30&&!shop(s)?.stock.footwear;i++)act(s,'next');const f=shop(s),a=f.footwear;assert.ok(f.stock.footwear>0&&f.cash>=7);act(s,'go market');assert.match(footwearView(s,p),/available/);f.closed=true;const cash=f.cash,stock={...f.stock},bought=a.bought,wages=a.wages,sold=a.sold,receipts=a.receipts,held=p.cash,units=s.clock.units;
+ assert.match(footwearView(s,p),/closed/);assert.doesNotMatch(footwearView(s,p),/· available/);assert.throws(()=>act(s,'buyshoes'),/Need an available pair/);assert.equal(p.cash,held);assert.equal(s.clock.units,units);assert.doesNotThrow(()=>advanceWorld(s,1));assert.equal(f.cash,cash);assert.deepEqual(f.stock,stock);assert.equal(a.bought,bought);assert.equal(a.wages,wages);assert.equal(a.sold,sold);assert.equal(a.receipts,receipts);assert.equal(f.weekly.length,0);assert.equal(f.workers.length,0);assert.equal(census(s).money,money);
+});

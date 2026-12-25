@@ -1,0 +1,290 @@
+[
+  {
+    "id": "apothecary",
+    "raw": "imported apothecary lot",
+    "goods": [
+      "opium",
+      "laudanum"
+    ],
+    "main": "opium",
+    "limit": 80,
+    "outside": true,
+    "employment": "ordinary-external",
+    "wageRate": 2,
+    "householdDemand": {
+      "product": "laudanum",
+      "price": 3,
+      "cadence": 29,
+      "cap": 2,
+      "kind": "fictional apothecary purchase"
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kind": "source",
+        "name": "Overseas Merchants",
+        "role": "regional supplier",
+        "workers": 3,
+        "ward": null,
+        "visual": "farmstead"
+      },
+      {
+        "id": "transport",
+        "kind": "carrier",
+        "name": "Harbour Freight Office",
+        "role": "freight clerk",
+        "workers": 3,
+        "ward": 1,
+        "visual": "freight-warehouse"
+      },
+      {
+        "id": "processor",
+        "kind": "processor",
+        "name": "Blackwater Apothecary Works",
+        "role": "processing worker",
+        "workers": 6,
+        "ward": 1,
+        "visual": "industrial-works",
+        "preferredWorkers": [
+          92,
+          93,
+          94,
+          95,
+          96,
+          97
+        ]
+      }
+    ]
+  },
+  {
+    "id": "livestock",
+    "raw": "cattle lots",
+    "goods": [
+      "meat",
+      "leather"
+    ],
+    "main": "meat",
+    "limit": 40,
+    "outside": false,
+    "employment": "ordinary-local",
+    "wageRate": 2,
+    "householdDemand": {
+      "product": "meat",
+      "price": 3,
+      "cadence": 13,
+      "kind": "household consumption"
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kind": "source",
+        "name": "Northfields Stock Farm",
+        "role": "farm worker",
+        "workers": 5,
+        "ward": 6,
+        "visual": "farmstead",
+        "preferredWorkers": [
+          76,
+          77,
+          78,
+          79,
+          80,
+          81
+        ]
+      },
+      {
+        "id": "transport",
+        "kind": "carrier",
+        "name": "Market Ward Carriers",
+        "role": "cartage worker",
+        "workers": 3,
+        "ward": 3,
+        "visual": "cartage-office"
+      },
+      {
+        "id": "processor",
+        "kind": "processor",
+        "name": "Cobb Provisions Works",
+        "role": "processing worker",
+        "workers": 5,
+        "ward": 3,
+        "visual": "industrial-works"
+      }
+    ]
+  },
+  {
+    "id": "grain",
+    "raw": "harvest lots",
+    "goods": [
+      "grain",
+      "corn"
+    ],
+    "main": "grain",
+    "limit": 32,
+    "outside": false,
+    "localRetail": true,
+    "seasonal": true,
+    "employment": "ordinary-local",
+    "wageRate": 6,
+    "nodes": [
+      {
+        "id": "source",
+        "kind": "source",
+        "name": "Riverbend Arable Farm",
+        "role": "field hand",
+        "workers": 5,
+        "ward": 6,
+        "visual": "farmstead"
+      },
+      {
+        "id": "transport",
+        "kind": "carrier",
+        "name": "Hargreaves Cartage",
+        "role": "cartage worker",
+        "workers": 3,
+        "ward": 3,
+        "visual": "cartage-office"
+      },
+      {
+        "id": "processor",
+        "kind": "processor",
+        "name": "Guild Grain Mill",
+        "role": "miller",
+        "workers": 5,
+        "ward": 3,
+        "visual": "industrial-works"
+      }
+    ]
+  },
+  {
+    "id": "dairy",
+    "raw": "raw milk lots",
+    "goods": [
+      "milk",
+      "cheese"
+    ],
+    "main": "milk",
+    "limit": 32,
+    "outside": false,
+    "localRetail": true,
+    "perishable": true,
+    "employment": "ordinary-local",
+    "wageRate": 6,
+    "nodes": [
+      {
+        "id": "source",
+        "kind": "source",
+        "name": "Meadowbrook Dairy Farm",
+        "role": "dairy hand",
+        "workers": 5,
+        "ward": 6,
+        "visual": "farmstead"
+      },
+      {
+        "id": "transport",
+        "kind": "carrier",
+        "name": "Dairy Cart Company",
+        "role": "cartage worker",
+        "workers": 3,
+        "ward": 3,
+        "visual": "cartage-office"
+      },
+      {
+        "id": "processor",
+        "kind": "processor",
+        "name": "Market Dairy Works",
+        "role": "dairy worker",
+        "workers": 5,
+        "ward": 3,
+        "visual": "industrial-works"
+      }
+    ]
+  },
+  {
+    "id": "poultry",
+    "raw": "poultry produce lots",
+    "goods": [
+      "eggs",
+      "chickens"
+    ],
+    "main": "eggs",
+    "limit": 32,
+    "outside": false,
+    "localRetail": true,
+    "employment": "ordinary-local",
+    "wageRate": 6,
+    "nodes": [
+      {
+        "id": "source",
+        "kind": "source",
+        "name": "Moorland Poultry Farm",
+        "role": "poultry hand",
+        "workers": 5,
+        "ward": 6,
+        "visual": "farmstead"
+      },
+      {
+        "id": "transport",
+        "kind": "carrier",
+        "name": "Southbank Market Carts",
+        "role": "cartage worker",
+        "workers": 3,
+        "ward": 3,
+        "visual": "cartage-office"
+      },
+      {
+        "id": "processor",
+        "kind": "processor",
+        "name": "Holt Poultry Market",
+        "role": "market worker",
+        "workers": 5,
+        "ward": 3,
+        "visual": "market"
+      }
+    ]
+  },
+  {
+    "id": "roots",
+    "raw": "root crop harvest lots",
+    "goods": [
+      "potatoes",
+      "turnips"
+    ],
+    "main": "potatoes",
+    "limit": 32,
+    "outside": false,
+    "localRetail": true,
+    "seasonal": true,
+    "employment": "ordinary-local",
+    "wageRate": 6,
+    "nodes": [
+      {
+        "id": "source",
+        "kind": "source",
+        "name": "Willowbank Market Gardens",
+        "role": "garden hand",
+        "workers": 5,
+        "ward": 6,
+        "visual": "farmstead"
+      },
+      {
+        "id": "transport",
+        "kind": "carrier",
+        "name": "Garden District Cartage",
+        "role": "cartage worker",
+        "workers": 3,
+        "ward": 3,
+        "visual": "cartage-office"
+      },
+      {
+        "id": "processor",
+        "kind": "processor",
+        "name": "Westward Greengrocery",
+        "role": "produce sorter",
+        "workers": 5,
+        "ward": 3,
+        "visual": "market"
+      }
+    ]
+  }
+]

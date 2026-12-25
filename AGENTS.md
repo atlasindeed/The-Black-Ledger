@@ -13,7 +13,21 @@ The [public issue list](https://github.com/atlasindeed/The-Black-Ledger/issues) 
 
 External contributors work from their own forks and use isolated branches. Only the maintainer decides acceptance and merges. Do not assume private resources or unpublished changes are accessible. Keep claims, testing and review evidence scoped to materials suitable for their audience.
 
+## Project-wide acceptance standard
+
+**This is a permanent engineering gate for every system, at every level of the project, not only the current consolidation pass.** A working one-off implementation is not sufficient.
+
+- Identify the authoritative state, reusable definition/template, shared execution contract, and extension points. An ordinary new variant must be authorable through data, bindings, or composition of existing components; if it requires bespoke engine code, justify the genuinely new capability and establish the corresponding reusable primitive first.
+- Shared world-building templates must generate or bind real named entities, coherent relationships/histories, valid premises and funded economic records. Generated demand, shortages and conflicts are explicit; no unexplained grants or duplicative state.
+- **Harvest bespoke work:** dissect each unique implementation or asset into reusable primitives, definitions, parts, scene components, validation and tests. Identify other actual consumers across the project, replace their overlapping implementations where applicable, and verify the extension before accepting the original work. Keep only the genuinely unique remainder bespoke; do not invent abstractions or unrelated consumers merely to claim reuse.
+- The same rules apply to player and NPC activity, to legal and fictional illicit gameplay, and to simulation and presentation. Assets and interface actions must bind to authoritative records, rather than fabricate world state or implement separate gameplay.
+- Every accepted system must demonstrate the existing case and at least one materially distinct extension using the same contract, relevant validation and deterministic saved-world replay. Where a system is a fundamental primitive rather than catalog content, demonstrate composition by multiple clients and the absence of a parallel implementation.
+- Use [the world authoring contract](docs/architecture.md#authoring-contract-build-a-world-from-definitions) for the complete acceptance requirements. The scope of this gate includes engine, population, economy, crime, city, asset pipeline, player UI, tooling, tests, and repository organization.
+
 ## Workflow
+
+Consolidation is currently the owner-directed priority. Do not introduce parallel implementations or new feature tracks while these shared contracts are being unified. The active simulation is `reboot/`; `archive/legacy-browser/` is retained historical source. See [architecture](docs/architecture.md) for state ownership and the serial queue. Use one runtime, one shared validator and one player projection rather than duplicating gameplay by role or interface.
+
 
 1. Confirm the claim or reservation above and record ownership. This repository maintains exactly two long-lived branches: `main` (verified baseline) and `dev` (shared development integration). Atlas-directed changes go through `dev`; coordinate concurrent edits and do not create permanent task branches. External contributors can use branches in their own forks. Never promote `dev` to `main` without Atlas approval.
 2. Identify acceptance conditions and relevant tests; reproduce bugs on disposable state before fixing them. Keep changes focused, protect unrelated work, coordinate shared schema/resolver/save changes, and version breaking saves with migrations.

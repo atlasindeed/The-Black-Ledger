@@ -1,0 +1,2937 @@
+{
+  "schema": "blackwater.city-diagram.v1",
+  "unit": 4,
+  "ward": 3,
+  "bounds": [
+    -153,
+    -91,
+    149,
+    151
+  ],
+  "coastline": [
+    {
+      "x": 148,
+      "y": -91
+    },
+    {
+      "x": 143,
+      "y": -64
+    },
+    {
+      "x": 145,
+      "y": -30
+    },
+    {
+      "x": 145,
+      "y": 0
+    },
+    {
+      "x": 142,
+      "y": 25
+    },
+    {
+      "x": 147,
+      "y": 55
+    },
+    {
+      "x": 143,
+      "y": 92
+    },
+    {
+      "x": 149,
+      "y": 151
+    }
+  ],
+  "riverBanks": [
+    [
+      -153,
+      -3,
+      5
+    ],
+    [
+      -118,
+      2,
+      5
+    ],
+    [
+      -80,
+      0,
+      7
+    ],
+    [
+      -30,
+      -4,
+      3.5
+    ],
+    [
+      22,
+      3,
+      4
+    ],
+    [
+      70,
+      -3,
+      4.5
+    ],
+    [
+      110,
+      0,
+      7
+    ],
+    [
+      145,
+      0,
+      8
+    ]
+  ],
+  "wards": [
+    {
+      "id": 0,
+      "name": "Old Borough",
+      "center": {
+        "x": -98,
+        "y": 43
+      }
+    },
+    {
+      "id": 1,
+      "name": "East Docks",
+      "center": {
+        "x": 96,
+        "y": 45
+      }
+    },
+    {
+      "id": 2,
+      "name": "The Rookery",
+      "center": {
+        "x": 96,
+        "y": 112
+      }
+    },
+    {
+      "id": 3,
+      "name": "Market Ward",
+      "center": {
+        "x": -10,
+        "y": 48
+      }
+    },
+    {
+      "id": 4,
+      "name": "Iron Quarter",
+      "center": {
+        "x": 82,
+        "y": -50
+      }
+    },
+    {
+      "id": 5,
+      "name": "West End",
+      "center": {
+        "x": -100,
+        "y": 113
+      }
+    },
+    {
+      "id": 6,
+      "name": "Northfields",
+      "center": {
+        "x": -14,
+        "y": 122
+      }
+    },
+    {
+      "id": 7,
+      "name": "Southbank",
+      "center": {
+        "x": -80,
+        "y": -48
+      }
+    }
+  ],
+  "roads": [
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -117.94999999999999,
+          "y": 44.8
+        },
+        {
+          "x": -107.2,
+          "y": 44
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -107.2,
+          "y": 44
+        },
+        {
+          "x": -98,
+          "y": 43
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -98,
+          "y": 43
+        },
+        {
+          "x": -87.7,
+          "y": 42.5
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -87.7,
+          "y": 42.5
+        },
+        {
+          "x": -76.4,
+          "y": 42.1
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -117.94999999999999,
+          "y": 50.3
+        },
+        {
+          "x": -117.94999999999999,
+          "y": 44.8
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -107.2,
+          "y": 49.5
+        },
+        {
+          "x": -107.2,
+          "y": 44
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -87.7,
+          "y": 48
+        },
+        {
+          "x": -87.7,
+          "y": 42.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -76.4,
+          "y": 47.6
+        },
+        {
+          "x": -76.4,
+          "y": 42.1
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -117.94999999999999,
+          "y": 39.3
+        },
+        {
+          "x": -117.94999999999999,
+          "y": 44.8
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -107.2,
+          "y": 38.5
+        },
+        {
+          "x": -107.2,
+          "y": 44
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -87.7,
+          "y": 37
+        },
+        {
+          "x": -87.7,
+          "y": 42.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -76.4,
+          "y": 36.6
+        },
+        {
+          "x": -76.4,
+          "y": 42.1
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -98,
+          "y": 43
+        },
+        {
+          "x": -99.6,
+          "y": 43
+        },
+        {
+          "x": -99.6,
+          "y": 19
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -98,
+          "y": 43
+        },
+        {
+          "x": -96.4,
+          "y": 43
+        },
+        {
+          "x": -96.4,
+          "y": 19
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 69.45,
+          "y": 43.2
+        },
+        {
+          "x": 83.7,
+          "y": 44
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 83.7,
+          "y": 44
+        },
+        {
+          "x": 96,
+          "y": 45
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 96,
+          "y": 45
+        },
+        {
+          "x": 107.85,
+          "y": 45.5
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 107.85,
+          "y": 45.5
+        },
+        {
+          "x": 123.65,
+          "y": 45.9
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 69.45,
+          "y": 48.7
+        },
+        {
+          "x": 69.45,
+          "y": 43.2
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 83.7,
+          "y": 49.5
+        },
+        {
+          "x": 83.7,
+          "y": 44
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 107.85,
+          "y": 51
+        },
+        {
+          "x": 107.85,
+          "y": 45.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 123.65,
+          "y": 51.4
+        },
+        {
+          "x": 123.65,
+          "y": 45.9
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 69.45,
+          "y": 37.7
+        },
+        {
+          "x": 69.45,
+          "y": 43.2
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 83.7,
+          "y": 38.5
+        },
+        {
+          "x": 83.7,
+          "y": 44
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 107.85,
+          "y": 40
+        },
+        {
+          "x": 107.85,
+          "y": 45.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 123.65,
+          "y": 40.4
+        },
+        {
+          "x": 123.65,
+          "y": 45.9
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 96,
+          "y": 45
+        },
+        {
+          "x": 94.4,
+          "y": 45
+        },
+        {
+          "x": 94.4,
+          "y": 21
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 96,
+          "y": 45
+        },
+        {
+          "x": 97.6,
+          "y": 45
+        },
+        {
+          "x": 97.6,
+          "y": 21
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 75.2,
+          "y": 113.8
+        },
+        {
+          "x": 85.7,
+          "y": 113
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 85.7,
+          "y": 113
+        },
+        {
+          "x": 96,
+          "y": 112
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 96,
+          "y": 112
+        },
+        {
+          "x": 105.3,
+          "y": 111.5
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 105.3,
+          "y": 111.5
+        },
+        {
+          "x": 116.6,
+          "y": 111.1
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 75.2,
+          "y": 119.3
+        },
+        {
+          "x": 75.2,
+          "y": 113.8
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 85.7,
+          "y": 118.5
+        },
+        {
+          "x": 85.7,
+          "y": 113
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 105.3,
+          "y": 117
+        },
+        {
+          "x": 105.3,
+          "y": 111.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 116.6,
+          "y": 116.6
+        },
+        {
+          "x": 116.6,
+          "y": 111.1
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 75.2,
+          "y": 108.3
+        },
+        {
+          "x": 75.2,
+          "y": 113.8
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 85.7,
+          "y": 107.5
+        },
+        {
+          "x": 85.7,
+          "y": 113
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 105.3,
+          "y": 106
+        },
+        {
+          "x": 105.3,
+          "y": 111.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 116.6,
+          "y": 105.6
+        },
+        {
+          "x": 116.6,
+          "y": 111.1
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 96,
+          "y": 112
+        },
+        {
+          "x": 94.4,
+          "y": 112
+        },
+        {
+          "x": 94.4,
+          "y": 88
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 96,
+          "y": 112
+        },
+        {
+          "x": 97.6,
+          "y": 112
+        },
+        {
+          "x": 97.6,
+          "y": 88
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -26.849999999999998,
+          "y": 46.2
+        },
+        {
+          "x": -18.2,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -18.2,
+          "y": 47
+        },
+        {
+          "x": -10,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -10,
+          "y": 48
+        },
+        {
+          "x": -0.6999999999999993,
+          "y": 48.5
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -0.6999999999999993,
+          "y": 48.5
+        },
+        {
+          "x": 11,
+          "y": 48.9
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -26.849999999999998,
+          "y": 51.7
+        },
+        {
+          "x": -26.849999999999998,
+          "y": 46.2
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -18.2,
+          "y": 52.5
+        },
+        {
+          "x": -18.2,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -0.6999999999999993,
+          "y": 54
+        },
+        {
+          "x": -0.6999999999999993,
+          "y": 48.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 11,
+          "y": 54.4
+        },
+        {
+          "x": 11,
+          "y": 48.9
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -26.849999999999998,
+          "y": 40.7
+        },
+        {
+          "x": -26.849999999999998,
+          "y": 46.2
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -18.2,
+          "y": 41.5
+        },
+        {
+          "x": -18.2,
+          "y": 47
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -0.6999999999999993,
+          "y": 43
+        },
+        {
+          "x": -0.6999999999999993,
+          "y": 48.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 11,
+          "y": 43.4
+        },
+        {
+          "x": 11,
+          "y": 48.9
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -10,
+          "y": 48
+        },
+        {
+          "x": -11.6,
+          "y": 48
+        },
+        {
+          "x": -11.6,
+          "y": 24
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -10,
+          "y": 48
+        },
+        {
+          "x": -8.4,
+          "y": 48
+        },
+        {
+          "x": -8.4,
+          "y": 24
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 53.900000000000006,
+          "y": -48.2
+        },
+        {
+          "x": 69.7,
+          "y": -49
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 69.7,
+          "y": -49
+        },
+        {
+          "x": 82,
+          "y": -50
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 82,
+          "y": -50
+        },
+        {
+          "x": 90.1,
+          "y": -50.5
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 90.1,
+          "y": -50.5
+        },
+        {
+          "x": 101.75,
+          "y": -50.9
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 53.900000000000006,
+          "y": -42.7
+        },
+        {
+          "x": 53.900000000000006,
+          "y": -48.2
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 69.7,
+          "y": -43.5
+        },
+        {
+          "x": 69.7,
+          "y": -49
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 90.1,
+          "y": -45
+        },
+        {
+          "x": 90.1,
+          "y": -50.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 101.75,
+          "y": -45.4
+        },
+        {
+          "x": 101.75,
+          "y": -50.9
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 53.900000000000006,
+          "y": -53.7
+        },
+        {
+          "x": 53.900000000000006,
+          "y": -48.2
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 69.7,
+          "y": -54.5
+        },
+        {
+          "x": 69.7,
+          "y": -49
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 90.1,
+          "y": -56
+        },
+        {
+          "x": 90.1,
+          "y": -50.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 101.75,
+          "y": -56.4
+        },
+        {
+          "x": 101.75,
+          "y": -50.9
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 82,
+          "y": -50
+        },
+        {
+          "x": 80.4,
+          "y": -50
+        },
+        {
+          "x": 80.4,
+          "y": -26
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": 82,
+          "y": -50
+        },
+        {
+          "x": 83.6,
+          "y": -50
+        },
+        {
+          "x": 83.6,
+          "y": -26
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -125.35,
+          "y": 111.2
+        },
+        {
+          "x": -111.5,
+          "y": 112
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -111.5,
+          "y": 112
+        },
+        {
+          "x": -100,
+          "y": 113
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -100,
+          "y": 113
+        },
+        {
+          "x": -90.7,
+          "y": 113.5
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -90.7,
+          "y": 113.5
+        },
+        {
+          "x": -79,
+          "y": 113.9
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -125.35,
+          "y": 116.7
+        },
+        {
+          "x": -125.35,
+          "y": 111.2
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -111.5,
+          "y": 117.5
+        },
+        {
+          "x": -111.5,
+          "y": 112
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -90.7,
+          "y": 119
+        },
+        {
+          "x": -90.7,
+          "y": 113.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -79,
+          "y": 119.4
+        },
+        {
+          "x": -79,
+          "y": 113.9
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -125.35,
+          "y": 105.7
+        },
+        {
+          "x": -125.35,
+          "y": 111.2
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -111.5,
+          "y": 106.5
+        },
+        {
+          "x": -111.5,
+          "y": 112
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -90.7,
+          "y": 108
+        },
+        {
+          "x": -90.7,
+          "y": 113.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -79,
+          "y": 108.4
+        },
+        {
+          "x": -79,
+          "y": 113.9
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -100,
+          "y": 113
+        },
+        {
+          "x": -101.6,
+          "y": 113
+        },
+        {
+          "x": -101.6,
+          "y": 89
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -100,
+          "y": 113
+        },
+        {
+          "x": -98.4,
+          "y": 113
+        },
+        {
+          "x": -98.4,
+          "y": 89
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -41.25,
+          "y": 123.8
+        },
+        {
+          "x": -25.85,
+          "y": 123
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -25.85,
+          "y": 123
+        },
+        {
+          "x": -14,
+          "y": 122
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -14,
+          "y": 122
+        },
+        {
+          "x": -5.9,
+          "y": 121.5
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -5.9,
+          "y": 121.5
+        },
+        {
+          "x": 5.75,
+          "y": 121.1
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -41.25,
+          "y": 129.3
+        },
+        {
+          "x": -41.25,
+          "y": 123.8
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -25.85,
+          "y": 128.5
+        },
+        {
+          "x": -25.85,
+          "y": 123
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -5.9,
+          "y": 127
+        },
+        {
+          "x": -5.9,
+          "y": 121.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 5.75,
+          "y": 126.6
+        },
+        {
+          "x": 5.75,
+          "y": 121.1
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -41.25,
+          "y": 118.3
+        },
+        {
+          "x": -41.25,
+          "y": 123.8
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -25.85,
+          "y": 117.5
+        },
+        {
+          "x": -25.85,
+          "y": 123
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -5.9,
+          "y": 116
+        },
+        {
+          "x": -5.9,
+          "y": 121.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": 5.75,
+          "y": 115.6
+        },
+        {
+          "x": 5.75,
+          "y": 121.1
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -14,
+          "y": 122
+        },
+        {
+          "x": -15.6,
+          "y": 122
+        },
+        {
+          "x": -15.6,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -14,
+          "y": 122
+        },
+        {
+          "x": -12.4,
+          "y": 122
+        },
+        {
+          "x": -12.4,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -97.95,
+          "y": -49.8
+        },
+        {
+          "x": -88,
+          "y": -49
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -88,
+          "y": -49
+        },
+        {
+          "x": -80,
+          "y": -48
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -80,
+          "y": -48
+        },
+        {
+          "x": -68.15,
+          "y": -47.5
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -68.15,
+          "y": -47.5
+        },
+        {
+          "x": -53.9,
+          "y": -47.1
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -97.95,
+          "y": -44.3
+        },
+        {
+          "x": -97.95,
+          "y": -49.8
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -88,
+          "y": -43.5
+        },
+        {
+          "x": -88,
+          "y": -49
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -68.15,
+          "y": -42
+        },
+        {
+          "x": -68.15,
+          "y": -47.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -53.9,
+          "y": -41.6
+        },
+        {
+          "x": -53.9,
+          "y": -47.1
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -97.95,
+          "y": -55.3
+        },
+        {
+          "x": -97.95,
+          "y": -49.8
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -88,
+          "y": -54.5
+        },
+        {
+          "x": -88,
+          "y": -49
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -68.15,
+          "y": -53
+        },
+        {
+          "x": -68.15,
+          "y": -47.5
+        }
+      ]
+    },
+    {
+      "kind": "frontage-access",
+      "polyline": [
+        {
+          "x": -53.9,
+          "y": -52.6
+        },
+        {
+          "x": -53.9,
+          "y": -47.1
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -80,
+          "y": -48
+        },
+        {
+          "x": -81.6,
+          "y": -48
+        },
+        {
+          "x": -81.6,
+          "y": -24
+        }
+      ]
+    },
+    {
+      "kind": "ward-road",
+      "polyline": [
+        {
+          "x": -80,
+          "y": -48
+        },
+        {
+          "x": -78.4,
+          "y": -48
+        },
+        {
+          "x": -78.4,
+          "y": -24
+        }
+      ]
+    },
+    {
+      "kind": "ward-connector",
+      "polyline": [
+        {
+          "x": -99.6,
+          "y": 19
+        },
+        {
+          "x": -99.6,
+          "y": 17
+        },
+        {
+          "x": 94.4,
+          "y": 17
+        },
+        {
+          "x": 94.4,
+          "y": 21
+        }
+      ]
+    },
+    {
+      "kind": "ward-connector",
+      "polyline": [
+        {
+          "x": -96.4,
+          "y": 19
+        },
+        {
+          "x": -96.4,
+          "y": 17
+        },
+        {
+          "x": -80,
+          "y": 17
+        },
+        {
+          "x": -80,
+          "y": 9
+        },
+        {
+          "x": -80,
+          "y": -9
+        },
+        {
+          "x": -80,
+          "y": -17
+        },
+        {
+          "x": -78.4,
+          "y": -17
+        },
+        {
+          "x": -78.4,
+          "y": -24
+        }
+      ]
+    },
+    {
+      "kind": "ward-connector",
+      "polyline": [
+        {
+          "x": 97.6,
+          "y": 21
+        },
+        {
+          "x": 97.6,
+          "y": 17
+        },
+        {
+          "x": 140,
+          "y": 17
+        },
+        {
+          "x": 140,
+          "y": 80
+        },
+        {
+          "x": 94.4,
+          "y": 80
+        },
+        {
+          "x": 94.4,
+          "y": 88
+        }
+      ]
+    },
+    {
+      "kind": "ward-connector",
+      "polyline": [
+        {
+          "x": 97.6,
+          "y": 88
+        },
+        {
+          "x": 97.6,
+          "y": 80
+        },
+        {
+          "x": 140,
+          "y": 80
+        },
+        {
+          "x": 140,
+          "y": 17
+        },
+        {
+          "x": -11.6,
+          "y": 17
+        },
+        {
+          "x": -11.6,
+          "y": 24
+        }
+      ]
+    },
+    {
+      "kind": "ward-connector",
+      "polyline": [
+        {
+          "x": -8.4,
+          "y": 24
+        },
+        {
+          "x": -8.4,
+          "y": 17
+        },
+        {
+          "x": -80,
+          "y": 17
+        },
+        {
+          "x": -80,
+          "y": 9
+        },
+        {
+          "x": -80,
+          "y": -9
+        },
+        {
+          "x": -80,
+          "y": -17
+        },
+        {
+          "x": 80.4,
+          "y": -17
+        },
+        {
+          "x": 80.4,
+          "y": -26
+        }
+      ]
+    },
+    {
+      "kind": "ward-connector",
+      "polyline": [
+        {
+          "x": 83.6,
+          "y": -26
+        },
+        {
+          "x": 83.6,
+          "y": -17
+        },
+        {
+          "x": -80,
+          "y": -17
+        },
+        {
+          "x": -80,
+          "y": -9
+        },
+        {
+          "x": -80,
+          "y": 9
+        },
+        {
+          "x": -80,
+          "y": 17
+        },
+        {
+          "x": -55,
+          "y": 17
+        },
+        {
+          "x": -55,
+          "y": 80
+        },
+        {
+          "x": -101.6,
+          "y": 80
+        },
+        {
+          "x": -101.6,
+          "y": 89
+        }
+      ]
+    },
+    {
+      "kind": "ward-connector",
+      "polyline": [
+        {
+          "x": -98.4,
+          "y": 89
+        },
+        {
+          "x": -98.4,
+          "y": 80
+        },
+        {
+          "x": -15.6,
+          "y": 80
+        },
+        {
+          "x": -15.6,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "kind": "ward-connector",
+      "polyline": [
+        {
+          "x": -12.4,
+          "y": 98
+        },
+        {
+          "x": -12.4,
+          "y": 80
+        },
+        {
+          "x": 42,
+          "y": 80
+        },
+        {
+          "x": 42,
+          "y": 17
+        },
+        {
+          "x": -80,
+          "y": 17
+        },
+        {
+          "x": -80,
+          "y": 9
+        },
+        {
+          "x": -80,
+          "y": -9
+        },
+        {
+          "x": -80,
+          "y": -17
+        },
+        {
+          "x": -81.6,
+          "y": -17
+        },
+        {
+          "x": -81.6,
+          "y": -24
+        }
+      ]
+    }
+  ],
+  "plots": [
+    {
+      "siteId": "site:0:00",
+      "ward": 0,
+      "template": "commercial_corner",
+      "center": {
+        "x": -117.94999999999999,
+        "y": 57.8
+      },
+      "bounds": {
+        "minX": -123.54999999999998,
+        "maxX": -112.35,
+        "minY": 50.8,
+        "maxY": 64.8
+      }
+    },
+    {
+      "siteId": "site:0:01",
+      "ward": 0,
+      "template": "exchange_parapet",
+      "center": {
+        "x": -107.2,
+        "y": 57.35
+      },
+      "bounds": {
+        "minX": -111.7,
+        "maxX": -102.7,
+        "minY": 50.35,
+        "maxY": 64.35
+      }
+    },
+    {
+      "siteId": "site:0:02",
+      "ward": 0,
+      "template": "commercial_row",
+      "center": {
+        "x": -87.7,
+        "y": 56.2
+      },
+      "bounds": {
+        "minX": -91,
+        "maxX": -84.4,
+        "minY": 49.2,
+        "maxY": 63.2
+      }
+    },
+    {
+      "siteId": "site:0:03",
+      "ward": 0,
+      "template": "chamfer_corner",
+      "center": {
+        "x": -76.4,
+        "y": 55.1
+      },
+      "bounds": {
+        "minX": -79.85000000000001,
+        "maxX": -72.95,
+        "minY": 48.1,
+        "maxY": 62.1
+      }
+    },
+    {
+      "siteId": "site:0:04",
+      "ward": 0,
+      "template": "grocery_small",
+      "center": {
+        "x": -117.94999999999999,
+        "y": 31.449999999999996
+      },
+      "bounds": {
+        "minX": -121.35,
+        "maxX": -114.54999999999998,
+        "minY": 24.449999999999996,
+        "maxY": 38.449999999999996
+      }
+    },
+    {
+      "siteId": "site:0:05",
+      "ward": 0,
+      "template": "commercial_row",
+      "center": {
+        "x": -107.2,
+        "y": 30.3
+      },
+      "bounds": {
+        "minX": -110.5,
+        "maxX": -103.9,
+        "minY": 23.3,
+        "maxY": 37.3
+      }
+    },
+    {
+      "siteId": "site:0:06",
+      "ward": 0,
+      "template": "commercial_corner",
+      "center": {
+        "x": -87.7,
+        "y": 29.5
+      },
+      "bounds": {
+        "minX": -93.3,
+        "maxX": -82.10000000000001,
+        "minY": 22.5,
+        "maxY": 36.5
+      }
+    },
+    {
+      "siteId": "site:0:07",
+      "ward": 0,
+      "template": "grocery_large",
+      "center": {
+        "x": -76.4,
+        "y": 28.75
+      },
+      "bounds": {
+        "minX": -81,
+        "maxX": -71.80000000000001,
+        "minY": 21.75,
+        "maxY": 35.75
+      }
+    },
+    {
+      "siteId": "site:1:00",
+      "ward": 1,
+      "template": "commercial_corner",
+      "center": {
+        "x": 69.45,
+        "y": 56.550000000000004
+      },
+      "bounds": {
+        "minX": 63.85,
+        "maxX": 75.05,
+        "minY": 49.550000000000004,
+        "maxY": 63.550000000000004
+      }
+    },
+    {
+      "siteId": "site:1:01",
+      "ward": 1,
+      "template": "warehouse",
+      "center": {
+        "x": 83.7,
+        "y": 57.7
+      },
+      "bounds": {
+        "minX": 76.55,
+        "maxX": 90.85000000000001,
+        "minY": 50.7,
+        "maxY": 64.7
+      }
+    },
+    {
+      "siteId": "site:1:02",
+      "ward": 1,
+      "template": "warehouse",
+      "center": {
+        "x": 107.85,
+        "y": 58.5
+      },
+      "bounds": {
+        "minX": 100.69999999999999,
+        "maxX": 115,
+        "minY": 51.5,
+        "maxY": 65.5
+      }
+    },
+    {
+      "siteId": "site:1:03",
+      "ward": 1,
+      "template": "commercial_row",
+      "center": {
+        "x": 123.65,
+        "y": 59.25
+      },
+      "bounds": {
+        "minX": 120.35000000000001,
+        "maxX": 126.95,
+        "minY": 52.25,
+        "maxY": 66.25
+      }
+    },
+    {
+      "siteId": "site:1:04",
+      "ward": 1,
+      "template": "chamfer_corner",
+      "center": {
+        "x": 69.45,
+        "y": 29.500000000000004
+      },
+      "bounds": {
+        "minX": 66,
+        "maxX": 72.9,
+        "minY": 22.500000000000004,
+        "maxY": 36.5
+      }
+    },
+    {
+      "siteId": "site:1:05",
+      "ward": 1,
+      "template": "sawtooth_works",
+      "center": {
+        "x": 83.7,
+        "y": 31
+      },
+      "bounds": {
+        "minX": 76.10000000000001,
+        "maxX": 91.3,
+        "minY": 24,
+        "maxY": 38
+      }
+    },
+    {
+      "siteId": "site:1:06",
+      "ward": 1,
+      "template": "commercial_row",
+      "center": {
+        "x": 107.85,
+        "y": 32.15
+      },
+      "bounds": {
+        "minX": 104.55,
+        "maxX": 111.14999999999999,
+        "minY": 25.15,
+        "maxY": 39.15
+      }
+    },
+    {
+      "siteId": "site:1:07",
+      "ward": 1,
+      "template": "warehouse",
+      "center": {
+        "x": 123.65,
+        "y": 32.2
+      },
+      "bounds": {
+        "minX": 116.5,
+        "maxX": 130.8,
+        "minY": 25.200000000000003,
+        "maxY": 39.2
+      }
+    },
+    {
+      "siteId": "site:2:00",
+      "ward": 2,
+      "template": "commercial_row",
+      "center": {
+        "x": 75.2,
+        "y": 127.5
+      },
+      "bounds": {
+        "minX": 71.9,
+        "maxX": 78.5,
+        "minY": 120.5,
+        "maxY": 134.5
+      }
+    },
+    {
+      "siteId": "site:2:01",
+      "ward": 2,
+      "template": "commercial_corner",
+      "center": {
+        "x": 85.7,
+        "y": 126
+      },
+      "bounds": {
+        "minX": 80.10000000000001,
+        "maxX": 91.3,
+        "minY": 119,
+        "maxY": 133
+      }
+    },
+    {
+      "siteId": "site:2:02",
+      "ward": 2,
+      "template": "grocery_small",
+      "center": {
+        "x": 105.3,
+        "y": 124.85
+      },
+      "bounds": {
+        "minX": 101.89999999999999,
+        "maxX": 108.7,
+        "minY": 117.85,
+        "maxY": 131.85
+      }
+    },
+    {
+      "siteId": "site:2:03",
+      "ward": 2,
+      "template": "commercial_row",
+      "center": {
+        "x": 116.6,
+        "y": 124.8
+      },
+      "bounds": {
+        "minX": 113.3,
+        "maxX": 119.89999999999999,
+        "minY": 117.8,
+        "maxY": 131.8
+      }
+    },
+    {
+      "siteId": "site:2:04",
+      "ward": 2,
+      "template": "chamfer_corner",
+      "center": {
+        "x": 75.2,
+        "y": 100.8
+      },
+      "bounds": {
+        "minX": 71.75,
+        "maxX": 78.65,
+        "minY": 93.8,
+        "maxY": 107.8
+      }
+    },
+    {
+      "siteId": "site:2:05",
+      "ward": 2,
+      "template": "commercial_row",
+      "center": {
+        "x": 85.7,
+        "y": 99.65
+      },
+      "bounds": {
+        "minX": 82.4,
+        "maxX": 89,
+        "minY": 92.65,
+        "maxY": 106.65
+      }
+    },
+    {
+      "siteId": "site:2:06",
+      "ward": 2,
+      "template": "grocery_large",
+      "center": {
+        "x": 105.3,
+        "y": 97.8
+      },
+      "bounds": {
+        "minX": 100.7,
+        "maxX": 109.89999999999999,
+        "minY": 90.8,
+        "maxY": 104.8
+      }
+    },
+    {
+      "siteId": "site:2:07",
+      "ward": 2,
+      "template": "commercial_corner",
+      "center": {
+        "x": 116.6,
+        "y": 98.1
+      },
+      "bounds": {
+        "minX": 111,
+        "maxX": 122.19999999999999,
+        "minY": 91.1,
+        "maxY": 105.1
+      }
+    },
+    {
+      "siteId": "site:3:00",
+      "ward": 3,
+      "template": "exchange_parapet",
+      "center": {
+        "x": -26.849999999999998,
+        "y": 59.2
+      },
+      "bounds": {
+        "minX": -31.349999999999998,
+        "maxX": -22.349999999999998,
+        "minY": 52.2,
+        "maxY": 66.2
+      }
+    },
+    {
+      "siteId": "site:3:01",
+      "ward": 3,
+      "template": "bakery_brick",
+      "center": {
+        "x": -18.2,
+        "y": 60.35
+      },
+      "bounds": {
+        "minX": -21.7,
+        "maxX": -14.7,
+        "minY": 53.35,
+        "maxY": 67.35
+      },
+      "observed": {
+        "name": "Cobb Bakery",
+        "type": "bakery",
+        "open": true,
+        "source": "just observed public sign"
+      }
+    },
+    {
+      "siteId": "site:3:02",
+      "ward": 3,
+      "template": "grocery_small",
+      "center": {
+        "x": -0.6999999999999993,
+        "y": 62.2
+      },
+      "bounds": {
+        "minX": -4.1,
+        "maxX": 2.7000000000000006,
+        "minY": 55.2,
+        "maxY": 69.2
+      }
+    },
+    {
+      "siteId": "site:3:03",
+      "ward": 3,
+      "template": "commercial_row",
+      "center": {
+        "x": 11,
+        "y": 61.9
+      },
+      "bounds": {
+        "minX": 7.7,
+        "maxX": 14.3,
+        "minY": 54.9,
+        "maxY": 68.9
+      }
+    },
+    {
+      "siteId": "site:3:04",
+      "ward": 3,
+      "template": "chamfer_corner",
+      "center": {
+        "x": -26.849999999999998,
+        "y": 32.85
+      },
+      "bounds": {
+        "minX": -30.299999999999997,
+        "maxX": -23.4,
+        "minY": 25.85,
+        "maxY": 39.85
+      }
+    },
+    {
+      "siteId": "site:3:05",
+      "ward": 3,
+      "template": "commercial_row",
+      "center": {
+        "x": -18.2,
+        "y": 33.3
+      },
+      "bounds": {
+        "minX": -21.5,
+        "maxX": -14.899999999999999,
+        "minY": 26.299999999999997,
+        "maxY": 40.3
+      }
+    },
+    {
+      "siteId": "site:3:06",
+      "ward": 3,
+      "template": "grocery_large",
+      "center": {
+        "x": -0.6999999999999993,
+        "y": 35.5
+      },
+      "bounds": {
+        "minX": -5.299999999999999,
+        "maxX": 3.9000000000000004,
+        "minY": 28.5,
+        "maxY": 42.5
+      }
+    },
+    {
+      "siteId": "site:3:07",
+      "ward": 3,
+      "template": "commercial_corner",
+      "center": {
+        "x": 11,
+        "y": 35.55
+      },
+      "bounds": {
+        "minX": 5.4,
+        "maxX": 16.6,
+        "minY": 28.549999999999997,
+        "maxY": 42.55
+      }
+    },
+    {
+      "siteId": "site:4:00",
+      "ward": 4,
+      "template": "commercial_corner",
+      "center": {
+        "x": 53.900000000000006,
+        "y": -34.85
+      },
+      "bounds": {
+        "minX": 48.300000000000004,
+        "maxX": 59.50000000000001,
+        "minY": -41.85,
+        "maxY": -27.85
+      }
+    },
+    {
+      "siteId": "site:4:01",
+      "ward": 4,
+      "template": "warehouse",
+      "center": {
+        "x": 69.7,
+        "y": -35.3
+      },
+      "bounds": {
+        "minX": 62.550000000000004,
+        "maxX": 76.85000000000001,
+        "minY": -42.3,
+        "maxY": -28.299999999999997
+      }
+    },
+    {
+      "siteId": "site:4:02",
+      "ward": 4,
+      "template": "commercial_row",
+      "center": {
+        "x": 90.1,
+        "y": -37.5
+      },
+      "bounds": {
+        "minX": 86.8,
+        "maxX": 93.39999999999999,
+        "minY": -44.5,
+        "maxY": -30.5
+      }
+    },
+    {
+      "siteId": "site:4:03",
+      "ward": 4,
+      "template": "exchange_parapet",
+      "center": {
+        "x": 101.75,
+        "y": -37.55
+      },
+      "bounds": {
+        "minX": 97.25,
+        "maxX": 106.25,
+        "minY": -44.55,
+        "maxY": -30.549999999999997
+      }
+    },
+    {
+      "siteId": "site:4:04",
+      "ward": 4,
+      "template": "warehouse",
+      "center": {
+        "x": 53.900000000000006,
+        "y": -61.900000000000006
+      },
+      "bounds": {
+        "minX": 46.75000000000001,
+        "maxX": 61.050000000000004,
+        "minY": -68.9,
+        "maxY": -54.900000000000006
+      }
+    },
+    {
+      "siteId": "site:4:05",
+      "ward": 4,
+      "template": "sawtooth_works",
+      "center": {
+        "x": 69.7,
+        "y": -62
+      },
+      "bounds": {
+        "minX": 62.1,
+        "maxX": 77.3,
+        "minY": -69,
+        "maxY": -55
+      }
+    },
+    {
+      "siteId": "site:4:06",
+      "ward": 4,
+      "template": "grocery_small",
+      "center": {
+        "x": 90.1,
+        "y": -63.85
+      },
+      "bounds": {
+        "minX": 86.69999999999999,
+        "maxX": 93.5,
+        "minY": -70.85,
+        "maxY": -56.85
+      }
+    },
+    {
+      "siteId": "site:4:07",
+      "ward": 4,
+      "template": "warehouse",
+      "center": {
+        "x": 101.75,
+        "y": -64.6
+      },
+      "bounds": {
+        "minX": 94.6,
+        "maxX": 108.9,
+        "minY": -71.6,
+        "maxY": -57.599999999999994
+      }
+    },
+    {
+      "siteId": "site:5:00",
+      "ward": 5,
+      "template": "commercial_corner",
+      "center": {
+        "x": -125.35,
+        "y": 124.9
+      },
+      "bounds": {
+        "minX": -130.95,
+        "maxX": -119.75,
+        "minY": 117.9,
+        "maxY": 131.9
+      }
+    },
+    {
+      "siteId": "site:5:01",
+      "ward": 5,
+      "template": "civic_clockhall",
+      "center": {
+        "x": -111.5,
+        "y": 125
+      },
+      "bounds": {
+        "minX": -118.3,
+        "maxX": -104.7,
+        "minY": 118,
+        "maxY": 132
+      }
+    },
+    {
+      "siteId": "site:5:02",
+      "ward": 5,
+      "template": "commercial_row",
+      "center": {
+        "x": -90.7,
+        "y": 126.85
+      },
+      "bounds": {
+        "minX": -94,
+        "maxX": -87.4,
+        "minY": 119.85,
+        "maxY": 133.85
+      }
+    },
+    {
+      "siteId": "site:5:03",
+      "ward": 5,
+      "template": "chamfer_corner",
+      "center": {
+        "x": -79,
+        "y": 127.60000000000001
+      },
+      "bounds": {
+        "minX": -82.45,
+        "maxX": -75.55,
+        "minY": 120.60000000000001,
+        "maxY": 134.60000000000002
+      }
+    },
+    {
+      "siteId": "site:5:04",
+      "ward": 5,
+      "template": "exchange_parapet",
+      "center": {
+        "x": -125.35,
+        "y": 98.2
+      },
+      "bounds": {
+        "minX": -129.85,
+        "maxX": -120.85,
+        "minY": 91.2,
+        "maxY": 105.2
+      }
+    },
+    {
+      "siteId": "site:5:05",
+      "ward": 5,
+      "template": "commercial_row",
+      "center": {
+        "x": -111.5,
+        "y": 98.65
+      },
+      "bounds": {
+        "minX": -114.8,
+        "maxX": -108.2,
+        "minY": 91.65,
+        "maxY": 105.65
+      }
+    },
+    {
+      "siteId": "site:5:06",
+      "ward": 5,
+      "template": "grocery_large",
+      "center": {
+        "x": -90.7,
+        "y": 99.8
+      },
+      "bounds": {
+        "minX": -95.3,
+        "maxX": -86.10000000000001,
+        "minY": 92.8,
+        "maxY": 106.8
+      }
+    },
+    {
+      "siteId": "site:5:07",
+      "ward": 5,
+      "template": "commercial_corner",
+      "center": {
+        "x": -79,
+        "y": 100.9
+      },
+      "bounds": {
+        "minX": -84.6,
+        "maxX": -73.4,
+        "minY": 93.9,
+        "maxY": 107.9
+      }
+    },
+    {
+      "siteId": "site:6:00",
+      "ward": 6,
+      "template": "sawtooth_works",
+      "center": {
+        "x": -41.25,
+        "y": 136.8
+      },
+      "bounds": {
+        "minX": -48.85,
+        "maxX": -33.65,
+        "minY": 129.8,
+        "maxY": 143.8
+      }
+    },
+    {
+      "siteId": "site:6:01",
+      "ward": 6,
+      "template": "warehouse",
+      "center": {
+        "x": -25.85,
+        "y": 136.35
+      },
+      "bounds": {
+        "minX": -33,
+        "maxX": -18.700000000000003,
+        "minY": 129.35,
+        "maxY": 143.35
+      }
+    },
+    {
+      "siteId": "site:6:02",
+      "ward": 6,
+      "template": "grocery_small",
+      "center": {
+        "x": -5.9,
+        "y": 135.2
+      },
+      "bounds": {
+        "minX": -9.3,
+        "maxX": -2.5000000000000004,
+        "minY": 128.2,
+        "maxY": 142.2
+      }
+    },
+    {
+      "siteId": "site:6:03",
+      "ward": 6,
+      "template": "commercial_row",
+      "center": {
+        "x": 5.75,
+        "y": 134.1
+      },
+      "bounds": {
+        "minX": 2.45,
+        "maxX": 9.05,
+        "minY": 127.1,
+        "maxY": 141.1
+      }
+    },
+    {
+      "siteId": "site:6:04",
+      "ward": 6,
+      "template": "commercial_corner",
+      "center": {
+        "x": -41.25,
+        "y": 110.45
+      },
+      "bounds": {
+        "minX": -46.85,
+        "maxX": -35.65,
+        "minY": 103.45,
+        "maxY": 117.45
+      }
+    },
+    {
+      "siteId": "site:6:05",
+      "ward": 6,
+      "template": "grocery_large",
+      "center": {
+        "x": -25.85,
+        "y": 109.3
+      },
+      "bounds": {
+        "minX": -30.450000000000003,
+        "maxX": -21.25,
+        "minY": 102.3,
+        "maxY": 116.3
+      }
+    },
+    {
+      "siteId": "site:6:06",
+      "ward": 6,
+      "template": "commercial_row",
+      "center": {
+        "x": -5.9,
+        "y": 108.5
+      },
+      "bounds": {
+        "minX": -9.2,
+        "maxX": -2.6000000000000005,
+        "minY": 101.5,
+        "maxY": 115.5
+      }
+    },
+    {
+      "siteId": "site:6:07",
+      "ward": 6,
+      "template": "warehouse",
+      "center": {
+        "x": 5.75,
+        "y": 107.75
+      },
+      "bounds": {
+        "minX": -1.4000000000000004,
+        "maxX": 12.9,
+        "minY": 100.75,
+        "maxY": 114.75
+      }
+    },
+    {
+      "siteId": "site:7:00",
+      "ward": 7,
+      "template": "commercial_corner",
+      "center": {
+        "x": -97.95,
+        "y": -36.449999999999996
+      },
+      "bounds": {
+        "minX": -103.55,
+        "maxX": -92.35000000000001,
+        "minY": -43.449999999999996,
+        "maxY": -29.449999999999996
+      }
+    },
+    {
+      "siteId": "site:7:01",
+      "ward": 7,
+      "template": "commercial_row",
+      "center": {
+        "x": -88,
+        "y": -35.3
+      },
+      "bounds": {
+        "minX": -91.3,
+        "maxX": -84.7,
+        "minY": -42.3,
+        "maxY": -28.299999999999997
+      }
+    },
+    {
+      "siteId": "site:7:02",
+      "ward": 7,
+      "template": "warehouse",
+      "center": {
+        "x": -68.15,
+        "y": -34.5
+      },
+      "bounds": {
+        "minX": -75.30000000000001,
+        "maxX": -61.00000000000001,
+        "minY": -41.5,
+        "maxY": -27.5
+      }
+    },
+    {
+      "siteId": "site:7:03",
+      "ward": 7,
+      "template": "chamfer_corner",
+      "center": {
+        "x": -53.9,
+        "y": -33.75
+      },
+      "bounds": {
+        "minX": -57.35,
+        "maxX": -50.449999999999996,
+        "minY": -40.75,
+        "maxY": -26.75
+      }
+    },
+    {
+      "siteId": "site:7:04",
+      "ward": 7,
+      "template": "exchange_parapet",
+      "center": {
+        "x": -97.95,
+        "y": -63.5
+      },
+      "bounds": {
+        "minX": -102.45,
+        "maxX": -93.45,
+        "minY": -70.5,
+        "maxY": -56.5
+      }
+    },
+    {
+      "siteId": "site:7:05",
+      "ward": 7,
+      "template": "commercial_row",
+      "center": {
+        "x": -88,
+        "y": -62
+      },
+      "bounds": {
+        "minX": -91.3,
+        "maxX": -84.7,
+        "minY": -69,
+        "maxY": -55
+      }
+    },
+    {
+      "siteId": "site:7:06",
+      "ward": 7,
+      "template": "grocery_large",
+      "center": {
+        "x": -68.15,
+        "y": -60.85
+      },
+      "bounds": {
+        "minX": -72.75,
+        "maxX": -63.550000000000004,
+        "minY": -67.85,
+        "maxY": -53.85
+      }
+    },
+    {
+      "siteId": "site:7:07",
+      "ward": 7,
+      "template": "commercial_corner",
+      "center": {
+        "x": -53.9,
+        "y": -60.8
+      },
+      "bounds": {
+        "minX": -59.5,
+        "maxX": -48.3,
+        "minY": -67.8,
+        "maxY": -53.8
+      }
+    }
+  ],
+  "crossings": [
+    {
+      "kind": "crown",
+      "span": [
+        {
+          "x": -80,
+          "y": 9
+        },
+        {
+          "x": -80,
+          "y": -9
+        }
+      ]
+    }
+  ],
+  "adjacent": [
+    2,
+    4
+  ],
+  "remembered": [
+    {
+      "id": 12,
+      "name": "Cobb Bakery",
+      "ward": 3,
+      "type": "bakery",
+      "open": true,
+      "seen_unit": 4
+    }
+  ],
+  "note": "Authored city diagram; plot coordinates are not individual travel time or exact player location."
+}

@@ -1,0 +1,51 @@
+// Authoring definitions compile at opening. Existing default saves retain their
+// historical record shape; new catalog variants persist only their resolved data.
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const rows=JSON.parse(readFileSync(new URL('./industry-catalog.json',import.meta.url),'utf8'));
+const visuals=JSON.parse(readFileSync(new URL('./premise-visuals.json',import.meta.url),'utf8'));
+const positive=x=>Number.isSafeInteger(x)&&x>0;
+const label=x=>typeof x==='string'&&x.length>0;
+function normalize(d){
+ if(!d||d.nodes||!Array.isArray(d.names))return d;
+ // The first authoring proof accepted three parallel arrays. Read old files
+ // once into the node schema rather than retaining a second runtime format.
+ const {names,roles,workers,wards,preferredWorkers,...rest}=d;
+ return {...rest,nodes:names.map((name,i)=>({id:['source','transport','processor'][i],kind:['source','carrier','processor'][i],name,role:roles?.[i],workers:workers?.[i],ward:wards?.[i],visual:i===0?'farmstead':i===1?'cartage-office':'industrial-works',...(preferredWorkers?.[i]?.length?{preferredWorkers:preferredWorkers[i]}:{})}))};
+}
+export function validateIndustryDefinitions(definitions){
+ if(!Array.isArray(definitions)||!definitions.length)throw Error('Industry catalog must be a non-empty list');
+ const ids=new Set(),goods=new Set(),raw=new Set();
+ for(const d of definitions){
+  if(!d||!label(d.id)||ids.has(d.id)||!label(d.raw)||raw.has(d.raw)||goods.has(d.raw)||!Array.isArray(d.goods)||d.goods.length!==2||!d.goods.every(label)||new Set(d.goods).size!==2||d.goods.some(g=>goods.has(g)||raw.has(g)||g===d.raw)||!d.goods.includes(d.main)||d.main!==d.goods[0]||!positive(d.limit))throw Error('Invalid or duplicate industry definition: '+d?.id);
+  const nodes=d.nodes;
+  if(!Array.isArray(nodes)||nodes.length<3||nodes[0]?.kind!=='source'||nodes.at(-1)?.kind!=='processor'||nodes.slice(1,-1).some(n=>n?.kind!=='carrier')||typeof d.outside!=='boolean'||(nodes[0].ward===null)!==d.outside||nodes.slice(1).some(n=>n.ward===null)||!['ordinary-local','ordinary-external'].includes(d.employment)||!positive(d.wageRate))throw Error('Incomplete ordered industry stages: '+d.id);
+  const seen=new Set();
+  for(const n of nodes){
+   if(!n||!label(n.id)||seen.has(n.id)||!label(n.name)||!label(n.role)||!positive(n.workers)||!(n.ward===null||Number.isSafeInteger(n.ward)&&n.ward>=0&&n.ward<=7)||!Object.hasOwn(visuals,n.visual))throw Error('Invalid or duplicate industry node: '+d.id);
+   if(n.preferredWorkers&&(!Array.isArray(n.preferredWorkers)||!n.preferredWorkers.every(i=>Number.isSafeInteger(i)&&i>=0)))throw Error('Invalid initial workforce preferences: '+d.id);
+   seen.add(n.id);
+  }
+  if(d.householdDemand){const h=d.householdDemand;if(!d.goods.includes(h.product)||!positive(h.price)||!positive(h.cadence)||h.cap!=null&&!positive(h.cap)||!label(h.kind))throw Error('Invalid abstract household demand: '+d.id);}
+  ids.add(d.id);raw.add(d.raw);for(const g of d.goods)goods.add(g);
+ }
+ return definitions;
+}
+validateIndustryDefinitions(rows);
+const defaults=new Map(rows.map(d=>[d.id,d]));
+export const industryDefinition=id=>defaults.get(id)||null;
+export function compileIndustryCatalog(extra=[]){
+ if(!Array.isArray(extra))throw Error('Extra industries must be a definition list');
+ const definitions=validateIndustryDefinitions(structuredClone([...rows,...extra.map(normalize)]));
+ return {definitions,customIds:new Set(extra.map(d=>d.id)),revision:extra.length?createHash('sha256').update(JSON.stringify(definitions)).digest('hex'):null};
+}
+export const industryStage=f=>f?.stageKind??industryDefinition(f?.chain)?.nodes[f?.stage]?.kind??(f?.stage===0?'source':f?.stage===1?'carrier':'processor');
+export function industryPolicy(f){
+ const d=industryDefinition(f?.chain);
+ return {local:f?.lawfulEmployment??(d?.employment==='ordinary-local'||['footwear','staple-outlet'].includes(f?.chain)),rate:f?.wageRate??d?.wageRate??6,ward:f?.outside?null:(f?.construction||f?.outlet||f?.ward!=null)?f.ward:d?.nodes[f.stage]?.ward??(f?.chain==='footwear'?(f.stage===0?6:3):1)};
+}
+export function industryVisual(f){
+ const preset=f?.visualPreset??industryDefinition(f?.chain)?.nodes[f?.stage]?.visual??(industryStage(f)==='source'?'farmstead':industryStage(f)==='carrier'?(f?.id===1?'freight-warehouse':'cartage-office'):'industrial-works');
+ return visuals[preset]??null;
+}
+export function demandDefinition(c){return c.householdDemand??industryDefinition(c.id)?.householdDemand??null;}

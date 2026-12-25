@@ -1,3 +1,4 @@
+import {retailLaw} from './bonded-goods.mjs';
 import { manage, wagon, incoming, partner } from "./operations.mjs";
 import { cards, encounter, wager, check, contracts } from "./encounters.mjs";
 import {
@@ -11,7 +12,7 @@ import {
 } from "./organizations.mjs";
 import { personal, found, order, controls, goods, keyOf } from "./commerce.mjs";
 import { pay } from "./market.mjs";
-import { event, bond } from "./lives.mjs";
+import {event, bond} from "./actor-records.mjs";
 import { exposure, crew, post, eligible } from "./careers.mjs";
 
 export function command(s, p, cmd, arg, extra, surplus) {
@@ -61,8 +62,10 @@ export function command(s, p, cmd, arg, extra, surplus) {
     case "purchase":
     case "sell":
       personal(s, p, cmd, arg, Number(extra));
-      if (cmd === "sell")
-        exposure(s, p, 2, "illicit sale", "Blackwater market");
+      if(cmd==="sell"){
+        const law=retailLaw(arg==="liquor"?"bootleg liquor":arg,p.locationWard);
+        if(law!=="licensed")exposure(s,p,2,s.criminalMarkets?law:"illicit sale",s.criminalMarkets?s.wards[p.locationWard].name:"Blackwater market");
+      }
       return true;
     case "found":
     case "branch":
@@ -256,7 +259,7 @@ export function ambitions(s) {
     const victim = free.filter(available).find((q) => q !== p && q.cash >= 40);
     if (p && victim) encounter(s, p, "pickpocket", victim.id);
   }
-  if (s.week % 7 === 0) {
+  if (!s.criminalMarkets && s.week % 7 === 0) {
     const gambler = free.filter(available).find(
       (q) => q.cash >= 10 && q.tastes.entertainment > 0.5,
     );
@@ -284,7 +287,7 @@ export function ambitions(s) {
     if (
       founder &&
       !s.orgs.some((g) => g?.name === "Wharf-" + s.week) &&
-      s.orgs.filter((g) => g?.active).length < 5
+      (s.criminalMarkets || s.orgs.filter((g) => g?.active).length < 5)
     )
       charter(s, founder, "gang", "Wharf-" + s.week, 60);
     const rebel = free.filter(available).find(
@@ -300,7 +303,7 @@ export function ambitions(s) {
     if (
       rebel &&
       !s.orgs.some((g) => g?.name === "Cross-" + s.week) &&
-      s.orgs.filter((g) => g?.active).length < 6
+      (s.criminalMarkets || s.orgs.filter((g) => g?.active).length < 6)
     )
       split(s, rebel, "Cross-" + s.week);
   }

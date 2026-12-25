@@ -1,0 +1,148 @@
+{
+  "schema": "blackwater.generic-role-player-fixtures.v1",
+  "notice": "Fresh actual ordinary lawful career branches; independent refusal retained, no grants or hidden knowledge. All are ordinary actor command arrays.",
+  "cases": [
+    {
+      "role": "shop-clerk",
+      "commands": [
+        "sleep 8h",
+        "idle 8h",
+        "go garden",
+        "meet 13",
+        "walk 4",
+        "walk 3",
+        "walk 2",
+        "sleep 8h",
+        "idle 16h",
+        "sleep 8h",
+        "idle 16h",
+        "sleep 8h",
+        "idle 9h",
+        "go garden",
+        "askduty 13 shop-clerk",
+        "walk 4",
+        "walk 3",
+        "walk 2",
+        "sleep 8h",
+        "walk 3",
+        "dutyshift 1",
+        "walk 2",
+        "rentroom",
+        "idle 2h",
+        "go reading-room",
+        "idle 1h",
+        "reviewduty 1 13",
+        "walk 1",
+        "walk 2"
+      ],
+      "expected": {
+        "status": "completed",
+        "wage": 12,
+        "cash": 10,
+        "unit": 472,
+        "home": "rented",
+        "review": "acknowledged"
+      }
+    },
+    {
+      "role": "workshop-steward",
+      "commands": [
+        "sleep 8h",
+        "idle 10h",
+        "go reading-room",
+        "meet 12",
+        "walk 1",
+        "walk 2",
+        "sleep 8h",
+        "idle 16h",
+        "sleep 8h",
+        "idle 16h",
+        "sleep 8h",
+        "idle 11h",
+        "go reading-room",
+        "askduty 12 workshop-steward",
+        "walk 1",
+        "walk 2",
+        "sleep 8h",
+        "walk 3",
+        "walk 4",
+        "walk 5",
+        "walk 6",
+        "dutyshift 1",
+        "walk 5",
+        "walk 4",
+        "walk 3",
+        "buybread",
+        "walk 2",
+        "rentroom",
+        "eat",
+        "sleep 8h"
+      ],
+      "expected": {
+        "status": "completed",
+        "wage": 12,
+        "cash": 7,
+        "unit": 500,
+        "home": "rented",
+        "review": "awaiting review"
+      }
+    },
+    {
+      "role": "depot-attendant",
+      "commands": [
+        "sleep 8h",
+        "idle 10h",
+        "go reading-room",
+        "meet 11",
+        "walk 1",
+        "walk 2",
+        "sleep 8h",
+        "idle 16h",
+        "sleep 8h",
+        "idle 16h",
+        "sleep 8h",
+        "idle 11h",
+        "go reading-room",
+        "askduty 11 depot-attendant",
+        "walk 1",
+        "walk 2",
+        "sleep 8h",
+        "idle 12h",
+        "go market",
+        "askduty 11 depot-attendant"
+      ],
+      "expected": {
+        "status": "declined",
+        "cash": 6,
+        "unit": 468,
+        "declined": 2
+      }
+    },
+    {
+      "role": "school-assistant",
+      "commands": [
+        "sleep 8h",
+        "idle 8h",
+        "go garden",
+        "meet 14",
+        "walk 4",
+        "walk 3",
+        "walk 2",
+        "sleep 8h",
+        "idle 16h",
+        "sleep 8h",
+        "idle 16h",
+        "sleep 8h",
+        "idle 9h",
+        "go garden",
+        "askduty 14 school-assistant"
+      ],
+      "expected": {
+        "status": "declined",
+        "cash": 6,
+        "unit": 368,
+        "declined": 1
+      }
+    }
+  ]
+}

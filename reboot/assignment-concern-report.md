@@ -1,0 +1,13 @@
+# Ordinary workplace concern chronology — isolated candidate
+
+This is a generic, actor-owned concern history. An actual worker who completed an assignment can preserve the prior review and choose either to disengage or seek an ordinary support conversation from a mutually introduced, present, available detailed adult. Closing uses two clock units; the conversation uses the shared four-unit meeting and independent recipient decision. Neither creates cash, changes reputation or crime records, invents a harmed third party, reports a charge, grants access or creates a legal consequence. Existing clock progression can naturally change unrelated world state. The record is private to the actor projection; participants are actual contacts, no hidden records, scores or unobserved locations.
+
+## Actual evidence
+
+The existing real six-penny established-day replay is unchanged. At minute-unit 638, actual worker has prior recorded review deferred by Flora North; actual Nell Hart is mutually introduced and present in the observed market ward. An ordinary support conversation consumes four units and Nell independently hears the concern at unit 642; previous review remains, no payment, no changed heat/record, total conserved. In a separate replay from same ordinary state, the worker disengages at unit 640, preserving prior deferral and rejecting further actions on that closed concern. Busy, unintroduced and missing contacts do not grant info, time or record. Normal terminal and actual save/load reproduce the support history exactly.
+
+In the separately played lawful shop-clerk path actual detailed Olive Kent completed her ordinary shift and chooses to close her concern via the exact actor-parameterized API, from unit 432 to 434, with no wage or player privilege. This is not automatic autonomous scheduling; existing detailed NPC callers have same command availability. No claim of autonomous choices by the background simulation.
+
+## Limits
+
+Existing actual civic roster names 14 officeholders, but they remain coarse and no existing ordinary social reporting/recipient path exists. Read-only ordinary opening, 4w, 16w, and 52w samples found no socially detailed public employee recipient. Existing civic petitions support works, relief and education, not workplace reports. Thus no official referral, accusation, finding, arrest or conviction is invented. Future authority access would need a real lawful, knowledge-gated shared system. No coercion, violence, collection, evasion, criminal payment or rewards. This is still a separately isolated candidate based on verified 162; long gate deliberately not run pending combined baseline.

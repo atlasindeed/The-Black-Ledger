@@ -1,11 +1,11 @@
 import { related, genderOf } from './genealogy.mjs';
 // General social encounters and household decisions. Fictional game values, not real-world advice.
 import { Rng } from './vendor/rng.mjs';
-import { business } from './words.mjs';
-import { calendar, forced, isOccupied, clockUnits } from './clock.mjs';
+import { calendar, forced, isOccupied, clockUnits } from './action-time.mjs';
 import {venueAt,PUBLIC_VENUES} from './action-time.mjs';
 import { pay } from './market.mjs';
-import { bond, event, marry } from './lives.mjs';
+import {marry} from "./lives.mjs";
+import {bond, event} from "./actor-records.mjs";
 import { resign } from './careers.mjs';
 export const venues=['market','garden','reading-room'];
 const hobbies=['books','gardening','drawing','music','conversation','walking','work and trade','community affairs'];
@@ -54,17 +54,110 @@ function affinity(s,a,b){
 function relation(s,a,b){return s.social.relations[relationKey(a,b)];}
 function ensureRelation(s,a,b){return (s.social.relations[relationKey(a,b)]??={a:a.id,b:b.id,status:'acquainted',attachment:0,lastDay:0,opinions:{}});}
 export function visiblePeople(s,p){return s.people.filter(q=>q.rep&&alive(q)&&q.age>=18&&(known(p,q)||venueFor(s,q)===s.social.location&&q.locationWard===p.locationWard));}
-export function shortProfile(s,p,q){
-  const a=personality(s,q), className=socialClass(s,q);
-  if(!known(p,q))return 'unintroduced '+(q.age<30?'young adult':q.age<55?'adult':'older adult')+' '+a.gender+', '+(className==='wealthy'?'well dressed':className==='destitute'?'threadbare clothes':'ordinary clothes')+' · interested in '+a.hobby;
-  const rel=relation(s,p,q), fit=affinity(s,q,p), yours=affinity(s,p,q);
-  const romanticLabel=kin(s,p,q)?'family contact':q.partner!=null&&q.partner!==p.id?'married':fit>=.48?'seems interested':fit>=.39?'friendly but uncertain':'no romantic interest';
-  const job=s.firms[q.job], holdings=s.firms.filter(b=>b.owner===q.id&&!b.closed);
-  const life=job?'works at '+business(s,job):holdings.length?'owns '+holdings.map(b=>business(s,b)).join(', '):q.school?'educated, independent':'no regular post';
-  return q.name+', '+q.age+' · '+className+' · '+a.hobby+' · '+life+' · '+romanticLabel+' · your impression: '+(yours>=.48?'intriguing':'ordinary acquaintance')+(rel?' · '+rel.status+(['courting','married'].includes(rel.status)?(rel.attachment>=85?' · deeply attached':rel.attachment>=65?' · strong attachment':rel.attachment>=35?' · growing affection':' · early courtship'):''):'')+' · '+(available(s,q)?'available now':'busy/resting');
+// Profiles are actor-acquired records, not a live view of an absent person's
+// wealth, work, family or availability. Existing public dress cues are
+// rendered as impressions, never assertions of actual private finances.
+function profilePresent(s,p,q){
+  return s.people[p?.id]===p&&s.people[q?.id]===q&&alive(p)&&p.id!==q.id&&q.locationWard===p.locationWard&&!!venueFor(s,q);
 }
-export function socialView(s,p){return ['SOCIAL PLACES · '+s.social.location+' · '+calendar(s).label,'Go to: '+venues.join(', '),'Present now / known adults:',...visiblePeople(s,p).filter(q=>q.id!==p.id).map(q=>'['+q.id+'] '+shortProfile(s,p,q)),...s.social.invitations.filter(x=>x.to===p.id&&!x.closed).map(x=>'Invitation: '+s.people[x.from].name+' would like to spend time with you.')].join('\n');}
-export function familyView(s,p,q){check(known(p,q),'Meet that adult first');return q.name+' · '+socialClass(s,q)+' household\n'+parentIds(q).map(id=>{const parent=s.people[id];return '['+id+'] '+parent.name+' · '+(alive(parent)?socialClass(s,parent):'deceased')+' · '+(relation(s,p,q)?.opinions?.[id]?.approved===false?'opposes the match':relation(s,p,q)?.opinions?.[id]?.approved===true?'supports the match':'opinion unknown');}).join('\n');}
+function publicAppearance(s,q){
+  const cls=socialClass(s,q); // existing public anonymous dress depiction
+  return {ageBand:q.age<30?'young adult':q.age<55?'adult':'older adult',gender:gender(q),
+    dress:cls==='wealthy'?'well dressed':cls==='destitute'?'threadbare clothes':'ordinary clothes'};
+}
+function appearanceText(a){return a.ageBand+' '+a.gender+', '+a.dress+(a.dress==='well dressed'?' (appears wealthy)':'');}
+function profileRelation(s,p,q){
+  const r=relation(s,p,q);if(!r)return '';
+  return ' · '+r.status+(['courting','married'].includes(r.status)?(r.attachment>=85?' · deeply attached':r.attachment>=65?' · strongly attached':r.attachment>=35?' · growing affection':' · early courtship'):'');
+}
+function contactImpression(s,p,q){
+  // Existing encounter feedback, recorded only after a real meeting. It
+  // expresses an impression, not consent, a private trait score or a promise.
+  const fit=affinity(s,q,p),yours=affinity(s,p,q);
+  return {interest:p.partner===q.id?'spouse':(p.parents||[]).includes(q.id)||(p.children||[]).includes(q.id)?'family contact':fit>=.48?'seems interested':fit>=.39?'friendly but uncertain':'no apparent romantic interest',
+    impression:yours>=.48?'intriguing':'ordinary acquaintance'};
+}
+const contactKinds=new Set(['meet','visit','court','gift','meal','familyvisit','askfamily','reconcile','marry','elope']);
+export function prepareProfileEncounter(s,p,participants,kind){
+  const pending=[];if(!contactKinds.has(kind)||s.people[p?.id]!==p||!alive(p)||p.age<18)return pending;
+  for(const id of participants){
+    const q=s.people[id];
+    if(!q||q.age<18||!profilePresent(s,p,q))continue;
+    // Called only after the game has accepted an actual ordinary encounter.
+    // The other participant has the same permission to remember it.
+    for(const [observer,subject] of [[p,q],[q,p]]){
+      const prior=observer.knownProfiles?.[subject.id];
+      const record={id:subject.id,name:subject.name,observedWeek:s.week,observedUnit:clockUnits(s),source:kind,
+        appearance:publicAppearance(s,subject),...contactImpression(s,observer,subject)};
+      // The former introductory family card disclosed immediate family names.
+      // Capture those as historical conversational names, never current
+      // wealth, residence, vital status, or further family-member details.
+      if(kind==='meet'||observer===p&&['familyvisit','askfamily','reconcile'].includes(kind)&&id===participants[0]){
+        record.parents=parentIds(subject).map(id=>({id,name:s.people[id]?.name??'Unknown relative'}));
+        record.familyObservedWeek=s.week;record.familyObservedUnit=clockUnits(s);
+      }else if(prior?.parents){record.parents=prior.parents.map(x=>({...x}));record.familyObservedWeek=prior.familyObservedWeek;record.familyObservedUnit=prior.familyObservedUnit;}
+      pending.push({observer:observer.id,subject:subject.id,record});
+    }
+  }
+  return pending;
+}
+export function completeProfileEncounter(s,pending,expectedUnit){
+  // The normal action must actually finish; no extra clock action or passive
+  // weekly acquisition. At a death boundary a surviving observer may retain
+  // the interaction that completed just before the settlement.
+  if(clockUnits(s)!==expectedUnit)return;
+  for(const {observer,subject,record} of pending){
+    const p=s.people[observer];if(alive(p))(p.knownProfiles??={})[subject]=record;
+  }
+}
+function knownIdentity(p,q){
+  const rec=p.knownProfiles?.[q.id];if(rec)return {name:rec.name,rec};
+  // Explicitly offered work records retain a name already acquired in a
+  // real conversation. A legacy trust bit alone cannot restore that name.
+  const offered=(p.dutyRecords??[]).filter(r=>r.employer===q.id&&(r.disclosed===true||r.offeredUnit!=null)&&r.employerName).at(-1);
+  return {name:offered?.employerName??'Known contact #'+q.id,rec:null};
+}
+function recordedWork(p,q){
+  const offered=(p.dutyRecords??[]).filter(r=>r.employer===q.id&&(r.disclosed===true||r.offeredUnit!=null)&&typeof r.firmName==='string').at(-1);
+  return offered?'work discussed at '+offered.firmName+' (recorded offer, earlier encounter)':'occupation not recorded';
+}
+export function profileContacts(s,p){
+  if(s.people[p?.id]!==p||!alive(p))return [];
+  return s.people.filter(q=>q&&q.id!==p.id&&(p.knownProfiles?.[q.id]||known(p,q)||profilePresent(s,p,q)));
+}
+export function profileProjection(s,p,q){
+  if(s.people[p?.id]!==p||s.people[q?.id]!==q||!alive(p))return null;
+  const present=profilePresent(s,p,q),identified=!!p.knownProfiles?.[q.id]||known(p,q);
+  if(!identified)return present?{id:q.id,present:true,identified:false,appearance:publicAppearance(s,q)}:null;
+  const {name,rec}=knownIdentity(p,q);
+  return {id:q.id,identified:true,present,name,
+    ...(rec?{lastKnown:{source:rec.source,week:rec.observedWeek,unit:rec.observedUnit,appearance:{...rec.appearance},interest:rec.interest,impression:rec.impression}}:{}),
+    ...(present?{appearance:publicAppearance(s,q)}:{}),work:recordedWork(p,q),
+    relationship:profileRelation(s,p,q)};
+}
+export function shortProfile(s,p,q){
+  const v=profileProjection(s,p,q);if(!v)return 'Person not known or present';
+  if(!v.identified)return 'unintroduced '+appearanceText(v.appearance);
+  const old=v.lastKnown;
+  return v.name+' · '+(v.appearance?appearanceText(v.appearance):old?appearanceText(old.appearance):'appearance not recorded')+
+    ' · '+v.work+(old?' · last known from '+old.source+' in week '+old.week+', unit '+old.unit+' · '+old.interest+' · your impression: '+old.impression:' · no acquired profile details')+
+    v.relationship+' · '+(v.present?'available now':'not currently in sight');
+}
+export function socialView(s,p){return ['SOCIAL PLACES · '+(venueAt(p.locationWard)??'street')+' · '+calendar(s).label,'Go to: '+venues.join(', '),'Present now / known adults:',...profileContacts(s,p).map(q=>'['+q.id+'] '+shortProfile(s,p,q)),...s.social.invitations.filter(x=>x.to===p.id&&!x.closed).map(x=>'Invitation from contact ['+x.from+']'+(p.knownProfiles?.[x.from]?' '+p.knownProfiles[x.from].name:''))].join('\n');}
+export function familyView(s,p,q){
+  check(s.people[p?.id]===p&&s.people[q?.id]===q&&alive(p)&&(known(p,q)||p.knownProfiles?.[q.id]),'Meet that adult first');
+  const {name,rec}=knownIdentity(p,q),r=relation(s,p,q),parents=rec?.parents??[];
+  const ids=new Set([...parents.map(x=>x.id),...Object.keys(r?.opinions??{}).map(Number)]);
+  const lines=[name+' · '+(rec?.parents?'last known family conversation (week '+rec.familyObservedWeek+', unit '+rec.familyObservedUnit+')':'family details not recorded')];
+  for(const id of ids){
+    const who=parents.find(x=>x.id===id)?.name??p.knownProfiles?.[id]?.name??'Relative #'+id;
+    const opinion=r?.opinions?.[id];
+    lines.push('['+id+'] '+who+' · '+(opinion?.approved===false?'opposes the match':opinion?.approved===true?'supports the match':'opinion unknown'));
+  }
+  if(!ids.size)lines.push('Family opinion unknown (no acquired relative records)');
+  if(p.familyKnowledge?.includes(q.id))lines.push('Family research recorded; use familytree for the existing family record.');
+  return lines.join('\n');
+}
 export function reached(s,p,q){const r=relation(s,p,q);return !!r&&r.status==='courting';}
 export function onVisit(s,p,q){const r=relation(s,p,q);if(!r||!['courting','married'].includes(r.status)||r.lastDay===calendar(s).day)return;r.lastDay=calendar(s).day;r.attachment=Math.min(100,r.attachment+Math.round(7+10*Math.min(affinity(s,p,q),affinity(s,q,p))));event(s,p.name+' and '+q.name+' grew closer during their visit','courtship',[p.id,q.id],{stage:'shared time'});}
 function couple(s,p,q){check(alive(q)&&p!==q&&p.age>=18&&q.age>=18&&known(p,q)&&q.rep,'Meet an adult first');}

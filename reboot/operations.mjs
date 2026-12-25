@@ -5,7 +5,7 @@ import { goods, keyOf, controls, inputs } from "./commerce.mjs";
 import { crew } from "./careers.mjs";
 import { pay } from "./market.mjs";
 import { check } from "./encounters.mjs";
-import { event } from "./lives.mjs";
+import {event} from "./actor-records.mjs";
 
 const occupied = (b) => Object.values(b.stock).reduce((a, x) => a + x, 0);
 export const incoming = (b) => (b.freight || []).reduce((n, d) => n + d.qty, 0);
@@ -57,7 +57,7 @@ export function wagon(s, p, b) {
     "Choose a goods venue without its own wagon",
   );
   pay(b, s.region, 65, "vehicle");
-  b.wagon = { since: s.week, trips: 0 };
+  b.wagon = { since: s.week, trips: 0,stock:{horse:1,carriage:1} };
   note(s, b, "bought a 12-case wagon for 65d", "vehicle");
 }
 export function arrivals(s) {
@@ -77,7 +77,9 @@ export function arrivals(s) {
     }
   }
 }
+export const usableWagon=b=>!!b.wagon&&(!b.wagon.stock||!!(b.wagon.stock.horse&&b.wagon.stock.carriage));
 function dispatch(s, b) {
+  const wagonReady=usableWagon(b);
   const plan = b.plan,
     worker = s.people[plan.manager];
   if (b.closed) return "closed";
@@ -103,21 +105,21 @@ function dispatch(s, b) {
   );
   if (!desired) return "stock target covered";
   const rail = s.firms[10];
-  if (!b.wagon && rail.closed) return "Fen Railway closed";
-  const limit = b.wagon ? 12 : 6;
+  if (!wagonReady && rail.closed) return "Fen Railway closed";
+  const limit = wagonReady ? 12 : 6;
   const available = s.region.stock[item] || 0;
   const cost = rule.cost - 2;
-  const freight = b.wagon ? 3 : 9;
+  const freight = wagonReady ? 3 : 9;
   const affordable = Math.floor((b.cash - reserve(s, b) - freight - 3) / cost);
   const qty = Math.min(desired, limit, available, affordable);
   if (!available) return "supplier sold out";
   if (qty <= 0) return "holding cash for payroll and rent";
-  const carrier = b.wagon ? worker.name + " by wagon" : rail.name;
-  const due = s.week + (b.wagon || b.ward === "East Docks" ? 1 : 2);
+  const carrier = wagonReady ? worker.name + " by wagon" : rail.name;
+  const due = s.week + (wagonReady || b.ward === "East Docks" ? 1 : 2);
   pay(b, s.region, cost * qty, "goods");
-  pay(b, b.wagon || rail === b ? s.town : rail, freight, "freight");
+  pay(b, wagonReady || rail === b ? s.town : rail, freight, "freight");
   pay(b, worker, 3, "management");
-  if (b.wagon) b.wagon.trips++;
+  if (wagonReady) b.wagon.trips++;
   s.region.stock[item] -= qty;
   exchangeShipment(s,item,b,qty,cost*qty,"reserved freight");
   const load = {

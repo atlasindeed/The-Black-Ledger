@@ -1,6 +1,7 @@
-import { releaseIndustryJob } from './industry.mjs';
+import {attachFirmEmployment,clearEmploymentPointer} from './employment.mjs';
+import {recordJudgment} from './justice.mjs';
 import { pay, trade } from "./market.mjs";
-import { event, bond, chance } from "./lives.mjs";
+import {event, bond, chance} from "./actor-records.mjs";
 export const crew = (s, b) => s.people.filter((p) => p.job === b.id);
 export const vacancies = (s, b) =>
   b.closed ? 0 : Math.max(0, 3 - crew(s, b).length);
@@ -36,9 +37,8 @@ export function resign(s, p, why) {
   const b = s.firms[p.job];
   if (!b) throw Error("No post");
   if (b.deputy === p.id) b.deputy = null;
-  p.job = null;
-  p.rank = 0;
-  p.service = 0;
+  delete p.privateWork;
+  clearEmploymentPointer(p,'firm');
   event(
     s,
     p.name + " left " + b.name + " • " + why,
@@ -63,13 +63,7 @@ export function post(s, b, p, hire = false) {
     throw Error(
       "Need a vacancy, owner contact, two marks and matching allegiance",
     );
-  releaseIndustryJob(s,p);
-  delete p.civicJob;
-  delete p.transitJob;
-  delete p.wardJob;
-  p.job = b.id;
-  p.service = 0;
-  p.rank = 0;
+  attachFirmEmployment(s,p,b);
   event(s, p.name + " took a post at " + b.name, "post", [p.id, b.owner], {
     firm: b.id,
   });
@@ -88,6 +82,7 @@ export function exposure(s, p, heat, offence, venue, firm = null) {
   p.record++;
   p.cases ??= [];
   p.cases.push({ week: s.week, offence, venue, fine: 18 });
+  recordJudgment(s,p,{offence,venue,firm,fine:18,paid:fine,suspension:3,jobLoss:s.firms[p.job]?.name??null});
   p.heat = 0;
   p.debt += 18 - fine;
   p.barred = 3;

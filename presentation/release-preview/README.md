@@ -1,3 +1,9 @@
+# Historical source preview (Engine107)
+
+The active source player has moved to [Living Plates](../living/README.md). Use its current `prepare.py` and Godot project. The previous downloadable source preview and its original manifest below are preserved as historical evidence, not the current recommended build.
+
+<details><summary>Original Engine107 source preview instructions</summary>
+
 # The Black Ledger — Development Preview
 **Atlas Indeed**
 
@@ -36,3 +42,6 @@ node reconstruct-preview.mjs Blackwater-Development-Preview.zip
 ```
 
 The script checks each part SHA-256 and the complete archive SHA-256 from parts-manifest.json, refuses an existing output file, and does not run the game. Extract the verified ZIP to a new directory and follow START-HERE.txt inside it.
+
+
+</details>

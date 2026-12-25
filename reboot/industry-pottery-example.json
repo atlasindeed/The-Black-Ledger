@@ -1,0 +1,48 @@
+{
+  "id": "pottery",
+  "raw": "pottery material lots",
+  "goods": [
+    "earthenware",
+    "decorative pottery"
+  ],
+  "main": "earthenware",
+  "limit": 32,
+  "outside": false,
+  "employment": "ordinary-local",
+  "wageRate": 2,
+  "householdDemand": {
+    "product": "earthenware",
+    "price": 3,
+    "cadence": 13,
+    "kind": "household goods purchase"
+  },
+  "nodes": [
+    {
+      "id": "source",
+      "kind": "source",
+      "name": "West Bank Clay Yard",
+      "role": "yard worker",
+      "workers": 3,
+      "ward": 6,
+      "visual": "farmstead"
+    },
+    {
+      "id": "transport",
+      "kind": "carrier",
+      "name": "Hawthorn Cartage",
+      "role": "cartage worker",
+      "workers": 3,
+      "ward": 3,
+      "visual": "cartage-office"
+    },
+    {
+      "id": "processor",
+      "kind": "processor",
+      "name": "Blackwater Potteries",
+      "role": "pottery worker",
+      "workers": 5,
+      "ward": 3,
+      "visual": "industrial-works"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "paperworks",
+  "raw": "paper material lots",
+  "goods": [
+    "writing paper",
+    "paperboard"
+  ],
+  "main": "writing paper",
+  "limit": 32,
+  "outside": false,
+  "employment": "ordinary-local",
+  "wageRate": 2,
+  "householdDemand": {
+    "product": "writing paper",
+    "price": 3,
+    "cadence": 13,
+    "kind": "household goods purchase"
+  },
+  "nodes": [
+    {
+      "id": "source",
+      "kind": "source",
+      "name": "North Bank Material Yard",
+      "role": "yard worker",
+      "workers": 2,
+      "ward": 6,
+      "visual": "farmstead"
+    },
+    {
+      "id": "transport",
+      "kind": "carrier",
+      "name": "Bridge Cartage",
+      "role": "cartage worker",
+      "workers": 2,
+      "ward": 3,
+      "visual": "cartage-office"
+    },
+    {
+      "id": "warehouse",
+      "kind": "carrier",
+      "name": "Market Ward Paper Store",
+      "role": "warehouse worker",
+      "workers": 2,
+      "ward": 3,
+      "visual": "freight-warehouse"
+    },
+    {
+      "id": "processor",
+      "kind": "processor",
+      "name": "Blackwater Paper Works",
+      "role": "paper worker",
+      "workers": 4,
+      "ward": 3,
+      "visual": "industrial-works"
+    }
+  ]
+}

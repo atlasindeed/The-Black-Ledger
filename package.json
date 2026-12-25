@@ -2,13 +2,15 @@
   "name": "black-ledger",
   "private": true,
   "scripts": {
-    "start": "node reboot/play.mjs",
-    "test": "npm run test:map && node reboot/test-runner.mjs",
+    "start": "node reboot/play.mjs --full-world",
+    "test": "npm run test:map && node reboot/test-runner.mjs && npm run test:living",
     "test:long": "npm run test:map && node reboot/test-runner.mjs --long",
     "audit:century": "node reboot/century-audit.mjs",
     "map": "node tools/render-development-map.mjs",
     "map:check": "node tools/render-development-map.mjs --check",
-    "test:map": "node --test tools/development-map.test.mjs && node tools/render-development-map.mjs --check"
+    "test:map": "node --test tools/development-map.test.mjs && node tools/render-development-map.mjs --check",
+    "test:visual": "npm run test:living",
+    "test:living": "node --test presentation/living/bridge.test.mjs presentation/living/city-map.test.mjs reboot/scene-presence.test.mjs"
   },
   "engines": {
     "node": ">=22"

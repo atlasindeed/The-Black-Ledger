@@ -1,19 +1,32 @@
+import { startCampaign } from "./campaign-start.mjs";
+import {streetBook} from './street-book.mjs';
+import {impactView} from './incident-impacts.mjs';
+import {justiceView,benchNews} from './justice.mjs';
+import {associationView,enableAssociationWorld} from './association-world.mjs';
+import {enablePremiseWorld,premiseView} from './premise-world.mjs';
+import {publicDeskView} from './public-desk.mjs';
+import {localRouteView} from './route-status.mjs';
+import {districtContextView} from './district-context.mjs';
+import {assignmentView,assignmentRoleCatalog} from './assignments.mjs';
+import {forwardOfferView,forwardOrderView} from './forward-orders.mjs';
+import {provisionsView} from './provisions.mjs';
 import {mandateView,listingView} from './delegation.mjs';
 import {offerView,observeSiteSigns,signView} from './information.mjs';
 import { livelihoodView } from './livelihoods.mjs';
 import { transitView } from './mobility.mjs';
 import { civicView } from './civic.mjs';
-import { industryView } from './industry.mjs';
+import { industryView,footwearView,lawfulJobsView,outletWholesaleView } from './industry.mjs';
 import { productionView } from './ward-production.mjs';
 import { treeView } from './genealogy.mjs';
-import { socialView, familyView, shortProfile, visiblePeople, socialClass } from "./social.mjs";
+import { socialView, familyView, shortProfile, profileContacts, socialClass } from "./social.mjs";
 import { visibleHealth } from "./health.mjs";
-import { calendar, schedule } from "./clock.mjs";
+import { calendar, schedule } from "./action-time.mjs";
 import { business, quantity, person, group, role, firmAt } from "./words.mjs";
-import { describe, personal, timeline, milestones } from "./story.mjs";
+import { visibleEvent,describe, personal, timeline, milestones } from "./story.mjs";
 import { view } from "./guide.mjs";
 import { title, vacancies, track } from "./careers.mjs";
-import { eligibleHeirs } from "./lives.mjs";
+import {eligibleHeirs} from "./lives.mjs";
+
 import { createInterface } from "node:readline";
 import { existsSync } from "node:fs";
 import { start, act, census } from "./game.mjs";
@@ -22,8 +35,11 @@ const args=process.argv.slice(2), seedAt=args.indexOf("--seed");
 const seed=seedAt<0 ? 1851 : Number(args[seedAt+1]);
 if(seedAt>=0 && (!Number.isSafeInteger(seed) || seed<0 || seed>0xffffffff))throw Error("Seed must be an unsigned 32-bit integer");
 if(seedAt>=0)args.splice(seedAt,2);
+const assoc=args.includes('--association-world');if(assoc)args.splice(args.indexOf('--association-world'),1);
+const pw=args.includes('--premise-world');if(pw)args.splice(args.indexOf('--premise-world'),1);
+const fullWorld=args.includes("--full-world");if(fullWorld)args.splice(args.indexOf("--full-world"),1);
 const path=args[0] || "blackwater.save.json";
-const s=existsSync(path)?load(path):start(seed);
+const existing=existsSync(path);const s=existing?load(path):startCampaign(seed,{fullWorld});if(assoc)enableAssociationWorld(s);if(pw)enablePremiseWorld(s);
 function show(rlStarted = false) {
   const p = s.people[s.playerId],
     c = census(s), date = calendar(s);
@@ -56,7 +72,7 @@ function show(rlStarted = false) {
       "d · skill " +
       p.skill +
       (p.school ? " · educated" : " · no schooling") +
-      " · fever " +
+      " · unable to work through illness or injury for " +
       p.sick +
       " weeks · heat " +
       p.heat +
@@ -73,7 +89,7 @@ function show(rlStarted = false) {
       "   •   d = pennies",
   );
   console.log(
-    "\nBusiness numbers are command shortcuts. Try work 0 or books 0.",
+    "\nBusiness numbers are command shortcuts. Try work 0 or books 0.\nOrdinary assignments: assignments · askduty PERSON ROLE (type dutyroles) · asksupplement PERSON ROLE (lawful weekend) · dutyshift ID · declineduty ID · reviewduty ID [PERSON] · seekconcern ID PERSON · closeconcern ID.",
   );
   for (const b of s.firms) {
     const title = b.corporate
@@ -126,11 +142,13 @@ function show(rlStarted = false) {
     for (const row of milestones(s).slice(-3))
       console.log("Week " + row[0] + "  " + describe(s, row));
   console.log(
-    "\nsocial  •  go market|garden|reading-room  •  meet PERSON  •  profile PERSON  •  court PERSON  •  familyof PERSON  •  familytree [PERSON]  •  researchfamily PERSON  •  familyvisit PERSON  •  askfamily PERSON  •  gift PERSON PENNIES  •  meal PERSON  •  elope PERSON  •  reconcile PERSON  •  rentroom  •  familyhome  •  leavecity\nmap   •   transit   •   walk WARD   •   ride ROUTE WARD   •   transitbuy ROUTE   •   civic   •   study law|commerce|engineering|teaching   •   publicapply ROLE   •   publicresign   •   petition works|relief|education   •   industries [ID]   •   bulletin   •   industryinvest ID   •   mandates   •   delegate TYPE:ID PERSON LIMIT   •   listings   •   listshare TYPE:ID PRICE   •   buyshare TYPE:ID SELLER   •   wardledger WARD   •   portfolio   •   books FIRM   •   manage FIRM volume|margin|off   •   wagon FIRM\nCRIME   •   crime for actions and costs   /   people   /   record   /   market   /   groups\nwork #  •  join GROUP after two reputation points  •  leave  •  buy # (25% for 40d, control at 75%)\nhire # (12d/week)  •  study (16d, unlock fraud)  •  loan (40d or 60d by class, cost 8d)\napply # (two reputation points, trust and membership)  •  resign  •  jobs  •  contacts  •  visit PERSON  •  marry PERSON [keep|take]  •  adopt (30d)  •  educate CHILD  •  fund CHILD PENNIES  •  family  •  livelihood\nWith promotion and 4 experience use ship (cargo) or host (schooled tables). Study to qualify for deputy.\nexpand # (120d)  •  central # (1200d)  •  harbour # (2400d)  •  toll central|harbour 0–10  •  river\nhealth  •  exercise  •  timeline  •  sleep 8h  •  idle 30m  •  buybread [portions]  •  eat (legacy numeric blocks still accepted)  •  next (weekly close)  •  wait 1–52 (weeks, routine rest/work)  •  inspect #  •  news  •  quit    /    auto-saved",
+    "\nsocial  •  go market|garden|reading-room  •  meet PERSON  •  profile PERSON  •  court PERSON  •  familyof PERSON  •  familytree [PERSON]  •  researchfamily PERSON  •  familyvisit PERSON  •  askfamily PERSON  •  gift PERSON PENNIES  •  meal PERSON  •  elope PERSON  •  reconcile PERSON  •  rentroom  •  familyhome  •  leavecity\nmap   •   district [WARD]   •   discussdistrict PERSON SITE   •   transit   •   routes   •   walk WARD   •   ride ROUTE WARD   •   transitbuy ROUTE   •   civic   •   desk   •   consultdesk works|relief|education   •   study law|commerce|engineering|teaching   •   publicapply ROLE   •   publicresign   •   jobnotices   •   lawfulapply FACILITY   •   lawfulresign   •   petition works|relief|education   •   industries [ID]   •   bulletin   •   industryinvest ID   •   mandates   •   delegate TYPE:ID PERSON LIMIT   •   listings   •   listshare TYPE:ID PRICE   •   buyshare TYPE:ID SELLER   •   wardledger WARD   •   portfolio   •   books FIRM   •   manage FIRM volume|margin|off   •   wagon FIRM\nCRIME   •   street for local actions and debts   /   crime for help   /   people   /   record   /   cases   /   benchnews   /   impacts  /   market   /   groups\nwork #  •  join GROUP after two reputation points  •  leave  •  buy # (25% for 40d, control at 75%)\nhire # (12d/week)  •  study (16d, unlock fraud)  •  loan (40d or 60d by class, cost 8d)\napply # (two reputation points, trust and membership)  •  resign  •  jobs  •  contacts  •  visit PERSON  •  marry PERSON [keep|take]  •  adopt (30d)  •  educate CHILD  •  fund CHILD PENNIES  •  askfamilyaid PERSON (basic family assistance)  •  family  •  livelihood\nWith promotion and 4 experience use ship (cargo) or host (schooled tables). Study to qualify for deputy.\nexpand # (120d)  •  central # (1200d)  •  harbour # (2400d)  •  toll central|harbour 0–10  •  river\nhealth  •  exercise  •  timeline  •  sleep 8h  •  idle 30m  •  buybread [portions]  •  provisions  •  buyprovision [ITEM]  •  wholesalenotices (Market Ward)  •  openstall (local cart/stall, 60d)  •  forwardoffers (Market Ward)  •  forwardorder CART PROCESSOR  •  forwardcancel CART  •  forwardorders  •  shoes  •  buyshoes [CHILD]  •  eat (legacy numeric blocks still accepted)  •  next (weekly close)  •  wait 1–52 (weeks, routine rest/work)  •  inspect #  •  news  •  quit    /    auto-saved",
   );
 }
 if (!existsSync(path)) save(s, path);
 show();
+if(s.associationWorld?.enabled)console.log('Association candidate: associations · readassociation VENUE · associationreply VENUE renew|decline|withdraw · incidentchoice VENUE attempt|decline');
+if(s.premiseWorld?.enabled)console.log('Closed title candidate: premises · holdpremise FIRM · listpremise FIRM PRICE · readpremise FIRM · buypremise FIRM · reopenpremise FIRM');
 const rl = createInterface({ input: process.stdin, prompt: "Ledger › " });
 rl.prompt();
 for await (const line of rl) {
@@ -141,15 +159,32 @@ for await (const line of rl) {
   if(line==="listings"){console.log(listingView(s,me));rl.prompt();continue;}
   if(line==="bulletin"){console.log(offerView(s,me));rl.prompt();continue;}
   if(line==="places"||/^look [0-9]+$/.test(line)){observeSiteSigns(s,me);console.log(signView(s,me,line==="places"?null:Number(line.slice(5))));save(s,path);rl.prompt();continue;}
+  if(line==="dutyroles"){console.log(assignmentRoleCatalog().map(r=>r.role+" · "+r.label+(r.requiresSchool?" · basic schooling required":"")).join("\n"));rl.prompt();continue;}
+  if(line==="associations"){console.log(associationView(s,me));rl.prompt();continue;}
+  if(line==="premises"){console.log(premiseView(s,me));rl.prompt();continue;}
+  if(line==="assignments"){console.log(assignmentView(s,me));rl.prompt();continue;}
   if(line==="livelihood"){console.log(livelihoodView(s,me));rl.prompt();continue;}
   if(line==="help"){show(true);rl.prompt();continue;}
   if(line==="social"){console.log(socialView(s,me));rl.prompt();continue;}
+  if(line==='routes'){console.log(localRouteView(s,me));rl.prompt();continue;}
   if(line==="transit"){console.log(transitView(s,me));rl.prompt();continue;}
+  if(line==="impacts"){console.log(impactView(s,me));rl.prompt();continue;}
+  if(line==="benchnews"){console.log(benchNews(s,me));rl.prompt();continue;}
+  if(line==="street"){console.log(streetBook(s,me));rl.prompt();continue;}
+  if(line==="cases"){console.log(justiceView(s,s.people[s.playerId]));rl.prompt();continue;}
   if(line==="civic"){console.log(s.government?civicView(s):"Civic records pending");rl.prompt();continue;}
+  if(line==='desk'){console.log(publicDeskView(s,me));rl.prompt();continue;}
+  if(line==='district'||line.startsWith('district ')){try{const arg=line.split(/\s+/)[1];console.log(districtContextView(s,me,arg==null?undefined:Number(arg)));}catch(e){console.log('Rejected: ',e.message);}rl.prompt();continue;}
+  if(line==="jobnotices"){console.log(lawfulJobsView(s,me));save(s,path);rl.prompt();continue;}
+  if(line==="shoes"){console.log(footwearView(s,me));rl.prompt();continue;}
+  if(line==="provisions"){console.log(provisionsView(s,me));rl.prompt();continue;}
+  if(line==="forwardoffers"){try{console.log(forwardOfferView(s,me));save(s,path);}catch(e){console.log("Rejected:",e.message);}rl.prompt();continue;}
+  if(line==="forwardorders"){console.log(forwardOrderView(s,me));rl.prompt();continue;}
+  if(line==="wholesalenotices"){try{console.log(outletWholesaleView(s,me));save(s,path);}catch(e){console.log("Rejected:",e.message);}rl.prompt();continue;}
   if(line==="industries"||line.startsWith("industries ")){try{console.log(industryView(s,line.split(/\s+/)[1],me));}catch(e){console.log("Rejected:",e.message);}rl.prompt();continue;}
   if(line.startsWith("wardledger ")){try{console.log(productionView(s,Number(line.split(/\s+/)[1])));}catch(e){console.log("Rejected:",e.message);}rl.prompt();continue;}
   if(line==="familytree"||line.startsWith("familytree ")){try{const id=line.split(/\s+/)[1];const q=id===undefined?me:s.people[Number(id)];if(!q)throw Error("No such person");console.log(treeView(s,me,q));}catch(e){console.log("Rejected:",e.message);}rl.prompt();continue;}
-  if(line.startsWith("profile ")||line.startsWith("familyof ")){try{const [verb,id]=line.split(/\s+/);const q=s.people[Number(id)];if(!visiblePeople(s,me).includes(q))throw Error("Person not known or present");console.log(verb==="profile"?shortProfile(s,me,q):familyView(s,me,q));}catch(e){console.log("Rejected:",e.message);}rl.prompt();continue;}
+  if(line.startsWith("profile ")||line.startsWith("familyof ")){try{const [verb,id]=line.split(/\s+/);const q=s.people[Number(id)];if(!profileContacts(s,me).includes(q))throw Error("Person not known or present");console.log(verb==="profile"?shortProfile(s,me,q):familyView(s,me,q));}catch(e){console.log("Rejected:",e.message);}rl.prompt();continue;}
   if (line === "health") {const h=visibleHealth(me);console.log("Health · "+h.condition+" · "+(h.diagnoses.join(", ")||"no diagnosed hereditary conditions"));console.log("Habits · "+Object.entries(h.habits).map(([k,v])=>k+" "+Math.round(v*100)+"%").join(", "));rl.prompt();continue;}
   if (view(s, line)) {
     rl.prompt();
@@ -252,7 +287,7 @@ for await (const line of rl) {
       );
   } else if (line === "timeline") console.log(timeline(s));
   else if (line === "news") {
-    for (const row of s.events.slice(-25))
+    for (const row of s.events.slice(-25).filter(row=>visibleEvent(s,row)))
       console.log("Week " + row[0] + "  " + describe(s, row));
   } else {
     try {

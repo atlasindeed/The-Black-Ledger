@@ -1,0 +1,739 @@
+{
+  "schema": "blackwater.scene-frame.v1",
+  "mode": "player",
+  "template": "market-hall-study",
+  "clock": {
+    "unit": 626,
+    "week": 1,
+    "day": 7,
+    "hour": 12,
+    "minute": 30
+  },
+  "title": "Sunday Market",
+  "actors": [
+    {
+      "actorId": 0,
+      "slotId": "foreground-left:3",
+      "pose": "turned",
+      "anchor": [
+        -1.7000000000000002,
+        -4.15,
+        0.03
+      ],
+      "group": "foreground-left",
+      "layer": "foreground",
+      "illustrative": true,
+      "look": "man",
+      "label": "Kit Finch",
+      "activity": "leisure",
+      "detail": "You",
+      "meet": false
+    },
+    {
+      "actorId": 1,
+      "slotId": "foreground-left:1",
+      "pose": "turned",
+      "anchor": [
+        -2.2,
+        -5.1,
+        0.03
+      ],
+      "group": "foreground-left",
+      "layer": "foreground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 2,
+      "slotId": "foreground-left:2",
+      "pose": "turned",
+      "anchor": [
+        -2.85,
+        -4.3,
+        0.03
+      ],
+      "group": "foreground-left",
+      "layer": "foreground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 3,
+      "slotId": "foreground-right:1",
+      "pose": "turned",
+      "anchor": [
+        3.3000000000000003,
+        -5.05,
+        0.03
+      ],
+      "group": "foreground-right",
+      "layer": "foreground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 4,
+      "slotId": "foreground-right:3",
+      "pose": "standing",
+      "anchor": [
+        3.6,
+        -4.050000000000001,
+        0.03
+      ],
+      "group": "foreground-right",
+      "layer": "foreground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 5,
+      "slotId": "foreground-left:0",
+      "pose": "turned",
+      "anchor": [
+        -3.2,
+        -5.3,
+        0.03
+      ],
+      "group": "foreground-left",
+      "layer": "foreground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 6,
+      "slotId": "foreground-right:2",
+      "pose": "resting",
+      "anchor": [
+        2.6,
+        -4.2,
+        0.03
+      ],
+      "group": "foreground-right",
+      "layer": "foreground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 7,
+      "slotId": "foreground-right:0",
+      "pose": "turned",
+      "anchor": [
+        2.2,
+        -5.2,
+        0.03
+      ],
+      "group": "foreground-right",
+      "layer": "foreground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 8,
+      "slotId": "left-counter:9",
+      "pose": "turned",
+      "anchor": [
+        -2.75,
+        1.8000000000000003,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 9,
+      "slotId": "left-counter:11",
+      "pose": "standing",
+      "anchor": [
+        -2.75,
+        2.9,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 10,
+      "slotId": "right-counter:0",
+      "pose": "leaning",
+      "anchor": [
+        2.75,
+        -2.6,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 11,
+      "slotId": "right-counter:8",
+      "pose": "leaning",
+      "anchor": [
+        2.75,
+        1.8000000000000003,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult woman · well dressed",
+      "meet": true
+    },
+    {
+      "actorId": 12,
+      "slotId": "right-counter:7",
+      "pose": "turned",
+      "anchor": [
+        3.85,
+        0.6999999999999997,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · well dressed",
+      "meet": true
+    },
+    {
+      "actorId": 13,
+      "slotId": "left-counter:7",
+      "pose": "standing",
+      "anchor": [
+        -2.75,
+        0.6999999999999997,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "Flora North",
+      "activity": "leisure",
+      "detail": "adult woman · well dressed",
+      "meet": false
+    },
+    {
+      "actorId": 14,
+      "slotId": "right-counter:2",
+      "pose": "leaning",
+      "anchor": [
+        2.75,
+        -1.5,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · well dressed",
+      "meet": true
+    },
+    {
+      "actorId": 15,
+      "slotId": "right-counter:11",
+      "pose": "turned",
+      "anchor": [
+        3.85,
+        2.9,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 16,
+      "slotId": "right-counter:10",
+      "pose": "leaning",
+      "anchor": [
+        2.75,
+        2.9,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult woman · well dressed",
+      "meet": true
+    },
+    {
+      "actorId": 17,
+      "slotId": "right-counter:5",
+      "pose": "standing",
+      "anchor": [
+        3.85,
+        -0.3999999999999999,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 18,
+      "slotId": "left-counter:10",
+      "pose": "standing",
+      "anchor": [
+        -3.85,
+        2.9,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "young adult woman · well dressed",
+      "meet": true
+    },
+    {
+      "actorId": 19,
+      "slotId": "right-counter:3",
+      "pose": "leaning",
+      "anchor": [
+        3.85,
+        -1.5,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 20,
+      "slotId": "left-counter:8",
+      "pose": "standing",
+      "anchor": [
+        -3.85,
+        1.8000000000000003,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 21,
+      "slotId": "right-counter:1",
+      "pose": "turned",
+      "anchor": [
+        3.85,
+        -2.6,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 22,
+      "slotId": "left-counter:3",
+      "pose": "standing",
+      "anchor": [
+        -2.75,
+        -1.5,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 23,
+      "slotId": "right-counter:4",
+      "pose": "standing",
+      "anchor": [
+        2.75,
+        -0.3999999999999999,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 24,
+      "slotId": "right-counter:9",
+      "pose": "turned",
+      "anchor": [
+        3.85,
+        1.8000000000000003,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 25,
+      "slotId": "left-counter:6",
+      "pose": "turned",
+      "anchor": [
+        -3.85,
+        0.6999999999999997,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 26,
+      "slotId": "left-counter:1",
+      "pose": "turned",
+      "anchor": [
+        -2.75,
+        -2.6,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 27,
+      "slotId": "left-counter:0",
+      "pose": "leaning",
+      "anchor": [
+        -3.85,
+        -2.6,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 28,
+      "slotId": "right-counter:6",
+      "pose": "leaning",
+      "anchor": [
+        2.75,
+        0.6999999999999997,
+        0.03
+      ],
+      "group": "right-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 29,
+      "slotId": "left-counter:2",
+      "pose": "standing",
+      "anchor": [
+        -3.85,
+        -1.5,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 30,
+      "slotId": "left-counter:4",
+      "pose": "turned",
+      "anchor": [
+        -3.85,
+        -0.3999999999999999,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 31,
+      "slotId": "left-counter:5",
+      "pose": "standing",
+      "anchor": [
+        -2.75,
+        -0.3999999999999999,
+        0.03
+      ],
+      "group": "left-counter",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 32,
+      "slotId": "central-aisle:2",
+      "pose": "turned",
+      "anchor": [
+        -0.8,
+        -1.5,
+        0.03
+      ],
+      "group": "central-aisle",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 33,
+      "slotId": "central-aisle:1",
+      "pose": "standing",
+      "anchor": [
+        0.8,
+        -2.9,
+        0.03
+      ],
+      "group": "central-aisle",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 34,
+      "slotId": "central-aisle:6",
+      "pose": "weight-shift",
+      "anchor": [
+        -0.8,
+        1.3000000000000003,
+        0.03
+      ],
+      "group": "central-aisle",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 35,
+      "slotId": "central-aisle:5",
+      "pose": "standing",
+      "anchor": [
+        0.8,
+        -0.10000000000000009,
+        0.03
+      ],
+      "group": "central-aisle",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 36,
+      "slotId": "central-aisle:0",
+      "pose": "turned",
+      "anchor": [
+        -0.8,
+        -2.9,
+        0.03
+      ],
+      "group": "central-aisle",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "older adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 37,
+      "slotId": "central-aisle:7",
+      "pose": "standing",
+      "anchor": [
+        0.8,
+        1.3000000000000003,
+        0.03
+      ],
+      "group": "central-aisle",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "older adult man · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 38,
+      "slotId": "central-aisle:8",
+      "pose": "standing",
+      "anchor": [
+        -0.8,
+        2.6999999999999997,
+        0.03
+      ],
+      "group": "central-aisle",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "woman",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "older adult woman · ordinary clothes",
+      "meet": true
+    },
+    {
+      "actorId": 39,
+      "slotId": "central-aisle:9",
+      "pose": "turned",
+      "anchor": [
+        0.8,
+        2.6999999999999997,
+        0.03
+      ],
+      "group": "central-aisle",
+      "layer": "midground",
+      "illustrative": true,
+      "look": "man",
+      "label": "A stranger",
+      "activity": "leisure",
+      "detail": "older adult man · ordinary clothes",
+      "meet": true
+    }
+  ],
+  "district": "Market Ward",
+  "omitted": 0,
+  "canBuy": false,
+  "plate": "market"
+}

@@ -1,0 +1,12 @@
+{
+ "schema":"blackwater.lawful-weekend-supplement.v1",
+ "notice":"Actual ordinary lawful work for a distinct employer, voluntary weekend only. No extra standing work credit, no special compensation.",
+ "seed":1851,
+ "standingPrerequisites":["sleep 8h","walk 3","work 12","walk 4","walk 5","idle 4h","meet 14","walk 4","walk 3","walk 2","sleep 8h","walk 3","work 12","apply 12","next"],
+ "toOffer":["sleep 8h","idle 16h","sleep 8h","idle 10h","go market","asksupplement 14 school-assistant"],
+ "weekdayArrival":["walk 2","sleep 8h","walk 3","walk 4","walk 5"],
+ "weekdayRejected":"dutyshift 1",
+ "toWeekend":["walk 4","walk 3","walk 2","idle 13h","sleep 8h","idle 16h","sleep 8h","idle 16h","sleep 8h","go garden"],
+ "weekendShift":"dutyshift 1",
+ "expected":{"standingFirm":12,"supplementFirm":13,"standingRoutineWeekWork":8.25,"weekdayUnit":896,"weekendUnit":1196,"endUnit":1212,"wage":15,"cashBefore":43,"cashAfter":58}
+}

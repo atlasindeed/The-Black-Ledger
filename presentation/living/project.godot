@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Blackwater • Living Plates"
+run/main_scene="res://main.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/stretch/mode="canvas_items"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+lights_and_shadows/directional_shadow/size=2048

@@ -1,0 +1,67 @@
+{
+  "schema": "blackwater.scene-frame.v1",
+  "mode": "player",
+  "template": "ordinary-workshop",
+  "clock": {
+    "unit": 149,
+    "week": 1,
+    "day": 2,
+    "hour": 13,
+    "minute": 15
+  },
+  "title": "North Mill",
+  "actors": [
+    {
+      "actorId": 0,
+      "slotId": "foreground-bench:0",
+      "pose": "turned",
+      "anchor": [
+        -1.5,
+        -2.5,
+        0.03
+      ],
+      "group": "foreground-bench",
+      "layer": "foreground",
+      "illustrative": true,
+      "artAnchor": [
+        -3.1,
+        -3.5,
+        0
+      ],
+      "look": "man",
+      "label": "Kit Finch",
+      "activity": "work",
+      "detail": "You",
+      "meet": false
+    },
+    {
+      "actorId": 12,
+      "slotId": "foreground-bench:1",
+      "pose": "standing",
+      "anchor": [
+        -0.19999999999999996,
+        -2.5,
+        0.03
+      ],
+      "group": "foreground-bench",
+      "layer": "foreground",
+      "illustrative": true,
+      "artAnchor": [
+        -1.7,
+        -3.5,
+        0
+      ],
+      "look": "man",
+      "label": "Edwin Lake",
+      "activity": "work",
+      "detail": "Known by name",
+      "meet": false
+    }
+  ],
+  "site": "site:6:00",
+  "building": "building:6:00",
+  "district": "Northfields",
+  "omitted": 0,
+  "canBuy": false,
+  "plate": "mill"
+}

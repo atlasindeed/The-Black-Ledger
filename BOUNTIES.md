@@ -8,8 +8,8 @@ Voluntary engineering challenges, not paid rewards or promises of acceptance. **
 
 | Build | Verified baseline and scope |
 |---|---|
-| Public source / external claims | [Engine107, exact pinned source](https://github.com/atlasindeed/The-Black-Ledger/tree/8d87cfff1d00d354f237ad9f0d7f02ad8f384783); 107/107 native tests, separate 200-year regression. [Godot source preview](presentation/release-preview/README.md). |
-| Development gallery | Original newer 3D studies are previews, not a promise that they are included in the downloadable runtime. |
+| Public source / external claims | Current integrated development candidate on `dev`: 285 native ordinary checks, 22 focused checks, five map checks and independent headless Godot replay. Public `main` and previously pinned outside claims remain on their old baseline while the new extended gate completes. [Source preview](presentation/living/README.md). Each live claim specifies an exact public source revision; record that revision. |
+| Development gallery | Seven connected scene plates, current city diagram and published verified prepared-art archive. Offline Blender proofs are labeled separately from Godot replays. |
 
 Give the exact source revision, seed, horizon, Node/Godot version, and commands with every report. **Do not compare different revisions or horizons as though they were the same run.** A passing conservation test does not establish a healthy economy. The [development status](docs/development-status.md) records the relevant measured outcomes for this branch.
 
@@ -20,14 +20,14 @@ Give the exact source revision, seed, horizon, Node/Godot version, and commands 
 | P0 — economic correctness | [#22: Repeated zero-receipt closures](https://github.com/atlasindeed/The-Black-Ledger/issues/22) | Quota multiplier falsified as dominant cause; identify actual generic operating/receipt/cash failures on matched runs. |
 | P0 — playable build | [#3: Windows launch and save/reopen](https://github.com/atlasindeed/The-Black-Ledger/issues/3) | Actual graphical install, representative scene import, one ordinary day, and identical resume. |
 | P1 — reproducible measurement | [#7: Revision-pinned century audit](https://github.com/atlasindeed/The-Black-Ledger/issues/7) | Configurable checkpoint tool, build identity, state hashes, resource and ledger metrics. |
-| P1 — information parity | [#9: Observer-scoped terminal news](https://github.com/atlasindeed/The-Black-Ledger/issues/9) | Reproduce raw event disclosure; show public/acquired facts only, with the same observer rules. |
+| P1 — information parity | [#9: Observer-scoped terminal news](https://github.com/atlasindeed/The-Black-Ledger/issues/9) | Audit remaining event disclosure after partial visibility filtering; test genuinely acquired and private facts across actors. |
 | P1 — livelihoods | [#20: Actual household support](https://github.com/atlasindeed/The-Black-Ledger/issues/20) | Trace received wages/provisions versus merely assigned employment or potential family support. |
 
 These are the active outside claims. Reproduce the current issue first; no implementation without a confirmed claim. A negative result is useful, but do not invent a flaw or start an unrelated redesign.
 
 ## Owner-reserved development
 
-Separate from the above claims: sustainable circulation [#1](https://github.com/atlasindeed/The-Black-Ledger/issues/1), shared physical time [#17](https://github.com/atlasindeed/The-Black-Ledger/issues/17), real careers [#10](https://github.com/atlasindeed/The-Black-Ledger/issues/10), production [#12](https://github.com/atlasindeed/The-Black-Ledger/issues/12)/[#13](https://github.com/atlasindeed/The-Black-Ledger/issues/13), families and persistence [#8](https://github.com/atlasindeed/The-Black-Ledger/issues/8)/[#2](https://github.com/atlasindeed/The-Black-Ledger/issues/2), infrastructure [#14](https://github.com/atlasindeed/The-Black-Ledger/issues/14), and the living city/visual asset system [#18](https://github.com/atlasindeed/The-Black-Ledger/issues/18). See the roadmap and linked issues for progress; no competing implementation unless Atlas expressly releases a bounded scope.
+Separate from the above claims: criminal-world breadth, independent agency and persistent consequences [#23](https://github.com/atlasindeed/The-Black-Ledger/issues/23), sustainable circulation [#1](https://github.com/atlasindeed/The-Black-Ledger/issues/1), shared physical time [#17](https://github.com/atlasindeed/The-Black-Ledger/issues/17), real careers [#10](https://github.com/atlasindeed/The-Black-Ledger/issues/10), production [#12](https://github.com/atlasindeed/The-Black-Ledger/issues/12)/[#13](https://github.com/atlasindeed/The-Black-Ledger/issues/13), families and persistence [#8](https://github.com/atlasindeed/The-Black-Ledger/issues/8)/[#2](https://github.com/atlasindeed/The-Black-Ledger/issues/2), infrastructure [#14](https://github.com/atlasindeed/The-Black-Ledger/issues/14), and the living city/visual asset system [#18](https://github.com/atlasindeed/The-Black-Ledger/issues/18). See the roadmap and linked issues for progress; no competing implementation unless Atlas expressly releases a bounded scope.
 
 
 ## Recently retired

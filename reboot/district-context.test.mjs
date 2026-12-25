@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {start} from './game.mjs';
+import {observeSiteSigns} from './information.mjs';
+import {event} from './lives.mjs';
+import {districtContext,districtContextView} from './district-context.mjs';
+test('district views use acquired observations, not hidden affiliations or current facts',()=>{
+ const s=start(),p=s.people[s.playerId],q=s.people[1];
+ p.knownSigns={};q.knownSigns={};
+ assert.equal(districtContext(s,p,3).signs.status,'unknown');
+ observeSiteSigns(s,p,3);
+ const before=structuredClone(s); const observed=districtContext(s,p,3);
+ assert.equal(observed.signs.counts.bakery.observedOpen,1);assert.equal(observed.affiliation.contestedInterest,'unknown');assert.equal(observed.community.response,'unknown');assert.deepEqual(s,before);assert.equal(districtContext(s,q,3).signs.status,'unknown');assert.equal(districtContext(s,q,3).affiliation.own,s.orgs[q.house].name);
+ s.firms[12].closed=1;s.firms[12].owner=99;s.firms[12].org=2;assert.deepEqual(districtContext(s,p,3),observed);
+ observeSiteSigns(s,p,3);assert.equal(districtContext(s,p,3).signs.counts.bakery.observedClosed,1);
+ event(s,'private example','rivalry',[1,2],{org:2,firm:12});
+ event(s,'private household example','household relief',[2],{amount:5});
+ event(s,'Council proclaimed temporary local business recovery support','proclamation',[],{pressure:100,until:26});
+ const actual=districtContext(s,p,3);assert.deepEqual(actual.announcements.items,[{week:s.week,label:'Council proclaimed temporary local business recovery support',until:26}]);assert.doesNotMatch(JSON.stringify(actual),/private|pressure|firm|owner|household|rivalry/);
+ assert.deepEqual(actual,districtContext(s,p,3));assert.match(districtContextView(s,p,3),/District affiliations and contested interests: unknown/);
+ assert.throws(()=>districtContext(s,{...p},3),/actual ledger actor/);
+ const final=structuredClone(s);districtContextView(s,p,3);assert.deepEqual(s,final);
+});

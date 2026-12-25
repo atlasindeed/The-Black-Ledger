@@ -1,7 +1,9 @@
+import {clearEmploymentPointer} from './employment.mjs';
 // Coarse weekly settlement of existing textile cooperatives, with durable named employment
 // and physical food portions. This uses the existing ward/town/region accounts, not extra cash.
 import { pay } from './market.mjs';
 import {homeWard} from './mobility.mjs';
+import {settleStapleServing} from './industry.mjs';
 const alive=p=>!p.dead&&!p.departed;
 const eligible=p=>alive(p)&&!p.rep&&p.age>=18&&p.age<65&&p.job==null&&p.industryJob==null&&!p.civicJob&&p.transitJob==null;
 function chooseWardWorkers(s,i,raw,budget){
@@ -21,7 +23,7 @@ export function seedWardJobs(s){
 export function wardWorkers(s,i,raw,budget){
   const ward=s.wards[i],chosen=chooseWardWorkers(s,i,raw,budget);
   const selected=new Set(chosen.map(p=>p.id));
-  for(const p of s.people)if(p.wardJob?.ward===i&&!selected.has(p.id))delete p.wardJob;
+  for(const p of s.people)if(p.wardJob?.ward===i&&!selected.has(p.id))clearEmploymentPointer(p,'ward');
   let wage=0;
   for(const p of chosen){
     p.wardJob??={ward:i,role:'textile operative',since:s.week,earned:0};
@@ -63,7 +65,7 @@ function regionalPurchase(s,payer,wanted){
 }
 export function wardFood(s,i,demand) {
   if(!Number.isSafeInteger(demand)||demand<0)throw Error('Invalid provision demand');
-  let localNamed=0,regionalNamed=0,paid=0,unmetNamed=0;const customers=[];
+  let localNamed=0,localStaple=0,paidStaple=0,regionalNamed=0,paid=0,unmetNamed=0;const customers=[];
   const residents=s.people.filter(p=>alive(p)&&!p.rep&&homeWard(s,p)===i).sort((a,b)=>a.id-b.id).slice(0,demand);
   for(const p of residents){
     const related=p.age<18?(p.parents||[]):[p.partner,...(p.age>=65?p.children||[]:[])].filter(id=>id!=null);
@@ -72,18 +74,19 @@ export function wardFood(s,i,demand) {
     // Each named person is assigned one need slot; promotion and later routines
     // retain this record. A funded local serving replaces the regional need.
     if(settledProvision(s,p))throw Error('Ward provision already settled');
-    const local=localPurchase(s,i,payer,1),regional=local?0:regionalPurchase(s,payer,1);
-    const cost=local*LOCAL_PORTION_PRICE+regional*REGIONAL_PORTION_PRICE;
-    localNamed+=local;regionalNamed+=regional;paid+=cost;unmetNamed+=1-local-regional;
-    p.wardProvision={week:s.week,ward:i,fulfilled:!!(local+regional),source:local?'local':regional?'region':null,payer:payer.id,paid:cost};
+    const bread=localPurchase(s,i,payer,1),staple=bread?null:settleStapleServing(s,i,payer,p,'core');
+    const local=bread+(staple?1:0),regional=local?0:regionalPurchase(s,payer,1);
+    const cost=bread*LOCAL_PORTION_PRICE+(staple?.paid||0)+regional*REGIONAL_PORTION_PRICE;
+    localNamed+=local;localStaple+=staple?1:0;paidStaple+=staple?.paid||0;regionalNamed+=regional;paid+=cost;unmetNamed+=1-local-regional;
+    p.wardProvision={week:s.week,ward:i,fulfilled:!!(local+regional),source:local?'local':regional?'region':null,payer:payer.id,paid:cost,...(staple?{item:staple.item,facility:staple.facility}:{})};
     p.hungry=!p.wardProvision.fulfilled;
-    if(cost)customers.push({person:p.id,payer:payer.id,source:p.wardProvision.source,paid:cost});
+    if(cost)customers.push({person:p.id,payer:payer.id,source:p.wardProvision.source,paid:cost,...(staple?{item:staple.item,facility:staple.facility}:{})});
   }
   const aggregateDemand=demand-residents.length;
   const localAggregate=localPurchase(s,i,s.town,aggregateDemand);
   const regionalAggregate=regionalPurchase(s,s.town,aggregateDemand-localAggregate);
   const unmetAggregate=aggregateDemand-localAggregate-regionalAggregate;
-  return {demand,localNamed,regionalNamed,localAggregate,regionalAggregate,unmetNamed,unmetAggregate,
+  return {demand,localNamed,localStaple,paidStaple,regionalNamed,localAggregate,regionalAggregate,unmetNamed,unmetAggregate,
     portions:localNamed+regionalNamed+localAggregate+regionalAggregate,namedConsumed:localNamed+regionalNamed,
     paid,customers,aggregateConsumed:localAggregate+regionalAggregate};
 }
@@ -91,6 +94,7 @@ export function productionRecord(s,i,flow){
   const w=s.wards[i];w.production??={weeks:0,fibre:0,textiles:0,exported:0,food:0,namedWages:0,namedFood:0,foodPayments:0};const a=w.production;
   a.weeks++;a.fibre+=flow.raw;a.textiles+=flow.produced;a.exported+=flow.exported;a.food+=flow.portions;a.namedWages+=flow.wage;a.namedFood+=flow.namedConsumed;a.foodPayments+=flow.paid;
   a.provision??={demand:0,localNamed:0,regionalNamed:0,localAggregate:0,regionalAggregate:0,unmetNamed:0,unmetAggregate:0};
+  if(flow.localStaple!==undefined){a.provision.localStaple??=0;a.provision.paidStaple??=0;}
   for(const key of Object.keys(a.provision))a.provision[key]+=flow[key]||0;
   a.last={week:s.week,...flow};
 }
@@ -104,5 +108,6 @@ export function productionView(s,i){
   'Named employees: '+f.workers.map(id=>'['+id+'] '+s.people[id]?.name).join(', '),
   'Food portions '+f.portions+' · named purchases '+f.namedConsumed+' · remaining aggregate consumption '+f.aggregateConsumed+' · real household spending '+f.paid+'d',
   ...(f.demand===undefined?[]:['Provision need '+f.demand+' · local '+(f.localNamed+f.localAggregate)+' · imported '+(f.regionalNamed+f.regionalAggregate)+' · unmet '+(f.unmetNamed+f.unmetAggregate)]),
+  ...(f.localStaple?['Named local staple servings '+f.localStaple+' · actual payment '+f.paidStaple+'d']:[]),
   'Named customers: '+f.customers.map(c=>s.people[c.person]?.name).join(', ')].join('\n');
 }

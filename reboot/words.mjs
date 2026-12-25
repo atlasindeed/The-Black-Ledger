@@ -2,6 +2,7 @@
 const types = {
   "bootleg liquor": "bootleg liquor tavern",
   opium: "opium den",
+  laudanum:"laudanum dispensary",
   hashish: "hashish parlor",
   "smuggled silk": "smuggled silk warehouse",
   gambling: "illegal gambling hall",
@@ -52,10 +53,12 @@ export const role = (s, p) =>
       ? "member of " + group(s, p.house)
       : "independent";
 export function quantity(n, item) {
+  if(item==="horse"||item==="carriage")return n+" "+item+(n===1?"":"s");
   const pack =
     {
       hashish: "packet",
       opium: "packet",
+      laudanum:"bottle",
       "bootleg liquor": "case",
       "smuggled silk": "bolt",
       flax: "bale",

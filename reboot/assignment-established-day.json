@@ -1,0 +1,17 @@
+{
+  "schema": "blackwater.ordinary-assignment-replay.v1",
+  "notice": "Fictional abstract workplace assignments and service review; no coercion, debt demand, violence or collection. All movement/time and funds are ordinary game actions.",
+  "seed": 1851,
+  "prerequisites": [
+    "sleep 8h","idle 9h","go reading-room","meet 1","walk 1","walk 2","sleep 8h","idle 16h","sleep 8h","idle 12h","walk 3","meet 13","walk 2","idle 1h","sleep 8h","idle 11h","go reading-room","askduty 1 watch","walk 1","walk 2","sleep 2h","sleep 8h","walk 1","dutyshift 1","walk 2","rentroom","walk 3","buybread","eat","idle 2h","askduty 1 watch","walk 2","sleep 3h","sleep 6h","idle 3h","walk 3","buybread","reviewduty 1 13","eat","walk 4","walk 5","askduty 1 watch","walk 4","walk 3","walk 2","idle 4h","sleep 8h"
+  ],
+  "day": [
+    "idle 1h","walk 1","dutyshift 3","walk 2","walk 3","buybread","reviewduty 3 13","walk 2","eat","idle 4h","sleep 9h"
+  ],
+  "expected": {
+    "startUnit": 600, "endUnit": 696, "startCash": 4, "endCash": 10,
+    "employer": 1, "assignment": 3, "workWard": 1, "shiftStart": 608, "shiftEnd": 624, "paidWage": 13,
+    "reviewer": 13, "reviewWard": 3, "reviewResult": "review deferred",
+    "homeWard": 2, "rented": true, "weeklyRent": 4
+  }
+}

@@ -1,28 +1,21 @@
+import {clearEmploymentPointer} from './employment.mjs';
+import {seededDisposition} from './disposition.mjs';
+import {event,chance,bond} from './actor-records.mjs';
+export {event,chance,bond} from './actor-records.mjs'; // compatibility only; implementation lives in one shared module.
+import {recordCourtPayment} from './justice.mjs';
 import { transitSuccession } from './mobility.mjs';
-import { industrySuccession, releaseIndustryJob } from './industry.mjs';
-import { schedule } from './clock.mjs';
+import { industrySuccession } from './industry.mjs';
+import { schedule } from './action-time.mjs';
 import { identity, related, marriageNames, newbornName, adoptName, immigration } from './genealogy.mjs';
 import { initHealth, healthWeek } from "./health.mjs";
 import { pay } from "./market.mjs";
 import { settledProvision } from "./ward-production.mjs";
 import { Rng } from "./vendor/rng.mjs";
-export function event(s, msg, kind = "news", actors = [], facts = {}) {
-  s.events.push([s.week, msg, { kind, actors, ...(s.clock ? { block: s.clock.elapsed, unit:s.clock.units??s.clock.elapsed*16 } : {}), ...facts }]);
-}
-// Neighborly LifeEvent.get_probability: zero veto, negative abstention.
-export function chance(base, ...scores) {
-  if (scores.includes(0)) return 0;
-  const votes = [base, ...scores.filter((v) => v > 0)];
-  return votes.reduce((a, b) => a + b) / votes.length;
-}
-export function detail(p) {
-  delete p.wardJob; // a promoted worker leaves the pooled co-operative job
 
-  const r = new Rng(p.personalitySeed ?? p.id + 813);
-  const draw = (names,shape=x=>x) =>
-    Object.fromEntries(names.split(" ").map((k) => [k, shape(r.next())]));
-  // Common vice scores cluster below the extreme range; virtues are exclusive.
-  const vice=x=>x<.90 ? x*.75 : .675+(x-.90)*3.25;
+
+export function detail(p) {
+  clearEmploymentPointer(p,'ward'); // a promoted worker leaves the pooled co-operative job
+
   Object.assign(
     p,
     {
@@ -42,24 +35,13 @@ export function detail(p) {
       service: 0,
       rank: 0,
       barred: 0,
-      traits: draw("pride greed lust envy gluttony wrath sloth",vice),
-      tastes: draw("food entertainment savings vice"),
-      virtue:
-        r.next() < 0.03 ? ["mercy", "charity", "diligence"][r.int(0, 2)] : null,
+      ...seededDisposition(p),
     },
     { ...p },
   );
   schedule(p);return p;
 }
-export function bond(p, q, d) {
-  if (p === q) return;
-  p.trust??={};q.trust??={};
-  for (const [a, b] of [
-    [p, q],
-    [q, p],
-  ])
-    a.trust[b.id] = (a.trust[b.id] || 0) + d;
-}
+
 // Adapted Minerva depth chart. Include adopted children and restore spouse priority after children.
 export function heirs(s, p) {
   const older = (a, b) => b.age - a.age || a.id - b.id;
@@ -146,6 +128,8 @@ export function eligibleHeirs(s,p) {
 function newResident(s) {
   const p=immigration(s);if(p)initHealth(s,p);return p;
 }
+import {settleNotes,inheritNotes} from './private-credit.mjs';
+import {held,transfer} from "./custody.mjs";
 export function death(s,p,cause) {
   if(p.dead)return;
   const wasPlayer=p.id===s.playerId && !s.gameOver;
@@ -157,8 +141,11 @@ export function death(s,p,cause) {
   industrySuccession(s,p,heir);transitSuccession(s,p,heir);
   const estate=p.cash;
   pay(p,heir,estate);
+  for(const [firm,n] of Object.entries(p.tableDebt||{})){heir.tableDebt??={};heir.tableDebt[firm]=(heir.tableDebt[firm]||0)+n;}
+  inheritNotes(s,p,heir);
   heir.debt+=(p.debt||0);
   if(p.bankDebt)heir.bankDebt=(heir.bankDebt||0)+p.bankDebt;
+  for(const lot of held(s,"person",p.id))transfer(s,lot,"person",heir.id);
   if(p.stock)for(const [k,v] of Object.entries(p.stock)){heir.stock??={};heir.stock[k]=(heir.stock[k]||0)+v;}
   if(p.partner!=null)s.people[p.partner].partner=null;
   const titles=[];
@@ -167,13 +154,13 @@ export function death(s,p,cause) {
       b.owner=heir.id;
       // Corporate title will be reconciled by the organization's own leadership rules.
       if(!b.corporate)titles.push(b.name);
-      if(heir.job===b.id){heir.job=null;heir.rank=0;heir.service=0;if(b.deputy===heir.id)b.deputy=null;}
+      if(heir.job===b.id){clearEmploymentPointer(heir,'firm');if(b.deputy===heir.id)b.deputy=null;}
     }
     if(b.shares[p.id]!=null){b.shares[heir.id]=(b.shares[heir.id]||0)+b.shares[p.id];delete b.shares[p.id];}
     if(b.deputy===p.id)b.deputy=null;
   }
   event(s,p.name+" died of "+cause+". "+estate+"d and "+(titles.join(", ")||"personal effects")+" passed to "+heir.name,"estate",[p.id,heir.id],{estate,titles,cause});
-  s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:Math.floor((p.health?.ageWeeks??p.age*52)/52),parents:p.parents||[],children:p.children||[],biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,dead:s.week,cause,cash:0,debt:0,trust:p.trust||{},health:p.health,excludedChildren:p.excludedChildren||[],estrangedFrom:p.estrangedFrom||[]};
+  s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:Math.floor((p.health?.ageWeeks??p.age*52)/52),parents:p.parents||[],children:p.children||[],biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,dead:s.week,cause,cash:0,debt:0,trust:p.trust||{},health:p.health,...(p.justiceCases?{justiceCases:p.justiceCases}:{}),...(p.incidentImpacts?{incidentImpacts:p.incidentImpacts}:{}),...(p.incidentArchive?{incidentArchive:p.incidentArchive}:{}),...(p.incidentSequence?{incidentSequence:p.incidentSequence}:{}),excludedChildren:p.excludedChildren||[],estrangedFrom:p.estrangedFrom||[]};
   if(wasPlayer){
     if(successor){s.playerId=successor.id;s.dynasty.push(successor.id);successor.residence??={kind:"unrecorded"};if(s.social)s.social.location="street";event(s,successor.name+" inherited the family estate and is now the player character","player succession",[p.id,successor.id],{cause});}
     else{s.gameOver={week:s.week,player:p.id,cause};event(s,p.name+" died without a living adult child. The dynasty ended.","game over",[p.id],{cause});}
@@ -200,7 +187,9 @@ export function lives(s) {
       p.bankDebt -= bankDue;
     }
     pay(p, s.court, due - bankDue);
+    recordCourtPayment(s,p,p,due-bankDue, p.debt-bankDue-(p.bankDebt||0));
     p.debt -= due;
+    settleNotes(s,p);
     if (s.week % 4 === 0) {
       // Affluent households purchase domestic service and property upkeep.
       // Savings preference limits the share spent on staff.
@@ -233,7 +222,9 @@ export function lives(s) {
           (q) => s.people[q.id] === q && q.debt && q !== p && p.trust[q.id] > 0,
         );
         if (debtor) {
-          debtor.debt -= pay(p, s.court, Math.min(8, debtor.debt));
+          const nonBank=debtor.debt-(debtor.bankDebt||0);
+          const paid=pay(p, s.court, Math.min(8, debtor.debt));
+          debtor.debt-=paid;recordCourtPayment(s,debtor,p,paid,nonBank);
           bond(p, debtor, 1);
         }
       }
@@ -258,8 +249,10 @@ export function lives(s) {
       continue;
     }
     const mate = s.people[p.partner];
-    if (mate && p.debt)
-      p.debt -= pay(mate, s.court, Math.min(mate.cash, p.debt));
+    if (mate && p.debt){
+      const nonBank=p.debt-(p.bankDebt||0),paid=pay(mate,s.court,Math.min(mate.cash,p.debt));
+      p.debt-=paid;recordCourtPayment(s,p,mate,paid,nonBank);
+    }
     if (p.id !== s.playerId && p.partner == null && rng.next() < chance(0.15, p.traits.lust)) {
       const q = active.find(
         (q) =>

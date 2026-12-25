@@ -1,0 +1,7 @@
+{
+  "farmstead": {"template":"homestead_cottage","width":6.9,"depth":10.0,"kind":"farmstead office/yard anchor; acreage unmapped"},
+  "freight-warehouse": {"template":"warehouse","width":14.4,"depth":9.8,"kind":"freight/cartage premises anchor"},
+  "cartage-office": {"template":"commercial_corner","width":11.2,"depth":9.8,"kind":"freight/cartage premises anchor"},
+  "market": {"template":"grocery_large","width":9.3,"depth":10.2,"kind":"local market premises anchor"},
+  "industrial-works": {"template":"sawtooth_works","width":15.2,"depth":11.0,"kind":"generic industrial works premises anchor"}
+}

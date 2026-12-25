@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { start,act,census } from './game.mjs';
 import { scheduledCommands } from './replay-timing.mjs';
-import { forced } from './clock.mjs';
+import { forced } from './action-time.mjs';
 import { routeQuote } from './mobility.mjs';
 export function tommyTransit(seed=1851){
  const s=start(seed),p=s.people[0],money=census(s).money,commands=[],r=s.transport.routes[0];

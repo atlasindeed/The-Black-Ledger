@@ -2,7 +2,7 @@ import { crew, title } from "./careers.mjs";
 import { incoming } from "./operations.mjs";
 import { goods, keyOf, controls, inputs } from "./commerce.mjs";
 import {
-  business,
+  business,firmAt,
   group,
   person,
   carrier,
@@ -178,6 +178,12 @@ export function portfolio(s, line) {
           .map(([id, v]) => person(s, id) + " " + v + "%")
           .join(", "),
     );
+  if(b.owner===s.playerId){
+    if(b.damageWeeks||b.repairDebt)console.log('Repairs outstanding · '+(b.repairDebt||0)+'d · reduced capacity for '+(b.damageWeeks||0)+' weeks');
+    if(b.indemnity)console.log('Municipal policy · '+(b.indemnity.used?'claimed':b.indemnity.until>s.week?'covered until week '+b.indemnity.until:'expired'));
+    for(const f of b.filings||[])console.log('Week '+f.week+' · '+f.kind+' · clerk '+person(s,f.official)+' · '+f.amount+'d · restitution due '+f.balance+'d');
+    for(const l of s.stolenLots||[])if(l.type==='firm'&&l.holder===b.id)console.log('Disputed stock · '+quantity(1,l.item)+' from '+firmAt(s,l.origin)+' · paid '+l.history.at(-1).price+'d');
+  }
   if (b.org) console.log("Affiliation · " + group(s, b.org));
   for (const p of crew(s, b))
     console.log(
@@ -213,7 +219,7 @@ export function portfolio(s, line) {
       "Payments to " +
         group(s, b.contract.org) +
         " through " +
-        person(s, b.contract.agent) +
+        person(s, b.contract.delegate??b.contract.agent) +
         " · " +
         b.contract.left +
         " weeks left",
@@ -260,7 +266,7 @@ export function portfolio(s, line) {
     );
   if (b.wagon)
     console.log(
-      "Delivery wagon · bought in week " +
+      "Delivery wagon · "+(b.wagon.stock?"horse "+b.wagon.stock.horse+", carriage "+b.wagon.stock.carriage+" · ":"")+"bought in week " +
         b.wagon.since +
         " · " +
         b.wagon.trips +

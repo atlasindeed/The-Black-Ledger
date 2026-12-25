@@ -87,7 +87,7 @@ function wrap(value,width,maxLines,startSize,minSize=12) {
 }
 export function renderSvg(data) {
   validate(data);
-  const width=1280,height=810,margin=20,top=104;
+  const width=1600,height=1012,margin=20,top=104;
   const mapHeight=height-top-42,mapWidth=width-margin*2;
   const tree=layout(data,mapWidth,mapHeight);
   const rootCounts=counts(tree.leaves().map(n=>n.data));
@@ -171,3 +171,4 @@ function main(){
   console.log(check?'Development map is current.':'Generated development map and evidence index.');
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main();
+

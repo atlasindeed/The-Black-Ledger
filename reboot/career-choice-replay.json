@@ -1,0 +1,30 @@
+{
+  "schema": "blackwater.voluntary-career-transition.v1",
+  "notice": "Ordinary fictional attendance, voluntary worker choice, actual employer response and subsequent lawful employment; no harmful or transactional procedure.",
+  "seed": 1851,
+  "prefix": "assignment-established-day.json",
+  "prefixDaySteps": 7,
+  "continuation": [
+    "askduty 1 watch", "idle 15m", "declineduty 4",
+    "walk 2", "eat", "idle 2h", "sleep 8h",
+    "sleep 4h", "idle 7h", "go reading-room", "idle 1h", "askduty 13 shop-clerk",
+    "walk 1", "walk 2", "sleep 9h", "walk 3", "dutyshift 5",
+    "buybread", "walk 2", "eat", "idle 31u", "sleep 8h"
+  ],
+  "expected": {
+    "prefixUnit": 638,
+    "decisionUnit": 647,
+    "decisionCash": 14,
+    "priorPaidWages": [12, 13],
+    "declinedOffer": 4,
+    "employerResponse": "acknowledged",
+    "lawfulOffer": 5,
+    "lawfulWage": 14,
+    "lawfulShiftStart": 801,
+    "lawfulShiftEnd": 817,
+    "homeDawnUnit": 888,
+    "endCash": 21,
+    "homeWard": 2,
+    "rented": true
+  }
+}

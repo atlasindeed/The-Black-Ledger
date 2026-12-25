@@ -1,0 +1,44 @@
+{
+  "schema": "blackwater.scene-frame.v1",
+  "mode": "player",
+  "template": "ordinary-workshop",
+  "clock": {
+    "unit": 161,
+    "week": 1,
+    "day": 2,
+    "hour": 16,
+    "minute": 15
+  },
+  "title": "Crown Tables",
+  "actors": [
+    {
+      "actorId": 0,
+      "slotId": "foreground-bench:1",
+      "pose": "standing",
+      "anchor": [
+        -0.19999999999999996,
+        -2.5,
+        0.03
+      ],
+      "group": "foreground-bench",
+      "layer": "foreground",
+      "illustrative": true,
+      "artAnchor": [
+        -0.25,
+        -1.7,
+        0.03
+      ],
+      "look": "man",
+      "label": "Kit Finch",
+      "activity": "work",
+      "detail": "You",
+      "meet": false
+    }
+  ],
+  "site": "site:5:00",
+  "building": "building:5:00",
+  "district": "West End",
+  "omitted": 0,
+  "canBuy": false,
+  "plate": "gaming"
+}

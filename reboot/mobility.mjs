@@ -1,21 +1,16 @@
-import {actionUnits,budget,UNITS_PER_DAY,WORK_DAYS_PER_WEEK,venueAt} from './action-time.mjs';
+import {attachRosterEmployment,clearEmploymentPointer,employmentIdentity} from './employment.mjs';
+import {actionUnits,budget,UNITS_PER_DAY,WORK_DAYS_PER_WEEK,venueAt,clockUnits} from './action-time.mjs';
 // Fictional city routes and one transferable title ledger per omnibus service.
 // Movement takes actual calendar blocks. A route collects real fare revenue.
 import { pay } from './market.mjs';
-import { facilityWard, observeOffers, observeSiteSigns } from './information.mjs';
+import { observeOffers, observeSiteSigns } from './information.mjs';
 const alive=p=>p&&!p.dead&&!p.departed;
-const right=[[1,7],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,0]];
+export const wardAdjacency=Object.freeze([[1,7],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,0]].map(Object.freeze));
+const right=wardAdjacency;
 const places={street:2,market:3,garden:5,'reading-room':0};
 const ward=(s,name)=>s.wards.findIndex(w=>w.name===name);
 export function homeWard(s,p){return p.homeWard??(p.id===s.playerId?2:Math.max(0,p.id%s.wards.length));}
-export function workWard(s,p){
- if(p.job!=null)return ward(s,s.firms[p.job]?.ward);
- if(p.civicJob)return 0;
- if(p.industryJob!=null){const f=s.industry.facilities[p.industryJob];return facilityWard(f);}
- if(p.transitJob!=null)return s.transport.routes[p.transitJob]?.wards[0]??null;
- if(p.wardJob)return p.wardJob.ward;
- return null;
-}
+export function workWard(s,p){return employmentIdentity(s,p)?.ward??null;}
 export function initMobility(s){
  if(s.transport)return s;
  s.transport={routes:[],trips:0,fares:0};
@@ -27,7 +22,7 @@ export function initMobility(s){
  for(const r of routes){
   const f={id:s.transport.routes.length,name:r.name,wards:r.wards,owner:r.owner,shares:r.shares,cash:0,fare:1,workers:[],capacity:90,rides:0,weekly:0,weeklyRevenue:0,riders:[],offerSeller:r.owner==null?"public":String(r.owner),offered:100};
   pay(r.fund,f,120,'omnibus opening capital');
-  for(let j=0;j<3;j++){const p=candidates.shift();if(p){delete p.wardJob;p.transitJob=f.id;f.workers.push(p.id);}}
+  for(let j=0;j<3;j++){const p=candidates.shift();if(p){attachRosterEmployment(p,'transit',f);}}
   s.transport.routes.push(f);
  }
  for(const p of s.people.filter(alive)){
@@ -42,6 +37,7 @@ export function initMobility(s){
 const path=(a,b)=>{
  const q=[[a]],seen=new Set([a]);while(q.length){const x=q.shift(),end=x.at(-1);if(end===b)return x;for(const n of right[end]||[])if(!seen.has(n)){seen.add(n);q.push([...x,n]);}}return [];
 };
+export function wardRoundTripUnits(from,to){const hops=path(from,to).length-1;return hops<0?Infinity:hops*2*actionUnits({action:'travel',route:null});}
 export function routeQuote(r){return Math.max(80,Math.ceil((r.cash+250)/4));}
 export function buyTransit(s,p,r){
  if(!r||!alive(p)||p.age<18||!r.offered||p.cash<routeQuote(r))throw Error('Need a posted omnibus share and adequate funds');
@@ -58,16 +54,61 @@ export function travelPlan(s,p,destination,routeId=null){
  const from=p.locationWard??homeWard(s,p);
  if(from===destination)return null;if(!s.wards[destination])throw Error('Unknown district');
  if(routeId!=null&&routeId!=='walk'){
-  const r=s.transport.routes[routeId];if(!r||!r.wards.includes(from)||!r.wards.includes(destination)||!affordable(s,p,r)||r.weekly>=r.capacity)throw Error('No available affordable route between these districts');
+  const r=s.transport.routes[routeId];if(!r||!r.workers.length||!r.wards.includes(from)||!r.wards.includes(destination)||!affordable(s,p,r)||r.weekly>=r.capacity)throw Error('No available affordable route between these districts');
   return {action:'travel',from,to:destination,route:r.id,hops:path(from,destination).length-1};
  }
- const r=routeId==='walk'?null:s.transport.routes.find(r=>r.wards.includes(from)&&r.wards.includes(destination)&&affordable(s,p,r)&&r.weekly<r.capacity&&r.workers.length);
- const route=path(from,destination);if(r&&route.length>2)return {action:'travel',from,to:destination,route:r.id,hops:path(from,destination).length-1};
- return {action:'travel',from,to:route[1]??destination,route:null,hops:1};
+ const available=routeId==='walk'?[]:s.transport.routes.filter(r=>r.wards.includes(from)&&r.wards.includes(destination)&&affordable(s,p,r)&&r.workers.length);
+ const r=available.find(r=>r.weekly<r.capacity),route=path(from,destination);
+ if(r&&route.length>2)return {action:'travel',from,to:destination,route:r.id,hops:route.length-1};
+ const blocked=route.length>2&&routeId==null&&!r?available.find(r=>r.weekly>=r.capacity):null;
+ return {action:'travel',from,to:route[1]??destination,route:null,hops:1,...(blocked?{serviceFallback:{route:blocked.id,destination,reason:'capacity'}}:{})};
+}
+// Actual capacity-displaced walking: no mutating a route merely because an
+// inspector or hypothetical job seeker checked the service. Repeated legs of
+// the same actor's journey on the same day count only one observed demand.
+export function recordServiceFallback(s,p,reservation){
+ const f=reservation?.serviceFallback,r=f&&s.transport.routes[f.route],now=clockUnits(s);
+ if(!r||f.reason!=='capacity'||s.people[p?.id]!==p||!alive(p)||p.schedule?.current!==reservation||reservation.action!=='travel'||reservation.route!=null||reservation.start!==now||
+  reservation.from!==(p.locationWard??homeWard(s,p))||r.weekly<r.capacity||!r.workers.length||!affordable(s,p,r)||!r.wards.includes(reservation.from)||!r.wards.includes(f.destination)||path(reservation.from,f.destination).length<=2)return false;
+ const day=Math.floor(now/UNITS_PER_DAY),key=[p.id,day,f.destination].join(':');
+ const pending=r.displacedJourneys??={};
+ if(Object.hasOwn(pending,key))return false;
+ pending[key]={person:p.id,day,unit:now,from:reservation.from,destination:f.destination,source:'actual walking departure after capacity block'};
+ return true;
+}
+// A seat is consumed by actual boarding, not guessed from a future arrival.
+// r.weekly and r.rides count boardings; transport.trips counts completed moves.
+// An already boarded traveller keeps their seat across weekly settlement.
+function board(s,p,trip){
+ const r=s.transport.routes[trip.route],from=p.locationWard??homeWard(s,p);
+ if(s.people[p?.id]!==p||!alive(p)||!r||!r.workers.length||from!==trip.from||!affordable(s,p,r)||r.weekly>=r.capacity||!r.wards.includes(from)||!r.wards.includes(trip.to))return false;
+ const day=Math.floor(clockUnits(s)/UNITS_PER_DAY);
+ const hasTicket=ticket(s,p,r),paid=hasTicket?0:r.fare;
+ if(!hasTicket){if(paid)pay(p,r,paid,'fare');p.transitTicket={route:r.id,day};s.transport.fares+=paid;r.weeklyRevenue+=paid;}
+ // Each boarding is named, including a journey on an already paid daily
+ // ticket. The aggregate commute retains its explicit distinct provenance.
+ r.riders.push({person:p.id,day,paid,journeys:1,source:'timed boarding',from:trip.from,to:trip.to,boardedUnit:clockUnits(s)});
+ r.rides++;r.weekly++;
+ trip.boarding={status:'boarded',person:p.id,route:r.id,from:trip.from,to:trip.to,unit:clockUnits(s),week:s.week,paid};
+ return true;
+}
+export function boardTransitRide(s,p,trip){
+ // Only the shared clock can create a current reservation. A plan alone never
+ // spends money or books seats. Repeated boarding is idempotent.
+ if(trip?.action!=='travel'||trip.route==null||p.schedule?.current!==trip||trip.start!==clockUnits(s)||trip.until-trip.start!==actionUnits(trip))return false;
+ if(trip.boarding)return trip.boarding.status==='boarded';
+ if(board(s,p,trip))return true;
+ trip.boarding={status:'unavailable'};return false;
 }
 export function travelStep(s,p,trip){
  const from=p.locationWard??homeWard(s,p);if(from!==trip.from)return false;
- if(trip.route!=null){const r=s.transport.routes[trip.route];if(!r||!affordable(s,p,r)||r.weekly>=r.capacity||!r.wards.includes(from)||!r.wards.includes(trip.to))return false;if(!ticket(s,p,r)){pay(p,r,r.fare,'fare');p.transitTicket={route:r.id,day:Math.floor((s.clock.units??s.clock.elapsed*16)/96)};s.transport.fares+=r.fare;r.weeklyRevenue+=r.fare;r.riders.push({person:p.id,day:Math.floor((s.clock.units??s.clock.elapsed*16)/96),paid:r.fare});}r.rides++;r.weekly++;}
+ if(trip.route!=null){
+  // Old saves might contain an in-flight reservation made before this change.
+  // Complete it via the same validator exactly once, then move physically.
+  if(p.schedule?.current!==trip||trip.until!==clockUnits(s))return false;
+  if(!trip.boarding&&!board(s,p,trip))return false;
+  const b=trip.boarding;if(b?.status!=='boarded'||b.person!==p.id||b.route!==trip.route||b.from!==trip.from||b.to!==trip.to)return false;
+ }
  else if(!right[from]?.includes(trip.to))return false;
  p.locationWard=trip.to;if(p.id===s.playerId&&s.social)s.social.location=venueAt(trip.to)??'street';s.transport.trips++;observeOffers(s,p);observeSiteSigns(s,p);return true;
 }
@@ -77,20 +118,29 @@ export function commute(s,p,block){
  if(destination==null||destination<0||destination===(p.locationWard??homeWard(s,p)))return null;
  return travelPlan(s,p,destination);
 }
+// A prospective worker uses the same real route, fare, capacity and daily
+// budget as the actual coarse commuter. Planning itself never pays or books.
+export function coarseCommutePlan(s,p,work=workWard(s,p)){
+ if(!s.transport||work==null||work<0)return null;
+ const home=homeWard(s,p);
+ if(home===work)return {record:{week:s.week,home,work,days:WORK_DAYS_PER_WEEK,units:0,blocks:0,paid:0,route:null,mode:'local'},route:null,busDays:0};
+ const r=s.transport.routes.find(r=>r.wards.includes(home)&&r.wards.includes(work)&&r.workers.length&&r.weekly+2<=r.capacity);
+ const walk=()=>{const hops=path(home,work).length-1,travel=hops*2*actionUnits({action:'travel',route:null}),days=budget(['sleep','work','work','eat','prepare','shop',travel])<=UNITS_PER_DAY?WORK_DAYS_PER_WEEK:0;return {record:{week:s.week,home,work,days,units:days*travel,blocks:days*travel/16,paid:0,route:null,mode:'walk',missedDays:WORK_DAYS_PER_WEEK-days},route:null,busDays:0};};
+ if(!r)return walk();
+ const days=Math.min(WORK_DAYS_PER_WEEK,Math.floor(p.cash/r.fare),Math.floor((r.capacity-r.weekly)/2));if(!days)return walk();
+ const paid=days*r.fare,hops=path(home,work).length-1,walking=hops*2*actionUnits({action:'travel',route:null}),riding=2*actionUnits({action:'travel',route:r.id,hops});
+ const walkDays=budget(['sleep','work','work','eat','prepare','shop',walking])<=UNITS_PER_DAY?WORK_DAYS_PER_WEEK-days:0;
+ const units=days*riding+walkDays*walking;
+ return {record:{week:s.week,home,work,days:days+walkDays,units,blocks:units/16,paid,route:r.id,mode:walkDays?'mixed':'omnibus',missedDays:WORK_DAYS_PER_WEEK-days-walkDays},route:r,busDays:days};
+}
 export function planCoarseCommutes(s){
  if(!s.transport)return;
  // Coarse commuters reserve actual daily round trips and pay the same posted
  // ticket as a detailed rider. Their weekly travel time is retained in the record.
- for(const p of s.people.filter(p=>alive(p)&&!p.rep&&workWard(s,p)!=null)){
-  const home=homeWard(s,p),work=workWard(s,p);if(work<0)continue;
-  if(home===work){p.lastCommute={week:s.week,home,work,days:WORK_DAYS_PER_WEEK,units:0,blocks:0,paid:0,route:null,mode:'local'};continue;}
-  const r=s.transport.routes.find(r=>r.wards.includes(home)&&r.wards.includes(work)&&r.workers.length&&r.weekly+2<=r.capacity);
-  if(!r){const hops=path(home,work).length-1;const travel=hops*2*actionUnits({action:'travel',route:null}),days=budget(['sleep','work','work','eat','prepare','shop',travel])<=UNITS_PER_DAY?WORK_DAYS_PER_WEEK:0;p.lastCommute={week:s.week,home,work,days,units:days*travel,blocks:days*travel/16,paid:0,route:null,mode:'walk',missedDays:WORK_DAYS_PER_WEEK-days};continue;}
-  const days=Math.min(WORK_DAYS_PER_WEEK,Math.floor(p.cash/r.fare),Math.floor((r.capacity-r.weekly)/2));if(!days){const hops=path(home,work).length-1,travel=hops*2*actionUnits({action:'travel',route:null}),walkDays=budget(['sleep','work','work','eat','prepare','shop',travel])<=UNITS_PER_DAY?WORK_DAYS_PER_WEEK:0;p.lastCommute={week:s.week,home,work,days:walkDays,units:walkDays*travel,blocks:walkDays*travel/16,paid:0,route:null,mode:'walk',missedDays:WORK_DAYS_PER_WEEK-walkDays};continue;}
-  const paid=days*r.fare;pay(p,r,paid,'commuter tickets');r.weeklyRevenue+=paid;r.weekly+=days*2;r.rides+=days*2;s.transport.fares+=paid;s.transport.trips+=days*2;
-  const hops=path(home,work).length-1,walking=hops*2*actionUnits({action:'travel',route:null}),riding=2*actionUnits({action:'travel',route:r.id,hops});
-  const walkDays=budget(['sleep','work','work','eat','prepare','shop',walking])<=UNITS_PER_DAY?WORK_DAYS_PER_WEEK-days:0;
-  const units=days*riding+walkDays*walking;p.lastCommute={week:s.week,home,work,days:days+walkDays,units,blocks:units/16,paid,route:r.id,mode:walkDays?'mixed':'omnibus',missedDays:WORK_DAYS_PER_WEEK-days-walkDays};r.riders.push({person:p.id,days,paid});
+ for(const p of s.people.filter(p=>alive(p)&&!p.rep&&!(s.government?.publicDesk?.clerk===p.id&&p.civicJob==='clerk')&&workWard(s,p)!=null)){
+  const plan=coarseCommutePlan(s,p);if(!plan)continue;const {record,route:r,busDays:days}=plan;
+  if(r){const paid=record.paid;pay(p,r,paid,'commuter tickets');r.weeklyRevenue+=paid;r.weekly+=days*2;r.rides+=days*2;s.transport.fares+=paid;s.transport.trips+=days*2;}
+  p.lastCommute=record;if(r)r.riders.push({person:p.id,days,paid:record.paid,journeys:days*2,source:'weekly commute aggregate'});
  }
 }
 export function coarseAttendance(s,p,work=workWard(s,p)){
@@ -110,7 +160,7 @@ export function transitWeek(s){
  if(!s.clock)planCoarseCommutes(s);
  for(const r of s.transport.routes){
   r.workers=r.workers.filter(i=>alive(s.people[i])&&s.people[i].transitJob===r.id&&s.people[i].job==null);
-  if(r.workers.length<3&&r.cash>=6){const p=s.people.find(p=>alive(p)&&p.age>=18&&p.age<65&&p.id>=100&&!p.rep&&!p.industryJob&&!p.civicJob&&p.transitJob==null);if(p){delete p.wardJob;p.transitJob=r.id;r.workers.push(p.id);}}
+  if(r.workers.length<3&&r.cash>=6){const p=s.people.find(p=>alive(p)&&p.age>=18&&p.age<65&&p.id>=100&&!p.rep&&!p.industryJob&&!p.civicJob&&p.transitJob==null);if(p){attachRosterEmployment(p,'transit',r);}}
   r.capacity=r.workers.length*30;
   let wages=0;for(const i of r.workers){const p=s.people[i],fraction=p.rep?Math.min(1,(p.schedule?.work?.['transit:'+r.id]||0)/(WORK_DAYS_PER_WEEK*2)):coarseAttendance(s,p);const wage=Math.floor(2*fraction);if(wage&&r.cash>=wage){pay(r,p,wage,'omnibus payroll');wages+=wage;}}
   const surplus=r.weeklyRevenue-wages;
@@ -119,12 +169,12 @@ export function transitWeek(s){
   const pool=Math.min(Math.floor(ordinary+(s.week%13===0?prior*.5:0)),r.retainedEarnings,Math.max(0,r.cash-100));
   r.lastDistributions=[];for(const [id,share] of Object.entries(r.shares)){const a=id==='public'?s.government:s.people[id];if(a&&!a.dead){const amount=pay(r,a,Math.floor(pool*share/100),'omnibus dividend');r.lastDistributions.push({holder:id,amount});}}
   r.retainedEarnings-=r.lastDistributions.reduce((n,x)=>n+x.amount,0);
-  r.lastWeekRides=r.weekly;r.lastRevenue=r.weeklyRevenue;r.lastWages=wages;r.lastDividend=pool;r.lastRiders=r.riders;r.weekly=0;r.weeklyRevenue=0;r.riders=[];
+  r.lastWeekRides=r.weekly;r.lastRevenue=r.weeklyRevenue;r.lastWages=wages;r.lastDividend=pool;r.lastRiders=r.riders;r.weekly=0;r.weeklyRevenue=0;r.riders=[];if(r.displacedJourneys){r.lastDisplacedJourneys=Object.values(r.displacedJourneys);delete r.displacedJourneys;}else if(r.lastDisplacedJourneys)r.lastDisplacedJourneys=[];
  }
  if(s.week%13===0){const r=s.transport.routes.find(r=>r.offered>=25);if(r){const p=s.people.filter(p=>alive(p)&&p.age>=18&&p.id!==s.playerId&&p.cash>=routeQuote(r)+40).sort((a,b)=>(b.traits?.greed??.4)-(a.traits?.greed??.4)||a.id-b.id)[0];const listedSeller=r.offerSeller??(r.id===0?'public':'11');if(p&&listedSeller!==String(p.id)&&(r.shares[listedSeller]||0)>=25)buyTransit(s,p,r);}}
 }
 export function transitSuccession(s,p,heir){
- if(!s.transport)return;delete p.transitJob;
+ if(!s.transport)return;clearEmploymentPointer(p,'transit');
  const recipient=heir&&heir.id!==p.id&&alive(heir)?String(heir.id):'public';
  for(const r of s.transport.routes){
   if(r.shares[p.id]==null)continue;

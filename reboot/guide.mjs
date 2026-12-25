@@ -19,6 +19,11 @@ export function view(s, line) {
     case "crime":
       console.log(`BLACKWATER  /  Street book
 Type people for adult names and command numbers. Type map for businesses. Actions occupy calendar blocks; fatigue can extend recovery.
+At the Old Borough desk, street lists insurance, claims, municipal filings and restitution.
+streetloan PERSON   Borrow 12d, repay 16d.   shark PERSON   Offer 16d, collect 24d.
+cover FIRM   Attend a local obligation. Officers can assigncover FIRM MEMBER.
+privatework yes|no   Opt into or withdraw from private bookings at your own adult post
+street   Personal encounters with known adults present, local gaming tables, private bookings, offences, fencing and recovery during a known buyer’s shift
 pickpocket PERSON   theft FIRM (inventory)   robbery FIRM   heist (3 street encounters)
 fraud FIRM (school)   extort FIRM   protect FIRM (member)   racket FIRM (officer)
 assign FIRM TARGET redirects a controlled fraud, extortion or protection business.
@@ -30,7 +35,8 @@ GOODS  /  market shows prices, remaining demand, personal bag and business inven
 purchase hashish 4   sell hashish 4   •   also opium and liquor   •   16 carrying limit
 found hashish 2   opens a hashish parlor in the Rookery for 100d. Hire staff and order hashish before waiting.
 hire FIRM   invest FIRM 100   order FIRM 6   price FIRM 20   supply FIRM on|off   inspect FIRM
-Lines: opium hashish liquor silk gambling fraud protection extortion vice freight cloth
+Use street for East Docks imports and local processing. Laudanum is licensed in Old Borough and West End.
+Lines: laudanum opium hashish liquor silk gambling fraud protection extortion vice freight cloth
 ${s.wards.map((w, i) => i + " " + w.name).join(" • ")}
 
 ORGANIZATIONS  /  groups lists affiliations, ranks, cash and holdings

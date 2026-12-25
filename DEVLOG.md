@@ -1,3 +1,12 @@
+# Development log
+
+## December 25 — Consolidated living-world source
+
+- The active runtime and its full-world startup are synchronized with the source Godot client. 285 native ordinary checks, 22 combined focused checks, five map checks, actual Linux headless Godot replays, and a verified prepared public art archive.
+- Seven actual scene bindings, one continuous life, 64-shell public diagram, expanded fictional market, property, organizational and institutional consequences. See [release verification](docs/release-consolidation.md) and [Current status](docs/development-status.md).
+
+## Earlier public history (historical baselines)
+
 # Public snapshot note
 
 Earlier entries describe internal development and retained private history. Historical review numbers and source pins are not public issue/commit references. Public repository history begins with this snapshot. The native test command can reproduce the present source baseline.

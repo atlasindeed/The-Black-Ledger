@@ -1,3 +1,4 @@
+import {propertyCards} from './property-cards.mjs';
 import { keyOf, inputs } from "./commerce.mjs";
 import {
   business,
@@ -24,6 +25,12 @@ export function describe(s, [week, raw, f]) {
     place = b && business(s, b),
     g = group(s, f.org ?? f.house);
   const goods = () => quantity(f.qty, f.item || b.market);
+  if(Object.hasOwn(propertyCards,f.kind)){
+    const label=propertyCards[f.kind].label;
+    if(!f.success)return a+' failed in an attempt at '+label+' at '+place+', run by '+q+'.';
+    const effect=f.item?'lost '+quantity(1,f.item):propertyCards[f.kind].repairs?'spent '+f.amount+'d on repairs':'lost '+f.amount+'d';
+    return a+' committed '+label+' at '+place+'. '+q+'’s business '+effect+'.';
+  }
   switch (f.kind) {
     case "shift":
       return a + " earned " + f.wage + "d for a shift at " + place + ".";
@@ -493,6 +500,11 @@ export function describe(s, [week, raw, f]) {
   }
 }
 
+const privateEvents=new Set([...Object.keys(propertyCards),'street service','private credit','credit payment','credit refused','property lapse','personal incident','municipal filing','plea','fence','reclaim','duty assignment','duty completed','treatment']);
+export function visibleEvent(s,row){
+ const f=row[2];
+ return !f||!privateEvents.has(f.kind)||f.actors.includes(s.playerId);
+}
 export function personal(s, row) {
   const f = row[2];
   return f
@@ -514,6 +526,7 @@ export function milestones(s, rows = s.events) {
   const stakes = new Map();
   for (const row of rows) {
     const f = row[2];
+    if(!visibleEvent(s,row))continue;
     let relevant = personal(s, row);
     if (f) {
       const id = f.firm,

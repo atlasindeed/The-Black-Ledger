@@ -1,6 +1,7 @@
+import {customersFor} from './consumption.mjs';
 import { exchangeShipment,settleNamedRetail } from './industry.mjs';
 import { pay, trade } from "./market.mjs";
-import { event } from "./lives.mjs";
+import {event} from "./actor-records.mjs";
 import { check, playable } from "./encounters.mjs";
 import { leader } from "./organizations.mjs";
 import { crew } from "./careers.mjs";
@@ -8,6 +9,7 @@ import { crew } from "./careers.mjs";
 export const inputs = {
   "bootleg liquor": "bootleg liquor",
   opium: "opium",
+  laudanum:"laudanum",
   hashish: "hashish",
   "smuggled silk": "smuggled silk",
   cloth: "flax",
@@ -16,6 +18,7 @@ export const inputs = {
   "adult vice": "wine",
 };
 export const goods = {
+  laudanum:{cost:6,price:15,demand:7},
   opium: { cost: 10, price: 30, demand: 21 },
   hashish: { cost: 7, price: 21, demand: 16 },
   liquor: { cost: 5, price: 18, demand: 31 },
@@ -47,7 +50,7 @@ export function found(s, p, key, ward, corporate = false) {
     plan && s.wards[ward] && payer?.cash >= 100 && (!corporate || g),
     "Choose a line, ward 0–7 and 100d of capital",
   );
-  const legal = ["freight", "cloth"].includes(key);
+  const legal = ["freight", "cloth"].includes(key)||key==="laudanum"&&[0,5].includes(ward);
   const id = s.firms.length;
   const b = {
     id,
@@ -125,13 +128,14 @@ export function order(s, p, b, qty) {
     { firm: b.id, qty, item, cost: qty * rule.cost },
   );
 }
+import {retailTags} from "./custody.mjs";
 export function personal(s, p, cmd, k, qty) {
   playable(p);
   const rule = Object.hasOwn(goods, k) && goods[k],
     item = label(k);
   check(
     rule && Number.isInteger(qty) && qty > 0,
-    "Use opium, hashish or liquor and a positive quantity",
+    "Use laudanum, opium, hashish or liquor and a positive quantity",
   );
   const bag = { stock: p.stock || {}, capacity: 16, cash: p.cash };
   const buying = cmd === "purchase";
@@ -152,8 +156,9 @@ export function personal(s, p, cmd, k, qty) {
     );
   if (buying) {trade(s.region,bag,item,price,qty);exchangeShipment(s,item,p,qty,price*qty,"individual purchase");}
   else {
-    if(item==="opium")settleNamedRetail(s,item,p,qty,price,bag,"individual retail");else pay(s.town,bag,price*qty);
+    if(s.criminalMarkets||item==="opium")settleNamedRetail(s,item,p,qty,price,bag,"individual retail");else pay(s.town,bag,price*qty);
     bag.stock[item] -= qty;
+    retailTags(s,p,item,bag.stock[item],price);
     s.demand[k] -= qty;
   }
   p.cash = bag.cash;
@@ -182,7 +187,7 @@ export function demand(s) {
 export function customers(s, b, units) {
   const k = keyOf(b);
   if (!goods[k]) return Math.max(0, units);
-  const sold = Math.min(units, s.demand[k], Math.floor(s.town.cash / b.quote));
+  const sold = Math.min(units, s.demand[k], s.criminalMarkets?customersFor(s,b.market,b.quote,b).length:Math.floor(s.town.cash / b.quote));
   s.demand[k] -= sold;
   b.lastSale = { qty: sold, price: b.quote, week: s.week };
   return sold;

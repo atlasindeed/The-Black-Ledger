@@ -1,10 +1,12 @@
+import {hearCases} from './casework.mjs';
+import {attachCivicEmployment,clearEmploymentPointer} from './employment.mjs';
 import {WORK_DAYS_PER_WEEK} from './action-time.mjs';
 import {coarseAttendance} from './mobility.mjs';
 import { chooseKnownSubscription,validateKnownSubscription } from './information.mjs';
 import { investIndustry,industryQuote } from './industry.mjs';
 // Fictional civic institutions using the same integer-penny ledger as households.
 import { pay } from './market.mjs';
-import { event } from './lives.mjs';
+import {event} from "./actor-records.mjs";
 const positions=[
   {role:'councilor',count:2,wage:12,qualification:'commerce'},
   {role:'constable',count:5,wage:8,qualification:null},
@@ -17,7 +19,7 @@ const alive=p=>p&&!p.dead&&!p.departed;
 const employees=s=>s.people.filter(p=>alive(p)&&p.civicJob);
 const qualified=(p,role)=>p.age>=18&&(!role.qualification||p.qualifications?.[role.qualification]);
 const vacancies=(s,r)=>r.count-employees(s).filter(p=>p.civicJob===r.role).length;
-const localCash=s=>s.town.cash+(s.government?.cash||0)+s.wards.reduce((n,w)=>n+w.cash,0)+s.firms.reduce((n,b)=>n+b.cash,0)+s.people.filter(alive).reduce((n,p)=>n+p.cash,0)+(s.bank?.cash||0)+(s.court?.cash||0)+(s.orgs||[]).filter(Boolean).reduce((n,g)=>n+g.cash,0)+(s.industry?.facilities||[]).filter(f=>!f.outside).reduce((n,f)=>n+f.cash,0);
+const localCash=s=>s.town.cash+(s.government?.cash||0)+s.wards.reduce((n,w)=>n+w.cash,0)+s.firms.reduce((n,b)=>n+b.cash,0)+s.people.filter(alive).reduce((n,p)=>n+p.cash,0)+(s.bank?.cash||0)+(s.court?.cash||0)+(s.orgs||[]).filter(Boolean).reduce((n,g)=>n+g.cash,0)+(s.industry?.facilities||[]).filter(f=>!f.outside).reduce((n,f)=>n+f.cash,0)+(s.industry?.forwardOrders||[]).reduce((n,o)=>n+o.cash,0);
 export function initCivic(s){
   if(s.government)return s;
   s.government={cash:0,loans:0,taxes:0,paid:0,subsidies:0,aid:0,policy:null,petitions:[],history:[],baseline:0};
@@ -45,9 +47,9 @@ export function publicStudy(s,p,course){
 export function publicApply(s,p,role){
   const r=positions.find(x=>x.role===role);
   if(!r||!alive(p)||!qualified(p,r)||p.civicJob||p.job!=null||p.industryJob!=null||vacancies(s,r)<=0)throw Error('Need an open public post, independence and its qualification');
-  delete p.wardJob;p.civicJob=role;event(s,p.name+' entered public service as '+role,'public appointment',[p.id],{role});
+  attachCivicEmployment(p,role);event(s,p.name+' entered public service as '+role,'public appointment',[p.id],{role});
 }
-export function publicResign(s,p){if(!p.civicJob)throw Error('No public post');const role=p.civicJob;delete p.civicJob;event(s,p.name+' left the public service','public resignation',[p.id],{role});}
+export function publicResign(s,p){if(!p.civicJob)throw Error('No public post');const role=p.civicJob;clearEmploymentPointer(p,'civic');event(s,p.name+' left the public service','public resignation',[p.id],{role});}
 export function civicPetition(s,p,request){
   if(!['works','relief','education'].includes(request)||!alive(p)||p.age<18)throw Error('Choose works, relief or education');
   if(s.government.petitions.some(x=>x.person===p.id&&s.week-x.week<13))throw Error('Your earlier petition is still under review');
@@ -57,12 +59,16 @@ export function civicWeek(s){
   const g=s.government;if(!g)return;
   // Court receipts are public revenue; no second payroll destination.
   if(s.court.cash>160)pay(s.court,g,s.court.cash-160,'court receipts');
+  const paidStaff=[];
   for(const p of employees(s)){
     const r=positions.find(x=>x.role===p.civicJob);if(!r)continue;
-    if(p.age>=70){delete p.civicJob;continue;}
-    const attendance=p.rep&&s.clock?Math.min(1,(p.schedule?.work?.["civic:"+r.role]||0)/(WORK_DAYS_PER_WEEK*2)):(p.sick?0:!s.clock?1:coarseAttendance(s,p));
-    const wage=Math.min(g.cash,Math.floor(r.wage*attendance));pay(g,p,wage);g.paid+=wage;
+    if(p.age>=70){clearEmploymentPointer(p,'civic');continue;}
+    const tracked=s.government.publicDesk?.clerk===p.id&&p.civicJob==='clerk'&&s.government.publicDesk.since<s.week;
+    const attendance=(p.rep||tracked)&&s.clock?Math.min(1,(p.schedule?.work?.["civic:"+r.role]||0)/(WORK_DAYS_PER_WEEK*2)):(p.sick?0:!s.clock?1:coarseAttendance(s,p));
+    const wage=Math.min(g.cash,Math.floor(r.wage*attendance));pay(g,p,wage);g.paid+=wage;if(wage>0)paidStaff.push(p);
+    if(tracked)s.government.publicDesk.lastPayroll={person:p.id,week:s.week,wage,attendanceBlocks:p.schedule?.work?.['civic:clerk']||0,source:'actual office attendance'};
   }
+  hearCases(s,paidStaff);
   // Same hiring/training rules for NPCs; each coarse decision is separated in time.
   if(s.week%4===0){
     const free=s.people.filter(p=>alive(p)&&p.age>=18&&p.age<60&&p.id!==s.playerId&&!p.civicJob&&p.job==null&&!p.industryJob&&p.transitJob==null);
@@ -79,16 +85,17 @@ export function civicWeek(s){
     // Actual operating surpluses fund the municipality. Asset ownership by
     // itself isn't income, and taxes cannot overdraw the account.
     for(const b of [...s.firms,...s.industry?.facilities||[]]){
+      if(b.construction)continue; // restricted escrow is not taxable operating profit
       const received=Object.values(b.pending?.received||{}).reduce((n,v)=>n+v,0);
       const spent=Object.entries(b.pending?.spent||{}).filter(([k])=>k!=='dividend').reduce((n,[,v])=>n+v,0);
-      const tax=Math.min(b.cash,Math.floor(Math.max(0,received-spent)*.04));if(tax){pay(b,g,tax,'municipal tax');g.taxes+=tax;}
+      const tax=Math.min(b.cash,Math.floor(Math.max(0,received-spent)*.04));if(tax){pay(b,g,tax,'municipal tax');g.taxes+=tax;if(b.outlet)b.outlet.taxes+=tax;}
     }
   }
   if(s.week%13!==0)return;
   const now=localCash(s),previous=g.history.at(-1)?.local??g.baseline;
   const pressure=Math.max(0,(previous-now)/Math.max(previous,1));
   const orderEvents=s.events.filter(e=>e[0]>s.week-13&&['fine','conviction','assault'].includes(e[2].kind)).length;
-  const order=Math.max(0,100-Math.floor(orderEvents*100/Math.max(10,s.firms.filter(b=>!b.closed).length*13)));
+  const order=Math.max(0,100-(g.trustLoss||0)-Math.floor(orderEvents*100/Math.max(10,s.firms.filter(b=>!b.closed).length*13)));
   const needy=s.town.cash<Math.min(250000,g.baseline*.16)||pressure>.012;
   if(needy&&g.cash>1000){if(!g.policy||g.policy.until<=s.week){g.policy={kind:'local recovery',since:s.week,until:s.week+26,foreignEntryTax:.10};event(s,'Council proclaimed temporary local business recovery support','proclamation',[],{pressure,until:g.policy.until});}
     const eligible=s.firms.filter(b=>!b.closed&&!b.illicit&&!b.house&&b.cash<180);

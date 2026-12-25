@@ -1,0 +1,452 @@
+{
+  "market-hall-study": {
+    "id": "market-hall-study",
+    "scope": "Illustrative presentation anchors inside an authored market hall; no physical simulation coordinates.",
+    "groups": [
+      {
+        "id": "foreground-left",
+        "priority": 1,
+        "layer": "foreground",
+        "origin": [
+          -3.2,
+          -5.3,
+          0.03
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0.2
+          ],
+          [
+            0.35,
+            1.0
+          ],
+          [
+            1.5,
+            1.15
+          ]
+        ],
+        "poses": [
+          "standing",
+          "turned",
+          "resting"
+        ],
+        "focus": true
+      },
+      {
+        "id": "foreground-right",
+        "priority": 1,
+        "layer": "foreground",
+        "origin": [
+          2.2,
+          -5.2,
+          0.03
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            1.1,
+            0.15
+          ],
+          [
+            0.4,
+            1
+          ],
+          [
+            1.4,
+            1.15
+          ]
+        ],
+        "poses": [
+          "standing",
+          "turned",
+          "resting"
+        ],
+        "focus": true
+      },
+      {
+        "id": "left-counter",
+        "priority": 2,
+        "layer": "midground",
+        "origin": [
+          -3.85,
+          -2.6,
+          0.03
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            1.1,
+            0
+          ],
+          [
+            0,
+            1.1
+          ],
+          [
+            1.1,
+            1.1
+          ],
+          [
+            0,
+            2.2
+          ],
+          [
+            1.1,
+            2.2
+          ],
+          [
+            0,
+            3.3
+          ],
+          [
+            1.1,
+            3.3
+          ],
+          [
+            0,
+            4.4
+          ],
+          [
+            1.1,
+            4.4
+          ],
+          [
+            0,
+            5.5
+          ],
+          [
+            1.1,
+            5.5
+          ]
+        ],
+        "poses": [
+          "standing",
+          "turned",
+          "leaning"
+        ]
+      },
+      {
+        "id": "right-counter",
+        "priority": 2,
+        "layer": "midground",
+        "origin": [
+          2.75,
+          -2.6,
+          0.03
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            1.1,
+            0
+          ],
+          [
+            0,
+            1.1
+          ],
+          [
+            1.1,
+            1.1
+          ],
+          [
+            0,
+            2.2
+          ],
+          [
+            1.1,
+            2.2
+          ],
+          [
+            0,
+            3.3
+          ],
+          [
+            1.1,
+            3.3
+          ],
+          [
+            0,
+            4.4
+          ],
+          [
+            1.1,
+            4.4
+          ],
+          [
+            0,
+            5.5
+          ],
+          [
+            1.1,
+            5.5
+          ]
+        ],
+        "poses": [
+          "standing",
+          "turned",
+          "leaning"
+        ]
+      },
+      {
+        "id": "central-aisle",
+        "priority": 3,
+        "layer": "midground",
+        "origin": [
+          -0.8,
+          -2.9,
+          0.03
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            1.6,
+            0
+          ],
+          [
+            0,
+            1.4
+          ],
+          [
+            1.6,
+            1.4
+          ],
+          [
+            0,
+            2.8
+          ],
+          [
+            1.6,
+            2.8
+          ],
+          [
+            0,
+            4.2
+          ],
+          [
+            1.6,
+            4.2
+          ],
+          [
+            0,
+            5.6
+          ],
+          [
+            1.6,
+            5.6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1.6,
+            7
+          ]
+        ],
+        "poses": [
+          "standing",
+          "turned",
+          "weight-shift"
+        ]
+      },
+      {
+        "id": "rear-arch",
+        "priority": 4,
+        "layer": "background",
+        "origin": [
+          -3.2,
+          5.4,
+          0.03
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            1.6,
+            0
+          ],
+          [
+            3.2,
+            0
+          ],
+          [
+            4.8,
+            0
+          ],
+          [
+            6.4,
+            0
+          ],
+          [
+            0,
+            1.3
+          ],
+          [
+            1.6,
+            1.3
+          ],
+          [
+            3.2,
+            1.3
+          ],
+          [
+            4.8,
+            1.3
+          ],
+          [
+            6.4,
+            1.3
+          ]
+        ],
+        "poses": [
+          "standing",
+          "turned",
+          "resting"
+        ]
+      }
+    ],
+    "venue": "market"
+  },
+  "ordinary-workshop": {
+    "id": "ordinary-workshop",
+    "scope": "Reusable authored workshop visual anchors for genuine local work reservations; no exact equipment operation inferred.",
+    "groups": [
+      {
+        "id": "foreground-bench",
+        "priority": 1,
+        "layer": "foreground",
+        "origin": [
+          -1.5,
+          -2.5,
+          0.03
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            1.3,
+            0
+          ]
+        ],
+        "poses": [
+          "standing",
+          "turned",
+          "leaning"
+        ],
+        "actions": [
+          "work"
+        ],
+        "focus": true
+      },
+      {
+        "id": "worktables",
+        "priority": 2,
+        "layer": "midground",
+        "origin": [
+          -2.6,
+          0,
+          0.03
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            1.2,
+            0
+          ],
+          [
+            2.4,
+            0
+          ],
+          [
+            3.6,
+            0
+          ],
+          [
+            0,
+            1.4
+          ],
+          [
+            1.2,
+            1.4
+          ],
+          [
+            2.4,
+            1.4
+          ],
+          [
+            3.6,
+            1.4
+          ]
+        ],
+        "poses": [
+          "standing",
+          "turned",
+          "weight-shift"
+        ],
+        "actions": [
+          "work"
+        ]
+      },
+      {
+        "id": "rear-workspace",
+        "priority": 3,
+        "layer": "background",
+        "origin": [
+          -2.6,
+          3.2,
+          0.03
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            1.3,
+            0
+          ],
+          [
+            2.6,
+            0
+          ],
+          [
+            3.9,
+            0
+          ]
+        ],
+        "poses": [
+          "standing",
+          "turned"
+        ],
+        "actions": [
+          "work"
+        ]
+      }
+    ],
+    "venue": "workplace"
+  }
+}

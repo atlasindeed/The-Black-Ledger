@@ -1,5 +1,6 @@
+import {industryPolicy} from './industry-definitions.mjs';
 const alive=p=>p&&!p.dead&&!p.departed;
-export const facilityWard=f=>f?.outside?null:['livestock','grain','dairy','poultry','roots'].includes(f?.chain)?(f.stage===0?6:3):1;
+export const facilityWard=f=>industryPolicy(f).ward;
 export const postedQuote=f=>Math.max(40,Math.ceil((f.cash+120)/4));
 export const isPosted=f=>!!f&&!f.closed&&!f.outside&&f.offered>=25&&(f.shares?.[f.owner]||0)>=25;
 export function observeOffers(s,p,ward=p.locationWard??p.homeWard,source='observed public notice'){

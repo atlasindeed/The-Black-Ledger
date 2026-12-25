@@ -1,0 +1,18 @@
+# Voluntary lawful weekend supplemental shift — isolated candidate
+
+Exact frozen reception/arrival ancestor manifest SHA256 46f20b7a87c31eca0b9da02daf46ffc84568012a4675f7aa7a2e52faf8defa55, current native reception gate pending. This separate candidate is not accepted or merged. No routine command or standing salary policy change.
+
+New explicit asksupplement PERSON ROLE contract requires an actual already held ordinary firm standing post, detailed adult and actual known present independent lawful proprietor, different actual employer and firm, eligible role and funded consent. Declined offers withhold unlearned venue, ward, quote and scene key as before. Offer is explicitly for current off-duty weekend and expires at week boundary. Actual dutyshift only while physically in recorded ward and on Saturday/Sunday within ordinary daytime 16-unit slot; no weekday time/pay grant or hidden remote facts. Existing shift wage settlement paid only after actual attendance. Distinct supplemental work action accrues ordinary fatigue but does not contribute to standing daily workDayUnits or standing weekly work[firm] attendance. Standing role remains unchanged.
+
+Existing annual/weekly ordinary standing employer pays a salary from its actual funds and attendance separately controls service/productivity. This candidate does not conflate salary and attendance, does not change absent salary policy, and makes no claim missed days are unpaid. No broad routine action added: existing next command runs actual standing routine to weekly settlement; sub-day manual actions remain explicit. Evening/overtime, standing civic/industry/transit or coarse workers and automatic side assignment choice remain unverified/out of scope. No tips, bonuses, coerced payments, illicit side earnings or special compensation.
+
+## Two real cases
+- Fresh six-penny player first earns ordinary bakery work, applies to actual standing post, runs actual standing routine week (recorded 8.25 actual work blocks), receives real standing salary, later actual known distinct school proprietor Caleb Moss voluntarily offers lawful supplemental school assistant. Weekday attempt at workplace rejected with no time/pay. Actual Saturday unit1196–1212 paid 15d (43→58), both standing attendance maps/daily units unchanged, recorded actual supplemental work completion, standing job unchanged, total money conserved. Normal terminal/dawn save reload exact.
+- Actual NPC Olive Kent holds real standing fictional venue post after four ordinary world weeks, then actual known lawful shop proprietor Flora North volunteers a distinct side shift. On Sunday at actual proper ward, existing lawful shift paid 19d. Nonzero actual standing attendance 9.75 blocks remains byte-identical; no extra credit or change playerId; money conserved. No coercion or operational fictional wrongdoing.
+
+Rejected no-standing, same employer, unsupported fictional supplemental employer, wrong weekday, no funding or changed standing contract, each no extra attendance or cash.
+
+Focused: 39/39 across existing scoped prior cases and five new. Actual source, replay and actor-safe projected records frozen; native ordinary and 200-year gates pending separately.
+
+## Final gated proof
+Exact reception ancestor accepted private dev 029eae55. Ordinary 162/162, zero failures/skips/cancellations (67,358.2 ms). Full native --long 162/162 including actual 200-year campaign (847,400.8 ms; full suite 870,783.2 ms), zero failures/skips/cancellations. Runtime hashes unchanged to frozen supplemental manifest. Focused 39/39. Integration with any additional branches remains separate.

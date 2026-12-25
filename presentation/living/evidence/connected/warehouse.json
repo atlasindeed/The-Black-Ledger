@@ -1,0 +1,67 @@
+{
+  "schema": "blackwater.scene-frame.v1",
+  "mode": "player",
+  "template": "ordinary-workshop",
+  "clock": {
+    "unit": 153,
+    "week": 1,
+    "day": 2,
+    "hour": 14,
+    "minute": 15
+  },
+  "title": "Grey Packet",
+  "actors": [
+    {
+      "actorId": 0,
+      "slotId": "foreground-bench:1",
+      "pose": "leaning",
+      "anchor": [
+        -0.19999999999999996,
+        -2.5,
+        0.03
+      ],
+      "group": "foreground-bench",
+      "layer": "foreground",
+      "illustrative": true,
+      "artAnchor": [
+        0.1,
+        -1.4,
+        0.03
+      ],
+      "look": "man",
+      "label": "Kit Finch",
+      "activity": "work",
+      "detail": "You",
+      "meet": false
+    },
+    {
+      "actorId": 3,
+      "slotId": "foreground-bench:0",
+      "pose": "standing",
+      "anchor": [
+        -1.5,
+        -2.5,
+        0.03
+      ],
+      "group": "foreground-bench",
+      "layer": "foreground",
+      "illustrative": true,
+      "artAnchor": [
+        -1.2,
+        1.25,
+        0.03
+      ],
+      "look": "man",
+      "label": "Percy Grey",
+      "activity": "work",
+      "detail": "Known by name",
+      "meet": false
+    }
+  ],
+  "site": "site:1:01",
+  "building": "building:1:01",
+  "district": "East Docks",
+  "omitted": 0,
+  "canBuy": false,
+  "plate": "warehouse"
+}

@@ -1,7 +1,7 @@
 // Honest player-policy replay from a fresh game; no presets, grants, state edits,
 // or hidden attraction/lifespan values are used to make decisions.
 import { start, act, census } from './game.mjs';
-import { calendar } from './clock.mjs';
+import { calendar } from './action-time.mjs';
 import { socialView, visiblePeople, shortProfile, familyView, known } from './social.mjs';
 import { timeline } from './story.mjs';
 export function streetCourtship(seed=1851, ending='remain'){

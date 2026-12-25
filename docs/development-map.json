@@ -8,9 +8,9 @@
           "id": "clock",
           "name": "World clock",
           "status": "verified",
-          "scope": "One canonical timebase controls ordinary actions and settlement; six dayparts are labels.",
-          "evidence": "89/89 scoped ordinary and 200-year checks; 92-unit commute/work/shop/rest day, public meetings, saved replay and migration. Shared clock is the integrated baseline.",
-          "source": "../reboot/quarter-hour-report.md"
+          "scope": "One 96-unit day; universal action durations, physical movement and non-overlapping reservations; dayparts are labels.",
+          "evidence": "285 native ordinary checks; actual finite action, fare, food and travel reservations, shared full-world startup and precise save/reload. Coarse chronology remains partial.",
+          "source": "../docs/development-status.md"
         },
         {
           "id": "persistence",
@@ -33,24 +33,24 @@
           "name": "Courtship & choice",
           "status": "verified",
           "scope": "Mutual adult courtship, class and family opposition have independent consequences.",
-          "evidence": "A fresh six-penny character meets, courts and marries through ordinary actions; family opposition changes the outcome.",
-          "source": "../reboot/scenario-one-report.md"
+          "evidence": "193/193 native including full200; all four prior actual courtship command sequences and outcomes unchanged. Actor-specific known snapshots label historical appearance and opinion, preserve genuine family records.",
+          "source": "../reboot/profile-knowledge-report.md"
         },
         {
           "id": "succession",
-          "name": "Aging & succession",
+          "name": "Heirs",
           "status": "verified",
           "scope": "Death, inherited holdings and generational continuity exist in the playable model.",
           "evidence": "The century report traces living descendants and named businesses changing hands.",
           "source": "../reboot/century-audit-report.md"
         },
         {
-          "id": "quarter-hour",
-          "name": "15-minute shared clock",
+          "id": "seeded-disposition",
+          "name": "Seeded dispositions",
           "status": "verified",
-          "scope": "A universal 96-unit day with shared actor action durations, physical movement and non-overlapping public encounters.",
-          "evidence": "89/89 scoped ordinary and 200-year checks; 92-unit commute/work/shop/rest day, public meetings, saved replay and migration. Shared clock is the integrated baseline.",
-          "source": "../reboot/quarter-hour-report.md"
+          "scope": "Same hidden individual traits and preferences before and after detail promotion; no player-visible private trait values. This scope is not complete autonomous behavior.",
+          "evidence": "All living opening residents share the exact existing deterministic personality generator. Opening and 29-week hashes match in two seeds; 256 ordinary tests pass.",
+          "source": "../docs/development-status.md"
         }
       ]
     },
@@ -61,17 +61,17 @@
           "id": "jobs",
           "name": "Funded named jobs",
           "status": "verified",
-          "scope": "Named employees consume actual job slots and receive paid wages.",
-          "evidence": "The named textile employment audit reconciles wages and household purchases.",
-          "source": "../reboot/economic-repair-report.md"
+          "scope": "Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events.",
+          "evidence": "Shared employment identity, roster writes and genuine timed retail production: a fresh-world owner and ordinary casual worker each convert real existing grain on a completed shift. 255 native tests pass; coarse payroll timing is being reconciled.",
+          "source": "../docs/development-status.md"
         },
         {
           "id": "chains",
           "name": "Physical industry chains",
           "status": "verified",
           "scope": "Two representative chains maintain actual staff, inputs, carriage, output and payments.",
-          "evidence": "Focused inventory and payroll tests reconcile quantities; one-year and ten-year ordinary runs conserve money.",
-          "source": "../reboot/industry-report.md"
+          "evidence": "Source-derived reusable definitions cover six chains; a new four-node paper chain inserts an actual warehouse without runtime edits. The 245-test checkpoint passed 200 years; current 255 tests and actual timed bakery replenishment pass.",
+          "source": "../docs/development-status.md"
         },
         {
           "id": "sustainability",
@@ -79,8 +79,8 @@
           "status": "partial",
           "priority": 1,
           "scope": "Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit.",
-          "evidence": "107/107 accepted ordinary and 200-year checks; corrected food and lawful orders conserve money. Regional private cash concentration and business churn remain unresolved; experimental expansion excluded.",
-          "source": "../reboot/funded-lawful-order-report.md"
+          "evidence": "Source-aware century improved hunger 97\u21924 but regional drain/churn worsened. Forward scope yields 1,426 real arrivals at year50 and fewer reopenings; cumulative unmet needs rise and regional cash 169,165\u21929,737. Still partial.",
+          "source": "../reboot/forward-order-report.md"
         },
         {
           "id": "diversity",
@@ -88,8 +88,8 @@
           "status": "partial",
           "priority": 2,
           "scope": "Broader source-to-consumer chains and service professions, with real goods, jobs, buyers and emerging opportunities.",
-          "evidence": "The integrated checkpoint proves six staple supply chains, but broader industrial coverage, service professions and continuously arising opportunities are not complete.",
-          "source": "../reboot/staple-industry-report.md"
+          "evidence": "Definition-only pottery and four-node paper industry proofs generate funded facilities and named staff. Broader branching, generated workforce, and unmet-demand-led enterprise entry remain incomplete.",
+          "source": "../docs/development-status.md"
         },
         {
           "id": "livelihoods",
@@ -97,8 +97,8 @@
           "status": "verified",
           "priority": 3,
           "scope": "Explain opening support or actual hardship for every one of the 340 named residents: jobs, family, ownership, savings, retirement or need.",
-          "evidence": "Integrated checkpoint: 223 employed, 14 owners, 23 savings, 2 family support, 67 retired savings, 7 dependent children, 3 orphan wards with savings and the six-penny player in hardship. 70/70 including 200 years; ordinary terminal inspection confirmed.",
-          "source": "../reboot/livelihood-report.md"
+          "evidence": "All 340 named opening residents classified; 223 employed, 14 owners, 23 savings, 67 retired savings, 2 potential family support, 7 dependants, 3 wards with savings and 1 hardship. 215 ordinary and actual native full200; voluntary real family transfers and refusal separately verified.",
+          "source": "../reboot/household-career-combined-report.md"
         },
         {
           "id": "funded-recovery",
@@ -113,8 +113,24 @@
           "name": "Six staple chains",
           "status": "verified",
           "scope": "Named local grain/corn, milk/cheese, eggs/chickens, potato/turnip, plus the two existing representative chains; real inputs, output, staff and purchases.",
-          "evidence": "Integrated checkpoint: 6 chains, 18 facilities, 77 workers, 16,536d wage payments in year one; all goods and pennies reconcile. 68/68 normal and 200-year tests.",
-          "source": "../reboot/staple-industry-report.md"
+          "evidence": "Physical paid staple servings and forward orders remain verified. Timed bakery labor replenishes finite bread from existing grain; ordinary autonomous and player purchases share one transaction boundary. 255 native tests pass.",
+          "source": "../docs/development-status.md"
+        },
+        {
+          "id": "lawful-access",
+          "name": "Reachable lawful jobs",
+          "status": "verified",
+          "scope": "Actual named staffed employment uses feasible commutes, local funded public wage notices, shared application and resignation, and paid attendance rather than projected work.",
+          "evidence": "178/178 native; ordinary actual standing job and separate lawful weekend payroll, no duplicate standing attendance. Matched century voluntary transfers 24\u219235, but funded vacancy and travel limits remain.",
+          "source": "../reboot/combined-development-report.md"
+        },
+        {
+          "id": "footwear",
+          "name": "Cobbler goods",
+          "status": "verified",
+          "scope": "One funded named workshop converts real leather using paid work and serves named local households.",
+          "evidence": "123/123 ordinary and 200-year checks; 6,554 funded pairs and 19,662d paid wages in the century audit. Closed shop, food priority and physical possession verified.",
+          "source": "../reboot/footwear-report.md"
         }
       ]
     },
@@ -142,7 +158,7 @@
           "name": "Operating transport",
           "status": "verified",
           "scope": "Named riders pay fares, workers receive pay, and actual owners can receive distributions.",
-          "evidence": "Normal play reaches controlling stakes in two operating omnibus routes with real passenger receipts.",
+          "evidence": "Actual named boardings debit finite seats and fares at start; return tickets use seats without duplicate fare; displaced journey evidence records real reservations; 261 native checks pass.",
           "source": "../reboot/transport-report.md"
         },
         {
@@ -151,16 +167,109 @@
           "status": "partial",
           "priority": 4,
           "scope": "Complete home/work commute costs, schedules, shared time rules and fair information access.",
-          "evidence": "The integrated checkpoint adds physical attendance, acquired public share notices and same execution gate, with 76/76 including 200 years. Universal movement, legacy wage contracts, projected social venues and knowledge parity remain open.",
-          "source": "../reboot/mobility-information-report.md"
+          "evidence": "Actual occupancy, local knowledge, time and route reservations verified; finite seat exhaustion generates named displaced journey evidence. Funded service and coarse worker chronology remain experimental.",
+          "source": "../docs/development-status.md"
         },
         {
           "id": "commute-notices",
-          "name": "Commute & notices",
+          "name": "Travel notices",
           "status": "verified",
           "scope": "Actual detailed and coarse commutes affect paid attendance; public share notices are observer-specific, stale quotes rejected and household information relayed.",
           "evidence": "The integrated checkpoint passes 76/76 normal and 200-year regressions with conserved ledger. Legacy wage contracts and projected social venues are not covered by this narrow verified slice.",
           "source": "../reboot/mobility-information-report.md"
+        }
+      ]
+    },
+    {
+      "name": "Crime & agency",
+      "units": [
+        {
+          "id": "fictional-incidents",
+          "name": "Incidents",
+          "status": "verified",
+          "scope": "Shared fictional incident choice and actual outcome through real actor context.",
+          "evidence": "Fresh sixpence graphical run earns opportunity, identical attempts and refusal persist, actual time and ledger.",
+          "source": "../docs/engine240-release-verification.md"
+        },
+        {
+          "id": "independent-aftermath",
+          "name": "Affected actors",
+          "status": "verified",
+          "scope": "Actual affected-party loss record and independent response.",
+          "evidence": "Separate enterprise loss record and independent public report in ordinary replay; exact ledger.",
+          "source": "../docs/engine240-release-verification.md"
+        },
+        {
+          "id": "justice-records",
+          "name": "Justice",
+          "status": "verified",
+          "scope": "Named case review and actual funded payment.",
+          "evidence": "Real Godot/native equivalent case review/payment, actor-scoped outcome records.",
+          "source": "../docs/engine240-release-verification.md"
+        },
+        {
+          "id": "association-world",
+          "name": "Affiliation",
+          "status": "partial",
+          "scope": "Independent affiliation decisions and responsibilities in the same world.",
+          "evidence": "Scoped actual decisions and consequences; full leadership and succession story remains unverified.",
+          "source": "../docs/engine240-release-verification.md"
+        },
+        {
+          "id": "subject-hud",
+          "name": "Context HUD",
+          "status": "partial",
+          "scope": "Common contextual actions and same-scene camera without hidden knowledge.",
+          "evidence": "Actual acquired identity and local scene controls; selectable present actors and public diagram. Contextual criminal commands in current scene frame; not all exposed or independently graphical-tested.",
+          "source": "../docs/engine240-release-verification.md"
+        },
+        {
+          "id": "earned-expertise",
+          "name": "Earned skills",
+          "status": "partial",
+          "scope": "Actual opening role expertise and ongoing shared experience, routine saturation.",
+          "evidence": "Separate scoped candidate tested; existing skills and new practice records must be unified before adoption.",
+          "source": "../docs/engine240-release-verification.md"
+        },
+        {
+          "id": "organization-rise",
+          "name": "Leadership",
+          "status": "partial",
+          "scope": "Ordinary fresh-start path through independent offers, duties, ownership, authority and succession.",
+          "evidence": "Actual scenario regression reaches syndicate leadership and funded staffed venue without granted assets; broad independent organizational development remains incomplete.",
+          "source": "../docs/release-consolidation.md"
+        },
+        {
+          "id": "property-provenance",
+          "name": "Property provenance",
+          "status": "verified",
+          "scope": "Persistent actual property, custody, title and recovery records, accounting and consequences.",
+          "evidence": "Ordinary named property incident, affected owner and recovery, finite stock, ownership transfer, court and save/reload regressions pass.",
+          "source": "../docs/release-consolidation.md"
+        },
+        {
+          "id": "staffed-vice-markets",
+          "name": "Staffed vice markets",
+          "status": "partial",
+          "scope": "Named market actors, ordinary capital and funded consumption in fictional illicit sectors.",
+          "evidence": "Distinct staffed venues, finite inventory, actual consumers and paid liabilities tested; catalog and autonomous demand coverage incomplete.",
+          "source": "../docs/release-consolidation.md"
+        },
+        {
+          "id": "casework-and-credit",
+          "name": "Casework & credit",
+          "status": "verified",
+          "scope": "Persistent civic and legal case records, financial obligations and actual paid consequences.",
+          "evidence": "Named lender and real accountable payment, paid civic service, restitution and persistent unsolved-case tests pass.",
+          "source": "../docs/release-consolidation.md"
+        },
+        {
+          "id": "criminal-campaigns",
+          "name": "Emergent crime stories",
+          "status": "partial",
+          "scope": "Independently motivated ordinary actor careers and shared cross-system outcomes.",
+          "evidence": "Actual syndicate/venue, financial failure, competing obligations and unrelated ordinary lives pass; broader NPC and long-run balance remain open.",
+          "source": "../docs/release-consolidation.md"
         }
       ]
     },
@@ -205,8 +314,16 @@
           "name": "Mandates & title transfers",
           "status": "verified",
           "scope": "Real named employee mandates with weekly funded bounds and voluntary industry/transit title transfers requiring attendance, money, authority and consent.",
-          "evidence": "The integrated checkpoint passes 81/81 normal and 200-year tests; fresh six-penny route ownership and employee appointment replay pass; exact total 6,033,006d.",
-          "source": "../reboot/delegation-report.md"
+          "evidence": "Actual voluntary title transfer and funded reopening, preserved closed-site title reservation, independent seller payment and real state-driven property records.",
+          "source": "../docs/engine240-release-verification.md"
+        },
+        {
+          "id": "construction-crews",
+          "name": "Paid construction crews",
+          "status": "verified",
+          "scope": "New commissioned works require real timber, funded escrow, named workers and paid attended worker-days.",
+          "evidence": "111/111 ordinary and extended 200-year checks, exact canonical parity; fresh six-penny bakery and crossing funded ordinary construction, partial attendance and reload. Direct player construction employment remains open.",
+          "source": "../reboot/construction-contract-report.md"
         }
       ]
     },
@@ -218,16 +335,16 @@
           "name": "Playable terminal",
           "status": "verified",
           "scope": "An ordinary new game exposes commands, contextual views and meaningful decisions.",
-          "evidence": "The 96-action terminal acceptance replay performs the same ordinary actions and reloads exactly.",
-          "source": "../reboot/transport-report.md"
+          "evidence": "Exact held Engine240 native/200-year/Godot evidence; current private dev 255 native tests, terminal scene-frame export and actual mid-purchase save/reload. Current assembled Godot and exact extended gate remain open.",
+          "source": "../docs/development-status.md"
         },
         {
           "id": "visual",
           "name": "Visual city & ledger",
           "status": "partial",
           "scope": "An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs.",
-          "evidence": "Integrated Godot source preview with actual home, society, family, career, enterprise, transit and inventory replays. Nine Godot and seven independent terminal groups passed on the integrated source kit; Windows graphical/release QA remains open.",
-          "source": "../presentation/release-preview/README.md",
+          "evidence": "Same full-world terminal and Godot startup. Seven registered contexts and 64-shell public diagram; 22 focused checks, actual headless replays and offline Blender previews. Full graphics, wider city and criminal HUD await work.",
+          "source": "../presentation/living/connected-verification.md",
           "developerPrototype": true
         },
         {
@@ -237,6 +354,38 @@
           "scope": "Accessibility, packaging, presentation breadth and release checks for a finished game.",
           "evidence": "The current roadmap explicitly reserves breadth and release polish for later; prototype evidence is not release readiness.",
           "source": "../ROADMAP.md"
+        },
+        {
+          "id": "modular-room-views",
+          "name": "Room views",
+          "status": "verified",
+          "scope": "Known public shop, actual owner-visible stock and construction state, rented-home modular views.",
+          "evidence": "Distinct corrected venue models, actual Godot import and acquired-record scene selection; no hidden occupancy.",
+          "source": "../docs/engine240-release-verification.md"
+        },
+        {
+          "id": "volumetric-cast",
+          "name": "3D cast assets",
+          "status": "verified",
+          "scope": "Original adult/youth volumetric actors with fitted modular geometry, known and actually present named residents, and anonymous public observation in real room views.",
+          "evidence": "Eight named anatomically continuous weighted identities, fourteen fitted wardrobe variants and exact 53-bone rest rigs; actual day/social and wardrobe tests.",
+          "source": "../docs/engine240-release-verification.md"
+        },
+        {
+          "id": "connected-life-plates",
+          "name": "Connected life plates",
+          "status": "verified",
+          "scope": "Player's one save selects an authored scene from actual reservation, registered occupied site and acquired/personal knowledge; no teleport. Seven authored venue/workplace plates.",
+          "evidence": "One new full-world sixpence life hires/reaches market40 and genuine food/rent/intro, exact resume. Five further actual registered workplace replays. 22 focused checks.",
+          "source": "../presentation/living/connected-verification.md"
+        },
+        {
+          "id": "public-city-diagram",
+          "name": "Public city diagram",
+          "status": "verified",
+          "scope": "Actual authored ward/registered-shell geography with acquired signs and real movement, no hidden tenant or guessed player parcel.",
+          "evidence": "Actual 64-shell diagram, eight wards, built crossing, fresh known sign and retained ward memory. Godot inspection timeless; adjacent walk spends one real hour.",
+          "source": "../presentation/living/connected-verification.md"
         }
       ]
     }

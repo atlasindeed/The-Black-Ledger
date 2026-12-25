@@ -20,6 +20,10 @@ npm run test:long
 npm run audit:century
 ```
 
-The integrated baseline passes 107 engine tests in ordinary and full extended runs. Reports: [shared clock](quarter-hour-report.md), [paid provision](lawful-food-corrected-report.md), [funded orders](funded-lawful-order-report.md), [civic eligibility](civic-closed-school-report.md). These are measured scoped results, not a guarantee of economic stability.
+The held Engine240 reference passed 240 ordinary tests and a separate 200-year extended run. Dev is undergoing a behavior-preserving refactor; see the current architecture and development status for the exact gates. Reports: [shared clock](quarter-hour-report.md), [paid provision](lawful-food-corrected-report.md), [funded orders](funded-lawful-order-report.md), [civic eligibility](civic-closed-school-report.md). These are measured scoped results, not a guarantee of economic stability.
 
 The [Godot source preview](../presentation/release-preview/README.md) uses the same runtime. Start fresh or use the documented supported save workflow; the historical browser prototypes are not interchangeable with this campaign.
+
+### Author a new test city
+
+Copy a three-stage or four-stage example (`industry-paper-example.json`) and edit node definitions and visual references, then run `node reboot/author-world.mjs DEFINITIONS.json NEW-SAVE.json 1851`. The builder creates a normal standalone save and prints its audit. It refuses to overwrite a save. Open with `npm start -- NEW-SAVE.json`. See the [authoring contract](../docs/architecture.md#first-definition-only-industry-proof).

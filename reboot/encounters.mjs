@@ -1,5 +1,10 @@
+import {collectable} from './obligations.mjs';
+import {propertyCards} from './property-cards.mjs';
+import {quantity} from './words.mjs';
+import {tagLoss} from "./custody.mjs";
+import {snapshotImpact,recordImpact} from './incident-impacts.mjs';
 import { pay } from "./market.mjs";
-import { event, bond } from "./lives.mjs";
+import {event, bond} from "./actor-records.mjs";
 import { exposure } from "./careers.mjs";
 import { Rng } from "./vendor/rng.mjs";
 
@@ -31,7 +36,7 @@ export function playable(p) {
 }
 export function encounter(s, p, kind, id) {
   playable(p);
-  const card = cards[kind],
+  const card = cards[kind]??propertyCards[kind],
     person = card.target === "person",
     bank = card.target === "bank";
   const target = person ? s.people[id] : bank ? s.bank : s.firms[id];
@@ -61,18 +66,20 @@ export function encounter(s, p, kind, id) {
       p.experience.street >= 3,
       "Bank encounter requires three street encounters",
     );
-  const item =
-    kind === "theft"
+  const stock=card.asset?target.wagon?.stock:target.stock;
+  const item = card.asset?(stock?.[card.asset]?card.asset:null):
+    kind === "theft" || card.goods
       ? Object.keys(target.stock).find((k) => target.stock[k] > 0)
       : null;
-  if (kind === "theft")
+  if (kind === "theft" || card.goods)
     check(
       item && Object.values(p.stock || {}).reduce((n, x) => n + x, 0) < 16,
       "Need goods at the venue and room in your inventory",
     );
   else check(target.cash > 0, "Nothing to collect");
+  const beforeImpact=snapshotImpact({cash:target.cash,stock},item);
   const draw = roll(s, 100);
-  const guarded = target.contract?.kind === "protect";
+  const guarded = target.contract?.kind === "protect"&&(!target.contract.scheduled||target.contract.served===s.week);
   const success =
     draw <=
     Math.min(
@@ -81,9 +88,14 @@ export function encounter(s, p, kind, id) {
     );
   let amount = 0;
   if (success) {
-    if (contract) target.contract = { kind, org: org.id, agent: p.id, left: 6 };
+    if (contract) target.contract = { kind, org: org.id, agent: p.id, left: 6,...(s.criminalMarkets?{scheduled:true}:{}) };
+    else if(card.repairs){
+      amount=pay(target,s.town,Math.min(card.repairs,target.cash),'repairs');
+      target.repairDebt=(target.repairDebt||0)+card.repairs-amount;
+      target.damageWeeks=Math.max(target.damageWeeks||0,kind==='arson'?3:1);
+    }
     else if (item) {
-      target.stock[item]--;
+      stock[item]--;
       p.stock ??= {};
       p.stock[item] = (p.stock[item] || 0) + 1;
     } else {
@@ -98,19 +110,23 @@ export function encounter(s, p, kind, id) {
   }
   if (victim) bond(p, victim, success ? -3 : -1);
   p.experience.street = (p.experience.street || 0) + 1;
-  if (success) p.skill++;
+  if(card.units){
+    const practice=p.offencePractice??={};
+    const n=practice[kind]=(practice[kind]||0)+1;
+    if(success&&Number.isInteger(Math.sqrt(n)))p.skill++;
+  }else if (success) p.skill++;
   const result = success
     ? contract
       ? "six-week claim"
       : item
-        ? "one " + item
-        : amount + "d"
+        ? card.goods ? quantity(1,item) : "one " + item
+        : card.repairs?target.name+" paid "+amount+"d for repairs and lost capacity for "+target.damageWeeks+" weeks":amount + "d"
     : "failed";
   event(
     s,
     p.name +
       " • " +
-      kind +
+      (card.label??kind) +
       " at " +
       target.name +
       " • " +
@@ -129,6 +145,7 @@ export function encounter(s, p, kind, id) {
       firm: !bank && !person ? id : null,
     },
   );
+  if(success&&!contract){const impact=recordImpact(s,{target,subject:victim,kind,accountType:person?"person":bank?"bank":"enterprise",firm:!person&&!bank?id:null,item,stock,before:beforeImpact});if(item)tagLoss(s,p,impact);}
   exposure(
     s,
     p,
@@ -143,11 +160,13 @@ export function contracts(s) {
     const c = b.contract;
     if (!c) continue;
     const g = s.orgs[c.org],
-      agent = s.people[c.agent];
+      agent = s.people[c.scheduled?(c.delegate??c.agent):c.agent];
     if (!g.active || b.closed || agent.house !== c.org) {
       delete b.contract;
       continue;
     }
+    if(!collectable(s,b,c,g))continue;
+    const beforeImpact=snapshotImpact(b);
     const fee = pay(
       b,
       g,
@@ -170,6 +189,7 @@ export function contracts(s) {
       [agent.id, b.owner],
       { firm: b.id, org: g.id, fee, cut },
     );
+    recordImpact(s,{target:b,subject:s.people[b.owner],kind:"contract payment",accountType:"enterprise",firm:b.id,before:beforeImpact});
     if (!--c.left) delete b.contract;
   }
 }

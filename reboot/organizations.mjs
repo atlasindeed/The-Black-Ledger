@@ -1,5 +1,5 @@
 import { pay } from "./market.mjs";
-import { event, bond } from "./lives.mjs";
+import {event, bond} from "./actor-records.mjs";
 import { resign } from "./careers.mjs";
 import { check } from "./encounters.mjs";
 

@@ -1,0 +1,982 @@
+{
+  "bakery": {
+    "scope": {
+      "ward": 3,
+      "venue": "workplace",
+      "siteId": "site:3:01",
+      "templateId": "ordinary-workshop"
+    },
+    "offset": [
+      0,
+      0,
+      -2.92
+    ],
+    "hide": [
+      "grain_slot"
+    ],
+    "set": [
+      [
+        "bakery-stock-before",
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        1
+      ]
+    ],
+    "cameras": {
+      "wide": [
+        [
+          -1.65,
+          1.96,
+          3.35
+        ],
+        [
+          -0.38,
+          1.25,
+          -0.43
+        ],
+        41
+      ],
+      "room": [
+        [
+          0.55,
+          1.68,
+          2.75
+        ],
+        [
+          -0.66,
+          1.26,
+          -0.5
+        ],
+        35
+      ],
+      "building": [
+        [
+          2.7,
+          3.1,
+          6.8
+        ],
+        [
+          0,
+          1,
+          -0.55
+        ],
+        48
+      ]
+    },
+    "route": [
+      "work 12",
+      "work 12",
+      "apply 12",
+      "sleep 8h",
+      "idle 12h"
+    ],
+    "proof": [
+      "idle 9h"
+    ],
+    "focus": [
+      0.18,
+      0.09,
+      1.42
+    ],
+    "transforms": {},
+    "tab": "Bakery",
+    "lamps": [
+      [
+        [
+          -2.25,
+          2.17,
+          0.64
+        ],
+        2.8,
+        3.6
+      ]
+    ],
+    "reverseEvery": 0,
+    "props": {
+      "bread_slot": "loaves"
+    },
+    "subject": 13,
+    "binding": {
+      "venue": "workplace",
+      "market": "bread",
+      "signType": "bakery"
+    }
+  },
+  "market": {
+    "title": "Sunday Market",
+    "scope": {
+      "ward": 3,
+      "venue": "market",
+      "templateId": "market-hall-study"
+    },
+    "offset": [
+      0,
+      0.065,
+      0
+    ],
+    "hide": [
+      "sort_",
+      "rear_",
+      "cart_",
+      "public_",
+      "yard_barrel"
+    ],
+    "set": [
+      [
+        "market-yard",
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        1
+      ],
+      [
+        "narrow-shop",
+        [
+          -4.7,
+          -0.02,
+          -11.8
+        ],
+        0,
+        1.22
+      ],
+      [
+        "corner-tavern",
+        [
+          4.2,
+          -0.02,
+          -12.2
+        ],
+        0,
+        1.15
+      ],
+      [
+        "long-warehouse",
+        [
+          -11.0,
+          -0.02,
+          -1.8
+        ],
+        90,
+        1.0
+      ],
+      [
+        "assembly-hall",
+        [
+          11.1,
+          -0.02,
+          -1.9
+        ],
+        -90,
+        1.0
+      ],
+      [
+        "market_canopy",
+        [
+          -7.15,
+          0,
+          0.8
+        ],
+        90,
+        0.92
+      ],
+      [
+        "market_canopy",
+        [
+          7.15,
+          0,
+          -0.9
+        ],
+        -90,
+        0.92
+      ],
+      [
+        "sorting_table",
+        [
+          -6.2,
+          0,
+          1.2
+        ],
+        90,
+        1.0
+      ],
+      [
+        "sorting_table",
+        [
+          -6.2,
+          0,
+          -1.3
+        ],
+        90,
+        1.0
+      ],
+      [
+        "sorting_table",
+        [
+          6.2,
+          0,
+          1.2
+        ],
+        90,
+        1.0
+      ],
+      [
+        "sorting_table",
+        [
+          6.2,
+          0,
+          -1.3
+        ],
+        90,
+        1.0
+      ]
+    ],
+    "cameras": {
+      "wide": [
+        [
+          1.7,
+          3.45,
+          12.65
+        ],
+        [
+          0,
+          1.35,
+          -0.3
+        ],
+        45
+      ],
+      "room": [
+        [
+          0.3,
+          1.63,
+          8
+        ],
+        [
+          0,
+          1.5,
+          0.1
+        ],
+        48
+      ],
+      "building": [
+        [
+          3.5,
+          5,
+          10
+        ],
+        [
+          0,
+          2,
+          -5
+        ],
+        44
+      ]
+    },
+    "transforms": {
+      "market-yard": {
+        "ground": [
+          1.7,
+          1,
+          1.72
+        ],
+        "pavilion": [
+          -1.4,
+          0,
+          -8.22
+        ]
+      }
+    },
+    "route": [
+      "work 12",
+      "rentroom",
+      "idle 143h",
+      "sleep 8h",
+      "go market"
+    ],
+    "proof": [
+      "idle 157h",
+      "idle 15m"
+    ],
+    "focus": [
+      0.18,
+      0.09,
+      1.42
+    ],
+    "tab": "Sunday",
+    "lamps": [
+      [
+        [
+          -2.7,
+          3.7,
+          1.5
+        ],
+        2.3,
+        7.5
+      ]
+    ],
+    "reverseEvery": 5,
+    "props": {},
+    "subject": 4,
+    "binding": {
+      "venue": "market",
+      "ward": 3
+    },
+    "hideByAsset": {
+      "narrow-shop": [
+        "ground"
+      ],
+      "corner-tavern": [
+        "ground"
+      ],
+      "long-warehouse": [
+        "ground"
+      ],
+      "assembly-hall": [
+        "ground"
+      ]
+    },
+    "caption": "Actual market reservations \u00b7 illustrative shops and stalls; no inventory inferred."
+  },
+  "railway": {
+    "scope": {
+      "ward": 4,
+      "venue": "workplace",
+      "siteId": "site:4:01",
+      "templateId": "ordinary-workshop"
+    },
+    "binding": {
+      "venue": "workplace",
+      "market": "freight",
+      "signType": "railway",
+      "authoredSign": "Fen Railway"
+    },
+    "demo": false,
+    "title": "Fen Railway",
+    "tab": "Fen Railway",
+    "offset": [
+      0,
+      -0.005,
+      0
+    ],
+    "hide": [],
+    "set": [
+      [
+        "fen-railway",
+        [
+          0,
+          0,
+          -1.2
+        ],
+        0,
+        1
+      ]
+    ],
+    "cameras": {
+      "wide": [
+        [
+          3.9,
+          3.3,
+          13.0
+        ],
+        [
+          0,
+          1.65,
+          0.2
+        ],
+        46
+      ],
+      "room": [
+        [
+          2.4,
+          1.8,
+          8.4
+        ],
+        [
+          0,
+          1.4,
+          3.9
+        ],
+        45
+      ],
+      "building": [
+        [
+          7.8,
+          5.1,
+          15.5
+        ],
+        [
+          0,
+          2.0,
+          -1.2
+        ],
+        43
+      ]
+    },
+    "focus": [
+      0.18,
+      0.09,
+      1.42
+    ],
+    "transforms": {},
+    "lamps": [
+      [
+        [
+          -3,
+          3,
+          2
+        ],
+        1.2,
+        8
+      ]
+    ],
+    "reverseEvery": 0,
+    "props": {},
+    "subject": 11,
+    "stageGround": true,
+    "caption": "Illustrative workplace frontage; actual workers present at registered site.",
+    "artSlots": [
+      [
+        -3.1,
+        -5.0,
+        0
+      ],
+      [
+        -1.7,
+        -5.0,
+        0
+      ],
+      [
+        -0.3,
+        -5.0,
+        0
+      ],
+      [
+        1.1,
+        -5.0,
+        0
+      ],
+      [
+        2.5,
+        -5.0,
+        0
+      ],
+      [
+        -3.1,
+        -6.2,
+        0
+      ],
+      [
+        -1.7,
+        -6.2,
+        0
+      ],
+      [
+        -0.3,
+        -6.2,
+        0
+      ],
+      [
+        1.1,
+        -6.2,
+        0
+      ],
+      [
+        2.5,
+        -6.2,
+        0
+      ]
+    ]
+  },
+  "mill": {
+    "scope": {
+      "ward": 6,
+      "venue": "workplace",
+      "siteId": "site:6:00",
+      "templateId": "ordinary-workshop"
+    },
+    "binding": {
+      "venue": "workplace",
+      "market": "cloth",
+      "signType": "textile mill",
+      "authoredSign": "North Mill"
+    },
+    "demo": false,
+    "title": "North Mill",
+    "tab": "North Mill",
+    "offset": [
+      0,
+      -0.005,
+      0
+    ],
+    "hide": [],
+    "set": [
+      [
+        "north-mill",
+        [
+          0,
+          0,
+          -1.2
+        ],
+        0,
+        1
+      ]
+    ],
+    "cameras": {
+      "wide": [
+        [
+          3.9,
+          4.4,
+          13.0
+        ],
+        [
+          0,
+          3.1,
+          0.2
+        ],
+        51
+      ],
+      "room": [
+        [
+          2.4,
+          1.8,
+          7.3
+        ],
+        [
+          0,
+          1.4,
+          2.5
+        ],
+        45
+      ],
+      "building": [
+        [
+          7.8,
+          7.6,
+          15.5
+        ],
+        [
+          0,
+          4.0,
+          -1.2
+        ],
+        43
+      ]
+    },
+    "focus": [
+      0.18,
+      0.09,
+      1.42
+    ],
+    "transforms": {},
+    "lamps": [
+      [
+        [
+          -3,
+          3,
+          2
+        ],
+        1.2,
+        8
+      ]
+    ],
+    "reverseEvery": 0,
+    "props": {},
+    "subject": 12,
+    "stageGround": true,
+    "caption": "Illustrative workplace frontage; actual workers present at registered site.",
+    "artSlots": [
+      [
+        -3.1,
+        -3.5,
+        0
+      ],
+      [
+        -1.7,
+        -3.5,
+        0
+      ],
+      [
+        -0.3,
+        -3.5,
+        0
+      ],
+      [
+        1.1,
+        -3.5,
+        0
+      ],
+      [
+        2.5,
+        -3.5,
+        0
+      ],
+      [
+        -3.1,
+        -4.7,
+        0
+      ],
+      [
+        -1.7,
+        -4.7,
+        0
+      ],
+      [
+        -0.3,
+        -4.7,
+        0
+      ],
+      [
+        1.1,
+        -4.7,
+        0
+      ],
+      [
+        2.5,
+        -4.7,
+        0
+      ]
+    ]
+  },
+  "tavern": {
+    "scope": {
+      "ward": 1,
+      "venue": "workplace",
+      "siteId": "site:1:00",
+      "templateId": "ordinary-workshop"
+    },
+    "binding": {
+      "venue": "workplace",
+      "market": "bootleg liquor",
+      "ownWork": true
+    },
+    "demo": false,
+    "title": "Night Jar",
+    "tab": "Night Jar",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "hide": [],
+    "set": [
+      [
+        "tavern-room",
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        1
+      ]
+    ],
+    "cameras": {
+      "wide": [
+        [
+          2.0,
+          1.82,
+          4.85
+        ],
+        [
+          0.2,
+          1.25,
+          -0.85
+        ],
+        38
+      ],
+      "room": [
+        [
+          2.0,
+          1.8,
+          3.85
+        ],
+        [
+          0.35,
+          1.25,
+          -0.65
+        ],
+        44
+      ],
+      "building": [
+        [
+          5.7,
+          4.9,
+          9.5
+        ],
+        [
+          -0.25,
+          1.45,
+          -0.45
+        ],
+        55.8
+      ]
+    },
+    "focus": [
+      0.18,
+      0.09,
+      1.42
+    ],
+    "transforms": {},
+    "lamps": [
+      [
+        [
+          -2.3,
+          2.5,
+          1.1
+        ],
+        1.4,
+        6
+      ]
+    ],
+    "reverseEvery": 0,
+    "props": {},
+    "artSlots": [
+      [
+        0.4,
+        -0.5,
+        0.03
+      ],
+      [
+        0.45,
+        2.04,
+        0.03
+      ],
+      [
+        2.78,
+        0.55,
+        0.03
+      ]
+    ],
+    "caption": "Bootleg liquor tavern \u00b7 your workplace. Illustrative interior."
+  },
+  "warehouse": {
+    "scope": {
+      "ward": 1,
+      "venue": "workplace",
+      "siteId": "site:1:01",
+      "templateId": "ordinary-workshop"
+    },
+    "binding": {
+      "venue": "workplace",
+      "market": "smuggled silk",
+      "ownWork": true
+    },
+    "demo": false,
+    "title": "Grey Packet",
+    "tab": "Grey Packet",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "hide": [],
+    "set": [
+      [
+        "warehouse-room",
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        1
+      ]
+    ],
+    "cameras": {
+      "wide": [
+        [
+          2.0,
+          1.95,
+          5.45
+        ],
+        [
+          0.0,
+          1.2,
+          -0.4
+        ],
+        42
+      ],
+      "room": [
+        [
+          1.7,
+          1.85,
+          4.65
+        ],
+        [
+          -0.3,
+          1.2,
+          -0.15
+        ],
+        45
+      ],
+      "building": [
+        [
+          7.7,
+          6.8,
+          11.0
+        ],
+        [
+          -0.25,
+          1.65,
+          -0.15
+        ],
+        57.2
+      ]
+    },
+    "focus": [
+      0.18,
+      0.09,
+      1.42
+    ],
+    "transforms": {},
+    "lamps": [
+      [
+        [
+          -2.3,
+          2.5,
+          1.1
+        ],
+        1.4,
+        6
+      ]
+    ],
+    "reverseEvery": 0,
+    "props": {},
+    "artSlots": [
+      [
+        0.1,
+        -1.4,
+        0.03
+      ],
+      [
+        -1.2,
+        1.25,
+        0.03
+      ],
+      [
+        3.55,
+        1.0,
+        0.03
+      ]
+    ],
+    "caption": "Smuggled silk warehouse \u00b7 your workplace. Illustrative interior."
+  },
+  "gaming": {
+    "scope": {
+      "ward": 5,
+      "venue": "workplace",
+      "siteId": "site:5:00",
+      "templateId": "ordinary-workshop"
+    },
+    "binding": {
+      "venue": "workplace",
+      "market": "gambling",
+      "ownWork": true
+    },
+    "demo": false,
+    "title": "Crown Tables",
+    "tab": "Crown Tables",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "hide": [],
+    "set": [
+      [
+        "gaming-room",
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        1
+      ]
+    ],
+    "cameras": {
+      "wide": [
+        [
+          2.0,
+          1.85,
+          4.8
+        ],
+        [
+          -0.05,
+          1.2,
+          -0.4
+        ],
+        40
+      ],
+      "room": [
+        [
+          1.6,
+          1.85,
+          4.2
+        ],
+        [
+          -0.4,
+          1.2,
+          -0.15
+        ],
+        43
+      ],
+      "building": [
+        [
+          6.7,
+          5.6,
+          9.5
+        ],
+        [
+          -0.35,
+          1.65,
+          -0.25
+        ],
+        57.2
+      ]
+    },
+    "focus": [
+      0.18,
+      0.09,
+      1.42
+    ],
+    "transforms": {},
+    "lamps": [
+      [
+        [
+          -2.3,
+          2.5,
+          1.1
+        ],
+        1.4,
+        6
+      ]
+    ],
+    "reverseEvery": 0,
+    "props": {},
+    "artSlots": [
+      [
+        -0.25,
+        -1.7,
+        0.03
+      ],
+      [
+        -0.1,
+        1.5,
+        0.03
+      ],
+      [
+        3.35,
+        1.2,
+        0.03
+      ]
+    ],
+    "caption": "Gambling house \u00b7 your workplace. Illustrative interior."
+  }
+}

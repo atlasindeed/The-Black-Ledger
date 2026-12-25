@@ -1,0 +1,15 @@
+[
+  {
+    "id": "bakery-household-batch",
+    "market": "bread",
+    "input": "grain",
+    "inputUnits": 1,
+    "outputUnits": 4,
+    "minimumWorkUnits": 16,
+    "replenishBelow": 8,
+    "output": {
+      "store": "provisions",
+      "item": "bread"
+    }
+  }
+]

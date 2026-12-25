@@ -1,16 +1,31 @@
+import {runImpact,snapshotImpact,recordImpact} from './incident-impacts.mjs';
+import {recordJudgment,runJustice} from './justice.mjs';
+import {ASSOCIATION_COMMANDS,prepareAssociation,prepareIncident,INCIDENT_COMMAND} from './association-world.mjs';
+import {PREMISE_COMMANDS,preparePremise,syncPremises} from './premise-world.mjs';
+import {initOpeningInfrastructure} from './site-coverage.mjs';
+import {initializeOpeningHousing} from './opening-housing.mjs';
+import {syncPropertySites} from './property-sites.mjs';
+import {requestFamilyAid} from './household-aid.mjs';
+import {choosePublicDesk,consultPublicDesk} from './public-desk.mjs';
+import {runDistrictConversation} from './district-context.mjs';
+import {ASSIGNMENT_COMMANDS,runAssignment} from './assignments.mjs';
+import {forwardOrderWeek,placeForwardOrder,cancelForwardOrder} from './forward-orders.mjs';
 import {authorize,delegationWeek,listShare,takeListedShare} from './delegation.mjs';
 import {informationWeek,observeOffers,validateKnownSubscription} from './information.mjs';
 import { planCoarseCommutes, initMobility,travelPlan,buyTransit,transitWeek } from './mobility.mjs';
 import { initCivic,civicWeek,publicStudy,publicApply,publicResign,civicPetition } from './civic.mjs';
-import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, investIndustry } from './industry.mjs';
+import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, investIndustry, buyFootwear, settleCityFootwear, prepareLawfulIndustry, lawfulIndustryPaid, applyLawfulJob, resignLawfulJob, finishStapleRetail, openStapleOutlet } from './industry.mjs';
 import { seedWardJobs, wardWorkers, wardFood, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
 import { seedGenealogy, ensureGenealogy } from './genealogy.mjs';
-import { initSocial, foundFamilies, socialAction, socialParticipants, socialMarriage, socialWeek, leaveCity, known, available, onVisit } from "./social.mjs";
+import { initSocial, foundFamilies, socialAction, socialParticipants, socialMarriage, socialWeek, leaveCity, known, available, onVisit, prepareProfileEncounter, completeProfileEncounter } from "./social.mjs";
 import { initPopulationHealth } from "./health.mjs";
-import { initClock, advanceUnits, clockUnits, isOccupied, schedule, forced, fatigued, attended, WEEK_BLOCKS } from "./clock.mjs";
+import { initClock, advanceUnits } from "./clock.mjs";
+import { clockUnits, isOccupied, schedule, forced, fatigued, attended, WEEK_BLOCKS } from "./action-time.mjs";
 import {actionUnits,UNITS_PER_DAYPART,UNITS_PER_WEEK,UNITS_PER_DAY} from "./action-time.mjs";
-import {buyBread,eatBread} from "./provisions.mjs";
+import {buyBread,eatBread,buyStaple} from "./provisions.mjs";
 import { arrivals, supervise, incoming } from "./operations.mjs";
+import {controlled,unmetDemand} from './consumption.mjs';
+import {serviceAccounts,volunteer} from './street-services.mjs';
 import { closeBooks } from "./market.mjs";
 import { setup } from "./organizations.mjs";
 import { command, ambitions } from "./underworld.mjs";
@@ -23,16 +38,8 @@ import {
   demand,
   keyOf,
 } from "./commerce.mjs";
-import {
-  detail,
-  lives,
-  bond,
-  child,
-  marry,
-  visit, educate, fundChild,
-  event as log,
-  chance,
-} from "./lives.mjs";
+import {detail, lives, child, marry, visit, educate, fundChild} from "./lives.mjs";
+import {bond, event as log, chance} from "./actor-records.mjs";
 import {
   crew as staff,
   post,
@@ -43,7 +50,7 @@ import {
   serve,
   track,
 } from "./careers.mjs";
-import { build, commission, route } from "./property.mjs";
+import { build, commission, route,prepareConstruction,settleConstruction,finishConstruction,constructionOccupied } from "./property.mjs";
 import { Rng } from "./vendor/rng.mjs";
 import { pay, trade, quote, payroll, protection, lawfulStandaloneFirm, fundedLawfulOrder } from "./market.mjs";
 const districts = [
@@ -83,7 +90,7 @@ export function upgrade(s) {
   if (s.version === 2 || s.version === 3) {
     setup(s);
     initWardFood(s);
-    return ensureGenealogy(initSocial(initClock(initPopulationHealth(s))));
+    const result=ensureGenealogy(initSocial(initClock(initPopulationHealth(s))));syncPropertySites(result);return result;
   }
   if (s.version !== 1) throw Error("Unsupported ledger version");
   s.version = 2;
@@ -97,9 +104,9 @@ export function upgrade(s) {
   }
   setup(s);
   initWardFood(s);
-  return ensureGenealogy(initSocial(initClock(initPopulationHealth(s))));
+  const result=ensureGenealogy(initSocial(initClock(initPopulationHealth(s))));syncPropertySites(result);return result;
 }
-export function start(seed = 1851) {
+export function start(seed = 1851, {extraIndustries=[]} = {}) {
   const names =
     "Kit Nell Ada Percy Rose Will Tom Esther Jane Eli Arthur Mary Edwin Flora Caleb May Olive John Ruth Archie".split(
       " ",
@@ -160,7 +167,7 @@ export function start(seed = 1851) {
   };
   foundFamilies(s);
   seedGenealogy(s);
-  initIndustry(s);
+  initIndustry(s,extraIndustries);
   initCivic(s);
   initMobility(s);
   upgrade(s);
@@ -170,6 +177,8 @@ export function start(seed = 1851) {
   ensureGenealogy(initSocial(initClock(initPopulationHealth(s))));
   seedWardJobs(s);
   for(const p of s.people.filter(p=>!p.dead&&!p.departed))observeOffers(s,p);
+  initializeOpeningHousing(s);
+  initOpeningInfrastructure(s);
   return s;
 }
 export function census(s) {
@@ -191,6 +200,7 @@ export function census(s) {
       ...s.wards,
       ...s.firms,
       ...(s.industry?.facilities||[]),
+      ...(s.industry?.forwardOrders||[]),
       ...[s.government,s.federal].filter(Boolean),
       ...(s.transport?.routes||[]),
       s.region,
@@ -238,10 +248,11 @@ function commerce(s) {
     }
     productionRecord(s,i,{raw,produced:raw,exported,aggregateWages,...labor,...meals});
   }
+  if(s.clock){finishStapleRetail(s);settleCityFootwear(s);forwardOrderWeek(s);}
 }
+const shiftWage=(p,b)=>b.rate + Math.min(6, p.skill) + 2 * p.school + (p.house && b.house ? 4 : 0);
 function work(s, b, p) {
-  const wage =
-    b.rate + Math.min(6, p.skill) + 2 * p.school + (p.house && b.house ? 4 : 0);
+  const wage = shiftWage(p,b);
   if (!qualify(p, b) || b.cash < wage) throw Error("No eligible shift");
   const opening = b.cash;
   pay(b, p, wage, "shift");
@@ -264,6 +275,7 @@ function operate(s, b, rng) {
   const { town, region, people } = s;
   if (b.closed) {
     b.sales = 0;
+    if(s.premiseWorld?.enabled)return; // no involuntary title transfer
     if (--b.closed === 0) {
       const investor = people.find(
         (p) =>
@@ -293,6 +305,7 @@ function operate(s, b, rng) {
     return;
   }
   const before = b.cash;
+  if(b.repairDebt)b.repairDebt-=pay(b,town,Math.min(b.cash,b.repairDebt),"repairs");
   const crew = staff(s, b);
   const { wage, rent } = payroll(b, crew);
   pay(b, town, rent, "rent");
@@ -314,7 +327,8 @@ function operate(s, b, rng) {
   const rival = s.firms.find(
     (r) => r !== b && !r.closed && r.market === b.market,
   );
-  const item = inputs[b.market];
+  const serviced=s.criminalMarkets&&["adult vice","gambling"].includes(b.market);
+  const item = serviced?null:inputs[b.market];
   const fundedFinal=lawfulStandaloneFirm(b)&&["cloth","freight"].includes(b.market);
   const price = b.ask ?? quote(b, rng, manager);
   b.quote = price;
@@ -326,6 +340,7 @@ function operate(s, b, rng) {
 
   if (rival && rival.quote) units += Math.sign(rival.quote - price);
   if (rival) units += Math.sign(b.standing - rival.standing);
+  if(b.damageWeeks){units=Math.floor(units/2);b.damageWeeks--;}
   units = retail(s, b, units);
   b.shift = false;
   if (item) {
@@ -350,7 +365,7 @@ function operate(s, b, rng) {
     amount = units * price;
   switch (b.market) {
     case "gambling":
-      amount -= rng.int(0, units) * 12;
+      if(!serviced)amount -= rng.int(0, units) * 12;
       break;
     case "fraud":
       customer = s.firms[b.client] || town;
@@ -371,9 +386,12 @@ function operate(s, b, rng) {
       (customer.owner === b.owner || (b.org && b.org === customer.org)))
   )
     amount = 0;
-  if(fundedFinal)b.sales=fundedLawfulOrder(b,customer,item,units,price,s.week,amount>0);
-  else b.sales = b.market==="opium"&&customer===town?settleNamedRetail(s,"opium",b,units,price):pay(customer,b,Math.min(customer.cash,Math.max(0,amount)),"sales");
-  if (b.client != null && b.sales)
+  const accountLoss=customer!==town&&["fraud","extortion","protection racket"].includes(b.market);
+  const impactBefore=accountLoss?snapshotImpact(customer):null;
+  if(serviced)b.sales=serviceAccounts(b).sales;
+  else if(fundedFinal)b.sales=fundedLawfulOrder(b,customer,item,units,price,s.week,amount>0);
+  else b.sales = (b.market==="opium"||s.criminalMarkets&&controlled.has(b.market))&&customer===town?settleNamedRetail(s,"opium",b,units,price):pay(customer,b,Math.min(customer.cash,Math.max(0,amount)),"sales");
+  if (b.client != null && b.sales){
     log(
       s,
       customer.name + " lost " + b.sales + "d to " + b.name,
@@ -381,6 +399,8 @@ function operate(s, b, rng) {
       [b.owner, customer.owner],
       { firm: b.id, customer: customer.id, amount: b.sales },
     );
+  }
+  if(accountLoss&&b.sales)recordImpact(s,{target:customer,subject:s.people[customer.owner],kind:"enterprise account loss",accountType:"enterprise",firm:customer.id,before:impactBefore});
   if (b.branch && goods[keyOf(b)] && b.sales)
     log(
       s,
@@ -407,13 +427,14 @@ function operate(s, b, rng) {
       fine,
       paidBy: b.name,
     });
+    recordJudgment(s,manager,{offence:b.market,venue:b.name,firm:b.id,fine,paid:fine,payer:b});
     b.standing--;
     log(s, b.name + " fined " + fine + "d by the bench", "fine", [manager.id], {
       firm: b.id,
       fine,
     });
   }
-  b.net = b.cash - before - (b.shiftCost || 0);
+  b.net = (serviced?serviceAccounts(b).net:0)+b.cash - before - (b.shiftCost || 0);
   b.shiftCost = 0;
   // Distributions are earned from current operating surplus, not working
   // capital or prior investor subscriptions. An enterprise keeps the same
@@ -470,7 +491,8 @@ function tick(s) {
   s.week++;
   if(!s.government)initCivic(s);
   if(!s.transport)initMobility(s);
-  if(s.clock)planCoarseCommutes(s);
+  choosePublicDesk(s);
+  if(s.clock){prepareConstruction(s);prepareLawfulIndustry(s);planCoarseCommutes(s);settleConstruction(s);}
   delegationWeek(s);
   commerce(s);
   demand(s);
@@ -506,7 +528,7 @@ function tick(s) {
     detailed.length < 40 &&
     s.firms.some((b) => !b.closed && !staff(s, b).length)
   ) {
-    const recruit = s.people.find((p) => !p.rep && !p.dead && !p.departed && p.age >= 18);
+    const recruit = s.people.find((p) => s.government?.publicDesk?.clerk!==p.id && !p.rep && !p.dead && !p.departed && p.age >= 18 && !constructionOccupied(s,p) && !lawfulIndustryPaid(s,p));
     if (recruit) {
       detail(recruit);
       log(s, recruit.name + " answered the vacancy notices", "applicant", [
@@ -522,6 +544,7 @@ function tick(s) {
           p.rep &&
           !p.sick &&
           p.job === null &&
+          !constructionOccupied(s,p) && !lawfulIndustryPaid(s,p) &&
           !s.firms.some((b) => b.owner === p.id),
       ),
   );
@@ -558,6 +581,7 @@ function tick(s) {
     if (applicant && !b.closed && b.cash >= b.rent + b.rate)
       post(s, b, applicant);
   }
+  if(s.criminalMarkets)unmetDemand(s);
   lives(s);
   ambitions(s);
   socialWeek(s);
@@ -565,8 +589,11 @@ function tick(s) {
   informationWeek(s);
   civicWeek(s);
   transitWeek(s);
+  if(s.clock)finishConstruction(s);
   closeBooks(s);
+  syncPremises(s);
   s.seed = rng.state;
+  syncPropertySites(s);
 }
 function perform(s, line) {
   const [cmd, arg, extra, surplus] = line.trim().split(/\s+/);
@@ -577,15 +604,32 @@ function perform(s, line) {
     if (!ok) throw Error(msg);
   };
   if(!surplus&&socialAction(s,p,cmd,arg,extra))return;
+  if(s.premiseWorld?.enabled&&b?.closed&&['invest','grant'].includes(cmd))throw Error('Closed property requires an explicit title review');
   const advance = command(s, p, cmd, arg, extra, surplus);
   if (advance !== null) {
     return;
   }
   const count=line.trim().split(/\s+/).length;
-  check(cmd==="delegate"?count===4:["listshare","buyshare"].includes(cmd)?count===3:!surplus&&(!extra||cmd==="toll"||cmd==="fund"),"Check argument count");
+  check(cmd==="delegate"?count===4:["listshare","buyshare","forwardorder"].includes(cmd)?count===3:!surplus&&(!extra||cmd==="toll"||cmd==="fund"),"Check argument count");
   switch (cmd) {
     case "apply":
       post(s, b, p);
+      break;
+    case "lawfulapply":
+      check(Number.isSafeInteger(n)&&arg!=null,"lawfulapply FACILITY");
+      applyLawfulJob(s,p,s.industry.facilities[n]);
+      break;
+    case "lawfulresign":
+      check(arg==null,"lawfulresign takes no argument");
+      resignLawfulJob(s,p);
+      break;
+    case "forwardcancel":
+      check(Number.isSafeInteger(n)&&arg!=null,"forwardcancel CART");
+      cancelForwardOrder(s,p,s.industry.facilities[n]);
+      break;
+    case "forwardorder":
+      check(Number.isSafeInteger(n)&&Number.isSafeInteger(Number(extra))&&extra!=null,"forwardorder CART PROCESSOR");
+      placeForwardOrder(s,p,s.industry.facilities[n],Number(extra));
       break;
     case "resign":
       resign(s, p, "voluntary");
@@ -677,7 +721,7 @@ function perform(s, line) {
         b && controls(s, p, b) && !b.closed && staff(s, b).length < 3,
         "Need control and a free post",
       );
-      const q = s.people.find((q) => !q.rep && !q.dead && !q.departed && q.age >= 18);
+      const q = s.people.find((q) => s.government?.publicDesk?.clerk!==q.id && !q.rep && !q.dead && !q.departed && q.age >= 18);
       const training = b.market === "fraud" ? 16 : 0;
       check(
         q &&
@@ -739,10 +783,93 @@ function perform(s, line) {
 export function advanceWorld(s, weeks) {
   advanceUnits(s,tick,weeks*UNITS_PER_WEEK,null,true);
 }
-export function act(s, line) {
+// A single timed actor boundary for ordinary actor-specific commands. Domain
+// handlers retain their current eligibility and completion rules. NPC callers
+// do not replace playerId, and do not acquire a faster simulation clock.
+function advanceActor(s,p,activity,units=activity.units){
+ return advanceUnits(s,tick,units,{...activity,actorId:p.id},p.id!==s.playerId);
+}
+const actorAdvance=s=>(p,a,units)=>advanceActor(s,p,a,units);
+function requireActiveActor(s,p){
+ if(s.gameOver||!p||s.people[p.id]!==p||p.dead||p.departed)throw Error('This actor is unavailable');
+}
+
+export function actAssociation(s,actor,line){
+ if(s.gameOver)throw Error('Campaign ended');
+ const activity=line.trim().startsWith(INCIDENT_COMMAND+" ")?prepareIncident(s,actor,line):prepareAssociation(s,actor,line);
+ advanceActor(s,actor,activity);
+ return activity.action===INCIDENT_COMMAND?actor.incidentChoices?.at(-1):actor.associationNotice;
+}
+export function actPremise(s,actor,line){
+ if(s.gameOver)throw Error('Campaign ended');
+ const activity=preparePremise(s,actor,line);
+ advanceActor(s,actor,activity);
+ return actor.premiseDecisions?.at(-1);
+}
+export function actAssignment(s,actor,line){
+  requireActiveActor(s,actor);
+  return runAssignment(s,actor,line,{eligible:qualify,quote:shiftWage,
+    advance:actorAdvance(s),
+    settleShift:(p,b)=>{work(s,b,p);b.shift=true;}});
+}
+export function actDistrictConversation(s,actor,line){
+ requireActiveActor(s,actor);
+ return runDistrictConversation(s,actor,line,actorAdvance(s));
+}
+export function actPublicDesk(s,actor,line){
+ requireActiveActor(s,actor);
+ const [cmd,topic,extra]=line.trim().split(/\s+/);
+ if(cmd!=='consultdesk'||extra!=null)throw Error('Choose one ordinary public service topic');
+ return consultPublicDesk(s,actor,topic,actorAdvance(s));
+}
+export function actFamilyAid(s,actor,line){
+ requireActiveActor(s,actor);
+ return requestFamilyAid(s,actor,line,actorAdvance(s));
+}
+export function actJustice(s,actor,line){
+ if(s.gameOver)throw Error("The dynasty has ended");
+ return runJustice(s,actor,line,actorAdvance(s));
+}
+export function actImpact(s,actor,line){
+ if(s.gameOver)throw Error("The dynasty has ended");
+ return runImpact(s,actor,line,actorAdvance(s));
+}
+import {prepareProperty,propertyCommands} from './property-trade.mjs';
+export function actProperty(s,p,line){
+ requireActiveActor(s,p);
+ advanceActor(s,p,prepareProperty(s,p,line));
+}
+import {consignmentCommands,consignment} from './bonded-goods.mjs';
+import {filingCommands,fileDocument} from './civic-filings.mjs';
+import {prepareDuty} from './obligations.mjs';
+import {incidents,performIncident} from './public-incidents.mjs';
+export function actFiling(s,p,line){
+ requireActiveActor(s,p);
+ return fileDocument(s,p,line,actorAdvance(s));
+}
+export function actPublicIncident(s,p,line){
+ requireActiveActor(s,p);
+ return performIncident(s,p,line,actorAdvance(s));
+}
+function actCore(s, line) {
   const [cmd, arg, extra] = line.trim().split(/\s+/), n = Number(arg);
   const p = s.people[s.playerId];
   if (s.gameOver || p.dead) throw Error("The dynasty has ended; start a new campaign");
+  if(p.restrictedUntil>clockUnits(s)&&!['wait','idle','sleep','next'].includes(cmd)&&line.trim()!=='privatework no')throw Error('Currently in '+p.restriction+'. Use idle or wait to advance time.');
+  if(consignmentCommands.has(cmd))return consignment(s,p,line,actorAdvance(s));
+  if(filingCommands.has(cmd))return actFiling(s,p,line);
+  if(cmd==='cover'||cmd==='assigncover')return advanceActor(s,p,prepareDuty(s,p,line));
+  if(Object.hasOwn(incidents,cmd))return actPublicIncident(s,p,line);
+  if(cmd==='privatework'&&['yes','no'].includes(arg)&&!extra)return volunteer(s,p,arg==='yes');
+  if(propertyCommands.has(cmd))return actProperty(s,p,line);
+  if(ASSOCIATION_COMMANDS.has(cmd)||cmd===INCIDENT_COMMAND)return actAssociation(s,p,line);
+  if(PREMISE_COMMANDS.has(cmd))return actPremise(s,p,line);
+  if(ASSIGNMENT_COMMANDS.has(cmd))return actAssignment(s,p,line);
+  if(cmd==='discussdistrict')return actDistrictConversation(s,p,line);
+  if(cmd==='consultdesk')return actPublicDesk(s,p,line);
+  if(['impactreport','impactaid','impactdefer'].includes(cmd))return actImpact(s,p,line);
+  if(cmd==='caseconsult'||cmd==='casepay')return actJustice(s,p,line);
+  if(cmd==='askfamilyaid')return actFamilyAid(s,p,line);
   if (cmd === "next") {
     if (arg) throw Error("Next takes no argument");
     advanceUnits(s,tick,UNITS_PER_WEEK-clockUnits(s)%UNITS_PER_WEEK);
@@ -804,7 +931,15 @@ export function act(s, line) {
   if(cmd==="visit"&&!known(p,s.people[n]))throw Error("Meet this person before arranging a visit");
   if(participants.some(id=>id!==p.id&&isOccupied(s.people[id],clockUnits(s))))throw Error('A participant is occupied with another action');
   if(cmd==='buybread'){if(extra)throw Error('buybread [portions]');buyBread(s,p,arg==null?1:n);}
+  else if(cmd==='buyshoes'){if(extra||arg!=null&&(!Number.isSafeInteger(n)||!s.people[n]))throw Error('buyshoes [CHILD]');buyFootwear(s,p,arg==null?p:s.people[n]);}
+  else if(cmd==='openstall'){if(arg)throw Error('openstall at your current ward');openStapleOutlet(s,p);}
+  else if(cmd==='buyprovision'){if(extra)throw Error('buyprovision [ITEM]');buyStaple(s,p,arg||null);}
   else if(cmd==='eat'){if(arg)throw Error('Eat takes no argument');eatBread(p);p.lastMealDay=Math.floor(clockUnits(s)/UNITS_PER_DAY)+1;}
   else perform(s,line);
+  syncPremises(s);
+  const profilePending=prepareProfileEncounter(s,p,participants,cmd),profileEnd=clockUnits(s)+duration;
   if(duration)advanceUnits(s,tick,duration,cmd==="work"?{action:cmd,firm:Number(arg),executed:true}:{action:cmd,people:participants,executed:true});
+  if(profilePending.length)completeProfileEncounter(s,profilePending,profileEnd);
 }
+
+export function act(s,line){const result=actCore(s,line);syncPropertySites(s);return result;}

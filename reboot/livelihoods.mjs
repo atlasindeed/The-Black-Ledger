@@ -1,14 +1,8 @@
+import {livelihoodEmployment} from './employment.mjs';
 // Opening and ongoing livelihood explanations are derived from actual named
 // people, title records, jobs and households; no new money or fictional employer.
 const alive=p=>p&&!p.dead&&!p.departed;
-function job(s,p){
- if(p.job!=null){const b=s.firms[p.job];if(b&&!b.closed)return {type:'employment',employer:b.name,role:'business employee',employerId:b.id};}
- if(p.industryJob!=null){const f=s.industry?.facilities[p.industryJob];if(f&&f.workers.includes(p.id))return {type:'employment',employer:f.name,role:f.role,employerId:f.id};}
- if(p.civicJob)return {type:'employment',employer:'Municipality',role:p.civicJob};
- if(p.transitJob!=null){const r=s.transport?.routes[p.transitJob];if(r&&r.workers.includes(p.id))return {type:'employment',employer:r.name,role:'omnibus worker',employerId:r.id};}
- if(p.wardJob){const w=s.wards[p.wardJob.ward];if(w)return {type:'employment',employer:w.name+' textile cooperative',role:p.wardJob.role,employerId:p.wardJob.ward};}
- return null;
-}
+function job(s,p){const j=livelihoodEmployment(s,p);if(!j)return null;return {type:'employment',employer:j.employer,role:j.role,...(j.kind==='civic'?{}:{employerId:j.id})};}
 function holdings(s,p){return [...s.firms,...(s.industry?.facilities||[]),...(s.transport?.routes||[])].filter(f=>!f.closed&&(f.shares?.[p.id]||0)>0).map(f=>({name:f.name,share:f.shares[p.id]}));}
 export function livelihood(s,p){
  if(!alive(p))return null;
@@ -23,17 +17,28 @@ export function livelihood(s,p){
  if(p.cash>=16)return{type:'savings',cash:p.cash};
  return{type:'hardship',cash:p.cash,minor:p.age<18};
 }
+// A potential supporter is not a recorded payment. Audit actual latest
+// allocated provision separately and retain actual voluntary aid receipts.
+export function supportEvidence(p){
+ const v=p.wardProvision;
+ const provision=v?.fulfilled&&v.payer!==p.id&&v.paid>0?{week:v.week,payer:v.payer,paid:v.paid,source:v.source}:null;
+ const aid=(p.familyAid??[]).map(r=>({direction:r.direction,person:r.person,name:r.name,requestWeek:r.requestWeek,week:r.week,unit:r.unit,ward:r.ward,status:r.status,paid:r.paid}));
+ return {provision,aid};
+}
 export function livelihoodAudit(s){
- const people=s.people.filter(alive).map(p=>({id:p.id,name:p.name,age:p.age,...livelihood(s,p)}));
+ const people=s.people.filter(alive).map(p=>({id:p.id,name:p.name,age:p.age,...livelihood(s,p),supportEvidence:supportEvidence(p)}));
  const counts={};for(const p of people)counts[p.type]=(counts[p.type]||0)+1;
  return {week:s.week,counts,people};
 }
 export function livelihoodView(s,p){
  const record=livelihood(s,p);if(!record)return 'No current livelihood.';
- const lines=['Your livelihood: '+record.type];
+ const lines=['Your livelihood: '+(record.type==='family support available'?'potential family support (not guaranteed)':record.type)];
  if(record.employer)lines.push(record.role+' at '+record.employer);
  if(record.assets?.length)lines.push('Titles: '+record.assets.map(a=>a.name+' ('+a.share+'%)').join(', '));
- if(record.supporter!=null)lines.push('Household support: '+s.people[record.supporter].name+' ('+record.relationship+')');
+ if(record.supporter!=null)lines.push('Potential family support; this is not a recorded payment.');
+ const evidence=supportEvidence(p);
+ if(evidence.provision)lines.push('Recorded third-party provision: '+evidence.provision.paid+'d, week '+evidence.provision.week+' (payer #'+evidence.provision.payer+')');
+ for(const x of evidence.aid)lines.push('Family assistance '+(x.direction==='received'?'from ':'to ')+x.name+' · '+(x.status==='given'?x.paid+'d actually transferred':'declined, no payment')+' · unit '+x.unit);
  if(record.cash!=null)lines.push('Savings: '+record.cash+'d');
  return lines.join('\n');
 }
