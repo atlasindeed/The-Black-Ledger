@@ -1,4 +1,6 @@
-# Product decomposition and architecture traceability
+# Product decomposition and architecture traceability (historical)
+
+> **Archived method:** This records the earlier browser architecture and removed hierarchical tracker. It is not the active backlog or a current implementation assessment. Use [the bounty board](../BOUNTIES.md), [current scoped map](development-map.md), [roadmap](../ROADMAP.md) and [current source map](architecture.md). Historical registry references remain documentary context.
 
 Task R00-WBS-01 / issue #26. Requirement decomposition and acceptance reconciliation were integrated by PR #41. This document records the original architecture method and historical sequence.
 

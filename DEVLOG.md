@@ -181,3 +181,8 @@ The public issue board is the single claim register for contributors and Atlas-d
 ## 2026-12-24 — current playable development preview
 
 This snapshot brings the active terminal campaign, six representative supply chains, household livelihoods and funded circulation, physical attendance and observed notices, named management mandates, voluntary titles and updated development map to the public repository. The current terminal kernel has 81 passing ordinary tests and five map checks; the exact engine stack was also previously verified in a 200-year run. Long-run liquidity and universal 15-minute time remain development targets. The illustrated waterfront, modular people and live developer inspector are presented as development previews; no finished graphical campaign is claimed. Older browser experiments and historical documentation remain separate from the active Node.js build. Start with `npm start -- blackwater-new.json`.
+
+
+## 2026-12-24 — contributor board reconciliation
+
+Reconciled the open issues against the verified terminal baseline, retired the historical browser-only defect as superseded (not fixed), closed the scoped integrated campaign issue, reserved the universal 15-minute clock and persistent property/visual interface, and refreshed independent contributor challenges. The bounty index links to live issue status; claims remain voluntary and require maintainer confirmation. The latest engine acceptance remains 81/81 plus a 200-year run and five map checks; this is a documentation-only follow-up, not a new simulation feature.

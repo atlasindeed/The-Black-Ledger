@@ -6,7 +6,7 @@
 
 *Begin with sixpence. Leave behind a dynasty.*
 
-[Play locally](#play-locally) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Engineering](AGENTS.md)
+[Play locally](#play-locally) · [Roadmap](ROADMAP.md) · [Bounties](BOUNTIES.md) · [Contributing](CONTRIBUTING.md) · [Engineering](AGENTS.md)
 
 ![Status: active prototype](https://img.shields.io/badge/status-active%20prototype-b58a4e) ![Runtime: Node 22+](https://img.shields.io/badge/runtime-Node%2022%2B-63a69a) ![Mode: singleplayer](https://img.shields.io/badge/mode-singleplayer-34443c)
 
@@ -71,7 +71,7 @@ Scenarios are tested by starting a genuine new game and pursuing a goal through 
 
 ## Community
 
-The Black Ledger is independently created and maintained by **Atlas Indeed (@atlasindeed)**. Contributions and feedback are welcome. See [contribution guidelines](CONTRIBUTING.md), the [agent handbook](AGENTS.md), [license](LICENSE.md) and [contributor agreement](CONTRIBUTOR_AGREEMENT.md).
+The Black Ledger is independently created and maintained by **Atlas Indeed (@atlasindeed)**. Contributions and feedback are welcome. The [bounty board](BOUNTIES.md) lists current voluntary challenges and owner reservations. See [contribution guidelines](CONTRIBUTING.md), the [agent handbook](AGENTS.md), [license](LICENSE.md) and [contributor agreement](CONTRIBUTOR_AGREEMENT.md).
 
 <div align="center">
 

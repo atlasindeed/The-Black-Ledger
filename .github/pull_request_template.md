@@ -1,6 +1,8 @@
 ## Change
 
 - Confirmed claim issue and requirement IDs:
+- Tested public/dev base revision:
+- Target branch: `dev` (owner-approved promotion PR targets `main`)
 - Claim confirmed by (or Atlas-directed reservation):
 - What changed:
 - Tests run and results:
