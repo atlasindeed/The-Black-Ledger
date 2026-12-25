@@ -8,7 +8,7 @@ Voluntary engineering challenges, not paid rewards or promises of acceptance. **
 
 | Build | Verified baseline and scope |
 |---|---|
-| Public source / external claims | Current integrated development candidate on `dev`: 285 native ordinary checks, 22 focused checks, five map checks and independent headless Godot replay. Public `main` and previously pinned outside claims remain on their old baseline while the new extended gate completes. [Source preview](presentation/living/README.md). Each live claim specifies an exact public source revision; record that revision. |
+| Public source / external claims | [Current exact source pin `0aae6d2`](https://github.com/atlasindeed/The-Black-Ledger/tree/0aae6d2a7fcef37a5f31b2a216146f214d93c41e): 285 native ordinary checks, 22 combined focused checks, five map checks and independent headless Godot replay. [Source preview](presentation/living/README.md). Each live claim specifies the pinned revision; older results are historical. |
 | Development gallery | Seven connected scene plates, current city diagram and published verified prepared-art archive. Offline Blender proofs are labeled separately from Godot replays. |
 
 Give the exact source revision, seed, horizon, Node/Godot version, and commands with every report. **Do not compare different revisions or horizons as though they were the same run.** A passing conservation test does not establish a healthy economy. The [development status](docs/development-status.md) records the relevant measured outcomes for this branch.
