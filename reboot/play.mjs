@@ -1,5 +1,5 @@
 import {mandateView,listingView} from './delegation.mjs';
-import {offerView} from './information.mjs';
+import {offerView,observeSiteSigns,signView} from './information.mjs';
 import { livelihoodView } from './livelihoods.mjs';
 import { transitView } from './mobility.mjs';
 import { civicView } from './civic.mjs';
@@ -31,7 +31,7 @@ function show(rlStarted = false) {
   const rest = schedule(p);
   console.log(
     "\n   THE BLACK LEDGER    /    BLACKWATER    •    Week " +
-      s.week + " · Day " + date.day + " · " + date.label +
+      s.week + " · Day " + date.day + " · " + date.label + " " + String(date.hour).padStart(2,"0")+":"+String(date.minute).padStart(2,"0")+
       "    /    " +
       (1851 + Math.floor((s.week - 1) / 52)),
   );
@@ -40,8 +40,8 @@ function show(rlStarted = false) {
       " residents · " +
       c.employed +
       " working · Fen County imports " +
-      s.imports +
-      " food / exports " +
+      s.importedFoodPortions +
+      " food portions / exports " +
       s.exports +
       " textiles",
   );
@@ -126,7 +126,7 @@ function show(rlStarted = false) {
     for (const row of milestones(s).slice(-3))
       console.log("Week " + row[0] + "  " + describe(s, row));
   console.log(
-    "\nsocial  •  go market|garden|reading-room  •  meet PERSON  •  profile PERSON  •  court PERSON  •  familyof PERSON  •  familytree [PERSON]  •  researchfamily PERSON  •  familyvisit PERSON  •  askfamily PERSON  •  gift PERSON PENNIES  •  meal PERSON  •  elope PERSON  •  reconcile PERSON  •  rentroom  •  familyhome  •  leavecity\nmap   •   transit   •   walk WARD   •   ride ROUTE WARD   •   transitbuy ROUTE   •   civic   •   study law|commerce|engineering|teaching   •   publicapply ROLE   •   publicresign   •   petition works|relief|education   •   industries [ID]   •   bulletin   •   industryinvest ID   •   mandates   •   delegate TYPE:ID PERSON LIMIT   •   listings   •   listshare TYPE:ID PRICE   •   buyshare TYPE:ID SELLER   •   wardledger WARD   •   portfolio   •   books FIRM   •   manage FIRM volume|margin|off   •   wagon FIRM\nCRIME   •   crime for actions and costs   /   people   /   record   /   market   /   groups\nwork #  •  join GROUP after two reputation points  •  leave  •  buy # (25% for 40d, control at 75%)\nhire # (12d/week)  •  study (16d, unlock fraud)  •  loan (40d or 60d by class, cost 8d)\napply # (two reputation points, trust and membership)  •  resign  •  jobs  •  contacts  •  visit PERSON  •  marry PERSON [keep|take]  •  adopt (30d)  •  educate CHILD  •  fund CHILD PENNIES  •  family  •  livelihood\nWith promotion and 4 experience use ship (cargo) or host (schooled tables). Study to qualify for deputy.\nexpand # (120d)  •  central # (1200d)  •  harbour # (2400d)  •  toll central|harbour 0–10  •  river\nhealth  •  exercise  •  timeline  •  sleep 1–6  •  idle 1–42 (blocks)  •  next (weekly close)  •  wait 1–52 (weeks, routine rest/work)  •  inspect #  •  news  •  quit    /    auto-saved",
+    "\nsocial  •  go market|garden|reading-room  •  meet PERSON  •  profile PERSON  •  court PERSON  •  familyof PERSON  •  familytree [PERSON]  •  researchfamily PERSON  •  familyvisit PERSON  •  askfamily PERSON  •  gift PERSON PENNIES  •  meal PERSON  •  elope PERSON  •  reconcile PERSON  •  rentroom  •  familyhome  •  leavecity\nmap   •   transit   •   walk WARD   •   ride ROUTE WARD   •   transitbuy ROUTE   •   civic   •   study law|commerce|engineering|teaching   •   publicapply ROLE   •   publicresign   •   petition works|relief|education   •   industries [ID]   •   bulletin   •   industryinvest ID   •   mandates   •   delegate TYPE:ID PERSON LIMIT   •   listings   •   listshare TYPE:ID PRICE   •   buyshare TYPE:ID SELLER   •   wardledger WARD   •   portfolio   •   books FIRM   •   manage FIRM volume|margin|off   •   wagon FIRM\nCRIME   •   crime for actions and costs   /   people   /   record   /   market   /   groups\nwork #  •  join GROUP after two reputation points  •  leave  •  buy # (25% for 40d, control at 75%)\nhire # (12d/week)  •  study (16d, unlock fraud)  •  loan (40d or 60d by class, cost 8d)\napply # (two reputation points, trust and membership)  •  resign  •  jobs  •  contacts  •  visit PERSON  •  marry PERSON [keep|take]  •  adopt (30d)  •  educate CHILD  •  fund CHILD PENNIES  •  family  •  livelihood\nWith promotion and 4 experience use ship (cargo) or host (schooled tables). Study to qualify for deputy.\nexpand # (120d)  •  central # (1200d)  •  harbour # (2400d)  •  toll central|harbour 0–10  •  river\nhealth  •  exercise  •  timeline  •  sleep 8h  •  idle 30m  •  buybread [portions]  •  eat (legacy numeric blocks still accepted)  •  next (weekly close)  •  wait 1–52 (weeks, routine rest/work)  •  inspect #  •  news  •  quit    /    auto-saved",
   );
 }
 if (!existsSync(path)) save(s, path);
@@ -140,6 +140,7 @@ for await (const line of rl) {
   if(line==="mandates"){console.log(mandateView(s,me));rl.prompt();continue;}
   if(line==="listings"){console.log(listingView(s,me));rl.prompt();continue;}
   if(line==="bulletin"){console.log(offerView(s,me));rl.prompt();continue;}
+  if(line==="places"||/^look [0-9]+$/.test(line)){observeSiteSigns(s,me);console.log(signView(s,me,line==="places"?null:Number(line.slice(5))));save(s,path);rl.prompt();continue;}
   if(line==="livelihood"){console.log(livelihoodView(s,me));rl.prompt();continue;}
   if(line==="help"){show(true);rl.prompt();continue;}
   if(line==="social"){console.log(socialView(s,me));rl.prompt();continue;}

@@ -1,0 +1,310 @@
+{
+  "scope": "Design fixtures, not runtime implementation; one modeled need, existing final loaf serving only.",
+  "unit": {
+    "localLoafPortionPrice": 3,
+    "regionalPortionPrice": 4,
+    "legacyRegionalLotPortions": 50,
+    "legacyRegionalLotPrice": 200
+  },
+  "cases": [
+    {
+      "name": "Local named purchase displaces rather than supplements regional food",
+      "opening": {
+        "demandPortions": 4,
+        "named": [
+          {
+            "id": "A",
+            "cash": 3
+          },
+          {
+            "id": "B",
+            "cash": 4
+          }
+        ],
+        "aggregateSlots": 2,
+        "bakeryLoaves": 1,
+        "bakeryCash": 0,
+        "townCash": 8,
+        "regionPortions": 3,
+        "regionCash": 0
+      },
+      "expected": {
+        "localNamed": 1,
+        "regionalNamed": 1,
+        "localAggregate": 0,
+        "regionalAggregate": 2,
+        "unmetNamed": 0,
+        "unmetAggregate": 0,
+        "namedPaid": {
+          "A": 3,
+          "B": 4
+        },
+        "bakeryCash": 3,
+        "townCash": 0,
+        "regionCash": 12,
+        "bakeryLoaves": 0,
+        "regionPortions": 0,
+        "cashTotal": 15,
+        "A_hungry": false,
+        "B_hungry": false,
+        "A_secondAutomaticCharge": 0
+      }
+    },
+    {
+      "name": "Unfunded named slot is not a fictitious aggregate purchase",
+      "opening": {
+        "demandPortions": 2,
+        "named": [
+          {
+            "id": "A",
+            "cash": 2
+          }
+        ],
+        "aggregateSlots": 1,
+        "bakeryLoaves": 1,
+        "bakeryCash": 0,
+        "townCash": 4,
+        "regionPortions": 2,
+        "regionCash": 0
+      },
+      "expected": {
+        "localNamed": 0,
+        "regionalNamed": 0,
+        "localAggregate": 1,
+        "regionalAggregate": 0,
+        "unmetNamed": 1,
+        "unmetAggregate": 0,
+        "namedPaid": {
+          "A": 0
+        },
+        "bakeryCash": 3,
+        "townCash": 1,
+        "regionCash": 0,
+        "bakeryLoaves": 0,
+        "regionPortions": 2,
+        "cashTotal": 6,
+        "A_hungry": true
+      }
+    },
+    {
+      "name": "Aggregate pays real residual local stock before only funded regional remainder",
+      "opening": {
+        "demandPortions": 5,
+        "named": [
+          {
+            "id": "A",
+            "cash": 3
+          }
+        ],
+        "aggregateSlots": 4,
+        "bakeryLoaves": 3,
+        "bakeryCash": 0,
+        "townCash": 10,
+        "regionPortions": 4,
+        "regionCash": 0
+      },
+      "expected": {
+        "localNamed": 1,
+        "regionalNamed": 0,
+        "localAggregate": 2,
+        "regionalAggregate": 1,
+        "unmetNamed": 0,
+        "unmetAggregate": 1,
+        "namedPaid": {
+          "A": 3
+        },
+        "bakeryCash": 9,
+        "townCash": 0,
+        "regionCash": 4,
+        "bakeryLoaves": 0,
+        "regionPortions": 3,
+        "cashTotal": 13,
+        "A_hungry": false
+      }
+    },
+    {
+      "name": "Actual named regional order does not require phantom municipal credit",
+      "opening": {
+        "demandPortions": 2,
+        "named": [
+          {
+            "id": "A",
+            "cash": 4
+          }
+        ],
+        "aggregateSlots": 1,
+        "bakeryLoaves": 0,
+        "bakeryCash": 0,
+        "townCash": 0,
+        "regionPortions": 2,
+        "regionCash": 0
+      },
+      "expected": {
+        "localNamed": 0,
+        "regionalNamed": 1,
+        "localAggregate": 0,
+        "regionalAggregate": 0,
+        "unmetNamed": 0,
+        "unmetAggregate": 1,
+        "namedPaid": {
+          "A": 4
+        },
+        "bakeryCash": 0,
+        "townCash": 0,
+        "regionCash": 4,
+        "regionPortions": 1,
+        "cashTotal": 4,
+        "A_hungry": false,
+        "bakeryLoaves": 0
+      }
+    },
+    {
+      "name": "Eligible sponsor pays once for actual child local portion",
+      "opening": {
+        "demandPortions": 1,
+        "named": [
+          {
+            "id": "child",
+            "age": 8,
+            "cash": 0,
+            "sponsor": {
+              "id": "parent",
+              "cash": 8,
+              "eligible": true
+            }
+          }
+        ],
+        "aggregateSlots": 0,
+        "bakeryLoaves": 1,
+        "bakeryCash": 0,
+        "townCash": 0,
+        "regionPortions": 5,
+        "regionCash": 0
+      },
+      "expected": {
+        "localNamed": 1,
+        "regionalNamed": 0,
+        "unmetNamed": 0,
+        "namedPaid": {
+          "parent": 3,
+          "child": 0
+        },
+        "parentCash": 5,
+        "bakeryCash": 3,
+        "regionCash": 0,
+        "bakeryLoaves": 0,
+        "regionPortions": 5,
+        "cashTotal": 8,
+        "child_hungry": false,
+        "repeatMonthlyAutomaticDebit": 0
+      }
+    },
+    {
+      "name": "Off-ward bakery and unsupported raw commodity do not satisfy a ward need",
+      "opening": {
+        "demandPortions": 1,
+        "named": [
+          {
+            "id": "A",
+            "homeWard": 0,
+            "cash": 4
+          }
+        ],
+        "aggregateSlots": 0,
+        "bakery": {
+          "ward": 1,
+          "loaves": 8,
+          "cash": 0
+        },
+        "rawCommodityStock": {
+          "milk": 500,
+          "grain": 500
+        },
+        "townCash": 0,
+        "regionPortions": 1,
+        "regionCash": 0
+      },
+      "expected": {
+        "localNamed": 0,
+        "regionalNamed": 1,
+        "unmetNamed": 0,
+        "offWardBakeryLoaves": 8,
+        "rawCommodityStock": {
+          "milk": 500,
+          "grain": 500
+        },
+        "regionCash": 4,
+        "regionPortions": 0,
+        "unsupportedServingCredit": 0,
+        "cashTotal": 4,
+        "A_hungry": false
+      }
+    },
+    {
+      "name": "No local stock, same fully-funded legacy lot",
+      "opening": {
+        "demandPortions": 50,
+        "named": [],
+        "aggregateSlots": 50,
+        "bakeryLoaves": 0,
+        "bakeryCash": 0,
+        "townCash": 200,
+        "regionPortions": 50,
+        "regionCash": 0
+      },
+      "expected": {
+        "localAggregate": 0,
+        "regionalAggregate": 50,
+        "unmetAggregate": 0,
+        "townCash": 0,
+        "regionCash": 200,
+        "regionPortions": 0,
+        "cashTotal": 200,
+        "bakeryLoaves": 0
+      }
+    },
+    {
+      "name": "No duplicate need on monthly household path or promotion and saved replay",
+      "opening": {
+        "week": 13,
+        "need": {
+          "person": "A",
+          "fulfilled": true,
+          "source": "local",
+          "portionCount": 1,
+          "paid": 3
+        },
+        "A_cashBeforeRepeat": 9,
+        "A_hungryBeforeRepeat": false,
+        "bakeryRemainingLoaves": 2,
+        "regionRemainingPortions": 4
+      },
+      "expected": {
+        "newAutomaticRationCredit": 0,
+        "repeatCharge": 0,
+        "A_cashAfterRepeat": 9,
+        "A_hungryAfterRepeat": false,
+        "bakeryRemainingLoaves": 2,
+        "regionRemainingPortions": 4,
+        "savedAndLoadedNeedRecordIdentical": true
+      }
+    },
+    {
+      "name": "Legacy lot history migrates exactly once; partial purchase keeps exact quantities",
+      "opening": {
+        "legacyImportedLots": 17,
+        "regionalLotCapacityToday": 400,
+        "newRegionalPortionsPurchased": 3
+      },
+      "expected": {
+        "oldHistoryPortions": 850,
+        "newImportedFoodPortions": 853,
+        "newRegionalPortionsRemaining": 19997,
+        "legacyCapacityMirrorLots": 400,
+        "newCashPaid": 12,
+        "historyAfterSecondReload": 853,
+        "noSecondMigration": true
+      }
+    }
+  ]
+}

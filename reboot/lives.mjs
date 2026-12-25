@@ -4,9 +4,10 @@ import { schedule } from './clock.mjs';
 import { identity, related, marriageNames, newbornName, adoptName, immigration } from './genealogy.mjs';
 import { initHealth, healthWeek } from "./health.mjs";
 import { pay } from "./market.mjs";
+import { settledProvision } from "./ward-production.mjs";
 import { Rng } from "./vendor/rng.mjs";
 export function event(s, msg, kind = "news", actors = [], facts = {}) {
-  s.events.push([s.week, msg, { kind, actors, ...(s.clock ? { block: s.clock.elapsed } : {}), ...facts }]);
+  s.events.push([s.week, msg, { kind, actors, ...(s.clock ? { block: s.clock.elapsed, unit:s.clock.units??s.clock.elapsed*16 } : {}), ...facts }]);
 }
 // Neighborly LifeEvent.get_probability: zero veto, negative abstention.
 export function chance(base, ...scores) {
@@ -119,6 +120,7 @@ export function child(s, p, q, adopt = false) {
   if (adopt) {pay(p, s.town, 30);adoptName(s,kid,p,q);}
   else s.people.push(kid);
   familyFields(kid);identity(kid);
+  kid.homeWard=p.homeWard??p.locationWard??2;kid.locationWard=kid.homeWard;
   // A child can exist as a lightweight record when the detailed-cast budget is full.
   if (p.rep && s.people.filter(x=>x.rep).length<50) detail(kid);
   if (!adopt) { kid.biologicalParents=[p.id,...(q?[q.id]:[])]; initHealth(s,kid,[p,q].filter(Boolean)); }
@@ -213,8 +215,9 @@ export function lives(s) {
         p.age < 18 ? s.people[p.parents.find((i) => s.people[i].rep)] || p : p;
       const baker = s.firms[12],
         cost = 2 + Math.floor(p.tastes.food * 3 + p.traits.gluttony * 2);
-      if (!baker.closed && baker.loaves && home.cash >= cost) {
-        pay(home, baker, cost);
+      if(settledProvision(s,p)){ /* Weekly need was already assessed before promotion. */ }
+      else if (!baker.closed && baker.loaves && home.cash >= cost) {
+        pay(home, baker, cost,"household bread");
         baker.loaves--;
         p.hungry = false;
       } else p.hungry = true;
@@ -282,9 +285,10 @@ export function lives(s) {
   }
   if(s.week%4===0){
     for(const p of s.people.filter(q=>!q.rep&&!q.dead&&!q.departed&&q.age<18&&(q.parents||[]).length)){
+      if(settledProvision(s,p))continue;
       const sponsor=p.parents.map(id=>s.people[id]).find(q=>q&&!q.dead&&!q.departed&&q.cash>=3)||p;
       const baker=s.firms[12];
-      if(!baker.closed&&baker.loaves&&sponsor.cash>=3){pay(sponsor,baker,3);baker.loaves--;p.hungry=false;}else p.hungry=true;
+      if(!baker.closed&&baker.loaves&&sponsor.cash>=3){pay(sponsor,baker,3,"household bread");baker.loaves--;p.hungry=false;}else p.hungry=true;
     }
   }
   if(s.week%52===0){

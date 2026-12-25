@@ -22,15 +22,17 @@ External contributors work from their own forks and use isolated branches. Only 
 5. Record the relevant milestone, evidence, scope changes and blockers in [DEVLOG](DEVLOG.md). Keep `dev` buildable; review and promote via a single `dev` → `main` PR or an explicitly approved fast-forward. Include changed files, acceptance, checks, limitations and save migration implications. No force pushes, destructive rewrites, or additional persistent branches.
 6. Keep the roadmap, status page and development map accurate at meaningful milestones. Update only the affected scoped unit in `docs/development-map.json` with its evidence; run `npm run map` to refresh both views and `npm run map:check` to check them. Area is the number of scoped units, not an effort estimate.
 
-## Universal simulation clock
+## Universal simulation clock (verified baseline)
 
-Use one clock for the whole world. Employment, travel, business operations, family activities and criminal enterprises all compete for the same time. **Current main:** six four-hour blocks. **Approved next target, owner-reserved [#17](https://github.com/atlasindeed/The-Black-Ledger/issues/17):** 96 fifteen-minute units/day, 672/week, identical timing and location constraints for all actors. Dayparts are presentation labels. Optimize distant schedules only by batching equivalent rules. Do not claim the finer clock is shipped until ordinary and extended tests pass.
+Use one shared integer clock for the whole world: 96 quarter-hour units/day and 672/week. The six daypart labels and legacy elapsed block index are derived presentation/compatibility data only.
 
-- Advance every day through six four-hour blocks in order — early morning, morning, noon, afternoon, evening and late night. Resolve all six even when the player takes no action.
-- Give each character at most one action per block. Reserve every consecutive block a longer activity requires, including across day boundaries. A character cannot be in two places or perform two jobs at once.
-- Schedule sleep as an action. Two blocks per day (eight hours) are the normal baseline. Carry sleep debt across days. As deprivation accumulates, escalate fatigue, impair performance, force rest and eventually impose health consequences.
-- Apply identical scheduling and fatigue rules to the player and NPCs. Background populations may be simulated in aggregate if the same limits on available time, work and rest hold.
-- Charge delegated work to the employee who performs it. Delegation frees the owner's time and occupies the employee's blocks. An owner can run several establishments at once only when enough people are available to cover the work.
+- Reserve one non-overlapping activity per actor at actual duration; movement changes location only on completed travel. Social participants must be present and available, not projected into venues.
+- Use the same duration and location rules for every actor. NPCs and the player can choose different routines; an unattended schedule does not authorize invisible actions. Distant actors may batch an equivalent work/commute budget, not get free time or teleport.
+- Normal sleep is eight hours. Carry fatigue and sleep pressure; forced rest and health consequences act on the same calendar. `sleep 8h`, `idle 30m`, `next` and `wait N` are ordinary commands; old numeric durations still denote four-hour compatibility blocks.
+- Charge actual food purchases and physical fares to the real payer; observations of public signs do not consume time. Respect actual known information and independent choice. Some old weekly consumption and legacy wage contracts remain aggregate, not fully reconciled to daily actions.
+- Delegated work reserves the employee's own available effort. Keep player/NPC knowledge and physical eligibility parity and do not invent individual vehicle positions or parcel identities.
+
+See [verified quarter-hour acceptance](reboot/quarter-hour-report.md). Run ordinary, save/replay and extended checks before promoting.
 
 ## Campaign succession and fictional health
 

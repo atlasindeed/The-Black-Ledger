@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {start,act,census,advanceWorld} from './game.mjs';
 import {pay} from './market.mjs';
-import {facilityWard,observeOffers,knowsOffer,offerView,shareHouseholdOffers} from './information.mjs';
+import {facilityWard,observeOffers,knowsOffer,offerView,shareHouseholdOffers,observeSiteSigns,signView} from './information.mjs';
 import {industryView} from './industry.mjs';
 import {civicWeek} from './civic.mjs';
 test('physical observation reveals only advertised local share information',()=>{
@@ -31,19 +31,28 @@ test('NPC subscriptions require the same acquired notice before committing funds
  pay(s.town,buyer,1000);s.week=13;civicWeek(s);assert.equal(f.shares[buyer.id]||0,0);
  s.week=26;observeOffers(s,buyer,0);civicWeek(s);assert.equal(f.shares[buyer.id],25);assert.equal(census(s).money,money);
 });
-test('a manual shift in another ward consumes visible travel blocks before paid work',()=>{
- const s=start(),p=s.people[s.playerId];const b=s.firms[10],startWard=p.locationWard,before=s.clock.elapsed;
+test('a manual shift in another ward consumes visible travel time before paid work',()=>{
+ const s=start(),p=s.people[s.playerId];const b=s.firms[10],startWard=p.locationWard,before=s.clock.units;
  act(s,'work '+b.id);const dest=s.wards.findIndex(w=>w.name===b.ward);
- assert.notEqual(startWard,dest);assert.equal(p.locationWard,dest);assert.ok(s.clock.elapsed>before+1);
+ assert.notEqual(startWard,dest);assert.equal(p.locationWard,dest);assert.ok(s.clock.units>before+16);
  assert.ok(s.events.some(e=>e[2].kind==='journey'&&e[2].to===dest&&e[2].blocks>0));
 });
 test('coarse workers cannot receive an ordinary wage for an impossible commute',()=>{
  const s=start(),money=census(s).money,c=s.industry.chains.find(c=>c.id==='grain'),f=s.industry.facilities[c.facilities[0]],p=s.people[f.workers[0]];
- p.homeWard=0;p.locationWard=0; // farm in 6, two walking hops; no shared route
+ p.homeWard=2;p.locationWard=2; // four walking hops; no shared route
  advanceWorld(s,1);
- assert.equal(p.lastCommute.home,0);assert.equal(p.lastCommute.work,6);assert.equal(p.lastCommute.days,0);
+ assert.equal(p.lastCommute.home,2);assert.equal(p.lastCommute.work,6);assert.equal(p.lastCommute.days,0);
  assert.equal(p.lastCommute.missedDays,5);assert.ok(!f.weekly.includes(p.id));
  p.homeWard=5;p.locationWard=5;advanceWorld(s,1);
  assert.ok(p.lastCommute.days>0);assert.ok(f.weekly.includes(p.id));
  assert.equal(census(s).money,money);
+});
+
+test('a public bakery sign is learned locally without spending time or leaking private data',()=>{
+ const s=start(),p=s.people[s.playerId],b=s.firms[12];
+ assert.match(signView(s,p,b.id),/No recorded sign/);
+ while(p.locationWard!==3)act(s,'walk 3');const before=s.clock.units;
+ const view=signView(s,p,b.id);assert.match(view,/Cobb Bakery.*bakery/);assert.doesNotMatch(view,/cash|stock|payroll|owner/);
+ observeSiteSigns(s,p);assert.equal(s.clock.units,before);
+ assert.match(signView(s,p,11),/No recorded sign/);
 });

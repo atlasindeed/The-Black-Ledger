@@ -73,6 +73,12 @@ test("Merchant hires, stocks two competing lines, reinvests and adds staff", () 
     assert.ok(!f.closed && f.stock[f.market] > 0);
     assert.ok(events(b, "retail").some((e) => e.firm === id && e.amount > 0));
   }
+  // The finer shared clock changes when autonomous entrants actually have
+  // time and opportunity. Observe ordinary settlements for a bounded additional
+  // quarter; do not create a rival or grant it assets to force the fixture.
+  let weeks=0;
+  while(weeks<13&&!b.firms.some(f=>f.owner!==0&&f.market==="hashish")&&!b.gameOver){act(b,"next");weeks++;}
+  assert.equal(census(b).money,cash);
   assert.ok(b.firms.some((f) => f.owner !== 0 && f.market === "hashish"));
 });
 test("House officer takes leadership, deploys treasury, collects from the railway and leaves", () => {

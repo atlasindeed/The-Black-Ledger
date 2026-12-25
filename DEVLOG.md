@@ -186,3 +186,8 @@ This snapshot brings the active terminal campaign, six representative supply cha
 ## 2026-12-24 — contributor board reconciliation
 
 Reconciled the open issues against the verified terminal baseline, retired the historical browser-only defect as superseded (not fixed), closed the scoped integrated campaign issue, reserved the universal 15-minute clock and persistent property/visual interface, and refreshed independent contributor challenges. The bounty index links to live issue status; claims remain voluntary and require maintainer confirmation. The latest engine acceptance remains 81/81 plus a 200-year run and five map checks; this is a documentation-only follow-up, not a new simulation feature.
+
+
+## 2026-12-24 — Integrated quarter-hour and playable visual baseline
+
+The verified baseline includes the universal quarter-hour clock, lawful earnings and funded provision/order corrections, and the shared civic course eligibility guard. 107/107 ordinary and full 200-year engine checks passed; all eleven canonical checkpoint hashes match the earlier accepted city after the civic fix. Five development-map checks pass. The coherent Godot source preview uses the accepted runtime and real player-facing saved-state replays. Windows standalone and graphical validation remain open. Regional employment/working-capital trials and the new footwear chain exposed further late-century liquidity and settlement problems; they remain separate experiments. Next: actual funded construction labor, industrial demand and household livelihoods, followed by movement/knowledge and enterprise management.

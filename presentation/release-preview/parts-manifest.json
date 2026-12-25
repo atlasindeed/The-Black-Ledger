@@ -1,0 +1,227 @@
+{
+  "archive": {
+    "bytes": 29818889,
+    "name": "Blackwater-Development-Preview.zip",
+    "sha256": "db66f12d641e44f59ac589a30b234187f7d47aa38ff51c1107bd25a9f88b9fcc"
+  },
+  "engine_commit": "670bea72ef44e38885a5ed8172eeb5b6990bc981",
+  "kit_manifest_sha256": "0bf3e2008277293a3c79abd8cc06dcb662bfebde19e34670a242683074581eaa",
+  "parts": [
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-001",
+      "sha256": "d26958e8f2dea006839074bd42d45a40243746c3187470e091e3a9912a596279"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-002",
+      "sha256": "ce3032c2114893e9311facd94d6e62b57f7ed4858d348230eae8572e71fa601e"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-003",
+      "sha256": "1e135a5229d7b2dd1583732f8e944c65dff75bf24d160cdabc162c1a72d88666"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-004",
+      "sha256": "bbaa8ac2110c81a1417db34a1bcc623a3474bf45ddcd383bd2304d4a09599ffb"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-005",
+      "sha256": "a0fb2fbc9903d3fe0d19163a16861083112a2f4efd6c86edffa5696cc872e480"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-006",
+      "sha256": "8d9f460c9920d615fdf5e1b0e6b618a64b717d3c90fbca82902c913e35701a63"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-007",
+      "sha256": "a3f3e817f1de751477e94de4697d39adafa97ea54e07c996705527d635ecd8b3"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-008",
+      "sha256": "f18a7a88621bf2a42096e03e6582b4e53dd39e903f5e98cc38604f2e2e225c5a"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-009",
+      "sha256": "64afb489f840d62da896d8b58076c623ac6ac4daa80587fc21994efff63dae95"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-010",
+      "sha256": "74b4b9658130867febb86a72467cc678baf1e33b992a262e82564c70577dbb47"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-011",
+      "sha256": "cd1bfd451e8da1d2c8a62eeeb020c1789dad3216b2339d5d97d7df7d24e075dc"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-012",
+      "sha256": "e0f312262d5871e75f7e9b811e66e3312dabe66bbac7a57e1d29a14b714faeb7"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-013",
+      "sha256": "d794c3d317fdcaa357a2f9ee200d63534832cd48d4cf60ca6760528dc6b4aa46"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-014",
+      "sha256": "5b76b3693a7872e07cf3366572cec12dfc24b0a9855db46aaecf3f2fb47e1297"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-015",
+      "sha256": "5f89349c64e83a75db6616967bafba956de0b9ae65d989aefe064419e56526a8"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-016",
+      "sha256": "36c06bbab6cbfc64177bed606a22b5c44f271c15d6af967051707546d4d173c7"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-017",
+      "sha256": "30d31837ef34de8adf3bc9e8277720e0db8cfa3b9d660b6c077c2f7a0dfddb93"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-018",
+      "sha256": "8101ce530eb8ca25203b8326e297a9a7cd36007f6c6c83d866f0f9032c466b5a"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-019",
+      "sha256": "9f074c43275c7673579fcfb1c0fc33ef1ceef982600fb72aac06caf265f6123d"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-020",
+      "sha256": "d24f0f6ca02dbab591e4a5f9fe380a6e7d90d302a989a51133646856ee3a0a94"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-021",
+      "sha256": "c2ac2e58d679f369f19940ca2513f3ad59d764575d02bb85aece489457a31d0b"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-022",
+      "sha256": "594477bbc18b2b2eac6a6eeb18476b7d80a11d98e21eca3f57bbf23b408ecd4d"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-023",
+      "sha256": "f9db436f572e9c1f5297c9ccb3775d9d9aab1b4bdcd9442ae4bedcb8bd322e8b"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-024",
+      "sha256": "489bce78e33c9c691b8a70bde5297223bd75b1035d2568dfec6f96a21ca6c6bb"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-025",
+      "sha256": "40cc1bf0ec93f70640089c68bb8caff62e4d28f2a5e226666f1246a4d666f099"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-026",
+      "sha256": "696e9b5846554f2187d586769d6df30ae05e5ec5da1f64a1b8f67d6ee7f1b4fa"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-027",
+      "sha256": "dd6d17514c59de9f3e78ed8eb492dc5bd9fbd4f3d46640326f7c6c6ce2dd63ee"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-028",
+      "sha256": "c59d1acee640b3d7c9eb117505cbf6b5357e9185e3386b5ba6e1672599d64899"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-029",
+      "sha256": "cbf46ebe2f9cd3d7ed7c16d750c8097039dcd50fa4dfaf7f7c7fb54c7938391a"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-030",
+      "sha256": "6889db5fbd741d30c5dcec9b47e3b4369408e2b55f437f0bfb875fc87b68fef2"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-031",
+      "sha256": "7041fb873f6f11009307d8e13b814b39d6e2d70f6845d527e896816b1549a6ca"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-032",
+      "sha256": "023552a2ec0693a22dc4372feeb692fcbc90c26288e6ab5cb82d9da22b148a72"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-033",
+      "sha256": "454f2743adbf7042cdcd1eab9aa7eff47d84aa78a8bfaae9eb8fbacf21baaf4c"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-034",
+      "sha256": "7d51de8d803d6a867cde88af112f8782271677f01f43c2815955406bbbeb35b5"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-035",
+      "sha256": "16780bb4a73460934e51c2ee0d226be077a2f4b5ec3e74fcf3adc8553fcc2bab"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-036",
+      "sha256": "d92575427d207ccecb3a466f84bed7789d8fca1514640ec838a3716b603097c7"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-037",
+      "sha256": "7655964593c01a5c1b5233580db3b09663ea5fb85135e8cab09aa234ec0e1cd5"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-038",
+      "sha256": "5985521c156216032c4c1b0b2a386f1b0aa1dc51d31ec27c54ec1f84b3a09821"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-039",
+      "sha256": "aa131c905cb623c372f3db478e5d52cb7251a8170f390e4897795b9fcb6a621d"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-040",
+      "sha256": "077011ec358c67c9de8e94a7517c959f803d20b67a7d627850b60efc809828bd"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-041",
+      "sha256": "f2a6aa8bd6c6d904d12b7e148c5a26cd498984936249dab194859a28d8087ebc"
+    },
+    {
+      "bytes": 700000,
+      "name": "blackwater-preview.zip.part-042",
+      "sha256": "5b185526a04ccfd08e025f699b802555e1beff80f02f0431bd39e13b5fe1e850"
+    },
+    {
+      "bytes": 418889,
+      "name": "blackwater-preview.zip.part-043",
+      "sha256": "dba85ce4af065d6a2cee2a10db2eab73c36bef46989de47f65d94b409544f9a6"
+    }
+  ],
+  "schema": "blackwater.preview-parts.v1"
+}

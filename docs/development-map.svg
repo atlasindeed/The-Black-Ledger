@@ -4,7 +4,7 @@
 <rect x="0" y="0" width="1280" height="810" fill="#172029" rx="8"/>
 <text x="20" y="34" font-size="30" font-weight="700" letter-spacing=".65">THE BLACK LEDGER  /  DEVELOPMENT MAP</text>
 <text x="20" y="57" font-size="16" fill="#bfc9d0">One rectangle = one scoped acceptance unit. Not a release completion estimate.</text>
-<text x="1260" y="57" font-size="16" text-anchor="end" font-weight="700">18 verified · 26 scoped units</text>
+<text x="1260" y="57" font-size="16" text-anchor="end" font-weight="700">19 verified · 26 scoped units</text>
 <rect x="20" y="74" width="17" height="17" rx="3" fill="#346b54"/>
 <text x="44" y="88" font-size="16" fill="#dbe2e7">Verified slice</text>
 <rect x="188" y="74" width="17" height="17" rx="3" fill="#9a692e"/>
@@ -13,13 +13,12 @@
 <text x="317" y="88" font-size="16" fill="#dbe2e7">In progress</text>
 <rect x="434" y="74" width="17" height="17" rx="3" fill="#414b56"/>
 <text x="458" y="88" font-size="16" fill="#dbe2e7">Planned</text>
-<g><title>Campaign &amp; people — 5 of 6 scoped units verified</title>
+<g><title>Campaign &amp; people — 6 of 6 scoped units verified</title>
 <rect x="20" y="104" width="616" height="302.154" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
 <text x="32" y="129" font-size="23" font-weight="700">Campaign &amp; people</text>
-<text x="32" y="149" font-size="15" fill="#c5cfd5">5 / 6 verified</text>
-<rect x="32" y="156" width="493.333" height="5" fill="#346b54"/>
-<rect x="525.333" y="156" width="98.667" height="5" fill="#325f87"/>
-<g id="unit-clock"><title>World clock — Verified slice. Ordinary actions and settlements run on the shared six-block day. Evidence: The integrated 64-test baseline uses six four-hour action blocks per day. The adopted finer clock is tracked separately, not credited here.</title>
+<text x="32" y="149" font-size="15" fill="#c5cfd5">6 / 6 verified</text>
+<rect x="32" y="156" width="592" height="5" fill="#346b54"/>
+<g id="unit-clock"><title>World clock — Verified slice. One canonical timebase controls ordinary actions and settlement; six dayparts are labels. Evidence: 89/89 scoped ordinary and 200-year checks; 92-unit commute/work/shop/rest day, public meetings, saved replay and migration. Shared clock is the integrated baseline.</title>
 <rect x="25" y="168" width="199.333" height="114.577" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="225.788" font-size="22" font-weight="700">World clock</text>
 <text x="34" y="272.577" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
@@ -47,12 +46,11 @@
 <text x="440.667" y="238.288" font-size="22" font-weight="700">succession</text>
 <text x="440.667" y="272.577" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
 </g>
-<g id="unit-quarter-hour"><title>15-minute shared clock — In progress. Replace four-hour action blocks with universal 15-minute units (96 per day), with the same action durations for people and NPCs. Evidence: Owner-approved next development scope; implementation and ordinary-action timing regressions are still in progress. The current integrated handbook describes the old six-block baseline, not completed 15-minute support.</title>
-<rect x="431.667" y="286.577" width="199.333" height="114.577" fill="#325f87" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="440.667" y="303.577" font-size="11" font-weight="700" fill="#e5ded0">NEXT</text>
+<g id="unit-quarter-hour"><title>15-minute shared clock — Verified slice. A universal 96-unit day with shared actor action durations, physical movement and non-overlapping public encounters. Evidence: 89/89 scoped ordinary and 200-year checks; 92-unit commute/work/shop/rest day, public meetings, saved replay and migration. Shared clock is the integrated baseline.</title>
+<rect x="431.667" y="286.577" width="199.333" height="114.577" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="440.667" y="331.865" font-size="22" font-weight="700">15-minute</text>
 <text x="440.667" y="356.865" font-size="22" font-weight="700">shared clock</text>
-<text x="440.667" y="391.154" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">IN PROGRESS</text>
+<text x="440.667" y="391.154" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
 </g>
 </g>
 <g><title>Economy &amp; work — 5 of 7 scoped units verified</title>
@@ -74,7 +72,7 @@
 <text x="34" y="718.288" font-size="22" font-weight="700">chains</text>
 <text x="34" y="753" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
 </g>
-<g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Evidence: Integrated checkpoint: year 100 town cash 508→403,125d, hunger 88→12, open firms 29→62; 67/67 including 200 years. Year 200 town cash was only 505d, so long-run liquidity and repeated failures remain unresolved.</title>
+<g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Evidence: 107/107 accepted ordinary and 200-year checks; corrected food and lawful orders conserve money. Regional private cash concentration and business churn remain unresolved; experimental expansion excluded.</title>
 <rect x="199.286" y="478.154" width="170.286" height="140.423" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="208.286" y="495.154" font-size="11" font-weight="700" fill="#e5ded0">P1</text>
 <text x="208.286" y="536.365" font-size="22" font-weight="700">Sustainable</text>
@@ -119,7 +117,7 @@
 <text x="658" y="267.785" font-size="22" font-weight="700">finances</text>
 <text x="658" y="331.569" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
 </g>
-<g id="unit-education"><title>Public careers — Verified slice. Paid schooling, timed credentials, qualification checks and salaried public careers. Evidence: A fresh six-penny player qualifies for and enters a real attorney post through ordinary commands.</title>
+<g id="unit-education"><title>Public careers — Verified slice. Paid schooling, timed credentials, qualification checks and salaried public careers. Evidence: Fresh six-penny player earns a legal qualification and attorney job; closed-school shared eligibility verified with 107/107 and exact 200-year baseline parity.</title>
 <rect x="798" y="168" width="145" height="173.569" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="807" y="242.785" font-size="22" font-weight="700">Public</text>
 <text x="807" y="267.785" font-size="22" font-weight="700">careers</text>
@@ -197,7 +195,7 @@
 <text x="658" y="721.962" font-size="17" font-weight="700">Playable terminal</text>
 <text x="658" y="753" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
 </g>
-<g id="unit-visual"><title>Visual city &amp; ledger — Partial. An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs. Evidence: A verified developer-only Godot/Node bridge reads a genuine saved campaign and renders scaffolding and a completed shopfront from actual funded property state. The same business identity persists. It is not a shipped player UI or canonical parcel model.</title>
+<g id="unit-visual"><title>Visual city &amp; ledger — Partial. An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs. Evidence: Integrated Godot source preview with actual home, society, family, career, enterprise, transit and inventory replays. Nine Godot and seven independent terminal groups passed on the integrated source kit; Windows graphical/release QA remains open.</title>
 <rect x="852.333" y="684.923" width="199.333" height="78.077" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="861.333" y="701.923" font-size="11" font-weight="700" fill="#e5ded0">DEV ONLY</text>
 <text x="861.333" y="720.962" font-size="15" font-weight="700">Visual city &amp; ledger</text>

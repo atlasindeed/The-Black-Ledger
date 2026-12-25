@@ -3,11 +3,13 @@ import {informationWeek,observeOffers,validateKnownSubscription} from './informa
 import { planCoarseCommutes, initMobility,travelPlan,buyTransit,transitWeek } from './mobility.mjs';
 import { initCivic,civicWeek,publicStudy,publicApply,publicResign,civicPetition } from './civic.mjs';
 import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, investIndustry } from './industry.mjs';
-import { seedWardJobs, wardWorkers, wardFood, productionRecord } from './ward-production.mjs';
+import { seedWardJobs, wardWorkers, wardFood, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
 import { seedGenealogy, ensureGenealogy } from './genealogy.mjs';
 import { initSocial, foundFamilies, socialAction, socialParticipants, socialMarriage, socialWeek, leaveCity, known, available, onVisit } from "./social.mjs";
 import { initPopulationHealth } from "./health.mjs";
-import { initClock, advanceBlocks, schedule, forced, fatigued, attended, WEEK_BLOCKS } from "./clock.mjs";
+import { initClock, advanceUnits, clockUnits, isOccupied, schedule, forced, fatigued, attended, WEEK_BLOCKS } from "./clock.mjs";
+import {actionUnits,UNITS_PER_DAYPART,UNITS_PER_WEEK,UNITS_PER_DAY} from "./action-time.mjs";
+import {buyBread,eatBread} from "./provisions.mjs";
 import { arrivals, supervise, incoming } from "./operations.mjs";
 import { closeBooks } from "./market.mjs";
 import { setup } from "./organizations.mjs";
@@ -43,7 +45,7 @@ import {
 } from "./careers.mjs";
 import { build, commission, route } from "./property.mjs";
 import { Rng } from "./vendor/rng.mjs";
-import { pay, trade, quote, payroll, protection } from "./market.mjs";
+import { pay, trade, quote, payroll, protection, lawfulStandaloneFirm, fundedLawfulOrder } from "./market.mjs";
 const districts = [
   "Old Borough",
   "East Docks",
@@ -80,6 +82,7 @@ export { staff };
 export function upgrade(s) {
   if (s.version === 2 || s.version === 3) {
     setup(s);
+    initWardFood(s);
     return ensureGenealogy(initSocial(initClock(initPopulationHealth(s))));
   }
   if (s.version !== 1) throw Error("Unsupported ledger version");
@@ -93,6 +96,7 @@ export function upgrade(s) {
     b.asset = { level: 1, project: null };
   }
   setup(s);
+  initWardFood(s);
   return ensureGenealogy(initSocial(initClock(initPopulationHealth(s))));
 }
 export function start(seed = 1851) {
@@ -210,7 +214,7 @@ function commerce(s) {
   // Court receipts support up to eight local clerk/constable wages.
   s.publicPayroll=0; // actual public receipts and salaries settle through civicWeek
   s.portWages = 0;
-  region.stock.food = 400;
+  resetWardFood(s);
   region.stock.fibre = 400;
   for (const [i,w] of s.wards.entries()) {
     const lots = w.workers / 50;
@@ -223,10 +227,15 @@ function commerce(s) {
     const budget=Math.min(w.cash, raw * 200);
     const labor=s.clock?wardWorkers(s,i,raw,budget):{workers:[],wage:0};
     const aggregateWages=pay(w,town,budget-labor.wage);
-    const food=trade(region,town,"food",200,lots);
-    town.stock.food-=food;
-    s.imports+=food;
-    const meals=s.clock?wardFood(s,i,food):{portions:food*50,namedConsumed:0,paid:0,customers:[],aggregateConsumed:food*50};
+    // Preserve the original pre-play opening settlement; playable weeks use
+    // exact funded portions rather than buying anonymous whole lots first.
+    let meals;
+    if(s.clock)meals=wardFood(s,i,50*lots);
+    else {
+      const food=trade(region,town,"food",200,lots);
+      town.stock.food-=food;s.imports+=food;s.importedFoodPortions+=food*50;region.foodPortions-=food*50;
+      meals={portions:food*50,namedConsumed:0,paid:0,customers:[],aggregateConsumed:food*50};
+    }
     productionRecord(s,i,{raw,produced:raw,exported,aggregateWages,...labor,...meals});
   }
 }
@@ -306,6 +315,7 @@ function operate(s, b, rng) {
     (r) => r !== b && !r.closed && r.market === b.market,
   );
   const item = inputs[b.market];
+  const fundedFinal=lawfulStandaloneFirm(b)&&["cloth","freight"].includes(b.market);
   const price = b.ask ?? quote(b, rng, manager);
   b.quote = price;
   let units =
@@ -328,7 +338,7 @@ function operate(s, b, rng) {
     s.portWages += pay(region, town, delivered * 4);
     units = Math.min(units, b.stock[item] || 0);
     units = customers(s, b, units);
-    b.stock[item] = (b.stock[item] || 0) - units;
+    if(!fundedFinal)b.stock[item] = (b.stock[item] || 0) - units;
   }
   if (b.market === "bread") {
     b.spoiled = (b.spoiled || 0) + (b.loaves || 0);
@@ -361,7 +371,8 @@ function operate(s, b, rng) {
       (customer.owner === b.owner || (b.org && b.org === customer.org)))
   )
     amount = 0;
-  b.sales = b.market==="opium"&&customer===town?settleNamedRetail(s,"opium",b,units,price):pay(customer,b,Math.min(customer.cash,Math.max(0,amount)),"sales");
+  if(fundedFinal)b.sales=fundedLawfulOrder(b,customer,item,units,price,s.week,amount>0);
+  else b.sales = b.market==="opium"&&customer===town?settleNamedRetail(s,"opium",b,units,price):pay(customer,b,Math.min(customer.cash,Math.max(0,amount)),"sales");
   if (b.client != null && b.sales)
     log(
       s,
@@ -407,6 +418,7 @@ function operate(s, b, rng) {
   // Distributions are earned from current operating surplus, not working
   // capital or prior investor subscriptions. An enterprise keeps the same
   // minimum operating cushion and retains part of each profitable settlement.
+  if(lawfulStandaloneFirm(b))b.weeklyRetainedOpening=b.retainedEarnings||0;
   b.retainedEarnings=Math.max(0,(b.retainedEarnings||0)+b.net);
   const ordinary=Math.max(0,b.net);
   const special=s.week%13===0?Math.max(0,b.retainedEarnings-ordinary)*.5:0;
@@ -472,7 +484,7 @@ function tick(s) {
       p.cash >= 100 &&
       !s.firms[13].closed
     ) {
-      pay(p, s.firms[13], 16);
+      pay(p, s.firms[13], 16, "tuition");
       p.school = 1;
     }
     if (p.job === null) continue;
@@ -588,7 +600,7 @@ function perform(s, line) {
     case "visit": {
       const q=s.people[n];
       check(q&&known(p,q),"Meet this person before arranging a visit");
-      check(q.age<18&&p.children.includes(q.id)||available(s,q),"The contact is busy or resting; choose a free social block");
+      check(q.age<18&&p.children.includes(q.id)&&p.locationWard===(q.locationWard??q.homeWard)||available(s,q),"The contact is busy, elsewhere or resting; meet in person");
       visit(s,p,q);onVisit(s,p,q);
       break;
     }
@@ -677,7 +689,7 @@ function perform(s, line) {
       pay(b, q, 12, "hiring");
       detail(q);
       if (training) {
-        pay(b, s.firms[13], training);
+        pay(b, s.firms[13], training, "tuition");
         q.school = 1;
       }
       q.house = b.house;
@@ -701,7 +713,7 @@ function perform(s, line) {
     case "study":
       if(arg){publicStudy(s,p,arg);break;}
       check(!p.school && !s.firms[13].closed, "Course unavailable");
-      pay(p, s.firms[13], 16);
+      pay(p, s.firms[13], 16, "tuition");
       p.school = 1;
       log(s, p.name + " completed the Union Hall course", "school", [p.id]);
       break;
@@ -725,7 +737,7 @@ function perform(s, line) {
 
 // All accepted commands share the same clock; inspections bypass act in the UI.
 export function advanceWorld(s, weeks) {
-  advanceBlocks(s,tick,weeks*WEEK_BLOCKS,null,true);
+  advanceUnits(s,tick,weeks*UNITS_PER_WEEK,null,true);
 }
 export function act(s, line) {
   const [cmd, arg, extra] = line.trim().split(/\s+/), n = Number(arg);
@@ -733,23 +745,22 @@ export function act(s, line) {
   if (s.gameOver || p.dead) throw Error("The dynasty has ended; start a new campaign");
   if (cmd === "next") {
     if (arg) throw Error("Next takes no argument");
-    advanceBlocks(s, tick, WEEK_BLOCKS - s.clock.elapsed % WEEK_BLOCKS);
+    advanceUnits(s,tick,UNITS_PER_WEEK-clockUnits(s)%UNITS_PER_WEEK);
     return;
   }
   if (cmd === "wait" || cmd === "idle" || cmd === "sleep") {
-    const limit = cmd === "wait" ? 52 : cmd === "sleep" ? 6 : 42;
-    const count = arg == null && cmd !== "wait" ? 1 : n;
-    if (extra || !Number.isInteger(count) || count < 1 || count > limit)
-      throw Error(`Choose 1–${limit} ${cmd === "wait" ? "weeks" : "blocks"}`);
+    const suffix=String(arg||'').match(/^([0-9]+)(u|m|h)$/),count=arg==null&&cmd!=="wait"?1:suffix?Number(suffix[1]):n;
+    const units=suffix?(suffix[2]==='u'?count:suffix[2]==='h'?count*4:count/15):count*UNITS_PER_DAYPART;
+    if(extra||!Number.isSafeInteger(count)||count<1||cmd==="wait"&&(suffix||count>52)||cmd!=="wait"&&(!Number.isSafeInteger(units)||units<1||units>(cmd==="sleep"?UNITS_PER_DAY:UNITS_PER_WEEK)))throw Error('Choose a valid duration, e.g. sleep 8h, idle 30m or wait 1');
     if (cmd === "wait") for (let i = 0; i < count; i++) {
       p.heat = Math.max(0, p.heat - 1);
-      advanceBlocks(s, tick, WEEK_BLOCKS - s.clock.elapsed % WEEK_BLOCKS);
+      advanceUnits(s,tick,UNITS_PER_WEEK-clockUnits(s)%UNITS_PER_WEEK);
       if (s.gameOver || s.playerId !== p.id) break;
-    } else advanceBlocks(s, tick, count, cmd);
+    } else advanceUnits(s,tick,units,cmd);
     return;
   }
   if (forced(p)) {
-    advanceBlocks(s, tick, 1, "forced rest");
+    advanceUnits(s,tick,actionUnits("forced rest"),"forced rest");
     return { forcedRest: true };
   }
   if(cmd==="walk"||cmd==="ride"){
@@ -757,7 +768,7 @@ export function act(s, line) {
     const trip=travelPlan(s,p,cmd==="walk"?n:Number(extra),cmd==="walk"?"walk":n);
     if(!trip)throw Error("Already in this district");
     if(cmd==="ride"&&trip.route==null)throw Error("Choose an available omnibus route");
-    advanceBlocks(s,tick,1,trip);return;
+    advanceUnits(s,tick,actionUnits(trip),trip);return;
   }
 
   // Ordinary work and public social destinations include the actual walk.
@@ -778,19 +789,22 @@ export function act(s, line) {
   if(destination!=null&&destination>=0&&s.transport){
     const from=p.locationWard;let walked=0;
     while(p.locationWard!==destination&&walked<8){
-      if(forced(p)){advanceBlocks(s,tick,1,'forced rest');if(s.gameOver||s.playerId!==p.id)return;continue;}
-      const trip=travelPlan(s,p,destination,'walk');if(!trip)break;advanceBlocks(s,tick,1,trip);walked++;
+      if(forced(p)){advanceUnits(s,tick,actionUnits('forced rest'),'forced rest');if(s.gameOver||s.playerId!==p.id)return;continue;}
+      const trip=travelPlan(s,p,destination,'walk');if(!trip)break;advanceUnits(s,tick,actionUnits(trip),trip);walked++;
       if(s.gameOver||s.playerId!==p.id)return;
     }
     if(walked)log(s,p.name+' walked '+walked+' block(s) to '+s.wards[destination].name,'journey',[p.id],{from,to:destination,blocks:walked});
     if(p.locationWard!==destination)return{travelOnly:true};
-    while(forced(p)){advanceBlocks(s,tick,1,'forced rest');if(s.gameOver||s.playerId!==p.id)return;}
+    while(forced(p)){advanceUnits(s,tick,actionUnits('forced rest'),'forced rest');if(s.gameOver||s.playerId!==p.id)return;}
   }
 
-  const duration = fatigued(p) ? 2 : 1;
+  const duration = actionUnits(cmd);
   const participants=socialParticipants(s,cmd,p,arg);
   if(participants.some(id=>s.people[id]?.schedule&&forced(s.people[id])))throw Error("A participant needs rest before meeting you");
-  perform(s, line);
-  advanceBlocks(s, tick, 1, cmd === "work" ? { action:cmd, firm:Number(arg) } : participants.length ? {action:cmd,people:participants} : cmd);
-  if (duration > 1) advanceBlocks(s, tick, duration - 1, "recovery");
+  if(cmd==="visit"&&!known(p,s.people[n]))throw Error("Meet this person before arranging a visit");
+  if(participants.some(id=>id!==p.id&&isOccupied(s.people[id],clockUnits(s))))throw Error('A participant is occupied with another action');
+  if(cmd==='buybread'){if(extra)throw Error('buybread [portions]');buyBread(s,p,arg==null?1:n);}
+  else if(cmd==='eat'){if(arg)throw Error('Eat takes no argument');eatBread(p);p.lastMealDay=Math.floor(clockUnits(s)/UNITS_PER_DAY)+1;}
+  else perform(s,line);
+  if(duration)advanceUnits(s,tick,duration,cmd==="work"?{action:cmd,firm:Number(arg),executed:true}:{action:cmd,people:participants,executed:true});
 }

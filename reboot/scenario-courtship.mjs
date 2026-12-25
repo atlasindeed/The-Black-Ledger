@@ -8,17 +8,24 @@ export function streetCourtship(seed=1851, ending='remain'){
   const s=start(seed),p=s.people[s.playerId],commands=[],findings=[];
   const opening=census(s).money;
   const doAction=cmd=>{commands.push(cmd);act(s,cmd);};
-  const advance=()=>{const d=calendar(s);doAction(d.block===0||d.block===5||p.schedule.fatigue>=5?'sleep 1':'idle 1');};
-  function until(predicate,message){for(let i=0;i<84;i++){if(predicate())return;advance();}throw Error(message);}
-  function ready(q){return shortProfile(s,p,q).includes('available now')&&p.schedule.fatigue<5;}
-  function evening(q){return calendar(s).block===4&&ready(q);}
+  const places=['market','garden','reading-room'];let pace=0;
+  // Search physically using only public cards and known contacts. Never look up a hidden location.
+  function advance(){
+    const d=calendar(s);
+    if(p.schedule.awake>=5||d.dayUnit<24||d.dayUnit>=88){doAction('sleep 4h');return;}
+    if(pace++%2===0)doAction('idle 1h');else doAction('go '+places[Math.floor(pace/2)%places.length]);
+  }
+  function until(predicate,message){for(let i=0;i<300;i++){if(predicate())return;advance();}throw Error(message);}
+  function here(q){return visiblePeople(s,p).some(a=>a.id===q.id)&&shortProfile(s,p,q).includes('available now')&&p.schedule.awake<5;}
+  function ready(q){return here(q);}
+  function evening(q){return ready(q)&&q.parents.every(id=>visiblePeople(s,p).some(a=>a.id===id)&&(known(p,s.people[id])?ready(s.people[id]):shortProfile(s,p,s.people[id]).startsWith('unintroduced')));}
   doAction('go garden');let partner;
   // Inspect only the same cards displayed by the terminal, then meet someone present.
-  for(let i=0;i<70;i++){
-    if([0,5].includes(calendar(s).block)||p.schedule.fatigue>=5){advance();continue;}
+  for(let i=0;i<300;i++){
+    if(calendar(s).dayUnit<24||calendar(s).dayUnit>=88||p.schedule.awake>=5){advance();continue;}
     const q=visiblePeople(s,p).find(q=>!known(p,q)&&shortProfile(s,p,q).includes('young adult woman, well dressed'));
     if(q){doAction('meet '+q.id);const description=shortProfile(s,p,q);findings.push(description);if(description.includes('wealthy')&&description.includes('seems interested')&&description.includes('intriguing')&&familyView(s,p,q).includes('opinion unknown')){partner=q;break;}}
-    else doAction('go '+['market','garden','reading-room'][(i+1)%3]);
+    else advance();
   }
   if(!partner)return {s,commands,findings,outcome:'no compatible heiress encountered',moneyConserved:census(s).money===opening};
   until(()=>ready(partner),'partner unavailable for courtship');doAction('court '+partner.id);

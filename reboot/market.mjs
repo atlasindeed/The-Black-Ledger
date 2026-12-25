@@ -5,12 +5,31 @@ function record(b, d, category) {
   const column = d > 0 ? b.pending.received : b.pending.spent;
   column[category] = (column[category] || 0) + Math.abs(d);
 }
+// Independent lawful firms can receive real orders, bread purchases and tuition
+// after their own operation has already settled. Reconcile retained earnings
+// once with the full weekly statement, while preserving the ordinary weekly
+// distribution schedule and later quarterly review.
+const earnedReceipts = new Set(['sales','goods','freight','household bread','tuition','professional tuition','meal']);
+export const lawfulStandaloneFirm = b => !b.illicit && !b.house && !b.corporate;
+export function reconcileLawfulEarnings(b){
+  if(!lawfulStandaloneFirm(b))return undefined;
+  const receipts=Object.entries(b.pending?.received||{}).filter(([k])=>earnedReceipts.has(k)).reduce((n,[,v])=>n+v,0);
+  const expenses=Object.entries(b.pending?.spent||{}).filter(([k])=>k!=='dividend').reduce((n,[,v])=>n+v,0);
+  const earnedNet=receipts-expenses;
+  const distributed=b.pending?.spent?.dividend||0;
+  const opening=b.weeklyRetainedOpening??b.retainedEarnings??0;
+  b.retainedEarnings=Math.max(0,opening+earnedNet-distributed);
+  delete b.weeklyRetainedOpening;
+  return earnedNet;
+}
 export function closeBooks(s) {
   for (const b of [...s.firms,...(s.industry?.facilities||[])]) {
+    const earnedNet=s.firms.includes(b)?reconcileLawfulEarnings(b):undefined;
     b.statement = {
       week: s.week,
       ...(b.pending || { opening: b.cash, received: {}, spent: {} }),
       closing: b.cash,
+      ...(earnedNet===undefined?{}:{earnedNet}),
     };
     delete b.pending;
   }
@@ -23,6 +42,22 @@ export function pay(from, to, d, category = "other") {
   from.cash -= d;
   to.cash += d;
   return d;
+}
+// Cloth and freight use a just-in-time input unit when an actual final order
+// settles. An offered capacity unit is not yet produced or a delivered service.
+// Unfunded/uncommitted units retain their physical input; no finished goods are
+// returned to raw stock. Existing posted quotes, payroll and buyer stay intact.
+export function fundedLawfulOrder(b,buyer,item,offered,price,week,approved=true){
+  if(!lawfulStandaloneFirm(b)||!['cloth','freight'].includes(b.market)||!Number.isSafeInteger(offered)||offered<0||!Number.isSafeInteger(price)||price<=0)throw Error('Invalid lawful final order');
+  const inputBefore=b.stock[item]||0,buyerCashBefore=buyer.cash;
+  const funded=approved?Math.min(offered,inputBefore,Math.floor(buyer.cash/price)):0;
+  const paid=funded*price;
+  pay(buyer,b,paid,'sales');b.stock[item]=inputBefore-funded;
+  const last={week,item,offered,funded,uncommitted:offered-funded,price,paid,inputBefore,inputAfter:b.stock[item],buyerCashBefore,buyerCashAfter:buyer.cash};
+  const history=b.lawfulFulfillment??={offered:0,funded:0,uncommitted:0,paid:0};
+  for(const k of ['offered','funded','uncommitted','paid'])history[k]+=last[k];
+  history.last=last;
+  return paid;
 }
 export function trade(from, to, item, price, wanted) {
   const room = to.capacity - Object.values(to.stock).reduce((a, b) => a + b, 0);

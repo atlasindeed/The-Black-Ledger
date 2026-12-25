@@ -2,36 +2,29 @@
 
 [Home](../README.md) · [Roadmap](../ROADMAP.md) · [Source map](architecture.md) · [Bounty board](../BOUNTIES.md) · [Development map](development-map.md)
 
-**Status: playable development prototype.**
+**Status: playable development prototype (terminal + Godot source preview).**
 
-The active build starts from the canonical world and uses one persistent simulation. Core evidence includes real terminal play, saved-state replay, named family lifecycles, paid jobs, funded public careers, representative commodity chains, business investment and ownership of operating transport services.
+## Verified baseline
 
-## Integrated development baseline
+- 107/107 native ordinary tests and separate 200-year checks; five map checks. The latest isolated [civic eligibility correction](../reboot/civic-closed-school-report.md) keeps all 11 canonical city state samples identical and prevents autonomous study at a closed school.
+- A shared [15-minute clock](../reboot/quarter-hour-report.md) with 96 units per day. Ordinary commute/work/shop/rest and reload are verified; fuller actor location and legacy wage integration remain open.
+- Named families, household livelihoods, six representative funded supply chains, public education and careers, real equity, operating transport and funded construction. All are scoped implementations; greater breadth and sustainable employment are not finished.
+- The [Godot source preview](../presentation/release-preview/README.md) links actual saved-state actions to illustrated home, city, social relations, family, careers, business ownership, transport and inventory. The original combined kit passed nine Godot checks and seven independent terminal replay groups. Windows graphical/standalone executable testing remains open.
 
-The five scoped checkpoints are integrated: funded circulation and household support, six representative supply chains, opening livelihoods, physical attendance and observed notices, and named working-capital mandates and voluntary titles. These are tested slices, not claims that the broader economy or every social interaction is complete. Universal 15-minute timing remains in active development; the currently playable clock is six four-hour blocks.
+## Economic sustainability
 
-## Verified build and open priorities
+The accepted 200-year audit reconciles 6,033,006d; town purchasing cash at the end is 2,263,190d, municipal treasury 252,416d and 31,291 reopenings are recorded. Regional and household balances remain weak. The [lawful earnings](../reboot/lawful-earnings-report.md), [food provision](../reboot/lawful-food-corrected-report.md) and [funded order](../reboot/funded-lawful-order-report.md) repairs improve specific accounting and provisioning rules, but do not establish a healthy macroeconomy.
 
-- **81/81 engine tests** passed on the integrated kernel, including a separate 200-year regression; **5/5 map checks** passed. This proves scoped runtime and accounting, not economic viability or release polish.
-- The latest 200-year audit conserves 6,033,006d; the town purchasing balance falls to **702d**, the municipal treasury holds 29,587d, and 24,927 reopening events occur. Late-horizon liquidity and churn remain real problems.
-- **Active next:** [universal shared 15-minute time and physical actor scheduling](https://github.com/atlasindeed/The-Black-Ledger/issues/17). Existing six-block timing remains the public build until verified replacement. Broader parity and social availability remain open.
-- **Economic work:** [circulation](https://github.com/atlasindeed/The-Black-Ledger/issues/1), [employment](https://github.com/atlasindeed/The-Black-Ledger/issues/10) and [physical production](https://github.com/atlasindeed/The-Black-Ledger/issues/12) are partial; actual demand and viable long-run operation remain the tests.
-- **Next player-facing slice:** [persistent property lifecycle and living city visuals](https://github.com/atlasindeed/The-Black-Ledger/issues/18), with actual known information, observed signs, home/street views and real travel. The current Godot proof is a developer inspector, not the distributed player UI. A [real bakery expansion replay](previews/property-lifecycle.md) changes actual visible meshes with the funded construction state, while parcel location and geometry remain illustrative.
+Separate regional trials demonstrated named households, genuine paid labor and privately funded construction. At year 50, a revised trial supported 226 residents, with 30 hungry and 116 paid workers, compared with 221, 183 and 18 in the earlier trial. Yet by year 100, cash concentrated in private regional households and liquidity deteriorated. Those experimental models are **not part of this baseline**. The next test is funded household demand through actual finished goods, with no invented cash, inventory or buyers.
 
-See the [live bounty board](../BOUNTIES.md) for independently available challenges and reserved work.
+## Current queue
 
-## Acceptance evidence
+| Priority | Work | Evidence still needed |
+|---|---|---|
+| 1 | Economic sustainability | Funded ongoing demand, viable firms, balanced flows and genuine entry/exit over long runs. |
+| 2 | Industrial diversity | Named source, processing, actual goods or services, paid labor and consumers. |
+| 3 | Household livelihoods | Every opening resident has a credible support state; work, schooling and family transitions over time. |
+| 4 | Movement and knowledge | Shared time, physical presence, observed public facts and fair private-information access. |
+| 5 | Enterprise management | Transferable ownership, actual employees, delegation, succession and independent competing actors. |
 
-- [Courtship and independent outcomes](../reboot/scenario-one-report.md)
-- [Unattended canonical-world replay](../reboot/century-audit-report.md)
-- [Named employment and business diagnosis](../reboot/economic-repair-report.md)
-- [Representative industry chains](../reboot/industry-report.md)
-- [Civic budget and careers](../reboot/civic-report.md)
-- [Tommy transport acceptance](../reboot/transport-report.md)
-- [Funded household circulation](../reboot/sustainability-report.md)
-- [Six local staple chains](../reboot/staple-industry-report.md)
-- [Opening livelihoods](../reboot/livelihood-report.md)
-- [Physical attendance and public notices](../reboot/mobility-information-report.md)
-- [Management authority and title transfers](../reboot/delegation-report.md)
-
-The ordinary regression suite is the current integration gate; extended runs identify stability, viability and circulation issues. Passing accounting checks is not evidence of economic health or release readiness.
+Visual presentation follows the same actual state, in parallel with verified game mechanics. See the [preview gallery](../README.md#a-city-drawn-in-ink) and [property lifecycle](previews/property-lifecycle.md). Development map counts are scoped evidence, not project-completion estimates.

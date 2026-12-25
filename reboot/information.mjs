@@ -45,3 +45,20 @@ export function offerView(s,p){
  const entries=Object.values(p.knownOffers||{});
  return ['PUBLIC SHARE NOTICES · information actually acquired',...entries.map(e=>'['+e.facility+'] '+e.name+' · '+e.quote+'d quoted in week '+e.observedWeek+' · '+e.source+(e.from!=null?' from '+s.people[e.from]?.name:'')),...(entries.length?[]:['No notices recorded. Visit a facility district or city hall.'])].join('\n');
 }
+
+// Public signs expose a site's advertised type and last seen open state, never
+// accounts, private stock, owners, staff or concealed activities.
+const publicSigns={bread:'bakery',cloth:'textile mill',freight:'railway',tuition:'school'};
+export function observeSiteSigns(s,p,ward=p.locationWard??p.homeWard){
+ if(!alive(p)||ward==null)return [];
+ const seen=p.knownSigns??={},recorded=[];
+ for(const b of s.firms){
+  if(!Object.hasOwn(publicSigns,b.market)||s.wards.findIndex(w=>w.name===b.ward)!==ward)continue;
+  seen[b.id]={site:b.id,name:b.name,type:publicSigns[b.market],ward,open:!b.closed,observedWeek:s.week,observedUnit:s.clock?.units??(s.clock?.elapsed??0)*16};recorded.push(b.id);
+ }
+ return recorded;
+}
+export function signView(s,p,id=null){
+ const signs=id==null?Object.values(p.knownSigns||{}):[p.knownSigns?.[id]].filter(Boolean);
+ return ['PUBLIC SIGNS · last actually observed',...signs.map(x=>'['+x.site+'] '+x.name+' · '+x.type+' · '+(x.open?'open':'closed')+' · '+s.wards[x.ward]?.name+' · seen week '+x.observedWeek),...(!signs.length?['No recorded sign. Visit the district and observe its public frontage.']:[])].join('\n');
+}

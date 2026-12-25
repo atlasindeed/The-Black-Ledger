@@ -1,0 +1,9 @@
+{"scope":"Recovered fixture inputs and expected exact outputs after cloud reset; same nine acceptance cases.","cases":[
+ {"name":"local named serving displaces regional need","demand":4,"cash":[3,4],"loaves":1,"town":8,"region":3,"flow":[1,1,0,2,0,0],"final":[3,0,12,0,0]},
+ {"name":"unfunded named slot is not aggregate","demand":2,"cash":[2],"loaves":1,"town":4,"region":2,"flow":[0,0,1,0,1,0],"final":[3,1,0,0,2]},
+ {"name":"aggregate residual local and funded regional","demand":5,"cash":[3],"loaves":3,"town":10,"region":4,"flow":[1,0,2,1,0,1],"final":[9,0,4,0,3]},
+ {"name":"named regional without municipal credit","demand":2,"cash":[4],"loaves":0,"town":0,"region":2,"flow":[0,1,0,0,0,1],"final":[0,0,4,0,1]},
+ {"name":"sponsor pays once for child","demand":1,"cash":[0],"sponsor":8,"loaves":1,"town":0,"region":5,"flow":[1,0,0,0,0,0],"final":[3,0,0,0,5]},
+ {"name":"offward and raw goods excluded","demand":1,"cash":[4],"loaves":8,"otherWard":true,"raw":{"milk":500,"grain":500},"town":0,"region":1,"flow":[0,1,0,0,0,0],"final":[0,0,4,8,0]},
+ {"name":"legacy fully-funded lot parity","demand":50,"cash":[],"loaves":0,"town":200,"region":50,"flow":[0,0,0,50,0,0],"final":[0,0,200,0,0]}
+],"promotion":{"week":4,"source":"local","paid":3},"migration":{"oldLots":17,"expectedBefore":850,"buy":3,"expectedAfter":853,"remaining":19997,"mirror":400}}

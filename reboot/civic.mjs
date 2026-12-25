@@ -1,3 +1,4 @@
+import {WORK_DAYS_PER_WEEK} from './action-time.mjs';
 import {coarseAttendance} from './mobility.mjs';
 import { chooseKnownSubscription,validateKnownSubscription } from './information.mjs';
 import { investIndustry,industryQuote } from './industry.mjs';
@@ -32,9 +33,11 @@ export function initCivic(s){
   }
   s.government.baseline=localCash(s);return s;
 }
+const studyEligible=(s,p,course)=>Object.hasOwn(courses,course)&&p.age>=18&&!!p.school&&!s.firms[13].closed&&!p.qualifications?.[course];
+const studyFunded=(s,p,course)=>p.training?.[course]?.lastWeek!==s.week&&p.cash>=16;
 export function publicStudy(s,p,course){
-  if(!Object.hasOwn(courses,course)||p.age<18||!p.school||s.firms[13].closed||p.qualifications?.[course])throw Error('Complete general schooling and choose an available profession');
-  if(p.training?.[course]?.lastWeek===s.week||p.cash<16)throw Error('One funded professional term per week');
+  if(!studyEligible(s,p,course))throw Error('Complete general schooling and choose an available profession');
+  if(!studyFunded(s,p,course))throw Error('One funded professional term per week');
   p.training??={};const t=p.training[course]??={terms:0,lastWeek:-1};
   pay(p,s.firms[13],16,'professional tuition');t.terms++;t.lastWeek=s.week;
   if(t.terms>=courses[course]){p.qualifications??={};p.qualifications[course]=true;event(s,p.name+' qualified in '+course,'professional qualification',[p.id],{course});}
@@ -57,7 +60,7 @@ export function civicWeek(s){
   for(const p of employees(s)){
     const r=positions.find(x=>x.role===p.civicJob);if(!r)continue;
     if(p.age>=70){delete p.civicJob;continue;}
-    const attendance=p.rep&&s.clock?Math.min(1,(p.schedule?.work?.["civic:"+r.role]||0)/14):(p.sick?0:!s.clock?1:coarseAttendance(s,p));
+    const attendance=p.rep&&s.clock?Math.min(1,(p.schedule?.work?.["civic:"+r.role]||0)/(WORK_DAYS_PER_WEEK*2)):(p.sick?0:!s.clock?1:coarseAttendance(s,p));
     const wage=Math.min(g.cash,Math.floor(r.wage*attendance));pay(g,p,wage);g.paid+=wage;
   }
   // Same hiring/training rules for NPCs; each coarse decision is separated in time.
@@ -69,7 +72,7 @@ export function civicWeek(s){
       const p=free.find(p=>qualified(p,r)&&!p.civicJob);
       if(p)publicApply(s,p,r.role);
       else if(r.qualification){
-        const learner=free.find(p=>p.school&&p.cash>=32&&!p.qualifications?.[r.qualification]&&!p.civicJob&&!p.rep&&!learned.has(p.id)&&p.training?.[r.qualification]?.lastWeek!==s.week);
+        const learner=free.find(p=>studyEligible(s,p,r.qualification)&&studyFunded(s,p,r.qualification)&&p.cash>=32&&!p.civicJob&&!p.rep&&!learned.has(p.id));
         if(learner){publicStudy(s,learner,r.qualification);learned.add(learner.id);}
       }
     }

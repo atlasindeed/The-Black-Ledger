@@ -1,86 +1,77 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="The Black Ledger — Victorian Crime Simulator" width="100%"/>
+<img src="docs/banner.svg" alt="The Black Ledger — Victorian crime and dynasty sandbox" width="100%"/>
 
 **A Victorian crime and dynasty sandbox**
 
 *Begin with sixpence. Leave behind a dynasty.*
 
-[Play locally](#play-locally) · [Roadmap](ROADMAP.md) · [Bounties](BOUNTIES.md) · [Contributing](CONTRIBUTING.md) · [Engineering](AGENTS.md)
+[Play locally](#play-locally) · [Visual preview](#a-city-drawn-in-ink) · [Roadmap](ROADMAP.md) · [Bounties](BOUNTIES.md) · [Contributing](CONTRIBUTING.md)
 
 ![Status: active prototype](https://img.shields.io/badge/status-active%20prototype-b58a4e) ![Runtime: Node 22+](https://img.shields.io/badge/runtime-Node%2022%2B-63a69a) ![Mode: singleplayer](https://img.shields.io/badge/mode-singleplayer-34443c)
 
 </div>
 
----
-
 ## Blackwater
 
-The Black Ledger is a single-player, simulation-driven Victorian crime RPG. You begin as one person in a city that lives independently of you. Work, make connections, enter the underworld, build businesses, acquire property, raise a family, and see what survives you.
+The Black Ledger is a single-player, simulation-driven Victorian crime RPG. Begin as one person in a city that lives independently of you. Find a livelihood, make connections, enter the underworld, build enterprises, acquire property, raise a family and discover what survives you.
 
-We are building a city where people have families, ambitions, livelihoods and limited time; industries consume and move actual goods; money changes hands; institutions respond to economic and social pressures. Legitimate commerce, crime and political influence share the same world and underlying rules. Death may pass control to an eligible adult heir, or end the dynasty.
+People have ambitions, relationships, money and limited time. Goods move through working industries, businesses can fail, and civic institutions respond to economic and social pressure. The same deterministic world supports a poor newcomer and a wealthy proprietor. Death may pass control to an eligible adult heir, or end the dynasty.
 
 ## Play locally
 
-The current playable build is a terminal-based prototype. It is offline, deterministic, and does not require external AI, dependencies, artwork or a server. A richer ledger-and-map interface is part of the planned presentation.
+### Terminal campaign
 
-1. Clone the repository and open its root directory.
-2. Install Node.js **22 or newer**.
-3. Launch a fresh campaign:
+Install Node.js **22 or newer**, clone this repository and run from its root:
 
 ```sh
 npm start -- blackwater-new.json
 ```
 
-Use the game’s `help` and contextual views to discover commands. The save is updated automatically; use a different save filename for an independent run. The canonical world begins from the same seed; development replay seeds are supported explicitly.
+Use `help` and the contextual views. Saves update automatically; use an unused save filename for a fresh run. A shared 15-minute clock gives everyone **96 units per day** for travel, work, activities and rest.
 
-To verify the project:
+### Godot development preview
 
-```sh
-npm test
-npm run test:long
-```
-
-The long test runs a 200-year in-game simulation and can take several minutes. `npm run audit:century` produces a detailed unattended century report. See the [source map](docs/architecture.md) for the engine and test entry points.
+The visual source kit contains one integrated player workspace, the exact verified simulation runtime, editable artwork and source. Download or reconstruct it using the [visual preview instructions](presentation/release-preview/README.md). Extract it into a writable directory, keep the two sibling folders together, open `Blackwater-Player/project.godot` in Godot 4.8 and press F5. Node 22+ is required. This is a source preview, not a standalone Windows executable.
 
 ## A city drawn in ink
 
-The visual direction is an illustrated, explorable waterfront with period architecture and modular characters. These are **development previews**, not screenshots from a finished graphical campaign.
-
 <table>
-<tr><td width="50%"><a href="docs/previews/waterfront.webp"><img src="docs/previews/waterfront.webp" alt="Three rendered camera angles of Blackwater's working waterfront" width="100%"/></a></td><td width="50%"><a href="docs/previews/live-campaign.webp"><img src="docs/previews/live-campaign.webp" alt="Live developer inspector showing a real saved campaign and verified ordinary actions" width="100%"/></a><br/><em>Development proof: a Godot camera and live Node simulator bridge. Architecture and camera anchors are illustrative; the status and ordinary actions are real. This is not the distributed player UI.</em></td></tr>
+<tr><td width="55%"><a href="docs/previews/waterfront.webp"><img src="docs/previews/waterfront.webp" alt="Three modeled views of Blackwater waterfront" width="100%"/></a><br/><em>The waterfront</em></td><td><a href="docs/previews/blackwater-home-day.jpg"><img src="docs/previews/blackwater-home-day.jpg" alt="An illustrated, verified home-to-work day" width="100%"/></a><br/><em>Home, work and travel</em></td></tr>
+<tr><td><a href="docs/previews/blackwater-family.jpg"><img src="docs/previews/blackwater-family.jpg" alt="Actual relationship and family replay with illustrated character views" width="100%"/></a><br/><em>Relationships and consequences</em></td><td><a href="docs/previews/blackwater-career.jpg"><img src="docs/previews/blackwater-career.jpg" alt="Paid education and career progression" width="100%"/></a><br/><em>Education and careers</em></td></tr>
+<tr><td><a href="docs/previews/blackwater-enterprise.jpg"><img src="docs/previews/blackwater-enterprise.jpg" alt="Business ownership and construction evidence" width="100%"/></a><br/><em>Enterprise and funded construction</em></td><td><a href="docs/previews/blackwater-inventory.jpg"><img src="docs/previews/blackwater-inventory.jpg" alt="Actual purchase, depletion and replenishment of inventory" width="100%"/></a><br/><em>Inventory and goods</em></td></tr>
 </table>
 
-### The city changes with the simulation
+[Additional society replay evidence](docs/previews/blackwater-society.jpg).
 
-[![Cobb Bakery before, during and after funded expansion](docs/previews/bakery-construction.jpg)](docs/previews/property-lifecycle.md)
+These are development renders and illustrated saved-state replay evidence, not screenshots from a finished graphical campaign. The Godot player workspace reads actual simulation state; geometry and some camera anchors remain illustrative.
 
-One genuine saved campaign: Kit acquired the bakery and commissioned works for 120d and four timber. The scene displays scaffolding while the actual project is pending and a new shopfront when the engine records level-two completion. [Read the test evidence and limitations](docs/previews/property-lifecycle.md). This is an illustrated development proof, not a finished gameplay interface.
+[![Bakery before, during and after funded expansion](docs/previews/bakery-construction.jpg)](docs/previews/property-lifecycle.md)
+
+A genuine campaign records paid construction and the resulting level-two property expansion. The corresponding scene changes while the actual project is underway and after completion. [See the property lifecycle evidence](docs/previews/property-lifecycle.md).
 
 ![Modular Victorian character render sheet](docs/previews/people.webp)
 
-*Modular character study: independent clothing, hair, headwear, age, condition and pose.*
+The modular cast and reusable paper objects let the city reflect the people, businesses and goods already recorded by the simulation. The visual presentation does not invent economic outcomes.
 
 ## Development at a glance
 
 [![Development map](docs/development-map.svg)](docs/development-map.md)
 
-Each area is made of real, scoped acceptance units. Color and text show the current evidence state; parent counts roll up from their children. The map reflects the integrated build and links to reproducible local evidence. It is not a percentage of the full game. [Read the scope and evidence](docs/development-map.md) or [view the current priorities](ROADMAP.md).
+Each tile represents a scoped acceptance unit; parents roll up their children. Color reflects evidence, not an invented percentage of the entire game. See the [roadmap](ROADMAP.md), [development status](docs/development-status.md) and [source map](docs/architecture.md).
 
-Development follows two branches: `main` is the verified playable baseline; `dev` is the shared development integration. Historical branches are retained in an annotated archival tag rather than in the active branch list.
+The integrated engine passes **107 ordinary tests and a separate full 200-year regression**, plus five development-map checks. The visual source kit has verified saved-state replays and a shared runtime. The city still has unresolved long-horizon cash concentration, industrial breadth, and fuller actor knowledge and movement; technical correctness is not proof of economic balance.
 
-The game is a prototype, not a release. The test harness checks accounting and continuity, but a technically stable long run does not yet mean a healthy economy. The [roadmap](ROADMAP.md) identifies the current development priorities.
+```sh
+npm test
+npm run test:long
+npm run audit:century
+```
 
-### A living campaign
-
-Scenarios are tested by starting a genuine new game and pursuing a goal through ordinary actions. The first cross-sector acceptance playthrough reaches an operating enterprise and controlling stakes in two omnibus services, with real passenger revenue and an identical saved-world replay. Outcomes are not scripted or guaranteed: decisions, competition, finances and other people's choices matter.
+Development uses two branches: `main` is the verified baseline and `dev` is the shared development integration. Experimental economic changes remain separate until validated.
 
 ## Community
 
-The Black Ledger is independently created and maintained by **Atlas Indeed (@atlasindeed)**. Contributions and feedback are welcome. The [bounty board](BOUNTIES.md) lists current voluntary challenges and owner reservations. See [contribution guidelines](CONTRIBUTING.md), the [agent handbook](AGENTS.md), [license](LICENSE.md) and [contributor agreement](CONTRIBUTOR_AGREEMENT.md).
+Independently created and maintained by **Atlas Indeed (@atlasindeed)**. Contributions and feedback are welcome. The [bounty board](BOUNTIES.md) lists voluntary engineering challenges and owner reservations. Read the [contribution guidelines](CONTRIBUTING.md), [engineering handbook](AGENTS.md), [license](LICENSE.md) and [contributor agreement](CONTRIBUTOR_AGREEMENT.md).
 
-<div align="center">
-
-**THE BLACK LEDGER** · *A city worth living in.*
-
-</div>
+<div align="center"><strong>THE BLACK LEDGER</strong> · <em>A city worth living in.</em></div>

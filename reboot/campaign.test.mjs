@@ -4,8 +4,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { start, census, staff, advanceWorld } from "./game.mjs";
+import { start, census, staff, advanceWorld, act as directAct } from "./game.mjs";
 import { save, load } from "./save.mjs";
+import {calendar} from "./clock.mjs";
+import {available} from "./social.mjs";
 function campaign(path) {
   const s = start(),
     p = s.people[0],
@@ -132,6 +134,15 @@ test("Family, delegated management and commercial crossings share the normal led
     money = census(s).money;
   play(s, "work 0", "work 0", "join 1", "apply 0", "wait 2", "study", "wait 3");
   assert.equal(s.firms[0].deputy, 0);
+  // A real meeting is necessary; prior trust does not imply co-location.
+  const partner=s.people[1],p=s.people[s.playerId],places=['market','garden','reading-room'];
+  for(let i=0;i<300&&!available(s,partner);i++){
+    const d=calendar(s);
+    if(d.dayUnit<24||d.dayUnit>=88||p.schedule.awake>=5)directAct(s,'sleep 4h');
+    else if(i%2===0)directAct(s,'idle 1h');
+    else directAct(s,'go '+places[Math.floor(i/2)%3]);
+  }
+  assert.ok(available(s,partner));assert.equal(partner.locationWard,p.locationWard);
   play(s, "marry 1", "adopt", "wait 52");
   const ward = s.people[s.people[0].children[0]];
   assert.equal(ward.school, 1);
@@ -166,6 +177,10 @@ test("Years of ordinary waiting preserve accounts, jobs, living titles and archi
   for (let year = 1; year <= (process.env.LEDGER_LONG ? 200 : 20); year++) {
     advanceWorld(s,52);
     assert.equal(census(s).money, money);
+    for(const route of s.transport.routes){
+      assert.equal(Object.values(route.shares).reduce((x,y)=>x+y,0),100);
+      for(const id of Object.keys(route.shares))if(id!=='public')assert.ok(s.people[id]&&!s.people[id].dead,'No dead transit titleholder');
+    }
     for (const b of s.firms) {
       assert.equal(
         Object.values(b.shares).reduce((x, y) => x + y, 0),
@@ -176,7 +191,7 @@ test("Years of ordinary waiting preserve accounts, jobs, living titles and archi
       if (b.deputy != null) assert.equal(s.people[b.deputy].job, b.id);
     }
   }
-  if(s.government)console.log("Civic audit "+JSON.stringify({week:s.week,localTreasury:s.government.cash,town:s.town.cash,outside:s.federal.cash+s.region.cash,paid:s.government.paid,taxes:s.government.taxes,subsidies:s.government.subsidies,aid:s.government.aid,debt:s.government.loans,foreignTaxes:s.government.foreignTaxes||0,order:s.government.history.at(-1)?.order,publicJobs:s.people.filter(p=>!p.dead&&!p.departed&&p.civicJob).length,money:census(s).money}));
+  if(s.government)console.log("Civic audit "+JSON.stringify({week:s.week,localTreasury:s.government.cash,town:s.town.cash,outside:s.federal.cash+s.region.cash,paid:s.government.paid,taxes:s.government.taxes,subsidies:s.government.subsidies,aid:s.government.aid,debt:s.government.loans,foreignTaxes:s.government.foreignTaxes||0,order:s.government.history.at(-1)?.order,publicJobs:s.people.filter(p=>!p.dead&&!p.departed&&p.civicJob).length,deadCash:s.people.filter(p=>p.dead).reduce((n,p)=>n+p.cash,0),money:census(s).money}));
   const count = (kind) => s.events.filter((e) => e[2].kind === kind).length;
   assert.ok(count("birth") && count("estate") && count("reopening"));
   assert.ok(census(s).named > 0);

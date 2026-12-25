@@ -5,12 +5,12 @@ import {routeQuote,transitView} from './mobility.mjs';
 import {save,load} from './save.mjs';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-test('walking and omnibus trips cost a real block; round-trip ticket transfers real fare once',()=>{
+test('walking and omnibus trips cost real time; round-trip ticket transfers real fare once',()=>{
  const s=start(),p=s.people[0],money=census(s).money,r=s.transport.routes[0],before=r.cash;
  assert.equal(p.locationWard,2);assert.equal(p.cash,6);
- act(s,'ride 0 0');assert.equal(p.locationWard,0);assert.equal(s.clock.elapsed,1);assert.equal(p.cash,5);assert.equal(r.cash,before+1);
- act(s,'ride 0 2');assert.equal(p.locationWard,2);assert.equal(s.clock.elapsed,2);assert.equal(p.cash,5);
- act(s,'walk 4');assert.equal(p.locationWard,3);assert.equal(s.clock.elapsed,3);
+ act(s,'ride 0 0');assert.equal(p.locationWard,0);assert.equal(s.clock.units,4);assert.equal(p.cash,5);assert.equal(r.cash,before+1);
+ act(s,'ride 0 2');assert.equal(p.locationWard,2);assert.equal(s.clock.units,8);assert.equal(p.cash,5);
+ act(s,'walk 4');assert.equal(p.locationWard,3);assert.equal(s.clock.units,12);
  assert.equal(census(s).money,money);assert.match(transitView(s,p),/Crown Omnibus/);
 });
 test('a six-penny newcomer can work toward actual public omnibus shares and receive funded fares',()=>{

@@ -1,3 +1,4 @@
+import {WORK_DAYS_PER_WEEK} from './action-time.mjs';
 import {coarseAttendance} from './mobility.mjs';
 // Representative fictional industries. Units are invented gameplay lots; conversion
 // is an abstract change of inventory category, never a real manufacturing method.
@@ -56,7 +57,7 @@ function receipt(s,chain,kind,from,to,item,qty,amount,actors=[]){
 }
 function wage(s,f,c){
   staffing(s,f);
-  const paid=[],rate=c.localRetail?6:2;let effort=0;for(const id of f.workers){const p=s.people[id];if(!workerOk(s,p,f.id))continue;const fraction=f.outside||!s.clock?1:p.rep?Math.min(1,(p.schedule?.work?.['industry:'+f.id]||0)/14):coarseAttendance(s,p);const wage=Math.floor(rate*fraction);if(wage&&f.cash>=wage){pay(f,p,wage,'industrial payroll');paid.push(id);c.wages+=wage;effort+=fraction;}}
+  const paid=[],rate=c.localRetail?6:2;let effort=0;for(const id of f.workers){const p=s.people[id];if(!workerOk(s,p,f.id))continue;const fraction=f.outside||!s.clock?1:p.rep?Math.min(1,(p.schedule?.work?.['industry:'+f.id]||0)/(WORK_DAYS_PER_WEEK*2)):coarseAttendance(s,p);const wage=Math.floor(rate*fraction);if(wage&&f.cash>=wage){pay(f,p,wage,'industrial payroll');paid.push(id);c.wages+=wage;effort+=fraction;}}
   f.weekly=paid;f.weeklyEffort=effort;return effort;
 }
 function move(s,c,from,to,item,wanted,kind){

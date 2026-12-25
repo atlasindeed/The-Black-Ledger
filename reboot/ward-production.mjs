@@ -29,22 +29,70 @@ export function wardWorkers(s,i,raw,budget){
   }
   return {workers:chosen.map(p=>p.id),wage};
 }
-export function wardFood(s,i,food) {
-  let remaining=50*food,paid=0,consumed=0;const customers=[];
-  // Every named background person has recurring staple needs. Adult guardians can fund children.
-  const residents=s.people.filter(p=>alive(p)&&!p.rep&&homeWard(s,p)===i);
+const REGIONAL_PORTION_PRICE=4, LOCAL_PORTION_PRICE=3, PORTIONS_PER_LOT=50;
+export function initWardFood(s){
+  s.importedFoodPortions??=(s.imports||0)*PORTIONS_PER_LOT;
+  s.region.foodPortions??=(s.region.stock.food||0)*PORTIONS_PER_LOT;
+  return s;
+}
+export function resetWardFood(s){initWardFood(s);s.region.foodPortions=400*PORTIONS_PER_LOT;s.region.stock.food=400;}
+const bakeryAt=(s,i)=>s.firms.filter(b=>b.market==='bread'&&!b.closed&&b.ward===s.wards[i].name&&b.loaves>0);
+export const settledProvision=(s,p)=>p.wardProvision?.week===s.week;
+function localPurchase(s,i,payer,wanted){
+  let sold=0;
+  for(const b of bakeryAt(s,i)){
+    const quantity=Math.min(wanted-sold,b.loaves,Math.floor(payer.cash/LOCAL_PORTION_PRICE));
+    if(quantity>0){pay(payer,b,quantity*LOCAL_PORTION_PRICE,'household bread');b.loaves-=quantity;sold+=quantity;}
+    if(sold===wanted)break;
+  }
+  return sold;
+}
+function regionalPurchase(s,payer,wanted){
+  initWardFood(s);
+  const quantity=Math.min(wanted,s.region.foodPortions,Math.floor(payer.cash/REGIONAL_PORTION_PRICE));
+  if(!quantity)return 0;
+  const cost=quantity*REGIONAL_PORTION_PRICE;
+  if(payer!==s.town)pay(payer,s.town,cost,'household provision');
+  pay(s.town,s.region,cost,'goods');
+  s.region.foodPortions-=quantity;
+  s.region.stock.food=Math.ceil(s.region.foodPortions/PORTIONS_PER_LOT);
+  s.importedFoodPortions+=quantity;
+  // The legacy counter retains whole-lot display semantics; exact history is portions.
+  s.imports=Math.floor(s.importedFoodPortions/PORTIONS_PER_LOT);
+  return quantity;
+}
+export function wardFood(s,i,demand) {
+  if(!Number.isSafeInteger(demand)||demand<0)throw Error('Invalid provision demand');
+  let localNamed=0,regionalNamed=0,paid=0,unmetNamed=0;const customers=[];
+  const residents=s.people.filter(p=>alive(p)&&!p.rep&&homeWard(s,p)===i).sort((a,b)=>a.id-b.id).slice(0,demand);
   for(const p of residents){
     const related=p.age<18?(p.parents||[]):[p.partner,...(p.age>=65?p.children||[]:[])].filter(id=>id!=null);
     const sponsor=related.map(id=>s.people[id]).find(q=>q&&alive(q)&&q.id!==s.playerId&&q.cash>=8);
     const payer=p.age<18?sponsor||p:p.cash>=4?p:sponsor||p;
-    if(remaining&&payer.cash>=4){pay(payer,s.town,4);remaining--;paid+=4;consumed++;customers.push({person:p.id,payer:payer.id});p.hungry=false;}
-    else p.hungry=true;
+    // Each named person is assigned one need slot; promotion and later routines
+    // retain this record. A funded local serving replaces the regional need.
+    if(settledProvision(s,p))throw Error('Ward provision already settled');
+    const local=localPurchase(s,i,payer,1),regional=local?0:regionalPurchase(s,payer,1);
+    const cost=local*LOCAL_PORTION_PRICE+regional*REGIONAL_PORTION_PRICE;
+    localNamed+=local;regionalNamed+=regional;paid+=cost;unmetNamed+=1-local-regional;
+    p.wardProvision={week:s.week,ward:i,fulfilled:!!(local+regional),source:local?'local':regional?'region':null,payer:payer.id,paid:cost};
+    p.hungry=!p.wardProvision.fulfilled;
+    if(cost)customers.push({person:p.id,payer:payer.id,source:p.wardProvision.source,paid:cost});
   }
-  return {portions:food*50,namedConsumed:consumed,paid,customers,aggregateConsumed:remaining};
+  const aggregateDemand=demand-residents.length;
+  const localAggregate=localPurchase(s,i,s.town,aggregateDemand);
+  const regionalAggregate=regionalPurchase(s,s.town,aggregateDemand-localAggregate);
+  const unmetAggregate=aggregateDemand-localAggregate-regionalAggregate;
+  return {demand,localNamed,regionalNamed,localAggregate,regionalAggregate,unmetNamed,unmetAggregate,
+    portions:localNamed+regionalNamed+localAggregate+regionalAggregate,namedConsumed:localNamed+regionalNamed,
+    paid,customers,aggregateConsumed:localAggregate+regionalAggregate};
 }
 export function productionRecord(s,i,flow){
   const w=s.wards[i];w.production??={weeks:0,fibre:0,textiles:0,exported:0,food:0,namedWages:0,namedFood:0,foodPayments:0};const a=w.production;
-  a.weeks++;a.fibre+=flow.raw;a.textiles+=flow.produced;a.exported+=flow.exported;a.food+=flow.portions;a.namedWages+=flow.wage;a.namedFood+=flow.namedConsumed;a.foodPayments+=flow.paid;a.last={week:s.week,...flow};
+  a.weeks++;a.fibre+=flow.raw;a.textiles+=flow.produced;a.exported+=flow.exported;a.food+=flow.portions;a.namedWages+=flow.wage;a.namedFood+=flow.namedConsumed;a.foodPayments+=flow.paid;
+  a.provision??={demand:0,localNamed:0,regionalNamed:0,localAggregate:0,regionalAggregate:0,unmetNamed:0,unmetAggregate:0};
+  for(const key of Object.keys(a.provision))a.provision[key]+=flow[key]||0;
+  a.last={week:s.week,...flow};
 }
 export function productionView(s,i){
   const w=s.wards[i];if(!w)throw Error('Choose ward 0–7');
@@ -55,5 +103,6 @@ export function productionView(s,i){
   'Named wages '+f.wage+'d · aggregate wages '+f.aggregateWages+'d',
   'Named employees: '+f.workers.map(id=>'['+id+'] '+s.people[id]?.name).join(', '),
   'Food portions '+f.portions+' · named purchases '+f.namedConsumed+' · remaining aggregate consumption '+f.aggregateConsumed+' · real household spending '+f.paid+'d',
+  ...(f.demand===undefined?[]:['Provision need '+f.demand+' · local '+(f.localNamed+f.localAggregate)+' · imported '+(f.regionalNamed+f.regionalAggregate)+' · unmet '+(f.unmetNamed+f.unmetAggregate)]),
   'Named customers: '+f.customers.map(c=>s.people[c.person]?.name).join(', ')].join('\n');
 }

@@ -8,9 +8,9 @@
           "id": "clock",
           "name": "World clock",
           "status": "verified",
-          "scope": "Ordinary actions and settlements run on the shared six-block day.",
-          "evidence": "The integrated 64-test baseline uses six four-hour action blocks per day. The adopted finer clock is tracked separately, not credited here.",
-          "source": "../reboot/transport-report.md"
+          "scope": "One canonical timebase controls ordinary actions and settlement; six dayparts are labels.",
+          "evidence": "89/89 scoped ordinary and 200-year checks; 92-unit commute/work/shop/rest day, public meetings, saved replay and migration. Shared clock is the integrated baseline.",
+          "source": "../reboot/quarter-hour-report.md"
         },
         {
           "id": "persistence",
@@ -47,10 +47,10 @@
         {
           "id": "quarter-hour",
           "name": "15-minute shared clock",
-          "status": "active",
-          "scope": "Replace four-hour action blocks with universal 15-minute units (96 per day), with the same action durations for people and NPCs.",
-          "evidence": "Owner-approved next development scope; implementation and ordinary-action timing regressions are still in progress. The current integrated handbook describes the old six-block baseline, not completed 15-minute support.",
-          "source": "../AGENTS.md"
+          "status": "verified",
+          "scope": "A universal 96-unit day with shared actor action durations, physical movement and non-overlapping public encounters.",
+          "evidence": "89/89 scoped ordinary and 200-year checks; 92-unit commute/work/shop/rest day, public meetings, saved replay and migration. Shared clock is the integrated baseline.",
+          "source": "../reboot/quarter-hour-report.md"
         }
       ]
     },
@@ -79,8 +79,8 @@
           "status": "partial",
           "priority": 1,
           "scope": "Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit.",
-          "evidence": "Integrated checkpoint: year 100 town cash 508→403,125d, hunger 88→12, open firms 29→62; 67/67 including 200 years. Year 200 town cash was only 505d, so long-run liquidity and repeated failures remain unresolved.",
-          "source": "../reboot/sustainability-report.md"
+          "evidence": "107/107 accepted ordinary and 200-year checks; corrected food and lawful orders conserve money. Regional private cash concentration and business churn remain unresolved; experimental expansion excluded.",
+          "source": "../reboot/funded-lawful-order-report.md"
         },
         {
           "id": "diversity",
@@ -134,8 +134,8 @@
           "name": "Public careers",
           "status": "verified",
           "scope": "Paid schooling, timed credentials, qualification checks and salaried public careers.",
-          "evidence": "A fresh six-penny player qualifies for and enters a real attorney post through ordinary commands.",
-          "source": "../reboot/civic-report.md"
+          "evidence": "Fresh six-penny player earns a legal qualification and attorney job; closed-school shared eligibility verified with 107/107 and exact 200-year baseline parity.",
+          "source": "../reboot/civic-closed-school-report.md"
         },
         {
           "id": "transport",
@@ -226,8 +226,8 @@
           "name": "Visual city & ledger",
           "status": "partial",
           "scope": "An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs.",
-          "evidence": "A verified developer-only Godot/Node bridge reads a genuine saved campaign and renders scaffolding and a completed shopfront from actual funded property state. The same business identity persists. It is not a shipped player UI or canonical parcel model.",
-          "source": "../docs/previews/property-lifecycle.md",
+          "evidence": "Integrated Godot source preview with actual home, society, family, career, enterprise, transit and inventory replays. Nine Godot and seven independent terminal groups passed on the integrated source kit; Windows graphical/release QA remains open.",
+          "source": "../presentation/release-preview/README.md",
           "developerPrototype": true
         },
         {
