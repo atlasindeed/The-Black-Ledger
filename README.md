@@ -70,7 +70,7 @@ Characters are built from articulated three-dimensional components, with swappab
 
 The development gallery includes newer artwork and replay studies beyond the downloadable baseline. The [Godot source preview](presentation/release-preview/README.md) remains pinned to its verified release.
 
-[Visual acceptance sequences: two lives in Blackwater](docs/previews/scene-sequence.md) · [Planned duty-day storyboard](docs/previews/blackwater-duty-day-planned.jpg).
+[Visual acceptance sequences: two lives in Blackwater](docs/previews/scene-sequence.md) · [Actual duty day](docs/previews/blackwater-duty-day.jpg) · [Acquired employment and independent refusal](docs/previews/blackwater-acquired-work.jpg).
 
 ## Development at a glance
 

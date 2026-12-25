@@ -48,7 +48,11 @@ Reuse the six established gallery subjects (waterfront; home and travel; relatio
 
 [![Planned duty-day, reusable screen templates](blackwater-duty-day-planned.jpg)](blackwater-duty-day-planned.jpg)
 
-*Planned scene sequence; clock, cash, and event results remain unfilled until verified gameplay is integrated.*
+*Original planned scene sequence, retained as a reusable visual template.*
+
+[![Actual duty day, 96-unit ordinary replay](blackwater-duty-day.jpg)](blackwater-duty-day.jpg)
+
+[Actual acquired employment and independent refusal](blackwater-acquired-work.jpg). The separately verified development source now reproduces a continuous 96-unit established day from actual rented home, after genuinely acquired work. The employer's real funds pay once; the independent neutral workplace review is deferred, actual food and rent are paid, and terminal/Godot replay preserves the same ledger and knowledge. Travel uses the actual walking route because the offered bus route lacked capacity. This is a fictional abstract employment and incident timeline, not an implementation of operational offense or violent procedure. The general reusable role family and deeper organization/community context remain in development.
 
 A second connected sequence follows an adult employee of a fictional local boss. Use the same underlying day planner, travel, condition, wage, shopping and home interfaces. The setting and role change, not the rules. A generic street-duty assignment and a tense, disputed shopfront encounter are narrative events resolved through the game’s existing abstract relationship, risk and legal-consequence systems. Do not invent a fulfilled task, payment, target or outcome where a real gameplay command is missing.
 
@@ -64,4 +68,4 @@ A second connected sequence follows an adult employee of a fictional local boss.
 | 08 | Purchase supper and household goods, then travel home | Genuine inventory, cost, and travel |
 | 09 | Eat / rest and next morning's recap | Actual condition, clock, ledger and save/reload parity |
 
-This is a separate acceptance story, not a verified replay until the abstract role/knowledge/duty can be taken via ordinary play. Use lived-in street and shop scenes, anonymous observable crowds, expressive adult figures and coherent camera changes. If the existing game lacks an ordinary route into the role, show the missing screen explicitly and keep the other verified daily scenes intact.
+The separate abstract employment baseline is now verified through ordinary play; the broader career/territory/role depth is still a separate acceptance goal. Use lived-in street and shop scenes, anonymous observable crowds, expressive adult figures and coherent camera changes. If the existing game lacks an ordinary route into the role, show the missing screen explicitly and keep the other verified daily scenes intact.
