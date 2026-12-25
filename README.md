@@ -42,7 +42,7 @@ The visual source kit contains one integrated player workspace, the exact verifi
 <tr><td><a href="docs/previews/blackwater-enterprise.jpg"><img src="docs/previews/blackwater-enterprise.jpg" alt="Business ownership and construction evidence" width="100%"/></a><br/><em>Enterprise and funded construction</em></td><td><a href="docs/previews/blackwater-inventory.jpg"><img src="docs/previews/blackwater-inventory.jpg" alt="Actual purchase, depletion and replenishment of inventory" width="100%"/></a><br/><em>Inventory and goods</em></td></tr>
 </table>
 
-[Additional society replay evidence](docs/previews/blackwater-society.jpg).
+[Observed residents: anonymous and known 3D presence](docs/previews/blackwater-society.jpg) · [A complete day with real time, fare and wages](docs/previews/blackwater-home-day.jpg).
 
 These are development renders and illustrated saved-state replay evidence, not screenshots from a finished graphical campaign. The Godot player workspace reads actual simulation state; geometry and some camera anchors remain illustrative.
 
