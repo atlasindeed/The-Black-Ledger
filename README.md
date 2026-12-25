@@ -75,10 +75,10 @@ The development gallery includes newer artwork and replay studies beyond the dow
 ### The workplaces
 
 <table>
-<tr><td width="50%"><a href="docs/previews/blackwater-career-interiors.jpg"><img src="docs/previews/blackwater-career-interiors.jpg" alt="Six original reusable three-dimensional venue interiors" width="100%"/></a><br/><em>Six reusable rooms</em></td><td><a href="docs/previews/blackwater-career-fronts.jpg"><img src="docs/previews/blackwater-career-fronts.jpg" alt="Five modular storefront and public-building fronts" width="100%"/></a><br/><em>Street-facing venues</em></td></tr>
+<tr><td width="50%"><a href="docs/previews/blackwater-career-interiors.jpg"><img src="docs/previews/blackwater-career-interiors.jpg" alt="Six original reusable three-dimensional venue interiors" width="100%"/></a><br/><em>Six reusable rooms</em></td><td><a href="docs/previews/blackwater-venue-silhouettes.jpg"><img src="docs/previews/blackwater-venue-silhouettes.jpg" alt="Five distinct building silhouettes including a corner tavern, hall, narrow shop, warehouse and public office" width="100%"/></a><br/><em>Distinct street-facing venues</em></td></tr>
 </table>
 
-[Thirty-three separate 3D props](docs/previews/blackwater-career-props.jpg) · [Room details](docs/previews/blackwater-career-room-details.jpg) · [Front details](docs/previews/blackwater-career-front-details.jpg) · [Four actual ordinary career branches](docs/previews/blackwater-career-roles.jpg).
+[Thirty-three separate 3D props](docs/previews/blackwater-career-props.jpg) · [Room details](docs/previews/blackwater-career-room-details.jpg) · [Closer frontage details](docs/previews/blackwater-venue-silhouette-details.jpg) · [Four actual ordinary career branches](docs/previews/blackwater-career-roles.jpg).
 
 The role evidence includes two actual paid jobs and two independent refusals, all using the same acquired-offer and assignment controls. The venue cabinet is reusable art; its location and occupancy depend on actual simulation knowledge.
 
