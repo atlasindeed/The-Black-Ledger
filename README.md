@@ -80,6 +80,8 @@ The development gallery includes newer artwork and replay studies beyond the dow
 
 [Thirty-three separate 3D props](docs/previews/blackwater-career-props.jpg) · [Room details](docs/previews/blackwater-career-room-details.jpg) · [Closer frontage details](docs/previews/blackwater-venue-silhouette-details.jpg) · [Four actual ordinary career branches](docs/previews/blackwater-career-roles.jpg) · [Five additional actual career days](docs/previews/blackwater-expanded-career-days.jpg).
 
+[26 original goods](docs/previews/blackwater-ordinary-goods.jpg) · [Reusable furnished/empty stores](docs/previews/blackwater-goods-empty-stock.jpg) · [Stock study connected to actual inventory](docs/previews/blackwater-authorized-stock-study.jpg). These newer development studies distinguish real actor-authorized counts from illustrative stage art; the pinned downloadable engine is unchanged.
+
 The newer development studies include five additional full-length career days. Seven actual paid work branches and two independent refusal branches use acquired-offer and assignment controls; the illustrations are staged from verified simulation states, beyond the pinned download. The venue cabinet is reusable art; its location and occupancy depend on actual simulation knowledge.
 
 ## Development at a glance
