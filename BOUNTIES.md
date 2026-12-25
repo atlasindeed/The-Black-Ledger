@@ -17,7 +17,7 @@ Give the exact source revision, seed, horizon, Node/Godot version, and commands 
 
 | Priority | Claimable issue | Deliverable |
 |---|---|---|
-| P0 — economic correctness | [#22: Fixed-demand accounting](https://github.com/atlasindeed/The-Black-Ledger/issues/22) | Reproduce whether the legacy quota actually binds; compare funded demand, receipt and closure outcomes on matched runs. |
+| P0 — economic correctness | [#22: Repeated zero-receipt closures](https://github.com/atlasindeed/The-Black-Ledger/issues/22) | Quota multiplier falsified as dominant cause; identify actual generic operating/receipt/cash failures on matched runs. |
 | P0 — playable build | [#3: Windows launch and save/reopen](https://github.com/atlasindeed/The-Black-Ledger/issues/3) | Actual graphical install, representative scene import, one ordinary day, and identical resume. |
 | P1 — reproducible measurement | [#7: Revision-pinned century audit](https://github.com/atlasindeed/The-Black-Ledger/issues/7) | Configurable checkpoint tool, build identity, state hashes, resource and ledger metrics. |
 | P1 — information parity | [#9: Observer-scoped terminal news](https://github.com/atlasindeed/The-Black-Ledger/issues/9) | Reproduce raw event disclosure; show public/acquired facts only, with the same observer rules. |
