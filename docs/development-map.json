@@ -1,0 +1,244 @@
+{
+  "title": "The Black Ledger",
+  "groups": [
+    {
+      "name": "Campaign & people",
+      "units": [
+        {
+          "id": "clock",
+          "name": "World clock",
+          "status": "verified",
+          "scope": "Ordinary actions and settlements run on the shared six-block day.",
+          "evidence": "The integrated 64-test baseline uses six four-hour action blocks per day. The adopted finer clock is tracked separately, not credited here.",
+          "source": "../reboot/transport-report.md"
+        },
+        {
+          "id": "persistence",
+          "name": "Save & replay",
+          "status": "verified",
+          "scope": "Terminal commands save, recover and replay the same deterministic world.",
+          "evidence": "The ordinary transport scenario and saved-world replay agree.",
+          "source": "../reboot/transport-report.md"
+        },
+        {
+          "id": "family",
+          "name": "Named families",
+          "status": "verified",
+          "scope": "A named cast has marriages, descendants, and linked family histories.",
+          "evidence": "Two independent canonical century runs yielded identical yearly state hashes.",
+          "source": "../reboot/century-audit-report.md"
+        },
+        {
+          "id": "courtship",
+          "name": "Courtship & choice",
+          "status": "verified",
+          "scope": "Mutual adult courtship, class and family opposition have independent consequences.",
+          "evidence": "A fresh six-penny character meets, courts and marries through ordinary actions; family opposition changes the outcome.",
+          "source": "../reboot/scenario-one-report.md"
+        },
+        {
+          "id": "succession",
+          "name": "Aging & succession",
+          "status": "verified",
+          "scope": "Death, inherited holdings and generational continuity exist in the playable model.",
+          "evidence": "The century report traces living descendants and named businesses changing hands.",
+          "source": "../reboot/century-audit-report.md"
+        },
+        {
+          "id": "quarter-hour",
+          "name": "15-minute shared clock",
+          "status": "active",
+          "scope": "Replace four-hour action blocks with universal 15-minute units (96 per day), with the same action durations for people and NPCs.",
+          "evidence": "Owner-approved next development scope; implementation and ordinary-action timing regressions are still in progress. The current integrated handbook describes the old six-block baseline, not completed 15-minute support.",
+          "source": "../AGENTS.md"
+        }
+      ]
+    },
+    {
+      "name": "Economy & work",
+      "units": [
+        {
+          "id": "jobs",
+          "name": "Funded named jobs",
+          "status": "verified",
+          "scope": "Named employees consume actual job slots and receive paid wages.",
+          "evidence": "The named textile employment audit reconciles wages and household purchases.",
+          "source": "../reboot/economic-repair-report.md"
+        },
+        {
+          "id": "chains",
+          "name": "Physical industry chains",
+          "status": "verified",
+          "scope": "Two representative chains maintain actual staff, inputs, carriage, output and payments.",
+          "evidence": "Focused inventory and payroll tests reconcile quantities; one-year and ten-year ordinary runs conserve money.",
+          "source": "../reboot/industry-report.md"
+        },
+        {
+          "id": "sustainability",
+          "name": "Sustainable economy",
+          "status": "partial",
+          "priority": 1,
+          "scope": "Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit.",
+          "evidence": "Integrated checkpoint: year 100 town cash 508→403,125d, hunger 88→12, open firms 29→62; 67/67 including 200 years. Year 200 town cash was only 505d, so long-run liquidity and repeated failures remain unresolved.",
+          "source": "../reboot/sustainability-report.md"
+        },
+        {
+          "id": "diversity",
+          "name": "Industry diversity",
+          "status": "partial",
+          "priority": 2,
+          "scope": "Broader source-to-consumer chains and service professions, with real goods, jobs, buyers and emerging opportunities.",
+          "evidence": "The integrated checkpoint proves six staple supply chains, but broader industrial coverage, service professions and continuously arising opportunities are not complete.",
+          "source": "../reboot/staple-industry-report.md"
+        },
+        {
+          "id": "livelihoods",
+          "name": "Opening livelihoods",
+          "status": "verified",
+          "priority": 3,
+          "scope": "Explain opening support or actual hardship for every one of the 340 named residents: jobs, family, ownership, savings, retirement or need.",
+          "evidence": "Integrated checkpoint: 223 employed, 14 owners, 23 savings, 2 family support, 67 retired savings, 7 dependent children, 3 orphan wards with savings and the six-penny player in hardship. 70/70 including 200 years; ordinary terminal inspection confirmed.",
+          "source": "../reboot/livelihood-report.md"
+        },
+        {
+          "id": "funded-recovery",
+          "name": "Funded recovery",
+          "status": "verified",
+          "scope": "Means-tested funded household relief and owner distributions from earned operating surplus.",
+          "evidence": "The integrated checkpoint passed 67/67 including the 200-year audit; all 6,033,006 pennies reconcile. Year-100 reopenings fell from 18,769 to 14,181. This is a verified repair, not an entire sustainable economy.",
+          "source": "../reboot/sustainability-report.md"
+        },
+        {
+          "id": "staples",
+          "name": "Six staple chains",
+          "status": "verified",
+          "scope": "Named local grain/corn, milk/cheese, eggs/chickens, potato/turnip, plus the two existing representative chains; real inputs, output, staff and purchases.",
+          "evidence": "Integrated checkpoint: 6 chains, 18 facilities, 77 workers, 16,536d wage payments in year one; all goods and pennies reconcile. 68/68 normal and 200-year tests.",
+          "source": "../reboot/staple-industry-report.md"
+        }
+      ]
+    },
+    {
+      "name": "City & institutions",
+      "units": [
+        {
+          "id": "civic",
+          "name": "Public finances",
+          "status": "verified",
+          "scope": "Separate finite government accounts, funded taxes, salaries and conditional credit.",
+          "evidence": "The civic report records actual funded public posts and conditional debt; long-run fiscal health is tracked separately.",
+          "source": "../reboot/civic-report.md"
+        },
+        {
+          "id": "education",
+          "name": "Public careers",
+          "status": "verified",
+          "scope": "Paid schooling, timed credentials, qualification checks and salaried public careers.",
+          "evidence": "A fresh six-penny player qualifies for and enters a real attorney post through ordinary commands.",
+          "source": "../reboot/civic-report.md"
+        },
+        {
+          "id": "transport",
+          "name": "Operating transport",
+          "status": "verified",
+          "scope": "Named riders pay fares, workers receive pay, and actual owners can receive distributions.",
+          "evidence": "Normal play reaches controlling stakes in two operating omnibus routes with real passenger receipts.",
+          "source": "../reboot/transport-report.md"
+        },
+        {
+          "id": "movement",
+          "name": "Travel & knowledge",
+          "status": "partial",
+          "priority": 4,
+          "scope": "Complete home/work commute costs, schedules, shared time rules and fair information access.",
+          "evidence": "The integrated checkpoint adds physical attendance, acquired public share notices and same execution gate, with 76/76 including 200 years. Universal movement, legacy wage contracts, projected social venues and knowledge parity remain open.",
+          "source": "../reboot/mobility-information-report.md"
+        },
+        {
+          "id": "commute-notices",
+          "name": "Commute & notices",
+          "status": "verified",
+          "scope": "Actual detailed and coarse commutes affect paid attendance; public share notices are observer-specific, stale quotes rejected and household information relayed.",
+          "evidence": "The integrated checkpoint passes 76/76 normal and 200-year regressions with conserved ledger. Legacy wage contracts and projected social venues are not covered by this narrow verified slice.",
+          "source": "../reboot/mobility-information-report.md"
+        }
+      ]
+    },
+    {
+      "name": "Enterprise & scale",
+      "units": [
+        {
+          "id": "capital",
+          "name": "Investment & titles",
+          "status": "verified",
+          "scope": "Existing enterprise shares transfer using ordinary commands and finite cash.",
+          "evidence": "A fresh-player cross-sector acceptance run acquires actual controlling ownership, not awarded stakes.",
+          "source": "../reboot/transport-report.md"
+        },
+        {
+          "id": "creation",
+          "name": "Independent businesses",
+          "status": "partial",
+          "scope": "Enterprises can enter and exit based on opportunity rather than a lifetime branch cap.",
+          "evidence": "The hard limit was removed but the extended integrated baseline still exhibits repeated failures and churn.",
+          "source": "../reboot/economic-repair-report.md"
+        },
+        {
+          "id": "managers",
+          "name": "Named management",
+          "status": "verified",
+          "scope": "A manager can leave under competition, and a replacement is hired using ordinary actions.",
+          "evidence": "The restored campaign replay verifies the portfolio against continuous and reloaded state.",
+          "source": "../reboot/economic-repair-report.md"
+        },
+        {
+          "id": "delegation",
+          "name": "Delegated empire",
+          "status": "partial",
+          "priority": 5,
+          "scope": "Scalable authority, ownership, staff, delegation and independent rivals across a diverse network.",
+          "evidence": "The integrated checkpoint verifies bounded mandates and voluntary industry/transit title transfers. Broader legacy-equity rules, authority, competing empires and late-horizon economic viability remain open.",
+          "source": "../reboot/delegation-report.md"
+        },
+        {
+          "id": "mandates-titles",
+          "name": "Mandates & title transfers",
+          "status": "verified",
+          "scope": "Real named employee mandates with weekly funded bounds and voluntary industry/transit title transfers requiring attendance, money, authority and consent.",
+          "evidence": "The integrated checkpoint passes 81/81 normal and 200-year tests; fresh six-penny route ownership and employee appointment replay pass; exact total 6,033,006d.",
+          "source": "../reboot/delegation-report.md"
+        }
+      ]
+    },
+    {
+      "name": "Player experience",
+      "units": [
+        {
+          "id": "terminal",
+          "name": "Playable terminal",
+          "status": "verified",
+          "scope": "An ordinary new game exposes commands, contextual views and meaningful decisions.",
+          "evidence": "The 96-action terminal acceptance replay performs the same ordinary actions and reloads exactly.",
+          "source": "../reboot/transport-report.md"
+        },
+        {
+          "id": "visual",
+          "name": "Visual city & ledger",
+          "status": "partial",
+          "scope": "An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs.",
+          "evidence": "A separately verified developer-only Godot prototype combines an actual Node snapshot viewer and live local Godot action bridge, with clean extracted tests. It is not merged game presentation or a finished integrated player UI; the roadmap still reserves graphical campaign presentation, accessibility and polish.",
+          "source": "../ROADMAP.md",
+          "developerPrototype": true
+        },
+        {
+          "id": "release",
+          "name": "Release polish",
+          "status": "planned",
+          "scope": "Accessibility, packaging, presentation breadth and release checks for a finished game.",
+          "evidence": "The current roadmap explicitly reserves breadth and release polish for later; prototype evidence is not release readiness.",
+          "source": "../ROADMAP.md"
+        }
+      ]
+    }
+  ]
+}

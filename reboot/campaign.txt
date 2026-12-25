@@ -1,0 +1,33 @@
+work 0
+work 0
+purchase liquor 6
+sell liquor 6
+purchase hashish 10
+sell hashish 10
+wait 2
+purchase opium 12
+sell opium 12
+found hashish 2
+hire 14
+invest 14 95
+wagon 14
+order 14 7
+manage 14 volume
+found hashish 1
+hire 15
+order 15 6
+manage 15 margin
+wait 1
+wait 2
+invest 15 130
+manage 15 volume
+wait 2
+wait 2
+wait 1
+partner 15 1
+invest 15 100
+wait 1
+invest 14 100
+hire 14
+manage 14 margin
+wait 1

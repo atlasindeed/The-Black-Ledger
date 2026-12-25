@@ -1,0 +1,13 @@
+# Named management authority and voluntary ownership transfers
+
+Lawful operating firms, local industrial facilities and omnibus services can grant a recurring working-capital mandate to a real adult employee. The proprietor sets an explicit weekly maximum. Only that employee, while actually able to work, can spend the approved amount to replenish the enterprise's existing working capital below its operating requirement. Funds are paid from the actual owner's account to the enterprise; there is no fabricated money or double withdrawal. A mandate records the payer, named employee, approved limit, each actual payment and total, and can be revoked. The same command-level contract is used by ordinary NPC proprietors when they appoint managers. It does not make a worker omnipotent or substitute for the existing operation system.
+
+Industrial and omnibus share owners may also publicly list a quarter share at a chosen price. A buyer must have lawful access to the listing, actual funds and a valid willing seller; the money goes to that seller, and title changes only for the listed shares. NPCs can independently post and accept offers using the same contract and review budget. Legacy firm share transfers retain the existing detailed-owner estate contract; permitting arbitrary coarse legacy holders exposed an estate/title regression and is excluded from this slice. No involuntary title transfer or lifetime business cap is introduced.
+
+Actual terminal `delegate route:0 PERSON LIMIT`, `mandates`, `listshare route:0 PRICE`, `buyshare route:0 SELLER`, and `listings` expose these actions. A fresh six-penny player earned a controlling omnibus stake through ordinary gameplay, appointed an actual named employee and retained an active funded mandate. Focused tests check presence, funded limits, same-week duplicate prevention, revocation, voluntary sale, and equivalent NPC decision paths. All assets remain fictional.
+
+## Verification
+
+81/81 normal and full 200-year regression checks pass. Five focused delegation tests passed, including a real fresh-start route and an NPC proprietor's mandate. At week 10,401 the total monetary ledger is exactly 6,033,006d; the town has 702d, municipal treasury 29,587d, and 24,927 reopening events. The extended result remains too cash-constrained to claim full economic sustainability.
+
+This slice deliberately does not complete construction governance, corporate boards, succession of management authority, or universal commercial/knowledge parity. The next interface work will connect visible property/tenant states, public signage, and the new shared time resolution. 

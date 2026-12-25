@@ -2,8 +2,15 @@
   "name": "black-ledger",
   "private": true,
   "scripts": {
-    "test": "node --test && node tools/render-development-ledger.cjs --check",
-    "tracker": "node tools/render-development-ledger.cjs"
+    "start": "node reboot/play.mjs",
+    "test": "npm run test:map && node reboot/test-runner.mjs",
+    "test:long": "npm run test:map && node reboot/test-runner.mjs --long",
+    "audit:century": "node reboot/century-audit.mjs",
+    "map": "node tools/render-development-map.mjs",
+    "map:check": "node tools/render-development-map.mjs --check",
+    "test:map": "node --test tools/development-map.test.mjs && node tools/render-development-map.mjs --check"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }

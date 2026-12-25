@@ -1,0 +1,59 @@
+work 0
+next
+work 0
+next
+purchase liquor 6
+next
+sell liquor 6
+next
+purchase hashish 10
+next
+sell hashish 10
+next
+wait 2
+purchase opium 12
+next
+sell opium 12
+next
+found hashish 2
+sleep 1
+hire 14
+sleep 1
+invest 14 95
+sleep 1
+wagon 14
+sleep 1
+order 14 7
+sleep 1
+manage 14 volume
+sleep 1
+found hashish 1
+sleep 1
+hire 15
+sleep 1
+order 15 6
+sleep 1
+manage 15 margin
+sleep 1
+wait 1
+wait 2
+invest 15 130
+sleep 1
+manage 15 volume
+sleep 1
+wait 2
+wait 2
+wait 1
+partner 15 1
+sleep 1
+invest 15 100
+sleep 1
+wait 1
+invest 14 100
+sleep 1
+hire 14
+sleep 1
+manage 14 margin
+sleep 1
+wait 1
+quit

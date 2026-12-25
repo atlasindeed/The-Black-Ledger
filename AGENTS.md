@@ -1,6 +1,6 @@
 # Engineering handbook (humans and AI)
 
-Start with [README](README.md), the [current work queue](docs/development-status.md#current-queue), and the [source map](docs/architecture.md). Search the [requirement index](docs/development-work-index.md) by affected ID. Read relevant [binding design contracts](docs/simulation-reorientation.md), source, tests, and issue/PR history; do not load the whole development log or work index for every task.
+Start with [README](README.md), the [current roadmap](ROADMAP.md), and [source map](docs/architecture.md). Inspect relevant live source, tests, issues and scenario reports; older journal entries are historical evidence rather than instructions for the active build.
 
 ## Work claims (required before implementation)
 
@@ -18,15 +18,49 @@ External contributors work from their own forks and use isolated branches. Only 
 1. Confirm the claim or reservation above, record ownership, branch `task/<ID>-<slug>` from current main (or explicitly agreed integration base). Never merge main without Atlas approval.
 2. Identify acceptance conditions and relevant tests; reproduce bugs on disposable state before fixing them. Keep changes focused, protect unrelated work, coordinate shared schema/resolver/save changes, and version breaking saves with migrations.
 3. Preserve deterministic core, integer pennies, validated atomic actions, stable IDs, explicit sources/sinks, persistent events and fixed canonical geography. Model class, knowledge, liabilities and genuine failure; no automatic player rescue. No runtime AI, external services or commissioned art. New dependencies need rationale.
-4. Add or update tests, run `npm test` from root, and exercise relevant isolated browser checks. Report unrun tests honestly; native VM/storage doubles are not browser proof.
-5. Record affected requirement IDs, evidence, scope changes and blockers in [DEVLOG](DEVLOG.md); open a PR with branch/base/head, changed files, acceptance, commands/results, limitations, migration implications and next action. No force pushes or destructive rewrites.
+4. Add or update tests, run `npm test` from root, and exercise the actual terminal and saved-world paths. Run `npm run test:long` when changing long-run simulation behavior; state any unrun checks honestly.
+5. Record the relevant milestone, evidence, scope changes and blockers in [DEVLOG](DEVLOG.md); open a PR with branch/base/head, changed files, acceptance, commands/results, limitations, migration implications and next action. No force pushes or destructive rewrites.
+6. Keep the roadmap, status page and development map accurate at meaningful milestones. Update only the affected scoped unit in `docs/development-map.json` with its evidence; run `npm run map` to refresh both views and `npm run map:check` to check them. Area is the number of scoped units, not an effort estimate.
+
+## Universal simulation clock
+
+Use one clock for the whole world. Employment, travel, business operations, family activities and criminal enterprises all compete for the same time.
+
+- Advance every day through six four-hour blocks in order — early morning, morning, noon, afternoon, evening and late night. Resolve all six even when the player takes no action.
+- Give each character at most one action per block. Reserve every consecutive block a longer activity requires, including across day boundaries. A character cannot be in two places or perform two jobs at once.
+- Schedule sleep as an action. Two blocks per day (eight hours) are the normal baseline. Carry sleep debt across days. As deprivation accumulates, escalate fatigue, impair performance, force rest and eventually impose health consequences.
+- Apply identical scheduling and fatigue rules to the player and NPCs. Background populations may be simulated in aggregate if the same limits on available time, work and rest hold.
+- Charge delegated work to the employee who performs it. Delegation frees the owner's time and occupies the employee's blocks. An owner can run several establishments at once only when enough people are available to cover the work.
+
+## Campaign succession and fictional health
+
+The only player continuation after death is a living adult (18+) blood or adopted child in the same world. Without an eligible adult child, end the campaign. Children remain NPCs whose schooling and upbringing matter. Transition transfers eligible estate assets, not automatic skills, personal trust, office or organizational loyalty. Continue from the heir's existing life and relationships; rivals may press competing claims. Natural lifespan is rolled privately from 60–110 for each person. Health wear and fictional illness can shorten this; biological predispositions follow biological ancestry, not adoption. Seven vice scores usually remain modest, extremes rare; at most one rare virtue. Preserve the active character identity and dynasty through saves. Continue expanding actual gameplay and family formation within the shared clock; do not claim medical or demographic calibration.
+
+## Player-facing interaction and interface
+
+Use a single diegetic record-based workspace: a pocket journal for the poor, expanding into a desk, documents and filing cabinets for powerful proprietors. The same simulation provides each view. Inspections are free; decisions occupy real calendar time; delegated orders need a qualified available person and funds. Show readable reasons for failure and actual consequences, not implementation variables or hidden lifespan/genetics. See `reboot/interface-vision.md`. Identify meaningful player interactions while expanding systems; prioritize interesting decisions over feature count.
 
 ## Where status lives
 
 - [Current queue](docs/development-status.md#current-queue): next engineering priorities; the [public coordination board](https://github.com/atlasindeed/The-Black-Ledger/issues) records claims; [PRs](../../pulls) record reviews. Only the integration owner certifies milestones.
 - [ROADMAP](ROADMAP.md): long-term product scope, not issue status.
-- `docs/architecture-inventory.json`: canonical requirement scope/evidence. Update only affected leaf records with source symbols/paths, test, assessed revision and result. Stable IDs and provisional weights stay unless scope genuinely changes. Verified means recorded passing acceptance, not release certification.
-- `docs/development-registry.json`: queue/release metadata, not duplicate maturity tracking. Run `npm run tracker` after changing inputs; commit generated outputs, never edit them manually. `npm test` checks freshness.
+- [Development status](docs/development-status.md): a compact milestone and evidence overview. Use the scoped development map and its freshness check, not archived tracker experiments.
 - [DEVLOG](DEVLOG.md) and `docs/qa/`: historical decisions and evidence; older commands/paths describe their original source pins.
 
 At handoff record working tree state, risks, decisions and the next concrete action. If blocked by hosted CI, run native checks and state the limitation instead of claiming CI passed.
+
+
+## Scenario-driven development
+
+- Run every requested story goal from the actual fresh launch through ordinary player actions in the shared simulation. Repair missing agency in reusable systems, resume the run, and document factual outcomes, refusals and failures rather than scripting a guaranteed ending.
+- Persist identities, ownership, balances and quantities of goods across simulation detail tiers. Keep nearby/relevant people on the six-block schedule; advance distant named actors more coarsely. Promote and demote by player relevance, proximity and relationships without losing state or inventing inventory. Detailed behavior is expensive; names and durable records are cheap.
+- One canonical starting city and fixed world seed: identical unattended histories for the same version. Player-created characters have separately rolled persistent hidden lifespan and luck (1–10); luck is a minute statistical nudge, never displayed, never a reroll, and never substitutes for decisions. Same world, character seed and inputs must reproduce after reload. Keep independent world/character randomness so passive character rolls do not alter the untouched world.
+- Use large provenance-checked historical given-name and surname pools, mostly Western European/North American with wider immigrant diversity; preserve families and original surnames. For NPC man/woman marriages the surname convention is about 95% adoption of the husband's surname, with exceptions; player choice is explicit. These requirements are planned, not implemented by the courtship change.
+
+
+## Interconnected city development (owner direction 2026-12-24)
+
+- Start from named livelihoods and actual household support; family work patterns vary. Each representative industrial chain uses the shared accounts and actual inventory, jobs, movements, paid counterparties and distinct product categories. Abstract transformation is a game-only inventory operation, not real-world production instructions. No arbitrary enterprise count cap.
+- Government is a separate autonomous institution. Finite treasury, named public officials and salaries, education and qualifications for law and skilled careers, federal grants/loans with scrutiny, repayment, public-order and credit conditions. Proclamations respond to persistent city capital outflow with funded local support and measured foreign-investment taxes; no magic bailout. Distinguish local and external balances. Existing city-wide budget failure is a regression to address.
+- Infrastructure and property: limited actual sites, government and private titles, transfers/shares, funded construction and upkeep, transport services with named payers and staff, eventual electrical services. Information and valuations are discovered through records, news, proximity and relationships; family spreads information through actual contacts. Player and NPCs have equal access, knowledge limits, time blocks and location constraints. No instant omniscient NPC decisions or teleportation. Careers and household locations affect commuting.
+- Next scenario is Tommy Two Fingers: a fresh six-penny adult can progress into diverse businesses and transport ownership with actual recurring income, through ordinary supported gameplay. Treat failure and discovered gaps honestly. Keep work in small measured passes, no main merge without owner approval.

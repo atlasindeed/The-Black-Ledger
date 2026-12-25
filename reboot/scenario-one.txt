@@ -1,0 +1,63 @@
+social
+go garden
+social
+meet 16
+profile 16
+go reading-room
+social
+go market
+social
+meet 18
+profile 18
+sleep 1
+sleep 1
+court 18
+profile 18
+idle 1
+idle 1
+familyvisit 18
+familyof 18
+sleep 1
+sleep 1
+gift 11 1
+idle 1
+idle 1
+askfamily 18
+familyof 18
+sleep 1
+sleep 1
+visit 18
+idle 1
+idle 1
+idle 1
+sleep 1
+sleep 1
+visit 18
+idle 1
+idle 1
+idle 1
+sleep 1
+sleep 1
+visit 18
+idle 1
+idle 1
+idle 1
+sleep 1
+sleep 1
+visit 18
+idle 1
+idle 1
+idle 1
+sleep 1
+sleep 1
+visit 18
+idle 1
+idle 1
+idle 1
+sleep 1
+sleep 1
+visit 18
+marry 18
+family
+timeline
+quit

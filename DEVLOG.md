@@ -176,3 +176,8 @@ Funded profile only: abstract market/lodging receipts buy available services/fre
 ## 2026-12-23 — Contributor work claims and owner priority
 
 The public issue board is the single claim register for contributors and Atlas-directed agents. Current reserved tracks: R04-01 regional circulation and R08-20 history runtime. Available scoped work: real browser QA, enterprise display regression, and service contract acceptance investigation. Claims require maintainer confirmation for contributors, avoid parallel overlapping implementations, and include handoff/blocker status. No runtime/save/schema or license/CLA changes. Native suite 180/180; hosted CI not retried.
+
+
+## 2026-12-24 — current playable development preview
+
+This snapshot brings the active terminal campaign, six representative supply chains, household livelihoods and funded circulation, physical attendance and observed notices, named management mandates, voluntary titles and updated development map to the public repository. The current terminal kernel has 81 passing ordinary tests and five map checks; the exact engine stack was also previously verified in a 200-year run. Long-run liquidity and universal 15-minute time remain development targets. The illustrated waterfront, modular people and live developer inspector are presented as development previews; no finished graphical campaign is claimed. Older browser experiments and historical documentation remain separate from the active Node.js build. Start with `npm start -- blackwater-new.json`.

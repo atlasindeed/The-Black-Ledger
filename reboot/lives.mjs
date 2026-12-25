@@ -1,0 +1,333 @@
+import { transitSuccession } from './mobility.mjs';
+import { industrySuccession, releaseIndustryJob } from './industry.mjs';
+import { schedule } from './clock.mjs';
+import { identity, related, marriageNames, newbornName, adoptName, immigration } from './genealogy.mjs';
+import { initHealth, healthWeek } from "./health.mjs";
+import { pay } from "./market.mjs";
+import { Rng } from "./vendor/rng.mjs";
+export function event(s, msg, kind = "news", actors = [], facts = {}) {
+  s.events.push([s.week, msg, { kind, actors, ...(s.clock ? { block: s.clock.elapsed } : {}), ...facts }]);
+}
+// Neighborly LifeEvent.get_probability: zero veto, negative abstention.
+export function chance(base, ...scores) {
+  if (scores.includes(0)) return 0;
+  const votes = [base, ...scores.filter((v) => v > 0)];
+  return votes.reduce((a, b) => a + b) / votes.length;
+}
+export function detail(p) {
+  delete p.wardJob; // a promoted worker leaves the pooled co-operative job
+
+  const r = new Rng(p.personalitySeed ?? p.id + 813);
+  const draw = (names,shape=x=>x) =>
+    Object.fromEntries(names.split(" ").map((k) => [k, shape(r.next())]));
+  // Common vice scores cluster below the extreme range; virtues are exclusive.
+  const vice=x=>x<.90 ? x*.75 : .675+(x-.90)*3.25;
+  Object.assign(
+    p,
+    {
+      skill: 0,
+      rep: { 0: 0, 1: 0, 2: 0 },
+      house: 0,
+      debt: 0,
+      heat: 0,
+      record: 0,
+      sick: 0,
+      school: 0,
+      job: null,
+      trust: {},
+      parents: [],
+      children: [],
+      experience: {},
+      service: 0,
+      rank: 0,
+      barred: 0,
+      traits: draw("pride greed lust envy gluttony wrath sloth",vice),
+      tastes: draw("food entertainment savings vice"),
+      virtue:
+        r.next() < 0.03 ? ["mercy", "charity", "diligence"][r.int(0, 2)] : null,
+    },
+    { ...p },
+  );
+  schedule(p);return p;
+}
+export function bond(p, q, d) {
+  if (p === q) return;
+  p.trust??={};q.trust??={};
+  for (const [a, b] of [
+    [p, q],
+    [q, p],
+  ])
+    a.trust[b.id] = (a.trust[b.id] || 0) + d;
+}
+// Adapted Minerva depth chart. Include adopted children and restore spouse priority after children.
+export function heirs(s, p) {
+  const older = (a, b) => b.age - a.age || a.id - b.id;
+  const siblings = s.people.filter(
+    (q) => q !== p && q.parents?.some((id) => (p.parents||[]).includes(id)),
+  );
+  return [
+    ...(p.children||[]).map((id) => s.people[id]).filter(Boolean).sort(older),
+    s.people[p.partner],
+    ...siblings.sort(older),
+  ].filter((q) => q && !q.dead && !q.departed);
+}
+const relatives=(s,p,q)=>related(s,p,q);
+function familyFields(p){p.parents??=[];p.children??=[];p.trust??={};return p;}
+function pair(s,p,q,choice){
+  familyFields(p);familyFields(q);
+  marriageNames(s,p,q,choice);
+  event(s,p.name+" married "+q.name,"marriage",[p.id,q.id]);
+}
+export function visit(s,p,q){
+  if(!q||q.dead||p===q||(!q.rep&&!(p.children||[]).includes(q.id))||(q.age<18&&!(p.children||[]).includes(q.id)))throw Error("Choose a living adult contact or your own child");
+  bond(p,q,1);event(s,p.name+" spent time with "+q.name,"visit",[p.id,q.id]);
+}
+export function educate(s,p,q){
+  if(!q||q.dead||!(p.children||[]).includes(q.id)||q.age<6||q.age>=18||q.lastSchoolYear===Math.floor(s.week/52)||s.firms[13].closed)throw Error("Choose your school-age child who has not been enrolled this year");
+  pay(p,s.firms[13],16,"tuition");q.school=1;q.schoolYears=(q.schoolYears||0)+1;q.lastSchoolYear=Math.floor(s.week/52);bond(p,q,1);event(s,q.name+" enrolled at Union Hall with tuition paid by "+p.name,"school",[q.id,p.id],{tuition:16,year:q.lastSchoolYear});
+}
+export function fundChild(s,p,q,amount){
+  if(!q||q.dead||!(p.children||[]).includes(q.id)||!Number.isSafeInteger(amount)||amount<1)throw Error("Choose a living child and a positive number of pennies");
+  pay(p,q,amount);bond(p,q,1);event(s,p.name+" gave "+q.name+" "+amount+"d family support","family support",[p.id,q.id],{amount});
+}
+export function marry(s, p, q, choice) {
+  if (
+    !q?.rep ||
+    q.dead ||
+    relatives(s,p,q) ||
+    p.partner != null ||
+    q.partner != null ||
+    p.age < 18 ||
+    q.age < 18 ||
+    !(p.trust[q.id] >= 2)
+  )
+    throw Error("Choose an unrelated single adult with two trust");
+  pair(s,p,q,choice);
+}
+export function child(s, p, q, adopt = false) {
+  familyFields(p);if(q)familyFields(q);
+  if(p.age<18||p.children.length>=6)throw Error("No space for another dependent");
+  const kid = adopt
+    ? s.people.find((x) => !x.rep && !x.dead && !x.departed && x.age < 16 && !(x.parents||[]).some(id=>!s.people[id]?.dead))
+    : {
+        id: s.people.length,
+        ...newbornName(s,p,q,s.people.length),
+        age: 0,
+        cash: 0,
+      };
+  if (!kid) throw Error("No ward available");
+  if (adopt) {pay(p, s.town, 30);adoptName(s,kid,p,q);}
+  else s.people.push(kid);
+  familyFields(kid);identity(kid);
+  // A child can exist as a lightweight record when the detailed-cast budget is full.
+  if (p.rep && s.people.filter(x=>x.rep).length<50) detail(kid);
+  if (!adopt) { kid.biologicalParents=[p.id,...(q?[q.id]:[])]; initHealth(s,kid,[p,q].filter(Boolean)); }
+  else { kid.adopted=true; initHealth(s,kid); }
+  for (const parent of [p, q].filter(Boolean)) {
+    parent.children.push(kid.id);
+    if(!kid.parents.includes(parent.id))kid.parents.push(parent.id);
+    bond(parent, kid, 5);
+  }
+  event(
+    s,
+    kid.name +
+      (adopt ? " adopted by " : " born to ") +
+      p.name +
+      (q ? " and " + q.name : ""),
+    adopt ? "adoption" : "birth",
+    [kid.id, ...kid.parents],
+  );
+}
+export function eligibleHeirs(s,p) {
+  return (p.children||[]).map(id=>s.people[id]).filter(q=>q&&!q.dead&&!q.departed&&q.age>=18).sort((a,b)=>b.age-a.age||a.id-b.id);
+}
+function newResident(s) {
+  const p=immigration(s);if(p)initHealth(s,p);return p;
+}
+export function death(s,p,cause) {
+  if(p.dead)return;
+  const wasPlayer=p.id===s.playerId && !s.gameOver;
+  const successor=wasPlayer?eligibleHeirs(s,p)[0]:null;
+  const relatives=heirs(s,p).filter(q=>!p.excludedChildren?.includes(q.id));
+  const heir=(successor&&!p.excludedChildren?.includes(successor.id)?successor:null)||relatives.find(q=>q.age>=18)||relatives[0]||s.people.find(q=>q!==p&&!q.dead&&!q.departed&&!q.rep&&q.age>=18)||s.people.find(q=>q!==p&&!q.dead&&!q.departed&&q.age>=18)||newResident(s);
+  if(!heir)throw Error("No estate custodian available");
+  if(!heir.rep)detail(heir);
+  industrySuccession(s,p,heir);transitSuccession(s,p,heir);
+  const estate=p.cash;
+  pay(p,heir,estate);
+  heir.debt+=(p.debt||0);
+  if(p.bankDebt)heir.bankDebt=(heir.bankDebt||0)+p.bankDebt;
+  if(p.stock)for(const [k,v] of Object.entries(p.stock)){heir.stock??={};heir.stock[k]=(heir.stock[k]||0)+v;}
+  if(p.partner!=null)s.people[p.partner].partner=null;
+  const titles=[];
+  for(const b of s.firms){
+    if(b.owner===p.id){
+      b.owner=heir.id;
+      // Corporate title will be reconciled by the organization's own leadership rules.
+      if(!b.corporate)titles.push(b.name);
+      if(heir.job===b.id){heir.job=null;heir.rank=0;heir.service=0;if(b.deputy===heir.id)b.deputy=null;}
+    }
+    if(b.shares[p.id]!=null){b.shares[heir.id]=(b.shares[heir.id]||0)+b.shares[p.id];delete b.shares[p.id];}
+    if(b.deputy===p.id)b.deputy=null;
+  }
+  event(s,p.name+" died of "+cause+". "+estate+"d and "+(titles.join(", ")||"personal effects")+" passed to "+heir.name,"estate",[p.id,heir.id],{estate,titles,cause});
+  s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:Math.floor((p.health?.ageWeeks??p.age*52)/52),parents:p.parents||[],children:p.children||[],biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,dead:s.week,cause,cash:0,debt:0,trust:p.trust||{},health:p.health,excludedChildren:p.excludedChildren||[],estrangedFrom:p.estrangedFrom||[]};
+  if(wasPlayer){
+    if(successor){s.playerId=successor.id;s.dynasty.push(successor.id);successor.residence??={kind:"unrecorded"};if(s.social)s.social.location="street";event(s,successor.name+" inherited the family estate and is now the player character","player succession",[p.id,successor.id],{cause});}
+    else{s.gameOver={week:s.week,player:p.id,cause};event(s,p.name+" died without a living adult child. The dynasty ended.","game over",[p.id],{cause});}
+  }
+}
+export function lives(s) {
+  const rng = new Rng(s.socialSeed);
+  const active = s.people.filter((p) => p.rep);
+  const backgroundAtStart=s.week%52===0?s.people.filter(q=>!q.rep&&!q.dead&&!q.departed):[];
+  for (const p of active) {
+    if (s.people[p.id]!==p || p.dead) continue;
+    const cause=healthWeek(s,p,(msg,kind,actors,facts)=>event(s,msg,kind,actors,facts));
+    if(cause){death(s,p,cause);continue;}
+    if (p.barred) p.barred--;
+    if (p.sick) p.sick--;
+    else if (rng.next() < 0.005) {
+      p.sick = 2;
+      event(s, p.name + " caught fever", "illness", [p.id]);
+    }
+    const due = Math.min(p.cash, p.debt, 4);
+    const bankDue = Math.min(due, p.bankDebt || 0);
+    if (bankDue) {
+      pay(p, s.bank, bankDue);
+      p.bankDebt -= bankDue;
+    }
+    pay(p, s.court, due - bankDue);
+    p.debt -= due;
+    if (s.week % 4 === 0) {
+      // Affluent households purchase domestic service and property upkeep.
+      // Savings preference limits the share spent on staff.
+      p.upkeep = pay(
+        p,
+        s.town,
+        Math.floor(
+          Math.max(0, p.cash - 1000) * (0.03 - 0.015 * p.tastes.savings),
+        ),
+      );
+      const home =
+        p.age < 18 ? s.people[p.parents.find((i) => s.people[i].rep)] || p : p;
+      const baker = s.firms[12],
+        cost = 2 + Math.floor(p.tastes.food * 3 + p.traits.gluttony * 2);
+      if (!baker.closed && baker.loaves && home.cash >= cost) {
+        pay(home, baker, cost);
+        baker.loaves--;
+        p.hungry = false;
+      } else p.hungry = true;
+      if (p.age >= 18 && p.cash > 20 + 80 * p.tastes.savings) {
+        const venue =
+          s.firms[
+            p.tastes.vice + p.traits.lust > p.tastes.entertainment + 0.5 ? 4 : 3
+          ];
+        if (!venue.closed) pay(p, venue, 3);
+      }
+      if (p.virtue === "mercy" && p.cash > 80) {
+        const debtor = active.find(
+          (q) => s.people[q.id] === q && q.debt && q !== p && p.trust[q.id] > 0,
+        );
+        if (debtor) {
+          debtor.debt -= pay(p, s.court, Math.min(8, debtor.debt));
+          bond(p, debtor, 1);
+        }
+      }
+      if (p.virtue === "charity" && p.cash > 80) {
+        const poor = active.find((q) => s.people[q.id] === q && q.cash < 4);
+        if (poor) {
+          pay(p, poor, 4);
+          bond(p, poor, 1);
+        }
+      }
+    }
+    if (s.week % 52) continue;
+    p.age++;
+    if (p.age < 18) {
+      const sponsor = p.parents.map(i=>s.people[i]).find(x=>x&&!x.dead&&!x.departed&&x.cash>=16);
+      if(p.age>=6&&sponsor&&!s.firms[13].closed&&p.lastSchoolYear!==Math.floor(s.week/52))educate(s,sponsor,p);
+      if (p.age >= 14 && p.school && !s.firms[11].closed) {
+        p.skill++;
+        bond(p, s.people[s.firms[11].owner], 1);
+        event(s, p.name + " apprenticed at the mill", "apprentice", [p.id]);
+      }
+      continue;
+    }
+    const mate = s.people[p.partner];
+    if (mate && p.debt)
+      p.debt -= pay(mate, s.court, Math.min(mate.cash, p.debt));
+    if (p.id !== s.playerId && p.partner == null && rng.next() < chance(0.15, p.traits.lust)) {
+      const q = active.find(
+        (q) =>
+          q.id !== s.playerId &&
+          s.people[q.id] === q &&
+          q.rep &&
+          q.partner == null &&
+          q.age >= 18 &&
+          p.trust[q.id] >= 2 &&
+          !p.children.includes(q.id) &&
+          !q.children.includes(p.id) &&
+          !relatives(s,p,q),
+      );
+      if (q) marry(s, p, q);
+    }
+    if (
+      Math.min(p.age,mate?.age??p.age) < 43 &&
+      p.children.length < 4 &&
+      (!mate || (p.id < mate.id && (mate.children||[]).length<4)) &&
+      rng.next() < (mate ? 0.48 : 0.025)
+    )
+      child(s, p, mate);
+  }
+  if(s.week%4===0){
+    for(const p of s.people.filter(q=>!q.rep&&!q.dead&&!q.departed&&q.age<18&&(q.parents||[]).length)){
+      const sponsor=p.parents.map(id=>s.people[id]).find(q=>q&&!q.dead&&!q.departed&&q.cash>=3)||p;
+      const baker=s.firms[12];
+      if(!baker.closed&&baker.loaves&&sponsor.cash>=3){pay(sponsor,baker,3);baker.loaves--;p.hungry=false;}else p.hungry=true;
+    }
+  }
+  if(s.week%52===0){
+    const familyRng=new Rng(s.familySeed??(s.healthSeed^0x51ac4e));
+    for(const p of backgroundAtStart){
+      if(p.rep||p.dead)continue;familyFields(p);p.age++;
+      const cause=healthWeek(s,p,()=>{},52);
+      if(cause){
+        const heir=heirs(s,p)[0];industrySuccession(s,p,heir);transitSuccession(s,p,heir);pay(p,heir||s.town,p.cash);
+        if(p.partner!=null)s.people[p.partner].partner=null;
+        s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:p.age,cash:0,dead:s.week,cause,parents:p.parents,children:p.children,biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,health:p.health};continue;
+      }
+      if(p.age>=6&&p.age<18){
+        const sponsor=p.parents.map(i=>s.people[i]).find(q=>q&&!q.dead&&!q.departed&&q.cash>=16);
+        if(sponsor&&!s.firms[13].closed&&p.lastSchoolYear!==Math.floor(s.week/52))educate(s,sponsor,p);
+        if(p.age>=14&&p.school&&!s.firms[11].closed)p.skill=(p.skill||0)+1;
+      }
+    }
+    const adults=s.people.filter(p=>!p.rep&&!p.dead&&!p.departed&&p.age>=18&&p.age<55);
+    for(const p of familyRng.shuffle(adults)){
+      familyFields(p);
+      if(p.partner==null&&familyRng.next()<.18){
+        const q=adults.find(q=>q!==p&&q.partner==null&&!relatives(s,p,q)&&Math.abs(p.age-q.age)<=15&&q.id%s.wards.length===p.id%s.wards.length);
+        if(q){bond(p,q,2);pair(s,p,q);}
+      }
+    }
+    let living=s.people.filter(p=>!p.dead&&!p.departed).length;
+    for(const p of adults){
+      const mate=s.people[p.partner];
+      if(p.age>=43&&(!mate||mate.age>=43))continue;
+      if(p.children.length+(p.untrackedChildren||0)>=4||(mate&&(mate.id<p.id||(mate.children||[]).length+(mate.untrackedChildren||0)>=4)))continue;
+      if(familyRng.next()<(mate ? .36 : .02)){
+        if(living<400){child(s,p,mate);living++;}
+        else { // Beyond the named cast budget, newborns enter the ward aggregate.
+          s.wards[p.id%s.wards.length].residents++;
+          p.untrackedChildren=(p.untrackedChildren||0)+1;
+          if(mate)mate.untrackedChildren=(mate.untrackedChildren||0)+1;
+        }
+      }
+    }
+    const backgroundAdults=s.people.filter(q=>!q.rep&&!q.dead&&!q.departed&&q.age>=18).length;
+    for(let i=backgroundAdults;i<200&&living<400;i++){if(!newResident(s))break;living++;}
+    s.familySeed=familyRng.state;
+  }
+  s.socialSeed = rng.state;
+}

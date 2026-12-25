@@ -1,0 +1,150 @@
+import { related, genderOf } from './genealogy.mjs';
+// General social encounters and household decisions. Fictional game values, not real-world advice.
+import { Rng } from './vendor/rng.mjs';
+import { business } from './words.mjs';
+import { calendar, forced } from './clock.mjs';
+import { pay } from './market.mjs';
+import { bond, event, marry } from './lives.mjs';
+import { resign } from './careers.mjs';
+export const venues=['market','garden','reading-room'];
+const hobbies=['books','gardening','drawing','music','conversation','walking','work and trade','community affairs'];
+const alive=p=>p&&!p.dead&&!p.departed;
+const relationKey=(a,b)=>[a.id,b.id].sort((x,y)=>x-y).join(':');
+function rngFor(s,id,salt=0){return new Rng((s.healthSeed??s.seed)^Math.imul(id+1,0x9e3779b1)^salt);}
+export function initSocial(s){s.social??={location:'street',relations:{},invitations:[]};s.social.rooms??={};const p=s.people[s.playerId];if(p&&!p.dead&&!p.departed)p.residence??={kind:'unrecorded'};return s;}
+export function foundFamilies(s){
+  // Existing legal firms already have owners; their real family connections give rise to wealth.
+  for(const [a,b,k,an,bn,kn] of [[11,12,18,50,48,21],[13,14,16,52,49,22]]){
+    const p=s.people[a],q=s.people[b],child=s.people[k];
+    p.age=an;q.age=bn;child.age=kn;
+    p.partner=b;q.partner=a;p.children=[k];q.children=[k];child.parents=[a,b];child.biologicalParents=[a,b];
+    child.gender='woman';child.residence={kind:"family",host:a};
+    // The child has personal savings but no inherited title while parents live.
+  }
+  s.people[0].age=18;s.people[0].gender='man';s.people[0].residence={kind:"street"};
+}
+export function gender(p){return genderOf(p);}
+export function ownWorth(s,p){return p.cash+s.firms.reduce((n,b)=>n+(b.corporate?0:Math.floor((b.shares[p.id]||0)*(b.cash+2*b.land+100*(b.asset?.level||1))/100)),0);}
+const parentIds=p=>(p.parents||[]);
+export function socialClass(s,p){
+  const relatives=[...new Set([...parentIds(p),p.partner,p.residence?.kind==="family"?p.residence.host:null])].filter(id=>id!=null&&!p.estrangedFrom?.includes(id));
+  const wealth=ownWorth(s,p)+relatives.reduce((n,id)=>{const q=s.people[id];return n+(alive(q)&&!q.excludedChildren?.includes(p.id)?ownWorth(s,q):0);},0);
+  if(wealth>=950)return 'wealthy';if(wealth>=150)return 'middle';if(p.job!=null||wealth>=20)return 'working';return 'destitute';
+}
+const ranks={destitute:0,working:1,middle:2,wealthy:3};
+export function known(p,q){return !!q&&(q.id===p.id||Object.hasOwn(p.trust||{},q.id)||p.partner===q.id||(p.parents||[]).includes(q.id)||(p.children||[]).includes(q.id));}
+export function personality(s,p){const r=rngFor(s,p.id,0x85e0a);return {gender:gender(p),hobby:hobbies[r.int(0,hobbies.length-1)],charm:r.next(), independence:r.next(), preference:r.next()<.94?'opposite':'any'};}
+export function venueFor(s,p){
+  if(!alive(p)||!p.rep||p.age<18||p.sick||(p.schedule&&forced(p)))return null;
+  const {block,day}=calendar(s);if(block===0||block===5)return null;
+  if(p.job!=null&&(block===1||block===2))return null;
+  if(s.firms.some(b=>b.owner===p.id&&!b.closed)&&(block===2||block===3))return null;
+  return venues[(p.id+day+block*2)%venues.length];
+}
+function check(ok,msg){if(!ok)throw Error(msg);}
+export function available(s,p){return !!venueFor(s,p);}
+function affinity(s,a,b){
+  const pa=personality(s,a),pb=personality(s,b);
+  if(pa.preference==='opposite'&&pa.gender===pb.gender)return 0;
+  const r=rngFor(s,Math.imul(a.id+17,7919)^Math.imul(b.id+23,104729),0x7d76);
+  return Math.min(1,.18+.48*r.next()+.18*pb.charm+(pa.hobby === pb.hobby ? .13 : .03)+.13*pa.independence);
+}
+function relation(s,a,b){return s.social.relations[relationKey(a,b)];}
+function ensureRelation(s,a,b){return (s.social.relations[relationKey(a,b)]??={a:a.id,b:b.id,status:'acquainted',attachment:0,lastDay:0,opinions:{}});}
+export function visiblePeople(s,p){return s.people.filter(q=>q.rep&&alive(q)&&q.age>=18&&(known(p,q)||venueFor(s,q)===s.social.location));}
+export function shortProfile(s,p,q){
+  const a=personality(s,q), className=socialClass(s,q);
+  if(!known(p,q))return 'unintroduced '+(q.age<30?'young adult':q.age<55?'adult':'older adult')+' '+a.gender+', '+(className==='wealthy'?'well dressed':className==='destitute'?'threadbare clothes':'ordinary clothes')+' · interested in '+a.hobby;
+  const rel=relation(s,p,q), fit=affinity(s,q,p), yours=affinity(s,p,q);
+  const romanticLabel=kin(s,p,q)?'family contact':q.partner!=null&&q.partner!==p.id?'married':fit>=.48?'seems interested':fit>=.39?'friendly but uncertain':'no romantic interest';
+  const job=s.firms[q.job], holdings=s.firms.filter(b=>b.owner===q.id&&!b.closed);
+  const life=job?'works at '+business(s,job):holdings.length?'owns '+holdings.map(b=>business(s,b)).join(', '):q.school?'educated, independent':'no regular post';
+  return q.name+', '+q.age+' · '+className+' · '+a.hobby+' · '+life+' · '+romanticLabel+' · your impression: '+(yours>=.48?'intriguing':'ordinary acquaintance')+(rel?' · '+rel.status+(['courting','married'].includes(rel.status)?(rel.attachment>=85?' · deeply attached':rel.attachment>=65?' · strong attachment':rel.attachment>=35?' · growing affection':' · early courtship'):''):'')+' · '+(available(s,q)?'available now':'busy/resting');
+}
+export function socialView(s,p){return ['SOCIAL PLACES · '+s.social.location+' · '+calendar(s).label,'Go to: '+venues.join(', '),'Present now / known adults:',...visiblePeople(s,p).filter(q=>q.id!==p.id).map(q=>'['+q.id+'] '+shortProfile(s,p,q)),...s.social.invitations.filter(x=>x.to===p.id&&!x.closed).map(x=>'Invitation: '+s.people[x.from].name+' would like to spend time with you.')].join('\n');}
+export function familyView(s,p,q){check(known(p,q),'Meet that adult first');return q.name+' · '+socialClass(s,q)+' household\n'+parentIds(q).map(id=>{const parent=s.people[id];return '['+id+'] '+parent.name+' · '+(alive(parent)?socialClass(s,parent):'deceased')+' · '+(relation(s,p,q)?.opinions?.[id]?.approved===false?'opposes the match':relation(s,p,q)?.opinions?.[id]?.approved===true?'supports the match':'opinion unknown');}).join('\n');}
+export function reached(s,p,q){const r=relation(s,p,q);return !!r&&r.status==='courting';}
+export function onVisit(s,p,q){const r=relation(s,p,q);if(!r||!['courting','married'].includes(r.status)||r.lastDay===calendar(s).day)return;r.lastDay=calendar(s).day;r.attachment=Math.min(100,r.attachment+Math.round(7+10*Math.min(affinity(s,p,q),affinity(s,q,p))));event(s,p.name+' and '+q.name+' grew closer during their visit','courtship',[p.id,q.id],{stage:'shared time'});}
+function couple(s,p,q){check(alive(q)&&p!==q&&p.age>=18&&q.age>=18&&known(p,q)&&q.rep,'Meet an adult first');}
+const kin=(s,p,q)=>related(s,p,q);
+function askPartner(s,p,q){couple(s,p,q);check(!kin(s,p,q),"Close family relationships cannot be courtship");check(p.partner==null&&q.partner==null,'Both adults must be free to court');}
+function familyMembers(s,q){return parentIds(q).map(id=>s.people[id]).filter(alive);}
+export function socialParticipants(s,cmd,p,arg){const q=s.people[Number(arg)];
+  if(['meet','visit','court','gift','meal','marry','elope'].includes(cmd)&&q)return [q.id];
+  if(['familyvisit','askfamily','reconcile'].includes(cmd)&&q)return [q.id,...familyMembers(s,q).map(x=>x.id)];
+  return [];
+}
+function askOpinions(s,p,q){const r=ensureRelation(s,p,q);for(const k of familyMembers(s,q)){
+  const gap=Math.max(ranks[socialClass(s,q)],ranks[socialClass(s,k)])-ranks[socialClass(s,p)];
+  const score=5*(k.trust?.[p.id]||0)-Math.max(0,gap)*18+(p.school?8:0)+(p.job!=null?8:0)-(p.record||0)*3+Math.round((k.traits?.pride??.4)*-10);
+  const approved=score>=0;r.opinions[k.id]={approved,score,week:s.week};event(s,k.name+(approved?' supported ':' opposed ')+p.name+' and '+q.name+' as a match','family opinion',[p.id,q.id,k.id],{approved,reason:approved?'personal and household standing':gap>0?'class and security concerns':'family reservations'});
+}return r;}
+export function socialAction(s,p,cmd,arg,extra){
+  const q=s.people[Number(arg)];
+  if(cmd==='researchfamily'){check(q&&(known(p,q)||s.firms.some(b=>b.owner===q.id||b.shares?.[q.id]>0))&&s.social.location==='reading-room','Identify a contact or registered proprietor and consult records at the reading room');p.familyKnowledge??=[];if(!p.familyKnowledge.includes(q.id))p.familyKnowledge.push(q.id);event(s,p.name+' researched '+q.name+'\'s family records','family research',[p.id,q.id]);return true;}
+  if(cmd==='rentroom'){
+    check(!arg&&p.residence?.kind!=="rented"&&Object.keys(s.social.rooms).length<12,"No new lodging available");
+    const q=s.people[p.partner], own=Math.min(p.cash,8), contribution=8-own;
+    if(contribution)check(alive(q)&&q.cash>=contribution&&(relation(s,p,q)?.attachment||0)>=65,"Need 8d or a willing spouse to share the cost");
+    pay(p,s.town,own);if(contribution)pay(q,s.town,contribution);const members=[p,...(alive(q)?[q]:[])];
+    s.social.rooms[p.id]={members:members.map(x=>x.id),paidUntil:s.week+1};for(const x of members)x.residence={kind:"rented",tenant:p.id};event(s,p.name+" secured a modest municipal room for 8d","lodging",members.map(x=>x.id),{cost:8,contribution});return true;
+  }
+  if(cmd==='familyhome'){
+    const q=s.people[p.partner],r=q&&relation(s,p,q);check(!arg&&alive(q)&&r,"No eligible family household");const host=familyMembers(s,q).find(k=>r.opinions[k.id]?.approved&&!q.estrangedFrom?.includes(k.id));check(host,"No family offer of accommodation");if(p.residence?.kind==="rented")delete s.social.rooms[p.residence.tenant];for(const x of [p,q])x.residence={kind:"family",host:host.id};event(s,p.name+" and "+q.name+" accepted accommodation in "+host.name+"'s household","lodging",[p.id,q.id,host.id]);return true;
+  }
+  if(cmd==='go'){check(venues.includes(arg)&&!extra,'Choose market, garden or reading-room');s.social.location=arg;event(s,p.name+' walked to the '+arg,'travel',[p.id],{venue:arg});return true;}
+  if(cmd==='meet'){check(!extra&&alive(q)&&q.id!==p.id&&q.age>=18&&q.rep&&!known(p,q)&&venueFor(s,q)===s.social.location,'Choose an unintroduced adult present here');bond(p,q,1);event(s,p.name+' met '+q.name+' at the '+s.social.location,'introduction',[p.id,q.id],{venue:s.social.location});return true;}
+  if(cmd==='court'){
+    askPartner(s,p,q);check(!extra&&available(s,q),'That person is not available for a meeting');const existing=relation(s,p,q);check(!existing||existing.status==='acquainted'||existing.status==='invited','They have already responded to your courtship');const r=ensureRelation(s,p,q);
+    if(affinity(s,p,q)<.39){r.status='declined';event(s,p.name+' decided the romantic interest was not mutual','courtship',[p.id,q.id],{stage:'declined'});return true;}
+    if(affinity(s,q,p)<.39){r.status='declined';event(s,q.name+' declined romantic courtship','courtship',[p.id,q.id],{stage:'declined'});return true;}
+    r.status='courting';r.attachment=15;r.lastDay=calendar(s).day;bond(p,q,1);event(s,p.name+' and '+q.name+' agreed to court one another','courtship',[p.id,q.id],{stage:'accepted'});for(const invite of s.social.invitations)if(invite.from===q.id&&invite.to===p.id)invite.closed=true;return true;
+  }
+  if(cmd==='decline'){const invite=s.social.invitations.find(i=>i.from===q?.id&&i.to===p.id&&!i.closed);check(invite,'No open invitation');invite.closed=true;ensureRelation(s,p,q).status='declined';event(s,p.name+' declined '+q.name+"'s invitation",'courtship',[p.id,q.id],{stage:'declined'});return true;}
+  if(cmd==='gift'){couple(s,p,q);const amount=Number(extra);check(Number.isSafeInteger(amount)&&amount>0&&p.cash>=amount,'Choose an affordable positive gift');check(available(s,q),'Contact unavailable');if((q.trust[p.id]||0)<0||amount>Math.max(10,ownWorth(s,q)*.2)){event(s,q.name+' declined a gift from '+p.name,'gift',[p.id,q.id],{amount:0,declined:true});return true;}pay(p,q,amount);bond(p,q,1);event(s,p.name+' gave '+q.name+' a gift of '+amount+'d','gift',[p.id,q.id],{amount});return true;}
+  if(cmd==='meal'){couple(s,p,q);const bakery=s.firms[12];check(!extra&&available(s,q)&&!bakery.closed&&bakery.loaves>=2&&p.cash>=6,'Need an available companion, two bakery portions and 6d');pay(p,bakery,6,'meal');bakery.loaves-=2;bond(p,q,1);onVisit(s,p,q);event(s,p.name+' bought a meal for them and '+q.name,'outing',[p.id,q.id],{amount:6,firm:12});return true;}
+  if(['familyvisit','askfamily','reconcile'].includes(cmd)){
+    couple(s,p,q);check(reached(s,p,q)||p.partner===q.id,'Establish a mutually accepted courtship first');const family=familyMembers(s,q);check(family.length&&family.every(x=>available(s,x))&&available(s,q),'Arrange the family visit in a free social block');
+    if(cmd==='familyvisit'){for(const k of family)bond(p,k,1);event(s,p.name+' met with '+q.name+"'s family",'family visit',[p.id,q.id,...family.map(k=>k.id)]);return true;}
+    const r=askOpinions(s,p,q);if(cmd==='reconcile')for(const k of family)if(r.opinions[k.id].approved&&(q.estrangedFrom?.includes(k.id)||k.excludedChildren?.includes(q.id))){q.estrangedFrom=(q.estrangedFrom||[]).filter(id=>id!==k.id);k.excludedChildren=(k.excludedChildren||[]).filter(id=>id!==q.id);event(s,k.name+' reconciled with '+q.name,'reconciliation',[k.id,q.id,p.id]);}return true;
+  }
+  return false;
+}
+export function socialMarriage(s,p,q,elope=false,choice){
+  check(!choice||['keep','take'].includes(choice),'Choose keep or take for your surname');
+  couple(s,p,q);const parents=familyMembers(s,q), r=relation(s,p,q), wealthy=socialClass(s,q)==='wealthy'&&parents.length>0;
+  if(!wealthy&&!r&&!elope){marry(s,p,q,choice);return;}
+  askPartner(s,p,q);check(r?.status==='courting'&&available(s,q),'Both adults must be courting and available');
+  const undecided=parents.some(k=>r.opinions[k.id]==null);if(wealthy&&!elope&&undecided)throw Error('Seek the family opinion or choose to marry independently');
+  const opposed=parents.filter(k=>r.opinions[k.id]?.approved===false||(elope&&!r.opinions[k.id]));
+  const threshold=opposed.length?70:40;
+  if(r.attachment<threshold||r.attachment+20*affinity(s,q,p)<threshold+8){event(s,q.name+' is not ready to marry under these circumstances','proposal',[p.id,q.id],{accepted:false});return;}
+  marry(s,p,q,choice);r.status='married';
+  if(opposed.length||elope){p.residence??={kind:"street"};q.residence={...p.residence};}
+
+  if(opposed.length){q.estrangedFrom??=[];for(const k of opposed){if(!q.estrangedFrom.includes(k.id))q.estrangedFrom.push(k.id);bond(q,k,-3);if((k.traits?.pride??0)>.4||(r.opinions[k.id]?.score??-50)<-35){k.excludedChildren??=[];if(!k.excludedChildren.includes(q.id))k.excludedChildren.push(q.id);event(s,k.name+' excluded '+q.name+' from their estate after the marriage','disinheritance',[k.id,q.id,p.id]);}}event(s,p.name+' and '+q.name+' married despite family opposition','independent marriage',[p.id,q.id],{opposed:opposed.map(k=>k.id)});}
+  else event(s,p.name+' and '+q.name+' married with no recorded family opposition','supported marriage',[p.id,q.id]);
+  if(elope){s.social.location='street';event(s,p.name+' and '+q.name+' left the family household to make their own way','elopement',[p.id,q.id]);}
+}
+export function socialWeek(s){
+  for(const [id,room] of Object.entries(s.social.rooms)){
+    if(room.paidUntil>s.week)continue;const tenant=s.people[id];
+    const spouse=alive(tenant)?s.people[tenant.partner]:null, contribution=alive(tenant)?Math.max(0,4-tenant.cash):4;
+    if(alive(tenant)&&(contribution===0||(alive(spouse)&&spouse.cash>=contribution&&(relation(s,tenant,spouse)?.attachment||0)>=65))){pay(tenant,s.town,4-contribution);if(contribution)pay(spouse,s.town,contribution);room.paidUntil=s.week+1;event(s,tenant.name+"’s household paid 4d room rent","lodging rent",room.members,{cost:4,contribution});}else {for(const member of room.members.map(id=>s.people[id]).filter(alive))member.residence={kind:"street"};delete s.social.rooms[id];event(s,"A household lost its municipal room when the rent came due","lodging lost",room.members);}
+  }
+  if(s.gameOver||s.week%4!==0)return;
+  const p=s.people[s.playerId];if(!alive(p)||p.partner!=null)return;
+  for(const q of s.people.filter(q=>q.rep&&alive(q)&&q.id!==p.id&&q.age>=18&&q.partner==null&&known(p,q)&&!kin(s,p,q))){
+    if(affinity(s,q,p)<.62||relation(s,p,q)||s.social.invitations.some(i=>i.from===q.id&&i.to===p.id))continue;
+    s.social.invitations.push({from:q.id,to:p.id,week:s.week,closed:false});event(s,q.name+' invited '+p.name+' to spend time together','invitation',[q.id,p.id]);break;
+  }
+}
+export function leaveCity(s,p){
+  const q=s.people[p.partner];check(alive(q)&&q.age>=18,'Both spouses must choose to depart together');
+  const r=relation(s,p,q);check(r?.status==='married','Choose a mutually established household first');
+  check(!s.firms.some(b=>b.shares[p.id]||b.shares[q.id])&&!s.orgs.some(g=>g?.active&&[p.id,q.id].includes(g.leader))&&!p.debt&&!q.debt,'Settle debts, business ownership and positions before departure');
+  if(r.attachment+20*personality(s,q).independence<90){event(s,q.name+' did not agree to leave Blackwater','departure declined',[p.id,q.id]);return;}
+  if(p.residence?.kind==="rented")delete s.social.rooms[p.residence.tenant];
+  for(const person of [p,q]){if(person.job!=null)resign(s,person,'left Blackwater');const funds=person.cash;pay(person,s.region,funds);s.people[person.id]={id:person.id,name:person.name,age:person.age,cash:0,departed:s.week,departureBlock:s.clock.elapsed,parents:person.parents,children:person.children,health:person.health,trust:person.trust,gender:gender(person),givenName:person.givenName,surname:person.surname,birthSurname:person.birthSurname,marriages:person.marriages||[],partner:person.partner,biologicalParents:person.biologicalParents||[],adopted:person.adopted||false,departureFunds:funds,debt:person.debt};}
+  event(s,p.name+' and '+q.name+' left Blackwater together; their future lies beyond the tracked city','departure from city',[p.id,q.id],{funds:s.people[p.id].departureFunds+s.people[q.id].departureFunds});s.gameOver={week:s.week,player:p.id,type:'departure'};
+}

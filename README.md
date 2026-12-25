@@ -2,91 +2,77 @@
 
 <img src="docs/banner.svg" alt="The Black Ledger — Victorian Crime Simulator" width="100%"/>
 
-[**Development Ledger**](ROADMAP.md) · [**Contributor guidelines**](CONTRIBUTING.md) · [**Agent handbook**](AGENTS.md) · [**Engineering journal**](DEVLOG.md) · [**Pull requests**](../../pulls)
+**A Victorian crime and dynasty sandbox**
 
-`INDEPENDENTLY OWNED` · `SOURCE-AVAILABLE (NONCOMMERCIAL)`
+*Begin with sixpence. Leave behind a dynasty.*
 
-`OFFLINE FIRST` · `DATA DRIVEN` · `ASSET INDEPENDENT`
+[Play locally](#play-locally) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Engineering](AGENTS.md)
+
+![Status: active prototype](https://img.shields.io/badge/status-active%20prototype-b58a4e) ![Runtime: Node 22+](https://img.shields.io/badge/runtime-Node%2022%2B-63a69a) ![Mode: singleplayer](https://img.shields.io/badge/mode-singleplayer-34443c)
 
 </div>
 
 ---
 
-> Begin with sixpence. Leave behind a dynasty.
+## Blackwater
 
-**The Black Ledger** is a systemic Victorian life sandbox set in Blackwater, with deep criminal, commercial and social simulation. Pursue any ambition through shared mechanics; wealth, status, knowledge and institutional power shape consequences. Careers can end in genuine ruin.
+The Black Ledger is a single-player, simulation-driven Victorian crime RPG. You begin as one person in a city that lives independently of you. Work, make connections, enter the underworld, build businesses, acquire property, raise a family, and see what survives you.
 
-## Start here
+We are building a city where people have families, ambitions, livelihoods and limited time; industries consume and move actual goods; money changes hands; institutions respond to economic and social pressures. Legitimate commerce, crime and political influence share the same world and underlying rules. Death may pass control to an eligible adult heir, or end the dynasty.
 
-**Current state:** early public development preview of a playable browser prototype, with an integrated native regression baseline. Not a stable game release. Start with [open issues](../../issues) and the [current work queue](docs/development-status.md#current-queue). The requirements index is a reference to search by ID, not required reading in full.
+## Play locally
 
-1. Clone this repository and open its root directory.
-2. Use Node.js 22 or newer. No dependency install or build step is required.
-3. Run `npm test` to run all native regression tests and check the generated tracker. Native checks are required even if hosted CI is unavailable.
-4. To play locally, serve the repository root over HTTP (for example `python -m http.server 8000` if Python is installed), then open http://localhost:8000. Use a disposable browser origin for save tests.
+The current playable build is a terminal-based prototype. It is offline, deterministic, and does not require external AI, dependencies, artwork or a server. A richer ledger-and-map interface is part of the planned presentation.
 
-[Working on an issue (human or AI)](AGENTS.md) · [Source layout and test map](docs/architecture.md) · [Contributor requirements](CONTRIBUTING.md)
+1. Clone the repository and open its root directory.
+2. Install Node.js **22 or newer**.
+3. Launch a fresh campaign:
 
-## ◈ Product vision
-Crime-first, menu-driven individual agency within a persistent aggregate economy. Authored founding families and criminal organizations pursue conditional agendas that collide with each other and the player. A roughly 200-year permanently Victorian campaign supports adoption, succession and dynastic legacy. Only 30–50 relevant individuals receive full simulation, with about 300 background NPCs; workforces and the wider population are aggregate. Private infrastructure, public works, philanthropy and monuments allow wealth to reshape the canonical city. [Founding world](docs/founding-world.md) · [Binding design](docs/simulation-reorientation.md).
+```sh
+npm start -- blackwater-new.json
+```
 
-## ◈ Production intelligence
+Use the game’s `help` and contextual views to discover commands. The save is updated automatically; use a different save filename for an independent run. The canonical world begins from the same seed; development replay seeds are supported explicitly.
 
-The canonical R00–R08 roadmap covers the full project scope. The Development Ledger tracks current feature evidence.
+To verify the project:
 
-[![Hierarchical development map](docs/recursive-development-audit.svg)](docs/recursive-development-audit.svg)
+```sh
+npm test
+npm run test:long
+```
 
-The map shows evidence stages, not estimated effort completion. Parent labels show **V**, the verified share of full provisional scope (including unknowns in the denominator). Unknown scope is gray; area estimates are provisional. The [requirement work index](docs/development-work-index.md) records actionable acceptance contracts and failed/open checks.
+The long test runs a 200-year in-game simulation and can take several minutes. `npm run audit:century` produces a detailed unattended century report. See the [source map](docs/architecture.md) for the engine and test entry points.
 
-[Detailed Development Ledger](docs/development-ledger.svg) · [Requirement work index](docs/development-work-index.md)
+## A city drawn in ink
 
-[Full canonical roadmap](ROADMAP.md) · [Detailed capability matrix and current queue](docs/development-status.md)
+The visual direction is an illustrated, explorable waterfront with period architecture and modular characters. These are **development previews**, not screenshots from a finished graphical campaign.
 
-## ◈ Release view
+<table>
+<tr><td width="50%"><a href="docs/previews/waterfront.webp"><img src="docs/previews/waterfront.webp" alt="Three rendered camera angles of Blackwater's working waterfront" width="100%"/></a></td><td width="50%"><a href="docs/previews/live-campaign.webp"><img src="docs/previews/live-campaign.webp" alt="Live developer inspector showing a real saved campaign and verified ordinary actions" width="100%"/></a><br/><em>Development proof: a Godot camera and live Node simulator bridge. Architecture and camera anchors are illustrative; the status and ordinary actions are real. This is not the distributed player UI.</em></td></tr>
+</table>
 
-![Release acceptance](docs/release-deck.svg)
+![Modular Victorian character render sheet](docs/previews/people.webp)
 
-[Release scope and acceptance targets](ROADMAP.md#full-content-and-release-targets)
+*Modular character study: independent clothing, hair, headwear, age, condition and pose.*
 
-## ◈ The game
+## Development at a glance
 
-| THE CITY | SOCIETY | ENTERPRISE | THE LEDGER | THE GAZETTE |
-|---|---|---|---|---|
-| Streets, property, travel | People, families, reputation | Work, commerce, organizations | Assets, debt, transactions | News, opportunities, consequences |
+[![Development map](docs/development-map.svg)](docs/development-map.md)
 
-These are design targets, not a claim of completed screens.
+Each area is made of real, scoped acceptance units. Color and text show the current evidence state; parent counts roll up from their children. The map reflects the integrated build and links to reproducible local evidence. It is not a percentage of the full game. [Read the scope and evidence](docs/development-map.md) or [view the current priorities](ROADMAP.md).
 
-## ◈ Architecture
+The game is a prototype, not a release. The test harness checks accounting and continuity, but a technically stable long run does not yet mean a healthy economy. The [roadmap](ROADMAP.md) identifies the current development priorities.
 
-![Simulation architecture](docs/architecture.svg)
+### A living campaign
 
-Canonical geography, persistent entities, integer-penny accounting, seeded randomness and shared player/NPC actions. City growth changes parcels rather than regenerating the starting city. Presentation uses SVG and CSS; no runtime AI or commissioned art.
+Scenarios are tested by starting a genuine new game and pursuing a goal through ordinary actions. The first cross-sector acceptance playthrough reaches an operating enterprise and controlling stakes in two omnibus services, with real passenger revenue and an identical saved-world replay. Outcomes are not scripted or guaranteed: decisions, competition, finances and other people's choices matter.
 
-## ◈ Community Development
+## Community
 
-This repository begins with a clean public source snapshot. Earlier private development history is retained separately; historical issue numbers and revision identifiers in archived engineering evidence are provenance references, not public links. The current source, tests and requirement tracker are included so anyone can reproduce the current native checks.
-
-The Black Ledger is an independent game project created and maintained by **Atlas Indeed (@atlasindeed)**. Contributions, feedback and suggestions are welcome. Development direction and acceptance of contributions remain at the maintainer's discretion.
-
-[License](LICENSE.md) · [Contribution guidelines](CONTRIBUTING.md) · [Contributor license agreement](CONTRIBUTOR_AGREEMENT.md)
-
-For technical development, read the [agent and engineering handbook](AGENTS.md), request a claim on the [public issue board](https://github.com/atlasindeed/The-Black-Ledger/issues) before implementing (Atlas-directed work takes priority), work on an isolated branch and record evidence in [DEVLOG.md](DEVLOG.md). Do not merge without approval.
-
-<details>
-<summary><b>Maintain the visual dashboard</b></summary>
-
-Maintain requirement scope and evidence in `docs/architecture-inventory.json` (the sole treemap source); all generated maturity views derive from it; `docs/development-registry.json` supplies release metadata only, run `npm run tracker`, and commit all generated views. Run `npm test` to detect stale outputs. Capability counts are not effort percentages. Keep stable IDs; record scope changes and evidence in DEVLOG.
-
-</details>
-
----
+The Black Ledger is independently created and maintained by **Atlas Indeed (@atlasindeed)**. Contributions and feedback are welcome. See [contribution guidelines](CONTRIBUTING.md), the [agent handbook](AGENTS.md), [license](LICENSE.md) and [contributor agreement](CONTRIBUTOR_AGREEMENT.md).
 
 <div align="center">
 
-**VCS / THE BLACK LEDGER**  
-*Engineering a city worth living in.*
+**THE BLACK LEDGER** · *A city worth living in.*
 
 </div>
-
-## Current economic development
-[Consolidated economic architecture](docs/economic-architecture.md) · [Commodity catalog](docs/commodity-catalog.md) · [Endurance audit](docs/endurance-audit-01.md). 198 registered goods/services, dated jurisdictional law queries, seeded aggregate workforce and transport. The experimental funded-household creation mode uses finite regional balances, physical commodity purchases and domestic commerce clearing. Native accounting is conserved, but the economy is not sustainable yet: see the [ten-year clearing audit](docs/qa/R04-01-commerce-clearing-qa.md). Production breadth, criminal services, gambling minigames, law enforcement and long-run balance remain planned.

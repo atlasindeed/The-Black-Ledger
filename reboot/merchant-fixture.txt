@@ -1,0 +1,16 @@
+loan
+purchase hashish 6
+sell hashish 6
+purchase opium 8
+sell opium 8
+found hashish 2
+hire 14
+order 14 8
+price 14 19
+supply 14 on
+found opium 3
+hire 15
+order 15 5
+price 15 24
+supply 15 on
+wait 2

@@ -1,0 +1,7 @@
+# Blackwater name pools
+
+These files contain aggregate name strings only, never identifiable records. Given names: the US Social Security Administration national name files, birth years 1880–1910, downloaded from https://www.ssa.gov/oact/babynames/names.zip (documentation https://www.ssa.gov/oact/babynames/limits.html). Sum counts separately by recorded sex, select the 3,000 most frequent valid strings per pool. This is late-Victorian evidence, not a census of 1851 London.
+
+Surnames: the US Census Bureau 2010 national surname data, obtained through the US Consumer Financial Protection Bureau's mirror https://github.com/cfpb/proxy-methodology/blob/master/input_files/Names_2010Census.csv (official dataset https://www.census.gov/data/developers/data-sets/surnames.2010.html). Select first 8,000 valid names in rank order, title-case. This is a modern approximation for wider immigrant diversity, not a calibrated Victorian surname distribution. Only name strings are retained; demographic columns are not used. Both source datasets are US federal aggregate data. Reject placeholder and owner-blacklisted names and nonalphabetic strings other than internal apostrophes/hyphens. Fixed authored families retain their established names.
+
+The files are vendored, so playback never requires an external service. Name choice uses independent seeded draws; common and uncommon names coexist. Names are not IDs and never determine kinship.

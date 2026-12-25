@@ -1,0 +1,23 @@
+# Civic budget, public salaries and professional careers
+
+The existing municipal purchasing account remains separate from a real government and higher-government credit account. Opening reserves come from existing town and regional money, not new currency. Court receipts in excess of a small reserve and tax on actual operating surpluses accrue to the local treasury; actual salaries and conditional lending leave their respective accounts.
+
+The new opening public workforce has 14 named adult councilors, constables, clerks, attorneys and a magistrate. Their positions are finite actual funded posts. Paid professional terms require general schooling, tuition, and elapsed weeks; law, commerce, engineering and teaching credentials are distinct. A qualified adult can apply to a public position, resign, or petition the council through ordinary player commands. Local AI candidates use the same qualification and hiring functions at their coarser decision intervals. Detailed public employees' schedules record work blocks, and salaries reflect attendance. Coarse public employees still need the forthcoming physical commute and complete shared knowledge/action system.
+
+## Actual fresh-player law career
+
+Start with six pennies through the normal game. Work lawful shifts, pay for general schooling and eight funded law terms, and apply for a real vacant attorney post. In the verified ordinary-command test, the player qualified in week 8, entered the public service with 13d, and after two weeks held 40d. This is not a fixture-granted education or salary. A separate controlled test verifies that unqualified adults cannot apply and that terms consume tuition and elapsed weeks.
+
+The municipal policy reviews sustained local capital pressure or purchasing distress, issues a dated recovery proclamation, pays real targeted subsidies when funds and eligible businesses exist, and makes a conditional petition to the higher government. Approved loans transfer existing money, create explicit debt and repay from retained funds; public-order deterioration can cause denial. Controlled regression cases verify approval, denial, and money conservation. Municipal procurement appropriation is a budget transfer, **not yet a completed construction project**.
+
+## Investment and dividends
+
+The representative industry facilities use actual share offerings: a buyer subscribes for a quarter share from their own account and their capital enters the facility. Positive receipts can produce funded shareholder dividends after retention. The same public offering can be acquired by an NPC or the player; a new outside share investor pays the real enacted levy under a recovery proclamation. A controlled test verifies actual levy and share transfer. Additional title sales, voluntary repeated offerings, physical transport ownership and equal access to information/meeting locations remain to be built.
+
+## Verification and open gaps
+
+- 60/60 normal native tests, including fresh-game law, funded credit approval/denial, outside-investment levy, shared payroll and real save/load.
+- Ten-year ordinary simulation: 14 public jobs, 76,066d in public salaries, 6,625d in taxes, 174,045d treasury, 1,610,275d municipal purchasing account, 2,068,442d in regional/higher-government accounts; the total remains 6,033,006d. The seed had not yet needed recovery policy or loans by year ten; controlled tests exercise those conditions. 
+- The exact checkpoint passed 60/60 with `LEDGER_LONG=1` at week 10,401. Treasury 1,127,435d; town purchasing cash 674d; outside regional/federal cash 1,885,287d; public salaries 1,573,352d; taxes 143,643d; subsidies 480d; loans received 172,500d; outstanding debt 50,000d; 11 public employees; total money 6,033,006d. Reopenings 36,024. This confirms severe municipal purchasing dysfunction despite a funded public reserve.
+- An experimental larger automatic reserve release (2,341,524d procurement over 200 years) passed 61 tests but drained both the government (4,965d) and town purchasing balance (55d), increased reopenings to 44,096, and did not solve the actual economy. **Excluded from the baseline.** Next diagnose underlying purchasing, real demand, imports/exports, and viable businesses rather than treating redistribution as a solution.
+- Next: player/NPC access to actual public/private transport and property, home/work location, physical travel and paid rides, then the Tommy Two Fingers acceptance run. No business count cap. Real civic contracts and construction, education-to-additional skilled jobs, independent judicial/political decision-makers, elections, family information and fully accountable location/time parity still need further implementation.
