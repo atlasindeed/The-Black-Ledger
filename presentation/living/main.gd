@@ -4,6 +4,7 @@ const Pose = preload("res://art/weighted_pose.gd")
 var plates = JSON.parse_string(FileAccess.get_file_as_string("res://plates.json"))
 var style = JSON.parse_string(FileAccess.get_file_as_string("res://cast.json"))
 var ledger
+var relief
 var key = "life"
 var plate_key = ""
 var frame = {}
@@ -92,7 +93,16 @@ func _ready():
   if args.has("--film"):
    await preload("res://film.gd").new().run(ledger,args)
    return
-  invoke("resume")
+  if args.has("--relief") or args.has("--plate-study"):
+   relief=preload("res://plate_light.gd").new()
+   relief.attach(self,sun,paper)
+  var ready_frame=invoke("resume")
+  if args.has("--plate-study"):
+   if not ready_frame:
+    get_tree().quit(1)
+    return
+   await preload("res://plate_study.gd").new().run(self,args)
+   return
   if args.has("--session-test") and OS.has_environment("LEDGER_TEST_DIR"):
    await ledger.verify_session(args)
    return
@@ -165,6 +175,9 @@ func invoke(action, target=-1):
   var requested=campaign_profile.split("+")
   if campaign_defs.any(func(spec):return result.get("campaign",{}).get(spec.id,false)!=requested.has(spec.id)):
    feedback="Existing save retained its stored policy settings."
+ if ledger:
+  if action!="resume" and not frame.is_empty() and not desk.visible and not map_layer.visible:ledger.browser.turn_plate()
+  ledger.browser.reset()
  frame=result
  if desk.visible:daybook.show_view(frame.player,feedback)
  if map_layer.visible:city_map.show_packet(frame.cityMap,feedback)
@@ -191,6 +204,10 @@ func compose():
  gearVisuals.clear()
  if ledger and frame.get("away",false):
   ledger.place()
+  if relief:
+   var type="market" if frame.street.market else "street"
+   if stage.has_node("RegisteredCityView"):type="city"
+   relief.place(type)
   ui()
   return
  if frame.get("away",false):
@@ -202,6 +219,7 @@ func compose():
  assert(frame.mode==("developer" if proof else "player"))
  set_dressing(cfg)
  for a in frame.actors:pose_actor(a,cfg)
+ if relief:relief.place(plate_key)
  aim()
 
 func set_dressing(cfg):
@@ -566,6 +584,7 @@ func _unhandled_input(event):
  if desk.visible:
   if event.is_action_pressed("ui_cancel"):desk.hide()
   return
+ if ledger and not frame.is_empty() and ledger.browser.hit(event):return
  if frame.is_empty() or frame.get("away",false):return
  if event.is_action_pressed("ui_cancel"): change(shot)
  if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:

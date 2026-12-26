@@ -76,11 +76,13 @@ var filming=false
 var frame_no=0
 var menu=false
 var scene_name=""
+var browser=preload("res://scene_browser.gd").new()
 var anchor_data=JSON.parse_string(FileAccess.get_file_as_string("res://art/anchors.json"))
 var theme=make_theme()
 
 func setup(game,args):
  host=game
+ browser.setup(self,host,args)
  filming=args.has("--take")
  mode="ledger-legacy" if args.has("--legacy-itinerary") else "ledger"
  path=ProjectSettings.globalize_path("user://black-ledger-legacy.json" if mode=="ledger-legacy" else "user://black-ledger.json")
@@ -128,11 +130,14 @@ func place():
  host.camera.environment.fog_density=.014
  host.camera.environment.fog_light_color=Color("c0a68a" if night else "f4dfbf")
  scene_name="Street view"
+ var cast=r.cast
+ if browser.enabled and (browser.place_frontage() or browser.place_service()):return
  if r.market:
   scene_name="Market square"
   host.set_dressing(host.plates.market)
   slots=[Vector3(-1.42,.065,1.8),Vector3(-.24,.065,1.36),Vector3(.95,.065,-.4),Vector3(-2.3,.065,-1.2),Vector3(2.2,.065,.55)]
   look(Vector3(.6,1.56,5.9),Vector3(0,1.15,1.26),36)
+  if browser.enabled:cast=browser.focus_market(cast)
  elif r.venue!=null:
   scene_name=r.venue.name+"   /   Shift just ended"
   var shop=host.mesh("narrow-shop",base)
@@ -164,13 +169,13 @@ func place():
   scene_name="Blackwater   /   City view"
   city(0)
   return
- for i in mini(slots.size(),r.cast.size()):
+ for i in mini(slots.size(),cast.size()):
   var pos=slots[i]
-  var actor=r.cast[i].duplicate()
+  var actor=cast[i].duplicate()
   actor.anchor=[pos.x,-pos.z,pos.y]
   actor.pose="turned" if i==1 else "standing"
   host.pose_actor(actor,cfg)
-  host.models[int(actor.actorId)].rotation.y=(1.17 if r.market else .34) if i==0 else -.65
+  host.models[int(actor.actorId)].rotation.y=(1.17 if r.market else .34) if i==0 else (-.28 if browser.page=="Person" else -.65)
 
 func fascia(shop,pos,width,text):
  # The imported study merges decorative lettering with the masonry.
@@ -261,7 +266,9 @@ func draw_card():
  line(rows,"Home    /    "+p.home.name+" · "+p.home.kind,16)
  line(rows,"Unified prototype" if r.profile=="unified" else "Legacy campaign · original stored policies",14,MUTE)
  rows.add_child(HSeparator.new())
- if menu:
+ if browser.enabled:
+  browser.draw(rows)
+ elif menu:
   var scroll=ScrollContainer.new()
   scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
   rows.add_child(scroll)
@@ -302,7 +309,7 @@ func draw_card():
    next_button.custom_minimum_size.y=52
    next_button.add_theme_stylebox_override("normal",theme.get_stylebox("hover","Button"))
   else:next_button=null
- button("Back" if menu else "All actions",toggle,rows)
+ if not browser.enabled:button("Back" if menu else "All actions",toggle,rows)
  var caption=panel(24,642,510,61)
  line(caption,scene_name if host.frame.get("away",false) else host.frame.title,22)
 

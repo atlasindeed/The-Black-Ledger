@@ -5,7 +5,7 @@ import {wardAdjacency} from '../../reboot/mobility.mjs';
 import {act} from '../../reboot/game.mjs';
 import {clockUnits} from '../../reboot/clock.mjs';
 import {assignmentProjection} from '../../reboot/assignments.mjs';
-import {visiblePeople,profileProjection,known} from '../../reboot/social.mjs';
+import {visiblePeople,profileProjection,known,gender} from '../../reboot/social.mjs';
 export const policies={competitiveWorkshops:true,ordinaryDurableRepair:true};
 export const itinerary=[
  [0,'sleep 8h'],[32,'idle 11h'],[76,'go market'],[80,'meet 2'],[84,'walk 2'],
@@ -58,9 +58,17 @@ export function street(s,hud){
  const venue=site&&s.spatialLayout.plots[site.id]?.template==='commercial_row' ? {id:site.id,name:d.firmName}:null;
  const homes=s.openingHousing?.buildings??[];
  const local=homes.filter(x=>x.ward===p.locationWard&&x.template==='terrace_mid').slice(0,3).map(x=>x.id);
- const market=s.social.location==='market'&&p.locationWard===3&&people.length>0;
- const cast=[p,...(market?people.slice(0,4).map(x=>s.people[x.id]):[])].map(q=>({actorId:q.id,look:people.find(x=>x.id===q.id)?.appearance.gender??'neutral',wardrobe:wardrobeAppearance(s,q)}));
- return {profile:unified?'unified':'legacy',venueWork,people,duties,options,local,market,cast,venue,bakery:bakery?.name,suggestion:options.find(x=>x.line===next)??null};
+ const market=s.social.location==='market'&&p.locationWard===3;
+ const cast=[p,...(market?people.map(x=>s.people[x.id]):[])].map(q=>({actorId:q.id,look:people.find(x=>x.id===q.id)?.appearance.gender??'neutral',wardrobe:wardrobeAppearance(s,q)}));
+ // An inspected local quote is a separate encounter. Its named worker
+ // must never be inserted in the market crowd or exported before inspection.
+ const counter=hud.local_market.counters.find(row=>row.offer);
+ let service=null;
+ if(counter){
+   const clerk=s.people[p.marketQuote.server];
+   service={firm:counter.firm,clerk:{actorId:clerk.id,look:gender(clerk),wardrobe:wardrobeAppearance(s,clerk)}};
+ }
+ return {service,profile:unified?'unified':'legacy',venueWork,people,duties,options,local,market,cast,venue,bakery:bakery?.name,suggestion:options.find(x=>x.line===next)??null};
 }
 export function streetOrder(s,hud,line,step){
  if(!street(s,hud).options.some(x=>x.line===line))throw Error('That opportunity is no longer here.');
