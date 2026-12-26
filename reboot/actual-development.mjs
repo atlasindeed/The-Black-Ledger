@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import {startCampaign} from './campaign-start.mjs';import {act,actDevelopment,actTravelForActor,actAssignment,census,advanceWorld} from './game.mjs';
 import {enableDevelopmentParcels,developmentHolder} from './development-parcels.mjs';import {availableCommercialSite} from './property-sites.mjs';
 import {clockUnits,forced,isOccupied} from './action-time.mjs';import {save,load} from './save.mjs';import {sitePath} from './spatial-layout.mjs';
-const s=startCampaign(1851),p=s.people[0],money=census(s).money,original=structuredClone(s.propertySites.sites),oldPlots=structuredClone(s.spatialLayout.plots),parcel=enableDevelopmentParcels(s).parcels[0];
+// Offline proof only. Keep the default campaign for the existing regression.
+// --unified exercises the identical paid construction route on the Living profile.
+const start=process.argv.includes('--unified')?(await import('./prototype-profile.mjs')).startPrototype:startCampaign;
+const s=start(1851),p=s.people[0],money=census(s).money,original=structuredClone(s.propertySites.sites),oldPlots=structuredClone(s.spatialLayout.plots),parcel=enableDevelopmentParcels(s).parcels[0];
 const run=c=>{for(let n=0;n<30;n++){if(forced(p))act(s,'sleep 8h');const r=act(s,c);if(!r?.forcedRest&&!r?.travelOnly)return r;}throw Error('Unavailable '+c);};
 let shifts=0;while(p.cash<220&&shifts<100){try{run('work 10');shifts++;}catch(e){run('next');if(s.week>30)throw e;}}
 assert.ok(p.cash>=220);while(p.locationWard!==parcel.ward)run('walk '+parcel.ward);while(s.region.stock.timber<8)run('next');if(p.locationWard!==parcel.ward)while(p.locationWard!==parcel.ward)run('walk '+parcel.ward);
