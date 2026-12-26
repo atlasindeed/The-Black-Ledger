@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development map](development-map.md) · [Bounties](../BOUNTIES.md)
 
+## Opt-in native view
+
+[Contextual opening and counter verification](../presentation/living/evidence/relief-pass/README.md) covers all 34 opening states, one additional sixpence save through a purchase and resale, and a five-date construction survey. The renderer is still experimental. The following release results retain their own source pins.
+
 ## Local verification · 26 December 2026
 
 For the [public baseline `2ddfeff`](https://github.com/atlasindeed/The-Black-Ledger/tree/2ddfeff8b4e3a544c55a5784690362398ce60145), the matching simulation and client passed 513 engine and 36 connected-client checks locally on Linux. The standalone games passed 44 checks and the development map passed five. The public launch scripts passed three tests and the art package passed two. All 41 restored model, binding and data files matched the source used in the desktop replay. Node 24.22.3 and Godot 4.7.2 with software OpenGL reproduced the opening and the separate reception career. [Native opening and construction replay](../presentation/living/evidence/december-opening/README.md).

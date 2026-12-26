@@ -6,6 +6,10 @@ You can also run node presentation/living/launch.mjs from the source root. Choos
 
 Open the Daybook for actions or the city map for navigation. The client reads the shared simulator and the art included in the split pack. For asset provenance, see provenance/*.md. Run prepare.py to restore the pack locally. Windows packaging and broader graphical coverage remain in development.
 
+## Optional etched view
+
+Run `node presentation/living/launch.mjs --relief`. Choose People here or Local counters when available. Scroll over the scene to zoom, right-click to reset and press Escape to return. Add `--reduced-motion` to skip the transition. [Native captures, scopes and commands](evidence/relief-pass/README.md).
+
 ## Verify a replay
 
 Run `npm run test:ledger-unified` or `npm run test:ledger-legacy` from the source root. Add `-- --smoke` for a headless Godot run after import.

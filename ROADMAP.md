@@ -4,6 +4,10 @@
 
 Build a crime-first Victorian sandbox in one persistent city. Every person, enterprise, family, institution and physical object should participate in the same world. Player and NPC actions share knowledge, location, time, costs and consequences. Careers emerge from opportunities and decisions.
 
+## Etched view in development
+
+[Native relief gallery and replay](presentation/living/evidence/relief-pass/README.md). Two ordinary journeys now use contextual controls. Remaining work includes wider venue coverage, measured performance on desktop GPUs and native views of tenancy changes. The fifteen unmatched city templates remain visible as footprints.
+
 ## Playable today
 
 [Follow Kit through the opening and a separate building investment](presentation/living/evidence/december-opening/README.md). Use the Daybook or city map to make your own choices. The next native milestone brings selection and action costs into the illustrated street. Free inspection must preserve the save and respect what the character knows.

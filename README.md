@@ -28,6 +28,8 @@ Requires Python 3, Node.js 22 or later and Godot 4.8 for the native source clien
 
 The native launcher restores the asset pack and creates or resumes your local save. Open the Daybook or city map to choose your next activity. The source release requires the installed tools above. See [native source instructions](presentation/living/README.md).
 
+For the experimental etched view, run `node presentation/living/launch.mjs --relief`. Browse people, inspect local counters and visit an observed frontage from the same save. Add `--reduced-motion` to skip plate turns. [Native relief gallery and replay](presentation/living/evidence/relief-pass/README.md).
+
 ## What you can do
 
 - Find work, earn wages, rent a room and make a living.

@@ -1,5 +1,9 @@
 # Development log
 
+## Contextual browsing in the etched view
+
+[Native relief gallery and replay](presentation/living/evidence/relief-pass/README.md). A live quote can stage the clerk, customer and supported goods. Looking at the registered tavern and selecting a market visitor preserve the full save. The optional plate turn uses the previous native viewport. No simulation rule or save migration changed.
+
 ## December 25 — Consolidated living-world source
 
 - The active runtime and its full-world startup are synchronized with the source Godot client. 285 native ordinary checks, 22 combined focused checks, five map checks, actual Linux headless Godot replays, and a verified prepared public art archive.
