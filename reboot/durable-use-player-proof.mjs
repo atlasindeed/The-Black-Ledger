@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';import{startCampaign}from'./campaign-start.mjs';import{act,census}from'./game.mjs';import{wardrobeOffers}from'./industry.mjs';import{ownedPossessions}from'./possessions.mjs';import{forced}from'./action-time.mjs';import{save,load}from'./save.mjs';
+const s=startCampaign(1851,{ordinaryDurableUse:true}),p=s.people[0],money=census(s).money;
+const run=c=>{for(let n=0;n<30;n++){if(forced(p))act(s,'sleep 8h');const r=act(s,c);if(!r?.forcedRest&&!r?.travelOnly)return r;}throw Error('Unavailable '+c);};
+let x=null;
+for(let i=0;i<100&&!s.gameOver&&!x;i++){for(let j=0;j<3&&p.cash<25;j++)try{run('work 10')}catch{break;}if(p.locationWard!==3)while(p.locationWard!==3&&!s.gameOver)run('walk 3');const offer=wardrobeOffers(s,p).offers.find(x=>x.product==='work-apron'&&x.available);if(offer){const before=p.cash,r=run('buygear work-apron');assert.equal(p.cash,before-r.paid);x=ownedPossessions(p).find(x=>x.id===r.item);break;}run('next');}
+assert.ok(x&&x.equipped);const prior=x.wearUse?.workUnits||0,weighted=x.wearUse?.weightedUnits||0;run('work 10');assert.equal(x.wearUse.workUnits-prior,16);assert.equal(x.wearUse.weightedUnits-weighted,32);
+const used=structuredClone(x.wearUse);run('putawayitem '+x.id);assert.equal(x.equipped,false);run('work 10');assert.deepEqual(x.wearUse,used);
+run('equipitem '+x.id);assert.equal(x.equipped,true);run('work 10');assert.equal(x.wearUse.workUnits-used.workUnits,16);
+assert.equal(census(s).money,money);save(s,'actual-use-player.save');assert.deepEqual(load('actual-use-player.save'),s);console.log(JSON.stringify({seed:1851,week:s.week,person:p.name,item:x.id,price:x.paid,bought:x.boughtWeek,initial:prior,afterFirst:used.workUnits,afterUnequipped:used.workUnits,afterReequipped:x.wearUse.workUnits,weighted:x.wearUse.weightedUnits,money}));

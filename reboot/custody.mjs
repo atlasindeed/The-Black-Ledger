@@ -13,7 +13,7 @@ export function tagLoss(s, p, impact) {
 export function transfer(s, lot, type, id, price = 0) {
   lot.type = type;
   lot.holder = id;
-  lot.history.push({ unit: s.clock.units, type, id, price });
+  lot.history.push({ unit: s.clock?.units ?? 0, type, id, price });
 }
 export function held(s, type, id) {
   return (s.stolenLots || []).filter((l) => l.type === type && l.holder === id);

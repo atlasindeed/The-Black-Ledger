@@ -1,0 +1,26 @@
+[
+  {
+    "venue": "reading-room",
+    "templateId": "public-reading-room-study",
+    "anchorsFile": "reading-room-anchors.json",
+    "anchorManifestSha256": "8ba7e2a9f4f027d5d44e80c28b1c01ba2970876675f3a0d78000fd95c68ff6c4",
+    "geometryFile": "reading-room.glb",
+    "geometrySha256": "21c6f06b44ac0eee032c7d889e57650d3417b5037229263527f239bb8d53cd74",
+    "geometryBytes": 11849200,
+    "acceptedAnchors": 7,
+    "coordinateAuthority": "Blender art-local XYZ, Godot X/Z/-Y, not canonical map position",
+    "geometryStatus": "verified original art-only study; separate asset package"
+  },
+  {
+    "venue": "garden",
+    "templateId": "public-garden-study",
+    "anchorsFile": "garden-anchors.json",
+    "anchorManifestSha256": "5a3d82906590c351ee057a8e34a9d2725cc0b09d7791ef2987ccf403f101d414",
+    "geometryFile": "garden.glb",
+    "geometrySha256": "0b707a663a04b268725421fc774623abc9cd284479f4f82b9a70825d1086d507",
+    "geometryBytes": 79196,
+    "acceptedAnchors": 15,
+    "coordinateAuthority": "Blender art-local XYZ, Godot X/Z/-Y, not canonical map position",
+    "geometryStatus": "verified original art-only study; separate asset package"
+  }
+]

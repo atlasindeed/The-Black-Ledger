@@ -1,0 +1,122 @@
+import {verifyRepairHistory} from './durable-repair.mjs';
+import {durableUseDue,validateWearProfile,durableWearProfile,verifyDurableWear} from './durable-use.mjs';
+import {durableExpiry} from './durable-lifecycle.mjs';
+// Durable personal property uses the same title/custody transfer records as
+// other goods. A purchase removes actual stock; an object is not a second
+// copy of the seller's inventory. Item metadata is fictional game data.
+import {pay} from './market.mjs';
+import {transfer} from './custody.mjs';
+import {clockUnits,forced,isOccupied} from './action-time.mjs';
+import {carryingRemaining,durableVolume} from './carrying.mjs';
+import {wardrobeDesign,garmentSnapshot,fitMatches,itemDesign,conflicts,occupiedSlots,garmentCondition} from './wardrobe.mjs';
+export const FOOTWEAR=wardrobeDesign('footwear');
+const alive=p=>p&&!p.dead&&!p.departed;
+const items=p=>p.durables??[];
+export const ownedPossessions=p=>items(p);
+export const fittedFootwear=p=>items(p).filter(x=>(x.category==='footwear'||x.item==='footwear')&&x.fittedFor===p.id).at(-1);
+export function footwearState(p){
+ const x=fittedFootwear(p);
+ return x?{boughtWeek:x.boughtWeek,replaceWeek:x.replaceWeek,source:x.origin.facility}:p.footwear;
+}
+const home=p=>p.homeWard??p.locationWard;
+const freshId=s=>'item-'+(s.nextPossessionId=(s.nextPossessionId??0)+1);
+export function validatePossessionDefinition(d){
+ if(!d||typeof d.product!=='string'||!d.product||typeof d.label!=='string'||!d.label||!(d.slot===null||typeof d.slot==='string'&&d.slot.length>0)||d.volume!=null&&(!Number.isSafeInteger(d.volume)||d.volume<1)||d.serviceWeeks!=null&&(!Number.isSafeInteger(d.serviceWeeks)||d.serviceWeeks<1))throw Error('Invalid durable possession definition');
+ if(d.wearProfile!=null)validateWearProfile(d.wearProfile);return d;
+}
+export function migrateLegacyPossessions(s){
+ for(const p of s.people??[]){
+  const old=p.footwear;if(!old)continue;
+  if(!alive(p)){delete p.footwear;continue;}
+  if(fittedFootwear(p))throw Error('Duplicate legacy footwear ownership');
+  const x={id:'legacy-footwear-'+p.id+'-'+old.boughtWeek,item:'footwear',label:FOOTWEAR.label,slot:'feet',owner:p.id,fittedFor:p.id,origin:{type:'facility',facility:old.source},boughtWeek:old.boughtWeek,replaceWeek:old.replaceWeek,paid:null,equipped:true,history:[]};
+  transfer(s,x,'person',p.id);(p.durables??=[]).push(x);delete p.footwear;
+ }
+ return s;
+}
+const displaced=(p,x)=>items(p).filter(y=>y!==x&&y.equipped&&conflicts(y,x));
+function wear(p,x){
+ if(!x.slot)throw Error('This possession is not wearable');
+ if(!fitMatches(p,x))throw Error('The item does not fit this owner');
+ for(const previous of displaced(p,x))previous.equipped=false;
+ x.equipped=true;
+}
+function retire(s,p,x){
+ transfer(s,x,'retired',null);p.durables=p.durables.filter(t=>t!==x);
+ const a=s.retiredPossessions??={count:0,byKind:{}};a.count++;a.byKind[x.item]=(a.byKind[x.item]||0)+1;a.last={id:x.id,item:x.item,week:s.week,reason:'worn replacement'};
+}
+export function durablePurchaseSpace(s,recipient,d,{wearNow=false,fittedFor=null,household=false}={}){
+ const old=fittedFor!=null?items(recipient).find(x=>(x.category===d.category||x.item===d.product||(d.category==='footwear'&&x.item==='footwear'))&&x.fittedFor===fittedFor&&x.type==='person'&&x.holder===recipient.id&&(x.replaceWeek<=s.week||durableUseDue(s,x))):null;
+ const previous=wearNow?displaced(recipient,d):[];
+ const freed=old&&!old.equipped?durableVolume(old):0;
+ const needed=household?0:wearNow?previous.filter(x=>x!==old).reduce((n,x)=>n+durableVolume(x),0):durableVolume(d);
+ return {old,needed,affordable:needed<=carryingRemaining(recipient)+freed};
+}
+// Domain seller/recipient eligibility (working local retail or the existing
+// household provision settlement) must be checked before this boundary.
+export function purchaseDurable(s,{payer,recipient=payer,seller,definition,price,wearNow=false,fittedFor=null,replaceWeek=null,household=false}){
+ const d=validatePossessionDefinition(definition);replaceWeek=durableExpiry(s,d,replaceWeek);
+ if(s.people[payer?.id]!==payer||s.people[recipient?.id]!==recipient||!alive(payer)||!alive(recipient)||!(seller===s.region||s.industry?.facilities?.includes(seller)||s.firms?.includes(seller))||seller.closed||!Number.isSafeInteger(price)||price<=0||payer.cash<price||!(seller.stock?.[d.product]>0)||wearNow&&!d.slot)throw Error('Need real durable stock, funds and valid owner');
+ if(fittedFor!=null&&fittedFor!==recipient.id)throw Error('Invalid fitted owner');
+ const {old,affordable}=durablePurchaseSpace(s,recipient,d,{wearNow,fittedFor,household});
+ if(!affordable)throw Error('Insufficient carrying space for durable purchase');
+ pay(payer,seller,price,d.category==='footwear'||d.product==='footwear'?'footwear sale':'durable household goods');
+ seller.stock[d.product]--;
+ const origin=seller===s.region?{type:'regional exchange'}:{type:s.industry?.facilities?.includes(seller)?'facility':'firm',facility:seller.id};
+ const x={id:freshId(s),item:d.product,label:d.label,slot:d.slot,volume:durableVolume(d),owner:recipient.id,origin,sellerName:seller.name??"Regional exchange",boughtWeek:s.week,paid:price,equipped:false,history:[],...garmentSnapshot(d,recipient),...(fittedFor==null?{}:{fittedFor}),...(replaceWeek==null?{}:{replaceWeek}),...(s.ordinaryDurableUse===true&&durableWearProfile(d)?{wearProfile:{...durableWearProfile(d)}}:{})};
+ transfer(s,x,household?'household':'person',recipient.id,price);
+ x.history.at(-1).owner=recipient.id;
+ if(household)x.ward=home(recipient);
+ if(old){x.replaced=old.id;retire(s,recipient,old);}
+ (recipient.durables??=[]).push(x);
+ if(wearNow)wear(recipient,x);
+ return x;
+}
+export function inheritPossessions(s,p,heir){
+ for(const x of items(p)){
+  if(x.type==='person'){x.ward=p.locationWard??home(p);transfer(s,x,'estate',p.id);}
+  else if(x.type==='household'){x.ward??=home(p);transfer(s,x,'estate',p.id);}
+  x.owner=heir.id;x.equipped=false;x.history.push({unit:s.clock?.units??0,type:x.type,id:x.holder,price:0,previousOwner:p.id,owner:heir.id,reason:'inheritance'});(heir.durables??=[]).push(x);
+ }
+ delete p.durables;
+}
+export function departPossessions(s,p){
+ for(const x of items(p)){if(x.type==="person"){transfer(s,x,"outside",p.id);x.equipped=false;}}
+ return p.durables;
+}
+export function possessionView(s,p){
+ const available=alive(p)&&!s.gameOver&&p.age>=18&&(!!p.rep||s.ordinaryDurableRepair===true)&&!p.sick&&(!p.schedule||!forced(p))&&!isOccupied(p,clockUnits(s))&&!(p.restrictedUntil>clockUnits(s));
+ return items(p).map(x=>({id:x.id,label:x.label,kind:x.item,slot:x.slot,equipped:x.equipped,
+  custody:x.type==='person'?'carried':x.type==='estate'?'estate custody':x.type==='repair'?'repair workshop custody':'household custody',
+  ...(x.type==='person'?{}:{ward:x.ward,wardName:s.wards[x.ward]?.name??'Unknown'}),
+  condition:x.replaceWeek!=null&&s.week>=x.replaceWeek||durableUseDue(s,x)?"worn":"serviceable",conditionPercent:garmentCondition(s,x),source:x.sellerName??"Earlier possession",variant:itemDesign(x).variant??x.item,material:itemDesign(x).material??null,fit:x.fit??null,comfort:itemDesign(x).comfort??null,warmth:itemDesign(x).warmth??null,formality:itemDesign(x).formality??null,
+  canCollect:available&&x.type!=='person'&&!(x.type==='repair'&&p.repairRequest?.item===x.id)&&x.ward===p.locationWard&&carryingRemaining(p)>=durableVolume(x),
+  canEquip:available&&x.type==='person'&&x.holder===p.id&&!!x.slot&&!x.equipped&&fitMatches(p,x)&&carryingRemaining(p)+durableVolume(x)>=displaced(p,x).reduce((n,y)=>n+durableVolume(y),0),
+  canPutAway:available&&x.type==='person'&&x.holder===p.id&&x.equipped&&carryingRemaining(p)>=durableVolume(x)}));
+}
+export function possessionAction(s,p,line,advance){
+ const [command,id,...rest]=line.trim().split(/\s+/);
+ if(!['equipitem','putawayitem','collectitem'].includes(command)||!id||rest.length)throw Error('Choose an owned possession');
+ if(s.people[p?.id]!==p||!alive(p)||p.age<18||(!p.rep&&s.ordinaryDurableRepair!==true)||p.sick||p.schedule&&forced(p)||isOccupied(p,clockUnits(s))||p.restrictedUntil>clockUnits(s))throw Error('The owner is unavailable');
+ const x=items(p).find(q=>q.id===id&&q.owner===p.id),v=possessionView(s,p).find(q=>q.id===id);
+ const permitted=command==='equipitem'?'canEquip':command==='putawayitem'?'canPutAway':'canCollect';
+ if(!x||!v?.[permitted])throw Error('Possession unavailable for that action');
+ const now=clockUnits(s),temporary=!p.rep&&!p.schedule;advance(p,{action:'prepare'},1);if(temporary&&!p.schedule?.current)delete p.schedule;
+ if(clockUnits(s)!==now+1||s.people[p.id]!==p||!alive(p)||!items(p).includes(x))throw Error('Possession action interrupted');
+ if(command==='equipitem')wear(p,x);
+ else if(command==='putawayitem')x.equipped=false;
+ else{transfer(s,x,'person',p.id);delete x.ward;}
+ return {item:x.id,action:command,unit:clockUnits(s)};
+}
+export function verifyPossessions(s){
+ const ids=new Set();
+ for(const p of s.people??[]){
+  const slots=new Set();
+  for(const x of items(p)){
+   if(p.dead||x.owner!==p.id||ids.has(x.id)||!['person','household','estate','outside','repair'].includes(x.type)||x.type==='person'&&(x.holder!==p.id||p.departed)||x.type==='outside'&&!p.departed||x.type==='repair'&&(!s.industry?.facilities[x.holder]||!Number.isSafeInteger(x.ward)||x.equipped))throw Error('Invalid or duplicate physical possession');
+   ids.add(x.id);verifyDurableWear(x);verifyRepairHistory(s,x);
+   if(x.equipped){if(x.type!=='person'||!x.slot||occupiedSlots(x).some(k=>slots.has(k)))throw Error('Invalid equipped slot');for(const k of occupiedSlots(x))slots.add(k);}
+  }
+ }
+ return true;
+}

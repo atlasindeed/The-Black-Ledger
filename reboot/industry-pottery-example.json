@@ -14,7 +14,11 @@
     "product": "earthenware",
     "price": 3,
     "cadence": 13,
-    "kind": "household goods purchase"
+    "kind": "household goods purchase",
+    "possession": {
+      "label": "Earthenware household vessel",
+      "slot": null
+    }
   },
   "nodes": [
     {

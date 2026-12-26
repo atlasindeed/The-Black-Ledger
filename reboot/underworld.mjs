@@ -1,3 +1,5 @@
+import {knownFormationTrade,queueFormation,formationEnabled} from "./formation.mjs";
+import {availableCommercialSite,claimCommercialSite} from "./property-sites.mjs";
 import {retailLaw} from './bonded-goods.mjs';
 import { manage, wagon, incoming, partner } from "./operations.mjs";
 import { cards, encounter, wager, check, contracts } from "./encounters.mjs";
@@ -150,7 +152,10 @@ export function command(s, p, cmd, arg, extra, surplus) {
         "Choose your own venue and a positive amount",
       );
       pay(p, b, amount, "capital");
-      if (b.closed && b.cash >= 100) b.closed = 0;
+      if (b.closed && b.cash >= 100) {
+        const site=availableCommercialSite(s,b.ward,b.id);
+        if(site){claimCommercialSite(s,b,site);b.closed=0;}
+      }
       event(
         s,
         p.name + " invested " + amount + "d in " + b.name,
@@ -167,7 +172,10 @@ export function command(s, p, cmd, arg, extra, surplus) {
         "Choose a holding and positive grant",
       );
       pay(g, b, d, "capital");
-      if (b.closed && b.cash >= 100) b.closed = 0;
+      if (b.closed && b.cash >= 100) {
+        const site=availableCommercialSite(s,b.ward,b.id);
+        if(site){claimCommercialSite(s,b,site);b.closed=0;}
+      }
       event(
         s,
         g.name + " granted " + d + "d to " + b.name,
@@ -209,8 +217,22 @@ export function ambitions(s) {
     (p) =>
       p.id !== s.playerId && p.rep && p.age >= 18 && !p.barred && !p.sick && p.job == null,
   );
+  const foundingWard=p=>s.premiseWorld?.enabled?p.locationWard:p.id%8;
+  const hasSpace=p=>s.wards[foundingWard(p)]&&availableCommercialSite(s,s.wards[foundingWard(p)].name,s.firms.length);
+  if(formationEnabled(s)){
+    if(s.week%8===0){
+     const candidates=free.filter(p=>p.cash>=180&&!p.formationIntent&&!s.firms.some(b=>b.owner===p.id)&&hasSpace(p))
+       .sort((a,b)=>b.traits.greed-a.traits.greed);
+     // Preserve the existing review cadence, but no global line census or
+     // instantaneous equity / crew assignment. Actual applications use time.
+     for(const p of candidates){
+       const key=knownFormationTrade(s,p);
+       if(key&&queueFormation(s,p,key,foundingWard(p)))break;
+     }
+    }
+  }else{
   const candidate = free
-    .filter((p) => p.cash >= 180 && !s.firms.some((b) => b.owner === p.id))
+    .filter((p) => p.cash >= 180 && !s.firms.some((b) => b.owner === p.id) && hasSpace(p))
     .sort((a, b) => b.traits.greed - a.traits.greed)[0];
   if (
     candidate &&
@@ -221,7 +243,7 @@ export function ambitions(s) {
         s.firms.filter((f) => keyOf(f) === a).length -
         s.firms.filter((f) => keyOf(f) === b).length,
     )[0];
-    const opened = found(s, candidate, key, candidate.id % 8);
+    const opened = found(s, candidate, key, foundingWard(candidate));
     const worker = free.find(
       (q) =>
         q !== candidate &&
@@ -233,6 +255,7 @@ export function ambitions(s) {
       bond(candidate, worker, 1);
       free = free.filter((q) => q !== worker);
     }
+  }
   }
   for (const b of s.firms.filter((b) => b.branch && !b.closed)) {
     const owner = s.people[b.owner],

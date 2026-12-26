@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import {load,save} from './save.mjs';import {act,actSellerAsk,census} from './game.mjs';import {forced,clockUnits} from './action-time.mjs';
+const s=load('source-player-complete.save'),p=s.people[0],c=s.industry.chains.find(c=>c.directSource),f=s.industry.facilities[c.facilities[0]],b=s.firms[c.businessInputFlow.last.buyer],money=census(s).money;
+const run=cmd=>{for(let n=0;n<20;n++){if(forced(p))act(s,'sleep 8h');const r=act(s,cmd);if(!r?.forcedRest&&!r?.travelOnly)return r;}throw Error('Blocked '+cmd);};
+while(p.locationWard!==f.ward)run('walk '+f.ward);const q=run('readcommodityask '+f.id);
+assert.ok(q.book.producedLots>0&&q.book.outputCashCost>0);const next=q.outside?.nextPrice??q.reference;let changed=next!==q.ask?Math.max(q.book.outputCashCost,next):Math.max(q.book.outputCashCost,q.ask-1);if(changed===q.ask)changed=q.ask+1;
+const at=clockUnits(s),before=p.cash;const ask=run('setcommodityask '+f.id+' '+changed);assert.equal(clockUnits(s),at+4);assert.equal(ask.price,changed);assert.notEqual(q.ask,changed);assert.equal(p.cash,before);
+const oldPaid=c.businessInputFlow.paid;for(let i=0;i<12&&!(c.businessInputFlow.paid>oldPaid);i++){if(!b.closed&&p.job==null&&b.cash>=20)try{run('work '+b.id);}catch{}run('next');assert.equal(census(s).money,money);}
+assert.ok(c.businessInputFlow.paid>oldPaid);const r=c.businessInputFlow.last;assert.equal(r.price,changed);assert.equal(r.paid,r.quantity*changed);assert.equal(c.created,c.delivered+(f.stock.flax||0));save(s,'source-ask-complete.save');assert.deepEqual(load('source-ask-complete.save'),s);console.log(JSON.stringify({quote:q,ask,receipt:r,money}));

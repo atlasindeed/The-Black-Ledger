@@ -1,0 +1,90 @@
+// A bounded domestic durable-goods order against actual local textile lots.
+// Explicit scenario assumption: one 50-person textile allotment per lot per
+// year; unmet replacement requests are capped at one allotment per person.
+// Spend only documented previous aggregate wage surplus after fulfilled food
+// and current city-wide food cash reserve. No named person is charged here.
+import {pay} from './market.mjs';
+import {planPhysicalDenomination} from './physical-denomination.mjs';
+const PEOPLE_PER_LOT=50, WEEKS_PER_REPLACEMENT=52, LOT_PRICE=300;
+const PERSON_PRICE=LOT_PRICE/PEOPLE_PER_LOT;
+const alive=p=>!p.dead&&!p.departed;
+export function localTextileDemand(s,i){
+ const w=s.wards[i],aggregate=Math.max(0,w.residents-s.people.filter(p=>alive(p)&&p.homeWard===i).length);
+ const old=w.localTextile??{remainder:0,waiting:0,lots:0,paid:0,allotments:0};
+ const accrual=old.remainder+aggregate,requested=Math.floor(accrual/WEEKS_PER_REPLACEMENT);
+ const waiting=Math.min(aggregate,old.waiting+requested);
+ const last=w.production?.last;
+ // Existing food accounting: bread is 3d/portion, ordinary staple and
+ // regional servings 4d. Never infer discretionary money from unmet hunger.
+ const actualFood=last?.localAggregate!=null&&last?.regionalAggregate!=null?
+ ((last.localAggregate-(last.localStapleAggregate||0))*3+(last.localStapleAggregate||0)*4+last.regionalAggregate*4):null;
+ const net=actualFood!==null?last.aggregateWages-actualFood:0;
+ const budget=actualFood!==null&&last.unmetAggregate===0?Math.max(0,net):0;
+ const reserve=s.wards.reduce((n,v)=>n+v.workers*4,0);
+ return {old,remainder:accrual%WEEKS_PER_REPLACEMENT,waiting,requested,aggregate,budget,foodNet:net,sourceWeek:last?.week??null,reserve,fed:actualFood!==null&&last.unmetAggregate===0};
+}
+export function prepareLocalTextileOrders(s){
+ const rows=s.wards.map((_,i)=>({...localTextileDemand(s,i),i,orderLots:0}));
+ // Previously unspent *observed* aggregate wage residual may be retained
+ // for a durable purchase. This is a memorandum on the existing pooled
+ // town wallet, not another cash account or a guarantee it holds the funds.
+ // The actual settlement below continues to require cash above food reserve.
+ const prior=s.aggregateTextileBudget;
+ const sourceWeek=rows[0]?.sourceWeek??null;
+ const genuine=sourceWeek!=null&&rows.every(x=>x.sourceWeek===sourceWeek);
+ const newlyObserved=genuine&&sourceWeek!==(prior?.sourceWeek??null);
+ const opening=prior?.unspent??0;
+ const additions=newlyObserved?rows.reduce((n,x)=>n+x.budget,0):0;
+ const deficits=newlyObserved?rows.reduce((n,x)=>n+Math.max(0,-x.foodNet),0):0;
+ const funded=Math.max(0,opening+additions-deficits);
+ const budgetRecord={sourceWeek:genuine?sourceWeek:prior?.sourceWeek??null,opening,additions,deficits,available:funded};
+ if(s.aggregateTextileDenomination===true){
+  let remaining=Math.min(Math.floor(funded/PERSON_PRICE),Math.max(0,Math.floor((s.town.cash-rows[0].reserve)/PERSON_PRICE)));
+  for(const x of rows)x.orderUnits=0;
+  // Same existing funded annual replacement need; a full physical lot can
+  // be denominated into its fifty explicitly defined person-allotments.
+  while(remaining>0){const x=rows.filter(x=>x.fed&&x.waiting>x.orderUnits).sort((a,b)=>(b.waiting-b.orderUnits)-(a.waiting-a.orderUnits)||a.i-b.i)[0];if(!x)break;x.orderUnits++;remaining--;}
+  return rows.map(x=>({...x,cityResidual:funded,budgetRecord}));
+ }
+ let remaining=Math.min(Math.floor(funded/LOT_PRICE),Math.max(0,Math.floor((s.town.cash-rows[0].reserve)/LOT_PRICE)));
+ // Largest documented unfunded replacement need receives the next lot.
+ // Selection is deterministic and does not change the ward settlement order.
+ while(remaining>0){
+  const x=rows.filter(x=>x.fed&&x.waiting-(x.orderLots*PEOPLE_PER_LOT)>=PEOPLE_PER_LOT).sort((a,b)=>(b.waiting-b.orderLots*PEOPLE_PER_LOT)-(a.waiting-a.orderLots*PEOPLE_PER_LOT)||a.i-b.i)[0];
+  if(!x)break;x.orderLots++;remaining--;
+ }
+ return rows.map(x=>({...x,cityResidual:funded,budgetRecord}));
+}
+export function settleLocalTextile(s,i,d){
+ const w=s.wards[i];
+ const opening=w.stock.textiles||0;
+ if(s.aggregateTextileDenomination===true){
+  const remainder=d.old.denomination?.closing??0;
+  if(!Number.isSafeInteger(remainder)||remainder<0||remainder>=PEOPLE_PER_LOT||d.old.lots*PEOPLE_PER_LOT!==d.old.allotments+remainder)throw Error('Previously denominated textile inventory mismatch');
+  const plan=planPhysicalDenomination({openedStock:opening,retained:remainder,unitsPerLot:PEOPLE_PER_LOT,lotPrice:LOT_PRICE,wanted:Math.min(d.waiting,d.orderUnits),cash:Math.max(0,s.town.cash-d.reserve)}),allotments=plan.sold,lots=plan.opened,amount=plan.paid,closing=plan.closing;
+  if(lots)w.stock.textiles-=lots;
+  if(amount)pay(s.town,w,amount,'aggregate textile replacement');
+  const denomination={...plan,ordered:d.orderUnits};
+  const receipt={week:s.week,aggregate:d.aggregate,requested:d.requested,waitingBefore:d.waiting,waitingAfter:d.waiting-allotments,priorFoodResidual:d.budget,cityResidual:d.cityResidual,orderedLots:0,foodReserve:d.reserve,openingLots:opening,lots,paid:amount,allotments,closingLots:opening-lots,denomination};
+  w.localTextile={remainder:d.remainder,waiting:receipt.waitingAfter,lots:d.old.lots+lots,paid:d.old.paid+amount,allotments:d.old.allotments+allotments,denomination,last:receipt};
+  if(w.localTextile.lots*PEOPLE_PER_LOT!==w.localTextile.allotments+closing||w.localTextile.paid!==w.localTextile.allotments*PERSON_PRICE)throw Error('Denominated physical allotments do not reconcile');
+  return receipt;
+ }
+ if(d.old.denomination?.closing>0)throw Error('Retained textile allotments require saved denomination profile');
+ const lots=Math.min(opening,Math.floor(d.waiting/PEOPLE_PER_LOT),d.orderLots,Math.max(0,Math.floor((s.town.cash-d.reserve)/LOT_PRICE)));
+ const amount=lots*LOT_PRICE,allotments=lots*PEOPLE_PER_LOT;
+ if(lots){pay(s.town,w,amount,'aggregate textile replacement');w.stock.textiles-=lots;}
+ const receipt={week:s.week,aggregate:d.aggregate,requested:d.requested,waitingBefore:d.waiting,waitingAfter:d.waiting-allotments,priorFoodResidual:d.budget,cityResidual:d.cityResidual,orderedLots:d.orderLots,foodReserve:d.reserve,openingLots:opening,lots,paid:amount,allotments,closingLots:opening-lots};
+ w.localTextile={remainder:d.remainder,waiting:receipt.waitingAfter,lots:d.old.lots+lots,paid:d.old.paid+amount,allotments:d.old.allotments+allotments,last:receipt};
+ return receipt;
+}
+
+// Called once after every real ward transfer. No claiming the same dated
+// payroll twice and no retroactive assertion of savings in old saves.
+export function closeLocalTextileBudget(s,orders){
+ const r=orders?.[0]?.budgetRecord;if(!r)return;
+ if(s.aggregateTextileBudget?.settledWeek===s.week)throw Error('Aggregate household textile budget already settled');
+ const paid=s.wards.reduce((n,w)=>{const x=w.localTextile?.last;return n+(x?.week===s.week?x.paid:0);},0);
+ if(!Number.isSafeInteger(paid)||paid<0||paid>r.available)throw Error('Aggregate textile receipts breach documented household budget');
+ s.aggregateTextileBudget={...r,paid,unspent:r.available-paid,settledWeek:s.week};
+}

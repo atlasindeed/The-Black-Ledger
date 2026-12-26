@@ -26,9 +26,12 @@ test("from no cash after bread to lieutenant, syndicate control and a staffed co
   play("work 0,work 0,join 1,apply 0,sleep 8h,study,wait 5");
   assert.equal(p.rank, 2);
   assert.equal(p.service, 5);
-  play(
-    "claim,recruit 11,branch hashish 1,hire 14,order 14 6,supply 14 on,wait 4",
-  );
+  play("claim,recruit 11");
+  // A newly founded venue must occupy an actual site and its founder must
+  // visit that ward; remote founding was an accidental bypass.
+  assert.throws(() => act(s, "branch hashish 1"), /Visit the selected ward/);
+  while (p.locationWard !== 1) play("walk 1");
+  play("branch hashish 1,hire 14,order 14 6,supply 14 on,wait 4");
   const g = s.orgs[1],
     b = s.firms[14];
   assert.equal(g.leader, p.id);

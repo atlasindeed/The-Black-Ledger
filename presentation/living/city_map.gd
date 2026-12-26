@@ -3,6 +3,7 @@ extends Control
 # No player marker is fabricated at an individual parcel.
 signal walk_requested(ward:String)
 signal return_requested
+const DevelopmentContext=preload("res://development_context.gd")
 var packet={}
 var selected_ward=-1
 var selected_site=""
@@ -30,6 +31,10 @@ func show_packet(p,message):
  packet=p if p is Dictionary else {}
  feedback=message
  if selected_ward<0 and not packet.is_empty():selected_ward=int(packet.ward)
+ # Keep a previously selected unregistered parcel attached to its actual
+ # registered shell if a recorded completed project has appeared.
+ for row in packet.get("plots",[]):
+  if row.get("development",{}).get("parcelId","capture-none")==selected_site:selected_site=row.siteId;break
  update_buttons()
  queue_redraw()
 func project(p):
@@ -46,9 +51,13 @@ func plot_box(p):
  var tl=project({"x":b.minX,"y":b.maxY})
  var br=project({"x":b.maxX,"y":b.minY})
  return Rect2(tl,br-tl)
+func selectable_records():
+ return packet.get("plots",[])+packet.get("developmentPlots",[])
+func record_key(p):
+ return p.get("siteId",p.get("parcelId",""))
 func selected_record():
- for p in packet.get("plots",[]):
-  if p.siteId==selected_site:return p
+ for p in selectable_records():
+  if record_key(p)==selected_site:return p
  return {}
 func selected_ward_name():
  for w in packet.get("wards",[]):
@@ -64,9 +73,9 @@ func request_walk():
  if can_walk():walk_requested.emit(str(selected_ward))
 func select_plot_at(at):
  if packet.is_empty() or not MAP_BOX.has_point(at):return
- for p in packet.plots:
+ for p in selectable_records():
   if plot_box(p).has_point(at):
-   selected_site=p.siteId
+   selected_site=record_key(p)
    selected_ward=int(p.ward)
    update_buttons()
    queue_redraw()
@@ -124,6 +133,15 @@ func _draw():
   if plot.has("observed"):color=Color("c9a660")
   draw_rect(rect,color)
   draw_rect(rect,Color("783f2d") if selected else Color("776a57"),false,2 if selected else 1)
+ # Proposed or funded unregistered works are visibly separate from shells.
+ for plot in packet.get("developmentPlots",[]):
+  var rect=plot_box(plot)
+  var selected=plot.parcelId==selected_site
+  var shade=Color("c8af75") if plot.stage=="quoted-empty" else Color("b9825f")
+  draw_rect(rect,shade)
+  var border=Color("783f2d") if selected else Color("674c37")
+  var points=[rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y),rect.position]
+  for i in range(4):draw_dashed_line(points[i],points[i+1],border,2.0,5.0)
  for w in packet.wards:
   var center=project(w.center)
   var here=int(w.id)==int(packet.ward)
@@ -139,9 +157,14 @@ func _draw():
  line_text(Vector2(966,240),selected_ward_name(),PAPER,22)
  var record=selected_record()
  if not record.is_empty():
-  var known_sign=record.get("observed",{})
-  line_text(Vector2(966,272),known_sign.get("name","Unidentified shell"),PAPER,20)
-  line_text(Vector2(966,301),known_sign.get("source","No recorded current sign"),GOLD,14)
+  var development=record.get("development",record if record.has("stage") else {})
+  if not development.is_empty():
+   var context=DevelopmentContext.lines(development)
+   for i in range(context.size()):line_text(Vector2(966,272+i*26),context[i],PAPER if i==0 else GOLD,17 if i==0 else 14)
+  else:
+   var known_sign=record.get("observed",{})
+   line_text(Vector2(966,272),known_sign.get("name","Unidentified shell"),PAPER,20)
+   line_text(Vector2(966,301),known_sign.get("source","No recorded current sign"),GOLD,14)
  else:line_text(Vector2(966,272),"Select a plot or ward",PAPER,17)
  line_text(Vector2(966,347),"REMEMBERED PUBLIC SIGNS",GOLD,15)
  var y=376
@@ -152,4 +175,10 @@ func _draw():
   y+=45
   if y>560:break
  if feedback!="":line_text(Vector2(966,614),feedback,PAPER,14)
- line_text(Vector2(26,777),"64 registered commercial shells • No private tenants, stock, or precise player position inferred.",PAPER,15)
+ line_text(Vector2(26,777),shell_caption(),PAPER,15)
+func shell_caption()->String:
+ var count=int(packet.get("registeredShellCount",0))
+ var separate=packet.get("developmentPlots",[]).size()
+ var description="%d registered commercial shells"%count
+ if separate>0:description+=" • %d known unregistered plot(s)"%separate
+ return description+" • No private tenants, stock, or precise player position inferred."

@@ -1,3 +1,4 @@
+import {dueMonthlyProvision} from './monthly-provision.mjs';
 import {clearEmploymentPointer} from './employment.mjs';
 import {seededDisposition} from './disposition.mjs';
 import {event,chance,bond} from './actor-records.mjs';
@@ -14,7 +15,7 @@ import { Rng } from "./vendor/rng.mjs";
 
 
 export function detail(p) {
-  clearEmploymentPointer(p,'ward'); // a promoted worker leaves the pooled co-operative job
+  // Detail changes simulation resolution, not the person's existing appointment.
 
   Object.assign(
     p,
@@ -129,6 +130,9 @@ function newResident(s) {
   const p=immigration(s);if(p)initHealth(s,p);return p;
 }
 import {settleNotes,inheritNotes} from './private-credit.mjs';
+import {captureEstate,archiveEstate} from './estate-evidence.mjs';
+import {inheritSavings} from './savings.mjs';
+import {inheritPossessions} from './possessions.mjs';
 import {held,transfer} from "./custody.mjs";
 export function death(s,p,cause) {
   if(p.dead)return;
@@ -137,12 +141,15 @@ export function death(s,p,cause) {
   const relatives=heirs(s,p).filter(q=>!p.excludedChildren?.includes(q.id));
   const heir=(successor&&!p.excludedChildren?.includes(successor.id)?successor:null)||relatives.find(q=>q.age>=18)||relatives[0]||s.people.find(q=>q!==p&&!q.dead&&!q.departed&&!q.rep&&q.age>=18)||s.people.find(q=>q!==p&&!q.dead&&!q.departed&&q.age>=18)||newResident(s);
   if(!heir)throw Error("No estate custodian available");
+  const probate=captureEstate(s,p,{mode:"detailed",heir,successor});
   if(!heir.rep)detail(heir);
   industrySuccession(s,p,heir);transitSuccession(s,p,heir);
   const estate=p.cash;
   pay(p,heir,estate);
   for(const [firm,n] of Object.entries(p.tableDebt||{})){heir.tableDebt??={};heir.tableDebt[firm]=(heir.tableDebt[firm]||0)+n;}
   inheritNotes(s,p,heir);
+  inheritSavings(s,p,heir);
+  inheritPossessions(s,p,heir);
   heir.debt+=(p.debt||0);
   if(p.bankDebt)heir.bankDebt=(heir.bankDebt||0)+p.bankDebt;
   for(const lot of held(s,"person",p.id))transfer(s,lot,"person",heir.id);
@@ -159,12 +166,22 @@ export function death(s,p,cause) {
     if(b.shares[p.id]!=null){b.shares[heir.id]=(b.shares[heir.id]||0)+b.shares[p.id];delete b.shares[p.id];}
     if(b.deputy===p.id)b.deputy=null;
   }
+  archiveEstate(s,probate,{cause,transferredCash:estate,transferredDebt:p.debt||0});
   event(s,p.name+" died of "+cause+". "+estate+"d and "+(titles.join(", ")||"personal effects")+" passed to "+heir.name,"estate",[p.id,heir.id],{estate,titles,cause});
-  s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:Math.floor((p.health?.ageWeeks??p.age*52)/52),parents:p.parents||[],children:p.children||[],biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,dead:s.week,cause,cash:0,debt:0,trust:p.trust||{},health:p.health,...(p.justiceCases?{justiceCases:p.justiceCases}:{}),...(p.incidentImpacts?{incidentImpacts:p.incidentImpacts}:{}),...(p.incidentArchive?{incidentArchive:p.incidentArchive}:{}),...(p.incidentSequence?{incidentSequence:p.incidentSequence}:{}),excludedChildren:p.excludedChildren||[],estrangedFrom:p.estrangedFrom||[]};
+  s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:Math.floor((p.health?.ageWeeks??p.age*52)/52),parents:p.parents||[],children:p.children||[],biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,dead:s.week,cause,cash:0,debt:0,trust:p.trust||{},health:p.health,...(p.justiceCases?{justiceCases:p.justiceCases}:{}),...(p.incidentImpacts?{incidentImpacts:p.incidentImpacts}:{}),...(p.incidentArchive?{incidentArchive:p.incidentArchive}:{}),...(p.incidentSequence?{incidentSequence:p.incidentSequence}:{}),...(p.medicalReceipts?{medicalReceipts:p.medicalReceipts}:{}),excludedChildren:p.excludedChildren||[],estrangedFrom:p.estrangedFrom||[]};
   if(wasPlayer){
     if(successor){s.playerId=successor.id;s.dynasty.push(successor.id);successor.residence??={kind:"unrecorded"};if(s.social)s.social.location="street";event(s,successor.name+" inherited the family estate and is now the player character","player succession",[p.id,successor.id],{cause});}
     else{s.gameOver={week:s.week,player:p.id,cause};event(s,p.name+" died without a living adult child. The dynasty ended.","game over",[p.id],{cause});}
   }
+}
+// Coarse local introductions must use recorded presence instead of a numeric
+// actor-ID proxy. Existing couples keep their homes; no relocation, title or
+// financial transfer is implied by a marriage. Detailed social rules remain
+// unchanged; this is the background local-courtship search policy.
+export function backgroundLocalMatch(s,p,q){
+ if(!p||!q||p===q||p.dead||q.dead||p.departed||q.departed||p.partner!=null||q.partner!=null||p.age<18||q.age<18||Math.abs(p.age-q.age)>15||relatives(s,p,q))return false;
+ if(!s.transport)return q.id%s.wards.length===p.id%s.wards.length;
+ return Number.isSafeInteger(p.homeWard)&&!!s.wards[p.homeWard]&&p.homeWard===q.homeWard&&p.locationWard===p.homeWard&&q.locationWard===q.homeWard;
 }
 export function lives(s) {
   const rng = new Rng(s.socialSeed);
@@ -205,6 +222,7 @@ export function lives(s) {
       const baker = s.firms[12],
         cost = 2 + Math.floor(p.tastes.food * 3 + p.traits.gluttony * 2);
       if(settledProvision(s,p)){ /* Weekly need was already assessed before promotion. */ }
+      else if(dueMonthlyProvision(s,p)){ /* Actual ordinary food work/travel/consumption, not settlement debit. */ }
       else if (!baker.closed && baker.loaves && home.cash >= cost) {
         pay(home, baker, cost,"household bread");
         baker.loaves--;
@@ -290,7 +308,8 @@ export function lives(s) {
       if(p.rep||p.dead)continue;familyFields(p);p.age++;
       const cause=healthWeek(s,p,()=>{},52);
       if(cause){
-        const heir=heirs(s,p)[0];industrySuccession(s,p,heir);transitSuccession(s,p,heir);pay(p,heir||s.town,p.cash);
+        const heir=heirs(s,p)[0],estate=p.cash;const probate=captureEstate(s,p,{mode:"background",heir});industrySuccession(s,p,heir);transitSuccession(s,p,heir);pay(p,heir||s.town,estate);
+        archiveEstate(s,probate,{cause,transferredCash:estate});
         if(p.partner!=null)s.people[p.partner].partner=null;
         s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:p.age,cash:0,dead:s.week,cause,parents:p.parents,children:p.children,biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,health:p.health};continue;
       }
@@ -304,7 +323,7 @@ export function lives(s) {
     for(const p of familyRng.shuffle(adults)){
       familyFields(p);
       if(p.partner==null&&familyRng.next()<.18){
-        const q=adults.find(q=>q!==p&&q.partner==null&&!relatives(s,p,q)&&Math.abs(p.age-q.age)<=15&&q.id%s.wards.length===p.id%s.wards.length);
+        const q=adults.find(q=>backgroundLocalMatch(s,p,q));
         if(q){bond(p,q,2);pair(s,p,q);}
       }
     }

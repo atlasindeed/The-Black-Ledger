@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {startCampaign}from'./campaign-start.mjs';import{advanceWorld,census}from'./game.mjs';import{pay,closeBooks}from'./market.mjs';import{ordinaryPeriodAccount,observeOrdinaryTaxWeek,prepareOrdinaryPeriodTax,recordOrdinaryPeriodTax,finishOrdinaryTaxReview}from'./ordinary-period-tax.mjs';import{save,load}from'./save.mjs';import{mkdtempSync,rmSync}from'node:fs';import{tmpdir}from'node:os';import{join}from'node:path';
+test('actual ordinary recorded transfers offset losses across full four weeks; earlier partial is not backfilled, capital and dividends excluded, duplicate prevented',()=>{
+ const s=startCampaign(1851),b=s.firms[12],money=census(s).money;s.ordinaryPeriodTaxBasis=true;
+ // Controlled actual ledger transfers isolate the arithmetic; no fabricated
+ // buyers in the ordinary unattended trials below.
+ s.week=4;pay(s.town,b,100,'sales');observeOrdinaryTaxWeek(s);let a=prepareOrdinaryPeriodTax(s,b,100);assert.equal(a.basis,'legacy current week (partial initial window)');assert.equal(a.assessed,4);pay(b,s.government,4,'municipal tax');recordOrdinaryPeriodTax(s,a,4);assert.ok(prepareOrdinaryPeriodTax(s,b,100).already);finishOrdinaryTaxReview(s);closeBooks(s);
+ for(const [week,received,spent] of [[5,100,50],[6,10,40],[7,100,20],[8,0,0]]){s.week=week;if(received)pay(s.town,b,received,'sales');if(spent)pay(b,s.town,spent,'goods');if(week===7){pay(s.town,b,50,'owner capital');pay(b,s.people[b.owner],30,'dividend');}observeOrdinaryTaxWeek(s);if(week!==8)closeBooks(s);}
+ a=prepareOrdinaryPeriodTax(s,b,0);assert.equal(a.basis,'complete four-week recorded net');assert.equal(a.net,100);assert.equal(a.assessed,4);assert.deepEqual(a.weeks,[5,6,7,8]);pay(b,s.government,4,'municipal tax');recordOrdinaryPeriodTax(s,a,4);finishOrdinaryTaxReview(s);assert.ok(prepareOrdinaryPeriodTax(s,b,0).already);assert.equal(s.government.ordinaryPeriodTax.lastReview.assessments['firm:12'].paid,4);assert.equal(census(s).money,money);
+});
+test('ordinary period alternative uses actual paid firm receipts and cash caps with no default metadata',()=>{
+ const s=startCampaign(1851),money=census(s).money;assert.equal(s.government.ordinaryPeriodTax,undefined);s.ordinaryPeriodTaxBasis=true;advanceWorld(s,11);const l=s.government.ordinaryPeriodTax.lastReview;assert.equal(l.week,12);assert.deepEqual(l.weeks,[9,10,11,12]);assert.ok(l.complete&&l.paid>0);assert.ok(l.assessed>=l.paid);
+ for(const [key,row]of Object.entries(l.assessments)){assert.equal(row.net,l.accounts[key]?.net??0);assert.equal(row.paid,Math.min(row.cashBefore,row.assessed));assert.ok(row.assessed===Math.floor(Math.max(0,row.net)*.04));}
+ assert.equal(ordinaryPeriodAccount(s,s.wards[0]),null);assert.equal(census(s).money,money);
+ const dir=mkdtempSync(join(tmpdir(),'period-tax-'));try{save(s,join(dir,'s'));const r=load(join(dir,'s'));assert.deepEqual(r,s);advanceWorld(s,4);advanceWorld(r,4);assert.deepEqual(r,s);assert.equal(census(s).money,money);}finally{rmSync(dir,{recursive:true,force:true});}
+});

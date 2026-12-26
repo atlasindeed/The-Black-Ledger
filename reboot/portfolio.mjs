@@ -1,3 +1,4 @@
+import {standingPayrollView} from './payroll-view.mjs';
 import { crew, title } from "./careers.mjs";
 import { incoming } from "./operations.mjs";
 import { goods, keyOf, controls, inputs } from "./commerce.mjs";
@@ -161,6 +162,14 @@ export function portfolio(s, line) {
     console.log(
       "Volume sets a larger stock target and undercuts competitors. Margin adjusts prices to remaining demand. Both reserve wages and rent.",
     );
+    return true;
+  }
+  if (cmd === "payroll") {
+    const v=standingPayrollView(s,s.people[s.playerId],s.firms[Number(arg)]);
+    if(!v){console.log('No entitled payroll receipt available.');return true;}
+    console.log('Standing payroll · week '+v.week+' · '+v.access);
+    if(v.access==='business ledger')console.log('Actual wages '+v.paid+'d · rent '+v.rent+'d');
+    for(const x of v.employees)console.log(x.name+' · '+x.paid+'d paid / '+x.due+'d due · '+(x.recordedWorkUnits===null?'no calendar record':x.recordedWorkUnits+' recorded work units'));
     return true;
   }
   if (!["books", "inspect"].includes(cmd)) return false;

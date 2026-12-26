@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';import {startCampaign} from './campaign-start.mjs';import {enableOrdinarySources} from './source-land.mjs';import {act,actSource,advanceWorld,census} from './game.mjs';import {forced,clockUnits} from './action-time.mjs';import {save,load} from './save.mjs';import {commodityMarketNotice} from './commodity-market.mjs';
+const s=startCampaign(1851),p=s.people[0],money=census(s).money;const rights=enableOrdinarySources(s),id='agriculture:5:01',parcel=rights.land.find(x=>x.id===id);
+const run=c=>{for(let n=0;n<20;n++){if(forced(p))act(s,'sleep 8h');const r=act(s,c);if(!r?.forcedRest&&!r?.travelOnly)return r;}throw Error('Blocked '+c);};
+let shifts=0;while(p.cash<320&&shifts<100){try{run('work 10');shifts++;}catch(e){run('next');if(s.week>30)throw e;}}
+while(p.locationWard!==5)run('walk 5');assert.ok(p.cash>=320);const formed=run('found cloth 5'),b=s.firms[formed.firm];assert.equal(b.market,'cloth');
+console.log(JSON.stringify({phase:'buyer',week:s.week,player:p.cash,firm:b.id,capital:b.cash,ward:b.ward,shifts}));
+for(let n=0;n<8;n++){if(commodityMarketNotice(s,'region','flax',5)?.stockShortage>0)break;if(p.job==null&&b.cash>=20&&!b.closed)try{run('work '+b.id);}catch{}run('next');while(p.locationWard!==5)run('walk 5');}
+assert.ok(commodityMarketNotice(s,'region','flax',5)?.stockShortage>0);assert.equal(parcel.status,'offered');const snapshot=JSON.stringify(s);assert.throws(()=>act(s,'foundsource '+id));assert.equal(JSON.stringify(s),snapshot);
+const q=run('readsource '+id);assert.ok(q.stockShortage>0);for(const mutate of [(x,r)=>{x.town.cash+=r.cash-(q.total-1);r.cash=q.total-1;},(x,r)=>{r.knownSourceOpportunities[id].week--;},(x,r)=>{r.locationWard=4;}]){const c=structuredClone(s);mutate(c,c.people[0]);const before=JSON.stringify(c);assert.throws(()=>actSource(c,c.people[0],'foundsource '+id));assert.equal(JSON.stringify(c),before);}
+const at=clockUnits(s),moneyBefore=p.cash,government=s.government.cash;save(s,'before-source-player.save');const mirror=load('before-source-player.save'),z=actSource(mirror,mirror.people[0],'foundsource '+id),r=run('foundsource '+id);assert.deepEqual(z,r);assert.deepEqual(mirror,s);assert.equal(clockUnits(s),at+4);assert.equal(p.cash,moneyBefore-q.total);assert.equal(s.government.cash,government+q.landPrice);
+const f=s.industry.facilities[r.facility],c=s.industry.chains.find(x=>x.facilities[0]===f.id);assert.equal(f.cash,q.openingCapital);assert.equal(f.stock.flax,undefined);assert.equal(f.workers.length,0);assert.equal(c.created,0);assert.equal(c.delivered,0);
+console.log(JSON.stringify({phase:'found',week:s.week,receipt:r,notice:q,farmer:p.name,buyer:b.id,land:parcel.id,opening:f.cash}));
+for(let i=0;i<20&&!(c.businessInputFlow?.paid>0);i++){
+ if(!b.closed&&p.job==null&&b.cash>=20)try{run('work '+b.id);}catch{}run('next');
+ console.log(JSON.stringify({phase:'settle',week:s.week,buyerCash:b.cash,closed:b.closed,farmerCash:f.cash,stock:f.stock,workers:f.workers,paid:f.weekly,created:c.created,delivered:c.delivered,flow:c.businessInputFlow,statement:f.statement}));
+ assert.equal(census(s).money,money);
+}
+assert.ok(c.created>0&&c.wages>0&&c.businessInputFlow?.paid>0);assert.ok(c.businessInputFlow.last.supplierWorkers.every(id=>s.people[id]?.name));assert.equal(c.created,c.delivered+(f.stock.flax||0));save(s,'source-player-complete.save');assert.deepEqual(load('source-player-complete.save'),s);console.log(JSON.stringify({done:true,farmer:f.name,owner:p.name,workers:c.businessInputFlow.last.supplierWorkers.map(id=>s.people[id].name),created:c.created,delivered:c.delivered,paid:c.businessInputFlow.paid,wages:c.wages,buyer:b.name,money}));

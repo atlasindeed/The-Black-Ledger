@@ -1,0 +1,206 @@
+{
+  "cobbler": {
+    "products": [
+      {
+        "product": "footwear",
+        "label": "Pair of shoes",
+        "variant": "plain-shoes",
+        "category": "footwear",
+        "slot": "feet",
+        "layer": "outer",
+        "occupies": [
+          "feet:outer"
+        ],
+        "volume": 1,
+        "price": 7,
+        "serviceWeeks": 26,
+        "fit": "fitted",
+        "material": "plain leather",
+        "comfort": 65,
+        "warmth": 40,
+        "formality": 45,
+        "virtualCoverage": "feet",
+        "visual": {
+          "binding": "boot-material",
+          "color": "#6b5140",
+          "roughness": 0.78
+        }
+      },
+      {
+        "product": "work-boots",
+        "label": "Stout work boots",
+        "variant": "stout-work-boots",
+        "category": "footwear",
+        "slot": "feet",
+        "layer": "outer",
+        "occupies": [
+          "feet:outer"
+        ],
+        "volume": 1,
+        "price": 8,
+        "serviceWeeks": 34,
+        "fit": "fitted",
+        "material": "oiled leather",
+        "comfort": 77,
+        "warmth": 76,
+        "formality": 25,
+        "virtualCoverage": "feet",
+        "visual": {
+          "binding": "boot-material",
+          "color": "#65412b",
+          "roughness": 0.9
+        }
+      },
+      {
+        "product": "dress-boots",
+        "label": "Polished dress boots",
+        "variant": "polished-dress-boots",
+        "category": "footwear",
+        "slot": "feet",
+        "layer": "outer",
+        "occupies": [
+          "feet:outer"
+        ],
+        "volume": 1,
+        "price": 10,
+        "serviceWeeks": 24,
+        "fit": "fitted",
+        "material": "polished leather",
+        "comfort": 56,
+        "warmth": 52,
+        "formality": 90,
+        "virtualCoverage": "feet",
+        "visual": {
+          "binding": "boot-material",
+          "color": "#202229",
+          "roughness": 0.37
+        }
+      },
+      {
+        "product": "leather-belt",
+        "label": "Brass-buckle leather belt",
+        "variant": "brass-buckle-belt",
+        "category": "accessory",
+        "slot": "waist",
+        "layer": "accessory",
+        "occupies": [
+          "waist:accessory"
+        ],
+        "volume": 1,
+        "price": 5,
+        "serviceWeeks": 78,
+        "fit": "adjustable",
+        "material": "leather and brass",
+        "comfort": 60,
+        "warmth": 0,
+        "formality": 58,
+        "virtualCoverage": "waist",
+        "householdDemand": {
+          "cadence": 17,
+          "reserve": 24
+        }
+      },
+      {
+        "product": "work-apron",
+        "label": "Leather work apron",
+        "variant": "work-apron",
+        "category": "apparel",
+        "slot": "torso",
+        "layer": "outer",
+        "occupies": [
+          "torso:outer"
+        ],
+        "volume": 1,
+        "price": 8,
+        "serviceWeeks": 52,
+        "fit": "adjustable",
+        "material": "plain leather",
+        "comfort": 66,
+        "warmth": 28,
+        "formality": 15,
+        "virtualCoverage": "torso",
+        "householdDemand": {
+          "cadence": 19,
+          "reserve": 25
+        }
+      },
+      {
+        "product": "leather-waistcoat",
+        "label": "Leather waistcoat",
+        "variant": "leather-waistcoat",
+        "category": "apparel",
+        "slot": "torso",
+        "layer": "middle",
+        "occupies": [
+          "torso:middle"
+        ],
+        "volume": 1,
+        "price": 12,
+        "serviceWeeks": 65,
+        "fit": "fitted",
+        "material": "finished leather",
+        "comfort": 63,
+        "warmth": 62,
+        "formality": 55,
+        "virtualCoverage": "torso",
+        "householdDemand": {
+          "cadence": 23,
+          "reserve": 30
+        }
+      }
+    ],
+    "openingBatches": [
+      [
+        "footwear",
+        "footwear"
+      ],
+      [
+        "footwear",
+        "footwear"
+      ],
+      [
+        "footwear",
+        "footwear"
+      ],
+      [
+        "footwear",
+        "footwear"
+      ],
+      [
+        "footwear",
+        "footwear"
+      ],
+      [
+        "footwear",
+        "footwear"
+      ]
+    ],
+    "batches": [
+      [
+        "footwear",
+        "work-boots"
+      ],
+      [
+        "footwear",
+        "dress-boots"
+      ],
+      [
+        "footwear",
+        "leather-belt"
+      ],
+      [
+        "footwear",
+        "footwear"
+      ],
+      [
+        "footwear",
+        "work-apron"
+      ],
+      [
+        "footwear",
+        "leather-waistcoat"
+      ]
+    ],
+    "displayLimit": 2
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "products": [
+    {
+      "id": "flax",
+      "import": true,
+      "export": true,
+      "handling": "dry cargo",
+      "replacesLegacyRefill": true
+    },
+    {
+      "id": "milk",
+      "import": false,
+      "export": false,
+      "handling": "local perishable; no certified distant storage"
+    },
+    {
+      "id": "legal consultation",
+      "import": false,
+      "export": false,
+      "handling": "local attended service"
+    }
+  ],
+  "participants": [
+    {
+      "id": "hill-workforce",
+      "name": "Hill County working households",
+      "kind": "household",
+      "capital": 70,
+      "capacity": 20,
+      "members": 8,
+      "replacementWeeks": 40
+    },
+    {
+      "id": "fen-workforce",
+      "name": "Fen County mill households",
+      "kind": "household",
+      "capital": 160,
+      "capacity": 20,
+      "members": 8,
+      "replacementWeeks": 40
+    },
+    {
+      "id": "coast-workforce",
+      "name": "Coastal mill households",
+      "kind": "household",
+      "capital": 72,
+      "capacity": 16,
+      "members": 4,
+      "replacementWeeks": 40
+    },
+    {
+      "id": "regional-cart-workers",
+      "name": "Regional cargo workforce",
+      "kind": "household",
+      "capital": 36,
+      "capacity": 10,
+      "members": 0,
+      "replacementWeeks": 40
+    },
+    {
+      "id": "hill-farm",
+      "name": "Hill County Flax Growers",
+      "kind": "producer",
+      "capital": 100,
+      "capacity": 18,
+      "household": "hill-workforce",
+      "produce": "flax",
+      "shifts": 2,
+      "wage": 4,
+      "unitsPerShift": 3,
+      "ask": 6
+    },
+    {
+      "id": "fen-mill",
+      "name": "Fen County Linen Cooperative",
+      "kind": "processor",
+      "capital": 130,
+      "capacity": 20,
+      "household": "fen-workforce",
+      "input": "flax",
+      "produce": "regional linen article",
+      "shifts": 2,
+      "wage": 4,
+      "unitsPerShift": 2,
+      "bid": 7,
+      "ask": 18,
+      "gateway": 1
+    },
+    {
+      "id": "coast-mill",
+      "name": "Coastal Linen Workshop",
+      "kind": "processor",
+      "capital": 75,
+      "capacity": 14,
+      "household": "coast-workforce",
+      "input": "flax",
+      "produce": "regional linen article",
+      "shifts": 1,
+      "wage": 4,
+      "unitsPerShift": 2,
+      "bid": 5,
+      "ask": 18,
+      "gateway": 1
+    },
+    {
+      "id": "regional-cartage",
+      "name": "Fen and Hill Regional Cargo Cooperative",
+      "kind": "carrier",
+      "capital": 60,
+      "capacity": 12,
+      "household": "regional-cart-workers",
+      "trips": 3,
+      "loadLots": 8,
+      "wage": 4,
+      "fee": 6,
+      "gateway": 1
+    }
+  ]
+}

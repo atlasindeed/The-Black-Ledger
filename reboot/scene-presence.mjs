@@ -1,7 +1,7 @@
 // A read-only staging contract. It never advances the clock, creates an actor,
 // changes a reservation or invents physical coordinates. The art client may
 // choose an illustrative pose for an actually present person.
-import {clockUnits,timeOf} from './action-time.mjs';
+import {clockUnits,timeOf,PUBLIC_VENUES} from './action-time.mjs';
 import {playerChoices} from './street-book.mjs';
 import {known} from './social.mjs';
 import {readFileSync} from 'node:fs';
@@ -47,6 +47,9 @@ export function scenePresence(s,{ward,venue,viewerId=null,siteId=null}){
 // Authored clusters are reusable scene-local art definitions, not navigation.
 export function compileSceneSlots(templateId){
  const template=templates[templateId];if(!template)throw Error('Unknown scene template');
+ return compileSceneTemplate(template);
+}
+export function compileSceneTemplate(template){
  return template.groups.flatMap(g=>g.offsets.map((offset,i)=>({id:g.id+':'+i,group:g.id,layer:g.layer,priority:g.priority,focus:!!g.focus,anchor:[g.origin[0]+offset[0],g.origin[1]+offset[1],g.origin[2]],radius:g.radius??.43,poses:g.poses,...(g.actions?{actions:g.actions}:{})})));
 }
 function noOverlap(a,b){
@@ -82,4 +85,22 @@ export function sceneFrame(s,{mode,ward,venue,siteId=null,viewerId=null,template
  const slots=compileSceneSlots(selected),layout=stageSceneSlots(presence,slots,siteId??venue,focusActorId);
  const choices=mode==='player'?playerChoices(s,s.people[viewerId],new Set(layout.posed.map(x=>x.actorId))):{};
  return {schema:'blackwater.scene-frame.v1',mode,templateId:selected,presence,layout,...choices};
+}
+
+// Public venues already have canonical ward-level keys and actual timed
+// reservations. Expose that membership even where authored stage art does
+// not exist. This remains a logical scene scope, never a parcel, waypoint,
+// street coordinate, or permission to observe from another venue.
+export function publicVenueFrame(s,{mode,venue,ward=null,viewerId=null}){
+ if(!['developer','player'].includes(mode)||mode==='developer'&&viewerId!=null||mode==='player'&&!Number.isSafeInteger(viewerId))throw Error('Choose explicit developer or player scene scope');
+ if(typeof venue!=='string'||!Object.hasOwn(PUBLIC_VENUES,venue))throw Error('Choose a recorded public venue');
+ const canonicalWard=PUBLIC_VENUES[venue];
+ if(ward!==null&&ward!==canonicalWard)throw Error('The public venue does not belong to this ward');
+ const scope={ward:canonicalWard,venue,viewerId},templateId=Object.keys(templates).find(id=>templates[id].venue===venue)??null;
+ // For an already authored venue, use the exact existing stage contract.
+ // Otherwise do not synthesize a generic pose, room, anchor or slot.
+ const staged=templateId?sceneFrame(s,{...scope,mode,templateId}):null;
+ const presence=staged?.presence??scenePresence(s,scope);
+ return {schema:'blackwater.public-venue-presence.v1',mode,scope:{id:'venue:'+venue,venue,ward:canonicalWard,siteId:null,locationAuthority:'ward-level public venue'},
+  presence,staging:staged?{status:'authored',templateId,layout:staged.layout}:{status:'not-authored',templateId:null,layout:null}};
 }

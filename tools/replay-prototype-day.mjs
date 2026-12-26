@@ -1,0 +1,43 @@
+// Engine-native fictional game demonstration; no state mutation beyond the
+// existing shared campaign actions. Run from the current reviewed source.
+import assert from 'node:assert/strict';
+import {startPrototype} from '../reboot/prototype-profile.mjs';
+import {act,census} from '../reboot/game.mjs';
+import {save,load} from '../reboot/save.mjs';
+import {view,step,dayOrder} from '../presentation/living/bridge.mjs';
+import {projectPlayer} from '../presentation/player-slice/player_projection.mjs';
+import {calendar} from '../reboot/clock.mjs';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+const path=process.argv[2]||'replay-output';mkdirSync(path,{recursive:true});
+const s=startPrototype(),p=s.people[s.playerId],total=census(s).money,trace=[];
+const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const frame=(tag,command,before)=>{const q=projectPlayer(s,calendar),f=view(s,'life'),name=String(trace.length).padStart(2,'0')+'-'+tag,file=join(path,name+'.save.json');
+ const snapshot={tag,command,before,clock:q.clock,cash:p.cash,food:q.food_portions,home:q.home,location:q.location,job:p.job,plate:f.plate,site:f.site??null,actors:f.actors??[],wageEvidence:q.own_wage_evidence,actualActorSchedule:p.schedule?.current??null,money:census(s).money,stateHash:hash(s),save:name+'.save.json'};
+ assert.equal(snapshot.money,total);
+ save(s,file);assert.deepEqual(load(file),s);writeFileSync(join(path,name+'.view.json'),JSON.stringify({player:q,frame:f},null,2));trace.push(snapshot);console.log(JSON.stringify(snapshot));return snapshot;};
+const tiny=()=>({unit:s.clock.units,cash:p.cash,location:p.locationWard,food:p.foodStock||0});
+const run=(tag,cmd,ui=null)=>{const before=tiny();if(ui){const expected=structuredClone(s);act(expected,cmd);dayOrder(s,...ui);assert.deepEqual(s,expected,'UI diverged from terminal '+cmd);}else act(s,cmd);return frame(tag,cmd,before);};
+assert.equal(p.cash,6);assert.equal(p.residence.kind,'street');frame('opening-sixpence',null,null);
+run('walk-to-docks','walk 1',['walk','1']);assert.equal(p.locationWard,1);
+run('first-venue-shift','work 0');assert.equal(p.cash,18);
+run('second-venue-shift','work 0');assert.equal(p.cash,31);
+assert.equal(projectPlayer(s,calendar).own_wage_evidence[0].paid,25);
+run('recorded-membership','join 1');
+run('recorded-appointment','apply 0');assert.equal(p.job,0);
+run('rent-room','rentroom',['rentroom','']);assert.equal(p.cash,23);assert.equal(p.residence.kind,'rented');
+run('sleep-at-home','sleep 8h',['sleep','']);
+for(let i=0;i<3;i++)run('ordinary-time-'+i,'idle 4h',['wait4h','']);
+let before=tiny();step(s);const stage=frame('actual-staffed-venue','step',before);
+assert.equal(stage.plate,'tavern');assert.equal(stage.site,'site:1:00');assert.equal(stage.clock.unit,153);assert.ok(stage.actors.some(a=>a.actorId===p.id));
+const until=p.schedule.current.until;assert.equal(p.schedule.current.action,'work');assert.equal(p.schedule.current.firm,0);before=tiny();let steps=0;
+while(s.clock.units<until){step(s);steps++;}
+frame('completed-scheduled-reservation','step x'+steps,before);assert.equal(s.clock.units,164);assert.ok(!p.schedule.current);
+run('walk-to-rookery','walk 2',['walk','2']);run('walk-to-market','walk 3',['walk','3']);
+run('buy-bread','buybread 1',['buybread','']);assert.equal(p.cash,20);assert.equal(p.foodStock,1);
+run('walk-home-via-rookery','walk 2',['walk','2']);run('return-rented-room','walk 1',['walk','1']);assert.equal(p.locationWard,p.homeWard);
+run('eat-at-home','eat',['eat','']);assert.equal(p.foodStock,0);
+run('sleep-and-new-morning','sleep 8h',['sleep','']);assert.equal(s.clock.units,216);assert.equal(p.cash,20);assert.equal(census(s).money,total);
+writeFileSync(join(path,'trace.json'),JSON.stringify(trace,null,2));
+console.log('PASS: real sixpence-to-paid-venue-to-food-and-home trajectory, '+trace.length+' exact saves, existing eligible Daybook commands exactly match terminal, money '+total+' conserved.');

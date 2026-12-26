@@ -1,0 +1,10 @@
+{"seed":1851,"week":27,"money":6033006,"wardCash":1994760,"input":939600,"export":2818800,"aggregatePayroll":1862550,"namedPayroll":16650,"net":0}
+{"seed":1851,"week":53,"money":6033006,"wardCash":1994760,"input":1844400,"export":5533200,"aggregatePayroll":3655776,"namedPayroll":33024,"net":0}
+{"seed":1851,"week":79,"money":6033006,"wardCash":1994760,"input":2749200,"export":8247600,"aggregatePayroll":5449152,"namedPayroll":49248,"net":0}
+{"seed":1851,"week":105,"money":6033006,"wardCash":1994760,"input":3654000,"export":10962000,"aggregatePayroll":7242534,"namedPayroll":65466,"net":0}
+PASS exact matched state (excluding only additive finance record)
+{"seed":1852,"week":27,"money":6033006,"wardCash":1994760,"input":939600,"export":2818800,"aggregatePayroll":1862550,"namedPayroll":16650,"net":0}
+{"seed":1852,"week":53,"money":6033006,"wardCash":1994760,"input":1844400,"export":5533200,"aggregatePayroll":3655776,"namedPayroll":33024,"net":0}
+{"seed":1852,"week":79,"money":6033006,"wardCash":1994760,"input":2749200,"export":8247600,"aggregatePayroll":5449152,"namedPayroll":49248,"net":0}
+{"seed":1852,"week":105,"money":6033006,"wardCash":1994760,"input":3654000,"export":10962000,"aggregatePayroll":7242528,"namedPayroll":65472,"net":0}
+PASS exact matched state (excluding only additive finance record)

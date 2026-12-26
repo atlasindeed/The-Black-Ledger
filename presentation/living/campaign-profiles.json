@@ -1,0 +1,40 @@
+[
+  {
+    "id": "physical-provisions",
+    "label": "Physical provisions",
+    "description": "Monthly household provision policy uses actual physical food provisions.",
+    "flag": "--physical-provisions",
+    "property": "monthlyProvisionPolicy"
+  },
+  {
+    "id": "voluntary-work",
+    "label": "Voluntary work",
+    "description": "Workers may seek funded appointments and voluntarily leave supported workplaces.",
+    "flag": "--voluntary-work",
+    "property": "appointmentExitAutonomy"
+  },
+  {
+    "id": "teacher-development",
+    "label": "Teacher development",
+    "description": "Training and funded local teacher job application become voluntary actor decisions.",
+    "flag": "--teacher-development",
+    "property": "teacherDevelopment",
+    "savedProperties": [
+      {
+        "property": "teacherTrainingPolicy",
+        "label": "training"
+      },
+      {
+        "property": "teacherJobApplicationPolicy",
+        "label": "job application"
+      }
+    ]
+  },
+  {
+    "id": "proprietor-choice",
+    "label": "Proprietor choice",
+    "description": "Ordinary proprietors may pursue eligible local funded operating decisions.",
+    "flag": "--proprietor-choice",
+    "property": "ordinaryProprietorChoice"
+  }
+]

@@ -31,6 +31,7 @@ function proposals(s){
   const staff=s.people.filter(p=>alive(p)&&roles.includes(p.civicJob)).map(p=>p.id);
   if(staff.length)list.push(make(key,0,name,template,w,d,'public-function visual premise proposal',{type:'civicRoles',roles,staff,actualPublicDesk:roles.includes('clerk')?s.government.publicDesk?.clerk:null}));
  }
+ if(s.government?.clinic){const c=s.government.clinic;list.push(make(c.id,c.ward,c.name,'municipal_office',9,9.2,'actual registered medical service; visual premise proposal',{type:'medicalClinic',id:c.id,provider:c.provider}));}
  for(const [name,ward]of Object.entries(PUBLIC_VENUES)){
   const [template,w,d]=name==='market'?['open_market',10,10]:name==='garden'?['public_garden',11,9]:['municipal_office',9,9.2];
   list.push(make('venue:'+name,ward,name,template,w,d,'actual ward-level public venue; proposed visual premise',{type:'publicVenue',id:name}));
@@ -66,7 +67,8 @@ export function initOpeningInfrastructure(s){
   const p=findPlot(s,r,used);
   if(!p){unplaced.push({...r,status:'unplaced physical premises candidate; no adequate land'});continue;}
   used.push(p.bounds);
-  sites.push({...r,siteId:'opening-infra:'+r.sourceKey,visualId:'opening-infra:'+r.sourceKey,center:{x:p.x,y:p.y},bounds:p.bounds,rotation:0,parcelOwner:null,constructionFunding:null,accessStatus:'candidate address; not connected to actual parcel travel',status:'new authored premise projection, not evidence of existing separate title/structure'});
+  const actualClinic=r.source.type==='medicalClinic';
+  sites.push({...r,siteId:'opening-infra:'+r.sourceKey,visualId:'opening-infra:'+r.sourceKey,center:{x:p.x,y:p.y},bounds:p.bounds,rotation:0,parcelOwner:actualClinic?'municipality':null,constructionFunding:null,accessStatus:actualClinic?'established public clinic; ward-level travel, authored site anchor':'candidate address; not connected to actual parcel travel',status:actualClinic?'opening registered municipal clinic; building placement authored':'new authored premise projection, not evidence of existing separate title/structure'});
  }
  // Actual route-service wards, but no stop entities in runtime: proposed marker only, do not change transit.
  const stops=s.wards.map((w,ward)=>({id:'candidate-stop:'+ward,ward,name:w.name,anchorNode:'ward:'+ward+':junction',routes:s.transport.routes.filter(r=>r.wards.includes(ward)).map(r=>r.id),status:'proposed stop marker; route serves ward, actual stop not modeled'})).filter(r=>r.routes.length);

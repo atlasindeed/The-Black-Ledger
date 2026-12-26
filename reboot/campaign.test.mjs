@@ -1,5 +1,6 @@
 import { replay as act, scheduledCommands } from "./replay-timing.mjs";
 import { business } from "./words.mjs";
+import {pay} from "./market.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -63,8 +64,7 @@ test("failed firms leave other jobs and funded reopening intact", () => {
   const s = start(),
     before = census(s);
   for (const b of s.firms.slice(0, 3)) {
-    s.court.cash += b.cash;
-    b.cash = 0;
+    pay(b,s.court,b.cash,"controlled failure shock");
     b.stock = {};
   }
   act(s, "wait 1");

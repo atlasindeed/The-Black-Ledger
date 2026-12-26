@@ -1,0 +1,9 @@
+# Genuine title authority and optional ordinary opportunity assessment
+
+The historical private omnibus opening owner remains a recorded starting fact, never a fallback seller. A missing, invalid, deceased or non-titleholder listing cannot authorize a transfer. Existing actual posted title and paid owner receive the transaction. Controlled differing-seller proof pays the actual current listing owner, not the earlier resident; false/missing listings do not mutate state or move money, and display as unavailable. Existing estate and Tommy replays, 15 focused checks, and two 26-week raw default comparisons match (6,033,006d).
+
+The separate optional ordinary recruitment pilot removes numeric-ID admission cutoffs from selected recurring lawful local industry, construction and omnibus staff opportunities using shared economic assessment. Actual formerly excluded low-ID residents from both seeds earn genuine intended industry payroll with feasible commute. 104-week comparisons produced 11/5 distinct formerly excluded industrial wage recipients, higher aggregate actual paid receipts, mixed welfare and closures. The pilot stays internally OFF; it does not claim universal timing parity or all titles/ages/role restrictions corrected. Detailed actors require an actual timed executor rather than invented coarse attendance. A narrower new-full-world numeric-gate review remains separate. [Actual shared scope and paired outcomes](opportunity-REPORT.md).
+
+This is not a claim that the current full-world default has eliminated all legacy actor gates; see [actual audit](../ordinary-opportunity-audit/REPORT.md).
+
+Combined source acceptance: 477/477 native checks across 141 files, 34 connected, 34 standalone, five map checks. See exact [native gate](native-gate.log), [connected gate](connected-gate.log), [standalone gate](standalone-gate.log) and [map gate](map-gate.log). No default activation of the broader assessment.

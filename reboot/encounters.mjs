@@ -1,3 +1,4 @@
+import {carryingRemaining} from './carrying.mjs';
 import {collectable} from './obligations.mjs';
 import {propertyCards} from './property-cards.mjs';
 import {quantity} from './words.mjs';
@@ -73,7 +74,7 @@ export function encounter(s, p, kind, id) {
       : null;
   if (kind === "theft" || card.goods)
     check(
-      item && Object.values(p.stock || {}).reduce((n, x) => n + x, 0) < 16,
+      item && carryingRemaining(p)>0,
       "Need goods at the venue and room in your inventory",
     );
   else check(target.cash > 0, "Nothing to collect");

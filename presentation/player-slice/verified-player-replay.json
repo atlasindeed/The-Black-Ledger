@@ -1,0 +1,520 @@
+[
+  {
+    "cash": 6.0,
+    "clock": {
+      "day": 1.0,
+      "hour": 0.0,
+      "minute": 0.0,
+      "unit": 0.0,
+      "week": 1.0
+    },
+    "districts": [
+      {
+        "id": 0.0,
+        "name": "Old Borough"
+      },
+      {
+        "id": 1.0,
+        "name": "East Docks"
+      },
+      {
+        "id": 2.0,
+        "name": "The Rookery"
+      },
+      {
+        "id": 3.0,
+        "name": "Market Ward"
+      },
+      {
+        "id": 4.0,
+        "name": "Iron Quarter"
+      },
+      {
+        "id": 5.0,
+        "name": "West End"
+      },
+      {
+        "id": 6.0,
+        "name": "Northfields"
+      },
+      {
+        "id": 7.0,
+        "name": "Southbank"
+      }
+    ],
+    "ended": false,
+    "food_portions": 0.0,
+    "home": {
+      "id": 2.0,
+      "kind": "street",
+      "name": "The Rookery"
+    },
+    "hungry": false,
+    "location": {
+      "id": 2.0,
+      "name": "The Rookery"
+    },
+    "person": {
+      "age": 18.0,
+      "name": "Kit Finch"
+    },
+    "schema": "blackwater.player-view.v1",
+    "signs": []
+  },
+  {
+    "cash": 6.0,
+    "clock": {
+      "day": 1.0,
+      "hour": 1.0,
+      "minute": 0.0,
+      "unit": 4.0,
+      "week": 1.0
+    },
+    "districts": [
+      {
+        "id": 0.0,
+        "name": "Old Borough"
+      },
+      {
+        "id": 1.0,
+        "name": "East Docks"
+      },
+      {
+        "id": 2.0,
+        "name": "The Rookery"
+      },
+      {
+        "id": 3.0,
+        "name": "Market Ward"
+      },
+      {
+        "id": 4.0,
+        "name": "Iron Quarter"
+      },
+      {
+        "id": 5.0,
+        "name": "West End"
+      },
+      {
+        "id": 6.0,
+        "name": "Northfields"
+      },
+      {
+        "id": 7.0,
+        "name": "Southbank"
+      }
+    ],
+    "ended": false,
+    "food_portions": 0.0,
+    "home": {
+      "id": 2.0,
+      "kind": "street",
+      "name": "The Rookery"
+    },
+    "hungry": false,
+    "location": {
+      "id": 3.0,
+      "name": "Market Ward"
+    },
+    "person": {
+      "age": 18.0,
+      "name": "Kit Finch"
+    },
+    "schema": "blackwater.player-view.v1",
+    "signs": [
+      {
+        "id": 12.0,
+        "name": "Cobb Bakery",
+        "nearby": true,
+        "open": true,
+        "seen_unit": 4.0,
+        "seen_week": 1.0,
+        "type": "bakery",
+        "ward": {
+          "id": 3.0,
+          "name": "Market Ward"
+        }
+      }
+    ]
+  },
+  {
+    "cash": 18.0,
+    "clock": {
+      "day": 1.0,
+      "hour": 5.0,
+      "minute": 0.0,
+      "unit": 20.0,
+      "week": 1.0
+    },
+    "districts": [
+      {
+        "id": 0.0,
+        "name": "Old Borough"
+      },
+      {
+        "id": 1.0,
+        "name": "East Docks"
+      },
+      {
+        "id": 2.0,
+        "name": "The Rookery"
+      },
+      {
+        "id": 3.0,
+        "name": "Market Ward"
+      },
+      {
+        "id": 4.0,
+        "name": "Iron Quarter"
+      },
+      {
+        "id": 5.0,
+        "name": "West End"
+      },
+      {
+        "id": 6.0,
+        "name": "Northfields"
+      },
+      {
+        "id": 7.0,
+        "name": "Southbank"
+      }
+    ],
+    "ended": false,
+    "food_portions": 0.0,
+    "home": {
+      "id": 2.0,
+      "kind": "street",
+      "name": "The Rookery"
+    },
+    "hungry": false,
+    "location": {
+      "id": 3.0,
+      "name": "Market Ward"
+    },
+    "person": {
+      "age": 18.0,
+      "name": "Kit Finch"
+    },
+    "schema": "blackwater.player-view.v1",
+    "signs": [
+      {
+        "id": 12.0,
+        "name": "Cobb Bakery",
+        "nearby": true,
+        "open": true,
+        "seen_unit": 20.0,
+        "seen_week": 1.0,
+        "type": "bakery",
+        "ward": {
+          "id": 3.0,
+          "name": "Market Ward"
+        }
+      }
+    ]
+  },
+  {
+    "cash": 15.0,
+    "clock": {
+      "day": 1.0,
+      "hour": 5.0,
+      "minute": 30.0,
+      "unit": 22.0,
+      "week": 1.0
+    },
+    "districts": [
+      {
+        "id": 0.0,
+        "name": "Old Borough"
+      },
+      {
+        "id": 1.0,
+        "name": "East Docks"
+      },
+      {
+        "id": 2.0,
+        "name": "The Rookery"
+      },
+      {
+        "id": 3.0,
+        "name": "Market Ward"
+      },
+      {
+        "id": 4.0,
+        "name": "Iron Quarter"
+      },
+      {
+        "id": 5.0,
+        "name": "West End"
+      },
+      {
+        "id": 6.0,
+        "name": "Northfields"
+      },
+      {
+        "id": 7.0,
+        "name": "Southbank"
+      }
+    ],
+    "ended": false,
+    "food_portions": 1.0,
+    "home": {
+      "id": 2.0,
+      "kind": "street",
+      "name": "The Rookery"
+    },
+    "hungry": false,
+    "location": {
+      "id": 3.0,
+      "name": "Market Ward"
+    },
+    "person": {
+      "age": 18.0,
+      "name": "Kit Finch"
+    },
+    "schema": "blackwater.player-view.v1",
+    "signs": [
+      {
+        "id": 12.0,
+        "name": "Cobb Bakery",
+        "nearby": true,
+        "open": true,
+        "seen_unit": 22.0,
+        "seen_week": 1.0,
+        "type": "bakery",
+        "ward": {
+          "id": 3.0,
+          "name": "Market Ward"
+        }
+      }
+    ]
+  },
+  {
+    "cash": 15.0,
+    "clock": {
+      "day": 1.0,
+      "hour": 6.0,
+      "minute": 0.0,
+      "unit": 24.0,
+      "week": 1.0
+    },
+    "districts": [
+      {
+        "id": 0.0,
+        "name": "Old Borough"
+      },
+      {
+        "id": 1.0,
+        "name": "East Docks"
+      },
+      {
+        "id": 2.0,
+        "name": "The Rookery"
+      },
+      {
+        "id": 3.0,
+        "name": "Market Ward"
+      },
+      {
+        "id": 4.0,
+        "name": "Iron Quarter"
+      },
+      {
+        "id": 5.0,
+        "name": "West End"
+      },
+      {
+        "id": 6.0,
+        "name": "Northfields"
+      },
+      {
+        "id": 7.0,
+        "name": "Southbank"
+      }
+    ],
+    "ended": false,
+    "food_portions": 0.0,
+    "home": {
+      "id": 2.0,
+      "kind": "street",
+      "name": "The Rookery"
+    },
+    "hungry": false,
+    "location": {
+      "id": 3.0,
+      "name": "Market Ward"
+    },
+    "person": {
+      "age": 18.0,
+      "name": "Kit Finch"
+    },
+    "schema": "blackwater.player-view.v1",
+    "signs": [
+      {
+        "id": 12.0,
+        "name": "Cobb Bakery",
+        "nearby": true,
+        "open": true,
+        "seen_unit": 24.0,
+        "seen_week": 1.0,
+        "type": "bakery",
+        "ward": {
+          "id": 3.0,
+          "name": "Market Ward"
+        }
+      }
+    ]
+  },
+  {
+    "cash": 7.0,
+    "clock": {
+      "day": 1.0,
+      "hour": 7.0,
+      "minute": 0.0,
+      "unit": 28.0,
+      "week": 1.0
+    },
+    "districts": [
+      {
+        "id": 0.0,
+        "name": "Old Borough"
+      },
+      {
+        "id": 1.0,
+        "name": "East Docks"
+      },
+      {
+        "id": 2.0,
+        "name": "The Rookery"
+      },
+      {
+        "id": 3.0,
+        "name": "Market Ward"
+      },
+      {
+        "id": 4.0,
+        "name": "Iron Quarter"
+      },
+      {
+        "id": 5.0,
+        "name": "West End"
+      },
+      {
+        "id": 6.0,
+        "name": "Northfields"
+      },
+      {
+        "id": 7.0,
+        "name": "Southbank"
+      }
+    ],
+    "ended": false,
+    "food_portions": 0.0,
+    "home": {
+      "id": 3.0,
+      "kind": "rented",
+      "name": "Market Ward"
+    },
+    "hungry": false,
+    "location": {
+      "id": 3.0,
+      "name": "Market Ward"
+    },
+    "person": {
+      "age": 18.0,
+      "name": "Kit Finch"
+    },
+    "schema": "blackwater.player-view.v1",
+    "signs": [
+      {
+        "id": 12.0,
+        "name": "Cobb Bakery",
+        "nearby": true,
+        "open": true,
+        "seen_unit": 28.0,
+        "seen_week": 1.0,
+        "type": "bakery",
+        "ward": {
+          "id": 3.0,
+          "name": "Market Ward"
+        }
+      }
+    ]
+  },
+  {
+    "cash": 7.0,
+    "clock": {
+      "day": 1.0,
+      "hour": 15.0,
+      "minute": 0.0,
+      "unit": 60.0,
+      "week": 1.0
+    },
+    "districts": [
+      {
+        "id": 0.0,
+        "name": "Old Borough"
+      },
+      {
+        "id": 1.0,
+        "name": "East Docks"
+      },
+      {
+        "id": 2.0,
+        "name": "The Rookery"
+      },
+      {
+        "id": 3.0,
+        "name": "Market Ward"
+      },
+      {
+        "id": 4.0,
+        "name": "Iron Quarter"
+      },
+      {
+        "id": 5.0,
+        "name": "West End"
+      },
+      {
+        "id": 6.0,
+        "name": "Northfields"
+      },
+      {
+        "id": 7.0,
+        "name": "Southbank"
+      }
+    ],
+    "ended": false,
+    "food_portions": 0.0,
+    "home": {
+      "id": 3.0,
+      "kind": "rented",
+      "name": "Market Ward"
+    },
+    "hungry": false,
+    "location": {
+      "id": 3.0,
+      "name": "Market Ward"
+    },
+    "person": {
+      "age": 18.0,
+      "name": "Kit Finch"
+    },
+    "schema": "blackwater.player-view.v1",
+    "signs": [
+      {
+        "id": 12.0,
+        "name": "Cobb Bakery",
+        "nearby": true,
+        "open": true,
+        "seen_unit": 60.0,
+        "seen_week": 1.0,
+        "type": "bakery",
+        "ward": {
+          "id": 3.0,
+          "name": "Market Ward"
+        }
+      }
+    ]
+  }
+]

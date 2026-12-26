@@ -1,0 +1,45 @@
+{
+  "scope": "Ordinary household tool definitions. Farm hoe may bind to optional real production, purchase and paid work use; other entries remain unbound.",
+  "products": [
+    {
+      "product": "household-hammer",
+      "label": "Household carpenter's hammer",
+      "slot": null,
+      "volume": 2,
+      "serviceWeeks": 260,
+      "purpose": "ordinary household and carpentry work"
+    },
+    {
+      "product": "carpentry-handplane",
+      "label": "Carpenter's hand plane",
+      "slot": null,
+      "volume": 2,
+      "serviceWeeks": 208,
+      "purpose": "ordinary carpentry"
+    },
+    {
+      "product": "farm-hoe",
+      "label": "Farm hoe",
+      "slot": null,
+      "volume": 3,
+      "serviceWeeks": 156,
+      "purpose": "ordinary farming",
+      "wearProfile": {
+        "work": 1,
+        "travel": 0,
+        "other": 0,
+        "unitsPerWeek": 80
+      },
+      "workRoles": [
+        {
+          "chain": "grain",
+          "stage": "source"
+        },
+        {
+          "chain": "roots",
+          "stage": "source"
+        }
+      ]
+    }
+  ]
+}

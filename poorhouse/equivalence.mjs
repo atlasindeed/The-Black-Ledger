@@ -1,0 +1,4 @@
+import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';import {resolve} from 'node:path';
+const base=process.argv[2];if(!base)throw Error('Pass baseline root');
+async function check(root,seed){const {startCampaign}=await import(pathToFileURL(resolve(root,'reboot/campaign-start.mjs'))),{advanceWorld,census}=await import(pathToFileURL(resolve(root,'reboot/game.mjs')));const s=startCampaign(seed,{fullWorld:true}),hashes=[],money=census(s).money;for(let i=0;i<52;i++){advanceWorld(s,1);assert.equal(census(s).money,money);hashes.push(createHash('sha256').update(JSON.stringify(s)).digest('hex'));}return {hashes,money};}
+for(const seed of [1851,1853]){const [a,b]=await Promise.all([check(base,seed),check('.',seed)]);assert.deepEqual(a,b);console.log(JSON.stringify({seed,weeklyExact:a.hashes.length,finalHash:a.hashes.at(-1),money:a.money}));}

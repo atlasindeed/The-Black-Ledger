@@ -1,0 +1,11 @@
+{
+  "scope": "Fictional ordinary clothing wear weights per recorded quarter-hour of equipped activity. No real-world material lifespan claim.",
+  "profiles": {
+    "footwear":{"work":1,"travel":2,"other":0,"unitsPerWeek":160},
+    "work-boots":{"work":1,"travel":2,"other":0,"unitsPerWeek":160},
+    "dress-boots":{"work":2,"travel":2,"other":0,"unitsPerWeek":160},
+    "leather-belt":{"work":1,"travel":1,"other":1,"unitsPerWeek":448},
+    "work-apron":{"work":2,"travel":0,"other":0,"unitsPerWeek":320},
+    "leather-waistcoat":{"work":1,"travel":1,"other":1,"unitsPerWeek":448}
+  }
+}

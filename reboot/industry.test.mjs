@@ -35,7 +35,8 @@ test('local cereal, dairy, poultry and root crop chains employ named staff and s
  const grain=s.industry.chains.find(c=>c.id==='grain'),dairy=s.industry.chains.find(c=>c.id==='dairy');
  assert.ok(grain.created>0&&grain.delivered>0&&dairy.created>0&&dairy.delivered>0);
  assert.ok(Object.values(grain.consumed).some(n=>n>0)&&Object.values(dairy.consumed).some(n=>n>0));
- assert.ok(dairy.spoiled>=0);
+ // No spoilage receipt is recorded when all perishable output is sold.
+ assert.ok(Number.isSafeInteger(dairy.spoiled??0)&&(dairy.spoiled??0)>=0);
  for(const key of ['grain','dairy','poultry','roots']){const c=s.industry.chains.find(c=>c.id===key);assert.ok(c.created>0&&c.delivered>0&&Object.values(c.consumed).some(n=>n>0));}
  for(const c of s.industry.chains.filter(c=>c.localRetail))for(const id of c.facilities){const f=s.industry.facilities[id];assert.ok(f.workers.length>0);assert.ok(f.workers.every(id=>s.people[id].industryJob===f.id));}
  assert.equal(census(s).money,before);

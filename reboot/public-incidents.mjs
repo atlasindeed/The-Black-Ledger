@@ -106,6 +106,7 @@ export function publicOptions(s, p, visible) {
 function harm(s, p, weeks) {
   p.sick = Math.max(p.sick || 0, weeks);
   p.health.wear += weeks * 30;
+  if(s.government?.clinic)return; // care is now an optional actual appointment, not an automatic charge
   const bill = pay(p, s.town, Math.min(p.cash, 3 * weeks));
   event(
     s,

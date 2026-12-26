@@ -1,3 +1,6 @@
+import {externalExportHeld} from './ordinary-external.mjs';
+import {ordinaryReserved} from './ordinary-freight.mjs';
+import {payNamedWage} from './named-income.mjs';
 // Representative, voluntary lawful roots forward-order contract.
 // Units/prices are the existing fictional inventory and wage contracts.
 // A named cart business is the actual buyer; no assumed final household sale.
@@ -11,7 +14,7 @@ const orders=s=>s.industry?.forwardOrders||[];
 const activeReservation=s=>{const i=s.industry?.rootForwardReservation;return i==null?null:orders(s)[i];};
 const heldStock=f=>Object.values(f.stock).reduce((n,v)=>n+v,0);
 export const forwardHeld=(s,f,item)=>f.chain!=='roots'||item!=='potatoes'?0:(f.forwardReadyIds||[]).reduce((n,i)=>n+(orders(s)[i]?.held||0),0);
-export const uncommittedFinished=(s,f,item)=>Math.max(0,(f.stock[item]||0)-forwardHeld(s,f,item));
+export const uncommittedFinished=(s,f,item)=>Math.max(0,(f.stock[item]||0)-forwardHeld(s,f,item)-(s.ordinaryFreight?ordinaryReserved(s,f,item):0)-(s.ordinaryExternal?externalExportHeld(s,f,item):0));
 export const readyForwardOrder=(s,buyer)=>{const i=buyer.outlet?.forwardOrderId;if(i==null)return null;const o=orders(s)[i];return o?.status==='ready'?o:null;};
 function roots(s){const c=s.industry?.chains.find(c=>c.id==='roots');return c?{c,carrier:s.industry.facilities[c.facilities[1]],processor:s.industry.facilities[c.facilities.at(-1)]}:null;}
 function actualFullShift(s,p,f){return alive(p)&&p.age<65&&p.industryJob===f.id&&f.workers.includes(p.id)&&(p.rep?(p.schedule?.work?.['industry:'+f.id]||0)>=WORK_DAYS_PER_WEEK*2:p.lastCommute?.week===s.week&&p.lastCommute.work===facilityWard(f)&&p.lastCommute.days===WORK_DAYS_PER_WEEK);}
@@ -67,7 +70,7 @@ export function settleRootForward(s,c,processor){
  if(o.cash!==AMOUNT)throw Error('Forward escrow amount violated');
  pay(o,processor,AMOUNT,'staple forward sale');
  const bought=trade(carrier,processor,o.raw,INPUT_PRICE,o.quantity);if(bought!==o.quantity)throw Error('Reserved actual raw delivery failed');
- pay(processor,worker,WAGE,'industrial payroll');worker.lastLawfulPay={week:s.week,facility:processor.id,amount:WAGE};c.wages+=WAGE;processor.stock[o.raw]-=bought;processor.stock[o.item]=(processor.stock[o.item]||0)+bought;c.converted+=bought;c.byGood[o.item]=(c.byGood[o.item]||0)+bought;
+ payNamedWage(s,processor,worker,WAGE,'industrial payroll','industrial',processor.id);worker.lastLawfulPay={week:s.week,facility:processor.id,amount:WAGE};c.wages+=WAGE;processor.stock[o.raw]-=bought;processor.stock[o.item]=(processor.stock[o.item]||0)+bought;c.converted+=bought;c.byGood[o.item]=(c.byGood[o.item]||0)+bought;
  o.status='ready';delete s.industry.rootForwardReservation;processor.forwardReadyIds??=[];processor.forwardReadyIds.push(o.id);o.producedWeek=s.week;o.paid=AMOUNT;o.materials=bought*INPUT_PRICE;o.wages=WAGE;o.held=bought;
  s.events.push([s.week,'Named worker completed funded lawful forward goods',{kind:'staple forward production',actors:[worker.id,processor.owner],order:o.id,worker:worker.id,quantity:bought,paid:AMOUNT}]);return o;
 }
@@ -105,6 +108,6 @@ export function forwardOrderWeek(s){
  }
 }
 export function forwardOrderView(s,p){
- const own=orders(s).filter(o=>s.industry.facilities[o.buyer]?.owner===p.id||s.industry.facilities[o.processor]?.owner===p.id);
+ const own=orders(s).filter(o=>o.kind!=='ordinary input freight').filter(o=>s.industry.facilities[o.buyer]?.owner===p.id||s.industry.facilities[o.processor]?.owner===p.id);
  return ['YOUR LAWFUL FORWARD ORDERS',...own.map(o=>`[${o.id}] ${o.quantity} ${o.item} · ${o.status} · ${o.cash}d escrow · held ${o.held}`),...(own.length?[]:['No orders.'])].join('\\n');
 }

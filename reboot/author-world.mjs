@@ -2,12 +2,13 @@
 // campaign save, not a second runtime. No overwrite of a saved campaign.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
-import {start,census} from './game.mjs';
+import {census} from './game.mjs';
+import {startCampaign} from './campaign-start.mjs';
 import {employmentRecords,employmentConflicts} from './employment.mjs';
 import {facilityWard} from './information.mjs';
 export function buildAuthoredWorld(seed,extraIndustries=[]){
  if(!Number.isSafeInteger(seed))throw Error('Seed must be an integer');
- const s=start(seed,{extraIndustries});
+ const s=startCampaign(seed,{fullWorld:true,extraIndustries});
  const facilities=s.industry.facilities.filter(f=>extraIndustries.some(d=>d.id===f.chain));
  const audit={seed,catalogRevision:s.industry.catalogRevision??'default',money:census(s).money,
   employmentConflicts:employmentConflicts(s),

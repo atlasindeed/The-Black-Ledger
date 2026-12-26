@@ -1,3 +1,4 @@
+import {medicalView} from "./medical.mjs";
 import { visiblePeople, shortProfile } from "./social.mjs";
 import {
   business,
@@ -45,6 +46,14 @@ charter gang NAME   •   family, syndicate or company also available   •   co
 dues AMOUNT   recruit PERSON (18d)   branch LINE WARD (100d)   grant FIRM AMOUNT
 split NAME (personal holding, no post, 60d)   leave   •   weekly costs depend on group type and membership`);
       break;
+    case "clinic": {
+      const v=medicalView(s,me);
+      if(!v.established){console.log("No registered public clinic.");break;}
+      console.log(v.name+" • "+s.wards[v.ward].name+" • "+v.fee+"d consultation");
+      console.log(v.available?"["+v.provider.name+"] Available now. Use consultclinic.":!v.located?"Travel to Old Borough.":!v.needsCare?"No current illness needs care.":"No staffed consultation available at present.");
+      if(v.lastReceipt)console.log("Latest receipt: "+v.lastReceipt.providerName+" • "+v.lastReceipt.fee+"d • week "+v.lastReceipt.week);
+      break;
+    }
     case "people":
       for(const p of visiblePeople(s,me).filter(q=>q.id!==me.id)) console.log("["+p.id+"] "+shortProfile(s,me,p));
       break;

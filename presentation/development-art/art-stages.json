@@ -1,0 +1,224 @@
+{
+  "scope": "Art-only future template, no recorded simulation construction event",
+  "engineChanges": 0,
+  "actualActorCount": 0,
+  "inventoryClaim": false,
+  "noNewSiteClaim": true,
+  "candidatePlacementReference": {
+    "parcelId": "development:4:01",
+    "proposedSiteId": "site:4:development-01",
+    "proposedBuildingId": "building:4:development-01",
+    "template": "commercial_row",
+    "center": {
+      "x": 82,
+      "y": -62
+    },
+    "bounds": {
+      "minX": 78.5,
+      "maxX": 85.5,
+      "minY": -68,
+      "maxY": -56
+    },
+    "rotation": 180,
+    "authority": "Placement copied from separately verified transit agent candidate; art package makes no actual simulation event claim"
+  },
+  "stages": [
+    {
+      "stage": "approved-empty",
+      "visualGate": "Requires actual approved plot; no funded active build",
+      "plotIdentity": "art-local commercial_row template only; no actual newly approved plot",
+      "candidateEnvelope": {
+        "minX": -3.5,
+        "maxX": 3.5,
+        "minY": -6.0,
+        "maxY": 6.0
+      },
+      "meshBounds": [
+        [
+          -3.5,
+          -6.0,
+          -0.3100000023841858
+        ],
+        [
+          3.5,
+          6.0,
+          0.039500001817941666
+        ]
+      ],
+      "moduleOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "location": [
+          13.0,
+          -20.0,
+          15.0
+        ],
+        "rotation": [
+          1.088112473487854,
+          1.158893514485726e-08,
+          0.5763753652572632
+        ],
+        "orthoScale": 22.5,
+        "resolution": [
+          1280,
+          1000
+        ]
+      },
+      "meshCount": 1,
+      "glb": "approved-empty.glb",
+      "glbSha256": "c255325dfd8e84616e726f62fc3f38e52331fb731b68da467393b008550a791b",
+      "blend": "approved-empty.blend",
+      "blendSha256": "3c7029527ebdd103132197ae2566c7cde98a655858141524addc5e8485167980"
+    },
+    {
+      "stage": "funded-works-active",
+      "visualGate": "Requires same plot + actual active funded construction contract",
+      "plotIdentity": "art-local commercial_row template only; no actual newly approved plot",
+      "candidateEnvelope": {
+        "minX": -3.5,
+        "maxX": 3.5,
+        "minY": -6.0,
+        "maxY": 6.0
+      },
+      "meshBounds": [
+        [
+          -3.5,
+          -6.0,
+          -0.3100000023841858
+        ],
+        [
+          3.5,
+          6.0,
+          5.21999979019165
+        ]
+      ],
+      "moduleOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "location": [
+          13.0,
+          -20.0,
+          15.0
+        ],
+        "rotation": [
+          1.088112473487854,
+          1.158893514485726e-08,
+          0.5763753652572632
+        ],
+        "orthoScale": 22.5,
+        "resolution": [
+          1280,
+          1000
+        ]
+      },
+      "meshCount": 2,
+      "glb": "funded-works-active.glb",
+      "glbSha256": "f663c909817f1fecc10d50046193d7304d5718a44e0dd2730c952b08ab357b93",
+      "blend": "funded-works-active.blend",
+      "blendSha256": "f57b1ad9ba46d7898183ab9bdc0e8ccded4fbfb095e775f894ac767d3f26deda"
+    },
+    {
+      "stage": "completed-commercial-row",
+      "visualGate": "Requires actual completion + actual new registered shell of matching template",
+      "plotIdentity": "art-local commercial_row template only; no actual newly approved plot",
+      "candidateEnvelope": {
+        "minX": -3.5,
+        "maxX": 3.5,
+        "minY": -6.0,
+        "maxY": 6.0
+      },
+      "meshBounds": [
+        [
+          -3.5,
+          -6.0,
+          -0.3100000023841858
+        ],
+        [
+          3.5,
+          6.0,
+          8.319999694824219
+        ]
+      ],
+      "moduleOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "location": [
+          13.0,
+          -20.0,
+          15.0
+        ],
+        "rotation": [
+          1.088112473487854,
+          1.158893514485726e-08,
+          0.5763753652572632
+        ],
+        "orthoScale": 22.5,
+        "resolution": [
+          1280,
+          1000
+        ]
+      },
+      "meshCount": 5,
+      "glb": "completed-commercial-row.glb",
+      "glbSha256": "9927f16d526c7ab62056220d2c98e272d5c7e8898b6907a43f9315a605cde733",
+      "blend": "completed-commercial-row.blend",
+      "blendSha256": "af2a908f5c45701e2e055a11c18ed37ee3c3ee5d359dd452442878d04a10ef10",
+      "candidateWorldPlacementBounds": [
+        [
+          79.07500004768372,
+          -66.00749969482422,
+          0.0
+        ],
+        [
+          84.92499995231628,
+          -57.99250030517578,
+          8.319999694824219
+        ]
+      ],
+      "worldPlotClearance": {
+        "left": 0.5750000476837158,
+        "right": 0.5750000476837158,
+        "south": 1.9925003051757812,
+        "north": 1.9925003051757812
+      },
+      "sourceSha256": "4f1c7a60e81d4de6fa3f355d2d448ad588d1e3bca63d82828025b5f95dbae076",
+      "originalFourMeshDigests": {
+        "Facade": "083aeac51e03d5118a1088ec36f63bf2bc801cf923e6f4f5badabd4ce07c5fa2",
+        "Roof and functional chimney": "544b1e1515f91a23d0d5fc30551db34ca6d8a804ba4e9e3a031033c99921e010",
+        "Shell": "748ead0fa2220de5faae6e799a4f8297ae24f02a1f18d03e061938dbb840d16d",
+        "Use-specific attachments": "ec7fed33564a4811d055e33360eec1ba4ba99a61a6fb539c8e439ded2dcbb657"
+      },
+      "mountTranslation": [
+        -0.0,
+        0.06749987602233887,
+        -0.0
+      ],
+      "artBounds": [
+        [
+          -2.924999952316284,
+          -4.007499694824219,
+          0.0
+        ],
+        [
+          2.924999952316284,
+          4.007499694824219,
+          8.319999694824219
+        ]
+      ],
+      "unitScale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

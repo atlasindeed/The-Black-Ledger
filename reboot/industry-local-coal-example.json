@@ -1,0 +1,16 @@
+{
+ "id":"local-coal",
+ "raw":"coal extraction lots",
+ "goods":["coal","mine byproduct lots"],
+ "main":"coal",
+ "limit":24,
+ "outside":false,
+ "employment":"ordinary-local",
+ "wageRate":6,
+ "businessInput":{"item":"coal","price":6},
+ "nodes":[
+  {"id":"source","kind":"source","name":"Northfields Coal Works","role":"coal works labourer","workers":2,"ward":6,"visual":"industrial-works"},
+  {"id":"carrier","kind":"carrier","name":"Iron Quarter Coal Freight","role":"coal cartage worker","workers":1,"ward":4,"visual":"freight-warehouse"},
+  {"id":"processor","kind":"processor","name":"Iron Quarter Coal Yard","role":"coal yard worker","workers":2,"ward":4,"visual":"industrial-works"}
+ ]
+}

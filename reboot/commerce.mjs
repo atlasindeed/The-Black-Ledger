@@ -1,3 +1,5 @@
+import {availableCommercialSite,claimCommercialSite,releasableCommercialSite,releaseCommercialSite} from "./property-sites.mjs";
+import {stockCapacity} from './carrying.mjs';
 import {customersFor} from './consumption.mjs';
 import { exchangeShipment,settleNamedRetail } from './industry.mjs';
 import { pay, trade } from "./market.mjs";
@@ -42,14 +44,31 @@ const names = {
   protection: "protection racket",
   silk: "smuggled silk",
 };
-export function found(s, p, key, ward, corporate = false) {
+// The full shared-world campaign treats a founding as an in-person premise
+// application. Historical countdown saves retain their abstract remote entry.
+export function foundingSite(s,p,ward,lawful=false){
+  check(s.wards[ward],"Choose an existing ward");
+  check(!s.premiseWorld?.enabled||p.locationWard===ward,"Visit the selected ward before founding");
+  const site=availableCommercialSite(s,s.wards[ward].name,s.firms.length,p.id,lawful);
+  check(site,"No available commercial premises in this ward");
+  return site;
+}
+export const marketFor=key=>names[key]||label(key);
+export function validateFounding(s,p,key,ward,corporate=false,reuse=null){
   const plan = Object.hasOwn(lines, key) && lines[key];
   const g = leader(s, p),
     payer = corporate ? g : p;
+  const residual=reuse&&releasableCommercialSite(s,p,reuse)?reuse.cash:0;
   check(
-    plan && s.wards[ward] && payer?.cash >= 100 && (!corporate || g),
+    plan && s.wards[ward] && (payer?.cash??0)+residual >= 100 && (!corporate || g),
     "Choose a line, ward 0–7 and 100d of capital",
   );
+  const site=reuse?releasableCommercialSite(s,p,reuse):foundingSite(s,p,ward,!corporate&&["freight","cloth"].includes(key));
+  check(site&&site.ward===s.wards[ward].name&&(!reuse||!corporate),"Need sole local title and empty settled premises");
+  return {plan,g,payer,site};
+}
+export function found(s,p,key,ward,corporate=false,reuse=null){
+  const {plan,g,payer,site}=validateFounding(s,p,key,ward,corporate,reuse);
   const legal = ["freight", "cloth"].includes(key)||key==="laudanum"&&[0,5].includes(ward);
   const id = s.firms.length;
   const b = {
@@ -74,24 +93,31 @@ export function found(s, p, key, ward, corporate = false) {
     quote: plan.price,
     land: 56,
     squalor: 35,
-    rent: 8,
+    rent: 8+4*(site.level-1),
     rate: 12,
     sales: 0,
     closed: 0,
     standing: 0,
     deputy: null,
-    asset: { level: 1, project: null },
+    asset: { level: site.level, project: null },
     branch: true,
     corporate,
   };
+  if(reuse){
+    releaseCommercialSite(s,p,reuse,site,b.id);
+    const residual=reuse.cash;
+    pay(reuse,p,residual,"retirement distribution");
+    reuse.retainedEarnings=0;reuse.premise.retirement.distributed=residual;
+  }
   pay(payer, b, 100, "capital");
   s.firms.push(b);
+  claimCommercialSite(s,b,site);
   event(
     s,
     p.name + " opened " + b.name + " in " + b.ward + " • 100d",
     "founding",
     [p.id],
-    { firm: id, org: b.org, corporate },
+    { firm: id, org: b.org, corporate, ...(reuse?{reusedSite:site.id,previousFirm:reuse.id}:{}) },
   );
   return b;
 }
@@ -119,7 +145,7 @@ export function order(s, p, b, qty) {
   trade(s.region, b, item, rule.cost, qty);
   exchangeShipment(s,item,b,qty,qty*rule.cost);
   // Match the four-penny local freight allowance on automatic deliveries.
-  s.portWages += pay(s.region, s.town, qty * 4);
+  s.portWages += pay(s.region, s.town, qty * 4,"local freight allowance");
   event(
     s,
     b.name + " bought " + qty + " " + item + " for " + qty * rule.cost + "d",
@@ -137,14 +163,14 @@ export function personal(s, p, cmd, k, qty) {
     rule && Number.isInteger(qty) && qty > 0,
     "Use laudanum, opium, hashish or liquor and a positive quantity",
   );
-  const bag = { stock: p.stock || {}, capacity: 16, cash: p.cash };
+  const bag = { stock: p.stock || {}, capacity: stockCapacity(p), cash: p.cash };
   const buying = cmd === "purchase";
   const price = buying ? rule.cost : rule.price - 5;
   if (buying)
     check(
       s.region.stock[item] >= qty &&
         p.cash >= price * qty &&
-        Object.values(bag.stock).reduce((a, x) => a + x, 0) + qty <= 16,
+        Object.values(bag.stock).reduce((a, x) => a + x, 0) + qty <= bag.capacity,
       "Insufficient stock, cash or carrying space",
     );
   else
@@ -195,7 +221,9 @@ export function customers(s, b, units) {
 export function retail(s, b, units) {
   const k = keyOf(b);
   if (!goods[k]) return Math.max(0, units);
-  if (b.branch && !crew(s, b).some((q) => !q.sick) && !b.shift) return 0;
+  // Weekly casual hires also settle a wage before retail. shiftCost is
+  // cleared at operating close, while lastShift persists for reporting.
+  if (b.branch && !crew(s, b).some((q) => !q.sick) && !b.shift && !(b.shiftCost > 0)) return 0;
   const rivals = s.firms.filter(
     (f) => f !== b && !f.closed && f.market === b.market && f.stock[b.market],
   );

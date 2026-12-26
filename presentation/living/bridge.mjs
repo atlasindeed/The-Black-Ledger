@@ -1,3 +1,11 @@
+import {venueWorkView,venueWorkAction} from './venue-work.mjs';
+import {street,streetOrder,policies} from "./ledger.mjs";
+import {startPrototype} from "../../reboot/prototype-profile.mjs";
+import {localEmploymentPreparation} from '../player-slice/local_employment_projection.mjs';
+import {wardJobsView} from '../../reboot/ward-production.mjs';
+import {transitPreparation} from '../player-slice/transit_projection.mjs';
+import {wardrobeAppearance} from "../../reboot/wardrobe.mjs";
+import { outletWholesaleView } from "../../reboot/industry.mjs";
 import { provisionBakery } from "../../reboot/provisions.mjs";
 // Local source client. All time, reservations and transactions belong to reboot.
 import { start, act } from "../../reboot/game.mjs";
@@ -19,6 +27,19 @@ import assert from "node:assert/strict";
 const scenes = JSON.parse(
   readFileSync(new URL("plates.json", import.meta.url)),
 );
+export const campaignProfiles=JSON.parse(readFileSync(new URL("campaign-profiles.json",import.meta.url)));
+export function campaignOptions(profile = "") {
+  const choices=profile ? profile.split("+") : [];
+  if(new Set(choices).size!==choices.length || choices.some(id=>!campaignProfiles.some(p=>p.id===id)))
+    throw Error("Unknown campaign policy selection.");
+  return Object.fromEntries(campaignProfiles.map(p=>[p.property,choices.includes(p.id)]));
+}
+export function campaignDetails(s) {
+  return Object.fromEntries(campaignProfiles.map(p=>[p.id,(p.savedProperties??[{property:p.property,label:p.label}]).map(v=>({label:v.label,enabled:s[v.property]===true}))]));
+}
+export function campaignSummary(s) {
+  return Object.fromEntries(Object.entries(campaignDetails(s)).map(([id,details])=>[id,details.every(v=>v.enabled)]));
+}
 export function step(s) {
   // Let the ordinary scheduler choose for everyone, including the protagonist.
   // Only game.act owns weekly settlement.
@@ -32,8 +53,9 @@ export function step(s) {
       1,
     );
 }
-export function opening(key, proof = false) {
-  if (key === "life") { assert(!proof); return startCampaign(); }
+export function opening(key, proof = false, profile = "") {
+  if (key === "life") { assert(!proof); return startCampaign(1851,campaignOptions(profile)); }
+  if(profile)throw Error("Campaign policies apply only to Your life.");
   const s = start();
   assert(scenes[key]?.demo !== false, "Choose Your life to arrive at a workplace");
   for (const command of scenes[key][proof ? "proof" : "route"]) act(s, command);
@@ -183,6 +205,7 @@ export function view(s, key, proof = false, scopeOverride = null) {
           ? "You"
           : observed,
       meet,
+      ...(wardrobeAppearance(s,q).length?{wardrobe:wardrobeAppearance(s,q)}:{}),
     };
   });
   // Send only the camera packet, never a save or private reservation fields.
@@ -210,10 +233,85 @@ export function view(s, key, proof = false, scopeOverride = null) {
 // The existing player-slice controls issue these same local orders.
 export function dayOrder(s, action, arg) {
   if(action==="refresh")return "Current life refreshed.";
+  if(['venue-observe','venue-shift','venue-affiliation','venue-appointment'].includes(action)){
+    const choice=action.slice(6);
+    const result=venueWorkAction(s,choice,arg);
+    if(choice==='observe')return "Observed "+result.observation.name+" · public tavern frontage.";
+    if(choice==='shift')return result.actualWage>0?"Actual venue shift paid "+result.actualWage+"d.":"Shift not completed or unpaid.";
+    if(choice==='affiliation')return result.affiliationHeld?"Recorded affiliation accepted.":"Affiliation not accepted.";
+    return result.appointed?"Regular venue appointment recorded.":"Appointment not accepted.";
+  }
   const before = projectPlayer(s, calendar);
-  const commands = { eat: "eat", sleep: "sleep 8h", rentroom: "rentroom", market: "go market", wait4h: "idle 4h" };
+  if(action==="wardjobs"){
+    if(arg||!before.local_employment.canObserve)throw Error("Visit the local cooperative notice.");
+    return wardJobsView(s,s.people[s.playerId]);
+  }
+  if(action==="wholesalenotices"){
+    if(!before.own_outlets.canObserve)throw Error("Visit Market Ward to read the public wholesale notice.");
+    const p=s.people[s.playerId];outletWholesaleView(s,p);
+    return p.outletWholesaleObservation?.week===s.week?"Read the posted wholesale notice. Availability can change; no order has been placed.":"No current weekly wholesale notice is recorded.";
+  }
+  let reopening=null,teachingBefore=null;
+  const commands = { eat: "eat", sleep: "sleep 8h", rentroom: "rentroom", market: "go market", savingsdesk:"go reading-room", buyshoes:"buyshoes", wait4h: "idle 4h" };
   let line;
-  if (Object.hasOwn(commands, action)) line = commands[action];
+  if(action==='searchprovision'&&before.provision_search?.available)line='searchprovision';
+  else if(action==='shareprovision'&&before.family_provisions?.contacts.some(x=>String(x.person)===arg))line=action+' '+arg;
+  else if (Object.hasOwn(commands, action)) line = commands[action];
+  else if(action==='reopenstall'){
+    const row=before.own_outlets.owned.find(x=>String(x.id)===arg);
+    if(!row)throw Error('Choose your own recorded provision outlet title.');
+    if(!row.reopening.available)throw Error(row.reopening.reason||'This outlet cannot currently reopen.');
+    line='reopenstall '+arg;
+    const f=s.industry.facilities[Number(arg)];reopening={facility:f.id,reopenings:f.outlet.reopenings||0,capital:f.outlet.recapitalized||0};
+  }
+  else if(action==='fundstall'){
+    const row=before.own_outlets.owned.find(x=>String(x.id)===arg);
+    if(!row)throw Error('Choose your own recorded provision outlet title.');
+    if(!row.payrollFunding.available)throw Error(row.payrollFunding.reason||'Payroll funding is not currently available.');
+    line='fundstall '+arg;
+  }
+  else if(['offercapital','fundwork','declinecapital'].includes(action)){
+    const row=before.processor_capital.opportunities.find(x=>String(x.id)===arg&&x.actions[action]);
+    if(!row)throw Error('Choose your available local titled processor capital decision.');
+    line=action+' '+arg;
+  }
+  else if(['industryresign','wardapply','wardwork','wardresign'].includes(action)){
+    const data=before.local_employment,p=s.people[s.playerId];
+    if(action==='wardapply'&&data.acquired?.action&&String(data.acquired.ward)===arg)line=action+' '+arg;
+    else if(action!=='wardapply'&&!arg&&data.actions[action])line=action;
+    if(!line||!localEmploymentPreparation(s,p,line))throw Error('Choose an available current local employment decision.');
+  }
+  else if(['transitjobs','transitapply','transitresign','transitretire','transitwages','transitwagerequest','transitwageapprove','transitwagerefuse'].includes(action)){
+    const data=before.transit_employment,p=s.people[s.playerId];
+    if(['transitjobs','transitwages','transitresign','transitretire'].includes(action)&&!arg&&data.actions[action])line=action;
+    else if(action==='transitapply'&&data.vacancies.some(x=>String(x.route)===arg&&x.action))line=action+' '+arg;
+    else if(action==='transitwagerequest'&&/^\d+$/.test(arg??'')&&data.actions[action])line=action+' '+arg;
+    else if(['transitwageapprove','transitwagerefuse'].includes(action)&&data.proposals.some(x=>x.route+' '+x.worker===arg&&x.actions[action]))line=action+' '+arg;
+    if(!line||!transitPreparation(s,p,line))throw Error('Choose an available observed local omnibus employment decision.');
+  }
+  else if(['inspectbusinessinput','buybusinessinput'].includes(action)){
+    const args=arg?.split(' ')??[],row=before.business_inputs?.rows.find(r=>String(r.buyer)===args[0]);
+    if(action==='inspectbusinessinput'&&args.length===1&&row?.canInspect)line=action+' '+arg;
+    else if(action==='buybusinessinput'&&args.length===3&&/^\d+$/.test(args[2])&&Number(args[2])>0&&row?.current&&row.observed?.offers.some(o=>String(o.supplier)===args[1]&&Number(args[2])<=o.maxAttempt))line=action+' '+arg;
+    else throw Error('Choose an authorized local workplace and your acquired current offer.');
+  }
+  else if(['offerlesson','staffedstudy'].includes(action)){
+    const data=before.staffed_education;
+    if(action==='offerlesson'&&data?.teacher?.canPost&&String(data.teacher.firm)===arg){
+      line=action+' '+arg;
+      teachingBefore=s.firms[Number(arg)].teachingOffers?.[s.playerId]?.posted??-1;
+    }else if(action==='staffedstudy'&&data?.offers.some(o=>o.canBook&&String(o.teacher)===arg)){
+      line=action+' '+arg;
+      teachingBefore=s.people[s.playerId].lastStaffedLesson?.until??-1;
+    }else throw Error('Choose your current funded local adult teaching appointment or available lesson.');
+  }
+  else if(action==='consultclinic'&&before.medical?.available)line='consultclinic';
+  else if(action==='counterwait')line='idle 15m';
+  else if(action==='inspectcounter'&&before.local_market.counters.some(x=>String(x.firm)===arg))line=action+' '+arg;
+  else if(['localbuy','localsell'].includes(action)&&/^\d+ [1-9]\d*$/.test(arg??'')&&before.local_market.counters.some(x=>x.offer&&String(x.firm)===arg.split(' ')[0]))line=action+' '+arg;
+  else if (action==="buygear" &&before.wardrobe.offers.some(x=>x.product===arg&&x.available)) line="buygear "+arg;
+  else if (["equipitem","putawayitem","collectitem"].includes(action)&&/^(item-\d+|legacy-footwear-\d+-\d+)$/.test(arg??"")) line=action+" "+arg;
+  else if (["bankdeposit","bankwithdraw"].includes(action) && /^\d+$/.test(arg??"")) line=action+" "+arg;
   else if (
     action === "walk" &&
     before.districts.some((w) => String(w.id) === arg)
@@ -232,6 +330,46 @@ export function dayOrder(s, action, arg) {
     line = "buybread 1";
   else throw Error("Select a nearby observed sign or a valid destination.");
   const result = act(s, line);
+  if(result?.text)return result.text;
+  if(reopening){
+    const f=s.industry.facilities[reopening.facility],a=f.outlet;
+    if((a.reopenings||0)>reopening.reopenings)return "Recapitalized "+f.name+" for "+((a.recapitalized||0)-reopening.capital)+"d; existing title retained.";
+    return result?.forcedRest?"Rest was required; outlet not reopened.":"Outlet not reopened.";
+  }
+  if(action==='fundstall')return result?.facility===Number(arg)&&result?.capital>0
+    ?"Funded "+before.own_outlets.owned.find(x=>x.id===result.facility).name+"'s payroll reserve for "+result.capital+"d; stock and title retained. Service not guaranteed."
+    :"Payroll capitalization interrupted; no contribution recorded.";
+  if(action==='offercapital')return result?.owner===s.playerId&&result?.cost>0
+    ?"Authorized a voluntary "+result.cost+"d working-capital offer through the current week. No payment or title transfer."
+    :"Consent interrupted; no new offer recorded.";
+  if(action==='fundwork')return result?.contributor===s.playerId&&result?.facility===Number(arg)&&result?.capital>0
+    ?"Contributed "+result.capital+"d working capital; processor cash "+result.opening+"d → "+result.closing+"d. Title unchanged; sales not guaranteed."
+    :"Contribution interrupted; no payment recorded.";
+  if(action==='declinecapital')return result?.contributor===s.playerId&&result?.facility===Number(arg)&&result?.decision==='declined'
+    ?"Declined the voluntary working-capital contribution. No payment or title transfer."
+    :"Decision interrupted; no new decline recorded.";
+  if(action==='industryresign')return result?.facility!=null&&s.people[s.playerId].industryJob==null?'Local industrial appointment ended · no current recorded work forfeited.':'Departure interrupted; appointment unchanged.';
+  if(action==='wardapply')return result?.ward===Number(arg)?('Cooperative appointment accepted · '+result.wage+'d for full attendance, not a payment.'):'Application interrupted.';
+  if(action==='wardwork'){const prior=before.local_employment.attendance,units=prior?.week===result?.week&&prior?.ward===result?.ward?prior.units:0;return result?.units>units?('Recorded '+(result.units-units)*15+' minutes of cooperative attendance. Pay not yet settled.'):'Cooperative work interrupted; no new attendance recorded.';}
+  if(action==='wardresign')return result?.ward!=null&&s.people[s.playerId].wardJob==null?'Local cooperative resignation recorded. Prior earned work is not erased.':'Departure interrupted.';
+  if(action==='transitjobs')return result?.notices?('Observed current local omnibus vacancies. No appointment has been granted.'):'Observation interrupted.';
+  if(action==='transitapply')return result?.route!=null?('Omnibus appointment accepted · '+result.rate+'d per full work week. Service capacity changes next period.'):'Application interrupted; no appointment recorded.';
+  if(['transitresign','transitretire'].includes(action))return result?.kind?('Omnibus '+result.kind+' recorded · earned wages due '+result.earnedWages+'d.'):'Exit interrupted; no appointment changed.';
+  if(action==='transitwages')return result?.status==='observed'?'Read local wage notices. No wage terms changed.':'Observation interrupted.';
+  if(action==='transitwagerequest')return result?.status==='requested'?('Requested '+result.rate+'d per full work week. No wage terms changed until an actual owner decision.'):'Proposal interrupted.';
+  if(['transitwageapprove','transitwagerefuse'].includes(action))return ['approved','refused'].includes(result?.status)?('Wage proposal '+result.status+' · '+result.rate+'d per full work week'+(result.terms?' · effective paid week '+result.terms.effectiveSettlementWeek:' · no new wage terms')+'.'):'Decision interrupted; no new terms recorded.';
+  if(action==='inspectbusinessinput')return result?.offers?('Observed '+result.offers.length+' current local supply offer(s). Nothing purchased; availability can change.'):'Observation interrupted.';
+  if(action==='buybusinessinput')return result?.paid>0?('Purchased '+result.quantity+' '+result.item+' for '+result.paid+'d from workplace funds. Paid receipt recorded.'):'Purchase interrupted; no payment recorded.';
+  if(action==='offerlesson')return result?.teacher===s.playerId&&result.posted>teachingBefore?('Posted one local adult general education lesson. No pupil has booked or paid yet.'):'Lesson offer interrupted; no new appointment posted.';
+  if(action==='staffedstudy')return result?.learner===s.playerId&&result.until>teachingBefore?('Completed adult general education with '+s.people[result.teacher].name+' for '+result.tuition+'d. Four-hour attendance and payment recorded.'):'Lesson interrupted; no completion or tuition recorded.';
+  if(action==='searchprovision')return result?.kind==="funded local search"?"Local provision search recorded; no money spent and no stock promised.":"Search interrupted or stock became available.";
+  if(action==='shareprovision')return result?.quantity===1?'Shared one held serving with '+before.family_provisions.contacts.find(x=>String(x.person)===arg).name+'.':'The family meal was interrupted; no serving lost.';
+  if(action==="consultclinic"&&result?.status==="completed")return "Consulted "+result.providerName+" for "+result.fee+"d. A receipt is in your medical record.";
+  if(action==="consultclinic")return "Consultation interrupted; no fee paid.";
+  if(["bankdeposit","bankwithdraw"].includes(action)&&result?.kind)return (result.kind==="deposit"?"Deposited ":"Withdrew ")+result.amount+"d · savings "+result.balance+"d.";
+  if(action==="buygear"&&result?.paid)return "Bought "+result.label+" for "+result.paid+"d.";
+  if(action==="buyshoes"&&result?.paid)return "Bought a pair of shoes for "+result.paid+"d.";
+  if(["equipitem","putawayitem","collectitem"].includes(action)&&result?.item)return "Possession updated.";
   return result?.forcedRest ? "You needed rest." : "Action resolved.";
 }
 
@@ -239,20 +377,27 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  const [key, cmd, file, arg, saveMode] = process.argv.slice(2);
+  const [key, cmd, file, arg, saveMode, profile = ""] = process.argv.slice(2);
   try {
     assert(key === "life" || (Object.hasOwn(scenes, key) && scenes[key].demo !== false));
+    const ledgerMode=saveMode==="ledger"||saveMode==="ledger-legacy";
+    if(ledgerMode&&(key!=="life"||cmd==="proof"||profile))throw Error("Ledger is a view of an ordinary life.");
     if(saveMode==="existing")assert(existsSync(file)&&cmd!=="new"&&cmd!=="proof","Selected life save is missing");
     assert(key !== "life" || cmd !== "proof");
     const proof = cmd === "proof";
+    // Selected policies only affect creation of a brand-new life. An existing
+    // selected or imported file always retains exactly its stored choices.
+    campaignOptions(profile);
+    if((profile||saveMode==="profile")&&(key!=="life"||proof||saveMode==="existing"||cmd==="new"))throw Error("Choose policies only for a fresh separate life; existing saves are unchanged.");
     const s =
       proof || cmd === "new" || !existsSync(file)
-        ? opening(key, proof)
+        ? (ledgerMode ? (saveMode==="ledger-legacy"?startCampaign(1851,policies):startPrototype(1851)) : opening(key, proof, profile))
         : load(file);
     let receipt = "";
     const me = s.people[s.playerId],
       before = me.cash;
-    if (cmd.startsWith("day-") && !proof)
+    if(ledgerMode && cmd==="street")receipt=streetOrder(s,projectPlayer(s,calendar),arg,step);
+    else if (cmd.startsWith("day-") && !proof)
       receipt = dayOrder(s, cmd.slice(4), arg);
     else if (cmd === "step") step(s);
     else if (cmd === "meet") {
@@ -276,6 +421,10 @@ if (
     const packet = view(s, key, proof);
     if (!proof) {
       packet.player = projectPlayer(s, calendar);
+      packet.player.venue_work=venueWorkView(s);
+      if(ledgerMode)packet.street=street(s,packet.player);
+      packet.campaign = campaignSummary(s);
+      packet.campaignDetails = campaignDetails(s);
       packet.cityMap = cityMapProjection(s, packet);
       save(s, file);
     }

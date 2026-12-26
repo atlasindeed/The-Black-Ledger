@@ -59,9 +59,16 @@ test("One ordinary campaign from wages to two managed venues, with rail, wagon, 
     const decision = session(commands.slice(20, -4));
     assert.equal(decision.week, 20);
     const [a, b, c] = decision.firms.slice(14);
-    assert.equal(a.stock.hashish, 16);
-    assert.equal(a.sales, 0);
-    assert.ok(decision.demand.hashish > 0);
+    // This exact seed now has an actual paid casual hire after the named
+    // manager leaves. Test the causal contract instead of the old no-sale bug.
+    assert.equal(a.stock.hashish, 11);
+    assert.equal(a.lastSale.week, decision.week);
+    assert.equal(a.lastSale.qty, 1);
+    assert.equal(a.sales, a.lastSale.qty * a.lastSale.price);
+    assert.equal(a.statement.received.sales, a.sales);
+    assert.ok(a.lastShift.worker !== a.plan.manager);
+    assert.equal(a.statement.spent.shift, a.lastShift.wage);
+    assert.equal(decision.demand.hashish, 0);
     assert.ok(c && c.owner !== 0);
     assert.ok(b.lastSale.qty > 0);
     assert.equal(b.shares[1], 25);

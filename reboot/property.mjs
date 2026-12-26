@@ -1,7 +1,12 @@
-import {attachRosterEmployment,clearEmploymentPointer} from './employment.mjs';
+import {recordDurableActivity} from './durable-use.mjs';
+import {ordinaryOpportunityEnabled,ordinaryCoarseCandidate} from './ordinary-opportunity.mjs';
+import {coarseCommutePlan} from './mobility.mjs';
+import {payNamedWage} from './named-income.mjs';
+import {attachRosterEmployment,clearEmploymentPointer,implicitRecruitmentAllowed} from './employment.mjs';
 import { pay } from "./market.mjs";
 import {event} from "./actor-records.mjs";
 import {WORK_DAYS_PER_WEEK} from "./action-time.mjs";
+import {COMMERCIAL_SHELL,developmentParcel,validDevelopmentGeometry,completeDevelopmentShell} from "./development-parcels.mjs";
 
 // Project spending is paid on commission. Title and upkeep stay with the firm.
 const plans = {
@@ -42,16 +47,8 @@ export function commission(s, b, kind) {
         plan.materials +
         " timber",
     );
-  // The existing commissioned price explicitly funds consumed material and
-  // a new finite worker-day escrow, not an anonymous ward payroll transfer.
-  const labour=plan.cost-plan.materials*10;
-  const remainingDays=plan.weeks*plan.crew*WORK_DAYS_PER_WEEK;
-  if(labour!==remainingDays*plan.dayRate)throw Error("Invalid funded construction plan");
   pay(s.people[s.playerId], b, equity);
-  pay(b, s.region, plan.materials * 10);
-  s.region.stock.timber -= plan.materials;
-  const contract={id:s.industry.facilities.length,chain:"construction",stage:2,name:b.name+" "+kind+" works",role:"construction worker",outside:false,ward:s.wards.findIndex(w=>w.name===b.ward),owner:b.owner,shares:{[b.owner]:100},offered:0,capacityWorkers:plan.crew,capacity:0,cash:0,stock:{},workers:[],weekly:[],closed:false,construction:{firm:b.id,kind,materials:plan.materials,materialsPaid:plan.materials*10,escrow:labour,paid:0,workerDays:0,payments:[],refunded:0,remainingDays,dayRate:plan.dayRate,commissioned:s.week,completed:null,cancelled:null}};
-  pay(b,contract,labour,"construction escrow");s.industry.facilities.push(contract);
+  const contract=fundConstruction(s,b,b.owner,s.wards.findIndex(w=>w.name===b.ward),b.name+" "+kind+" works",{firm:b.id},kind,plan);
   b.asset.project = { kind, weeks: plan.weeks, contract:contract.id };
   event(
     s,
@@ -60,6 +57,30 @@ export function commission(s, b, kind) {
     [b.owner],
     { firm: b.id, equity, kindOfWork: kind },
   );
+}
+// Both old firm works and a new approved parcel use the very same material
+// payment, finite funded facility account and named worker-day escrow.
+function fundConstruction(s,payer,owner,ward,name,target,kind,plan){
+ const labour=plan.cost-plan.materials*10,remainingDays=plan.weeks*plan.crew*WORK_DAYS_PER_WEEK;
+ if(labour!==remainingDays*plan.dayRate||payer.cash<plan.cost||(s.region.stock.timber||0)<plan.materials)throw Error("Invalid funded construction plan");
+ pay(payer,s.region,plan.materials*10);s.region.stock.timber-=plan.materials;
+ const contract={id:s.industry.facilities.length,chain:"construction",stage:2,name,role:"construction worker",outside:false,ward,owner,shares:{[owner]:100},offered:0,capacityWorkers:plan.crew,capacity:0,cash:0,stock:{},workers:[],weekly:[],closed:false,construction:{...target,kind,materials:plan.materials,materialsPaid:plan.materials*10,escrow:labour,paid:0,workerDays:0,payments:[],refunded:0,remainingDays,dayRate:plan.dayRate,commissioned:s.week,completed:null,cancelled:null}};
+ pay(payer,contract,labour,"construction escrow");s.industry.facilities.push(contract);return contract;
+}
+export function commissionDevelopment(s,p,parcel){
+ const plan=COMMERCIAL_SHELL;
+ if(parcel!==developmentParcel(s,parcel?.id)||parcel.status!=="offered"||parcel.owner!=="municipality"||!validDevelopmentGeometry(s,parcel)||p.cash<parcel.price+plan.cost||(s.region.stock.timber||0)<plan.materials)throw Error("Approved municipal right, geometry, materials and cash required");
+ pay(p,s.government,parcel.price,"municipal development right");
+ const f=fundConstruction(s,p,p.id,parcel.ward,"Commercial shell "+parcel.id,{parcel:parcel.id},"commercial-shell",plan);
+ parcel.grant={holderAtPurchase:p.id,week:s.week,unit:s.clock.units,price:parcel.price,contract:f.id};
+ parcel.status="building";parcel.project={contract:f.id,weeks:plan.weeks};
+ event(s,p.name+" commissioned a funded commercial shell","project",[p.id],{parcel:parcel.id,contract:f.id,kindOfWork:"commercial-shell",price:parcel.price,constructionCost:plan.cost});
+ return f;
+}
+function constructionTarget(s,f){
+ const a=f.construction;
+ if(a.parcel!=null){const p=developmentParcel(s,a.parcel),owner=s.people[f.owner];return {parcel:p,owner:f.owner,payer:owner&&!owner.dead&&!owner.departed?owner:s.town,project:p?.status==="building"?p.project:null};}
+ const b=s.firms[a.firm];return {firm:b,owner:b?.owner,payer:b||s.town,project:b?.asset?.project};
 }
 // Already-funded legacy saves have no construction escrow; do not recreate
 // money or rewrite completed historical work. Only new contracts use paid crews.
@@ -95,13 +116,13 @@ function release(s,f){for(const id of f.workers){const p=s.people[id];clearEmplo
 export function prepareConstruction(s){
  const occupiedOwners=new Set(s.firms.map(b=>b.owner));
  for(const f of contracts(s)){
-  const b=s.firms[f.construction.firm];if(!b||b.asset?.project?.contract!==f.id){const a=f.construction;a.refunded+=f.cash;pay(f,b||s.town,f.cash,"unused construction escrow returned");a.cancelled=s.week;f.closed=true;release(s,f);continue;}
-  if(f.owner!==b.owner){f.owner=b.owner;f.shares={[b.owner]:100};}
+  const target=constructionTarget(s,f);if(target.project?.contract!==f.id){const a=f.construction;a.refunded+=f.cash;pay(f,target.payer,f.cash,"unused construction escrow returned");a.cancelled=s.week;f.closed=true;release(s,f);continue;}
+  if(f.owner!==target.owner){f.owner=target.owner;f.shares={[target.owner]:100};}
   f.workers=f.workers.filter(id=>{const p=s.people[id];if(available(p)&&p.industryJob===f.id)return true;clearEmploymentPointer(p,'industry',f.id);return false;});
   const needed=Math.min(f.capacityWorkers,Math.ceil(Math.min(f.construction.remainingDays,Math.floor(f.cash/f.construction.dayRate))/WORK_DAYS_PER_WEEK));
   for(const id of f.workers.splice(needed)){const p=s.people[id];clearEmploymentPointer(p,'industry',f.id);}
   if(!needed)continue;
-  const candidates=s.people.filter(p=>available(p)&&p.id!==s.playerId&&p.id>=66&&p.industryJob==null&&!occupiedOwners.has(p.id)).sort((a,b)=>(a.homeWard===f.ward?0:1)-(b.homeWard===f.ward?0:1)||(a.wardJob?1:0)-(b.wardJob?1:0)||a.id-b.id);
+  const candidates=s.people.filter(p=>ordinaryOpportunityEnabled(s)?ordinaryCoarseCandidate(s,p,{owner:f.owner,funded:f.cash>=f.construction.dayRate,commuteDays:coarseCommutePlan(s,p,f.ward)?.record.days||0}):available(p)&&p.id!==s.playerId&&p.id>=66&&p.industryJob==null&&!occupiedOwners.has(p.id)&&implicitRecruitmentAllowed(s,p)).sort((a,b)=>(a.homeWard===f.ward?0:1)-(b.homeWard===f.ward?0:1)||(a.wardJob?1:0)-(b.wardJob?1:0)||a.id-b.id);
   for(const p of candidates){if(f.workers.length>=needed)break;attachRosterEmployment(p,'industry',f);}
  }
 }
@@ -109,17 +130,22 @@ export function prepareConstruction(s){
 // the exclusive work-role reservation until all weekly work has settled.
 export function settleConstruction(s){
  for(const f of contracts(s)){
-  const a=f.construction,b=s.firms[a.firm];f.weekly=[];a.lastPaid=[];
-  if(!b||b.asset?.project?.contract!==f.id)continue;
+  const a=f.construction,target=constructionTarget(s,f);f.weekly=[];a.lastPaid=[];
+  if(target.project?.contract!==f.id)continue;
   for(const id of f.workers){const p=s.people[id];if(!available(p)||p.industryJob!==f.id||p.lastCommute?.week!==s.week||p.lastCommute.work!==f.ward)continue;
    const days=Math.min(WORK_DAYS_PER_WEEK,p.lastCommute.days,a.remainingDays,Math.floor(f.cash/a.dayRate));if(days<=0)continue;
-   const wage=days*a.dayRate;pay(f,p,wage,"construction payroll");a.paid+=wage;a.workerDays+=days;a.remainingDays-=days;f.weekly.push(id);const work={week:s.week,person:id,days,units:days*32,wage};a.lastPaid.push(work);a.payments.push(work);
+   const wage=days*a.dayRate;payNamedWage(s,f,p,wage,"construction payroll","construction",f.id);recordDurableActivity(s,p,'work',days*32,{settlement:'construction:'+f.id});a.paid+=wage;a.workerDays+=days;a.remainingDays-=days;f.weekly.push(id);const work={week:s.week,person:id,days,units:days*32,wage};a.lastPaid.push(work);a.payments.push(work);
   }
-  b.asset.project.weeks=Math.ceil(a.remainingDays/(f.capacityWorkers*WORK_DAYS_PER_WEEK));
+  target.project.weeks=Math.ceil(a.remainingDays/(f.capacityWorkers*WORK_DAYS_PER_WEEK));
   if(a.remainingDays===0&&f.cash!==0)throw Error("Construction escrow did not reconcile");
  }
 }
-export function finishConstruction(s){for(const f of contracts(s)){const a=f.construction,b=s.firms[a.firm];if(a.remainingDays!==0||!b||b.asset?.project?.contract!==f.id)continue;a.completed=s.week;f.closed=true;release(s,f);finishProject(s,b);}}
+export function finishConstruction(s){for(const f of contracts(s)){const a=f.construction,target=constructionTarget(s,f);if(a.remainingDays!==0||target.project?.contract!==f.id)continue;
+ if(target.parcel){
+  if(!completeDevelopmentShell(s,target.parcel,f)){a.cancelled=s.week;a.cancelReason='material, named payroll or development geometry evidence failed';target.parcel.status='completion blocked';target.parcel.project=null;f.closed=true;release(s,f);event(s,'Commercial shell completion blocked','construction blocked',[f.owner],{parcel:target.parcel.id,contract:f.id,reason:a.cancelReason});continue;}
+  a.completed=s.week;f.closed=true;release(s,f);event(s,"Funded commercial shell completed","construction",[f.owner],{parcel:target.parcel.id,contract:f.id,siteId:target.parcel.siteId});continue;
+ }
+ a.completed=s.week;f.closed=true;release(s,f);finishProject(s,target.firm);}}
 export function route(s) {
   // Ward traffic chooses the cheapest combination of delay and toll.
   let demand = 60;

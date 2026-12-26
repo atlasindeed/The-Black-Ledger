@@ -1,0 +1,50 @@
+{
+  "schema": "blackwater.living-art-pack.v1",
+  "bytes": 4536058,
+  "sha256": "98c7e533a2aa05fd4b1e53685232d563f8e7fe92fd3bee5839a6117a24f4ab67",
+  "parts": [
+    {
+      "name": "art-part-000",
+      "bytes": 700000,
+      "sha256": "61d1311dffb9b7c2c6342e5c5eb14647f254af2e61152bcd0554ecc7290abfd3"
+    },
+    {
+      "name": "art-part-001",
+      "bytes": 700000,
+      "sha256": "f648643887491e436331a0c6dfd3f9165098abfb6b036f16218f575066479e53"
+    },
+    {
+      "name": "art-part-002",
+      "bytes": 700000,
+      "sha256": "4c2772348037085a292d5bda5892fe7d96e1c2773867d03369979478743d99ae"
+    },
+    {
+      "name": "art-part-003",
+      "bytes": 700000,
+      "sha256": "4eaccc9e6b660b437ca0ce3ed69b9fab70ef8c0fe9b0f754b89579fd42989d9e"
+    },
+    {
+      "name": "art-part-004",
+      "bytes": 700000,
+      "sha256": "170439b8079fbadd12e085e8a34c77c9e86ad70fc43e075460da47fb422d5ee9"
+    },
+    {
+      "name": "art-part-005",
+      "bytes": 700000,
+      "sha256": "0ac34a4b3ca43b502adf016cc976dfb1cd901e2596a7f7cce069ba91e889e2d7"
+    },
+    {
+      "name": "art-part-006",
+      "bytes": 336058,
+      "sha256": "c468887f768bc7c2c4cf3024138cf3f35702881ee24acfe50c1c8b6dfa15fe47"
+    }
+  ],
+  "files": [
+    {
+      "path": "art/staged-town.glb",
+      "bytes": 26655384,
+      "sha256": "aa2d74abc36e305059022e264dbbea757e957989591d2fed870bc5fa57fcd779"
+    }
+  ],
+  "scope": "Original legacy illustrative staged town for optional historical capture view. Not current authoritative registered city geometry."
+}

@@ -1,3 +1,4 @@
+import {ordinaryArrival} from './ordinary-freight.mjs';
 import { exchangeShipment } from './industry.mjs';
 // Weekly delivery batches adapt Original Gangster goodsDelivery.ts reservedRoom
 // and its deduction at dispatch. See vendor/OriginalGangster.LICENSE.
@@ -67,10 +68,11 @@ export function arrivals(s) {
     b.freight = b.freight.filter((d) => d.due > s.week);
     for (const d of due) {
       b.stock[d.item] = (b.stock[d.item] || 0) + d.qty;
+      ordinaryArrival(s,b,d);
       note(
         s,
         b,
-        d.qty + " " + d.item + " delivered from Fen County by " + d.carrier,
+        d.qty + " " + d.item + (d.ordinaryOrder==null?" delivered from Fen County by ":" delivered from local source by ") + d.carrier,
         "arrival",
         d,
       );

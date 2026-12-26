@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import{startCampaign}from'./campaign-start.mjs';import{advanceWorld,census}from'./game.mjs';import{save,load}from'./save.mjs';
+for(const seed of [1851,1853]){const s=startCampaign(seed,{ordinaryDurableUse:true}),money=census(s).money;let witness;
+ for(let i=0;i<104&&!witness;i++){advanceWorld(s,1);assert.equal(census(s).money,money);for(const p of s.people.filter(p=>!p.rep&&!p.dead&&!p.departed)){const x=(p.durables||[]).find(x=>x.item==='work-apron'&&x.equipped&&x.wearUse?.workUnits>0&&x.wearUse.lastObservedWeek===s.week);if(!x)continue;const pay=p.namedWageEvidence?.find(w=>w.week===s.week&&w.paid>0);if(!pay||p.lastCommute?.week!==s.week)continue;assert.ok(x.wearUse.workUnits>0&&x.wearUse.weightedUnits===x.wearUse.workUnits*2);witness={seed,week:s.week,id:p.id,name:p.name,item:x.id,paid:x.paid,bought:x.boughtWeek,wear:x.wearUse,commute:p.lastCommute,wage:pay,money};break;}}
+ assert.ok(witness);save(s,'actual-use-npc-'+seed+'.save');assert.deepEqual(load('actual-use-npc-'+seed+'.save'),s);console.log(JSON.stringify(witness));
+}

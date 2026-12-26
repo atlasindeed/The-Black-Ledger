@@ -14,15 +14,17 @@ const fixture=fileURLToPath(new URL('./industry-pottery-example.json',import.met
 const d=JSON.parse(readFileSync(fixture,'utf8'));
 test('definition-only extra industry compiles a full deterministic city with real owners, staff and funded stock',()=>{
  const {s,audit}=buildAuthoredWorld(1851,[d]),copy=buildAuthoredWorld(1851,[d]);
+ assert.ok(s.criminalMarkets&&s.premiseWorld?.enabled&&s.associationWorld?.enabled&&s.incidentResponsePolicy,'authored city shares the normal campaign policy');
  assert.deepEqual(s,copy.s);assert.deepEqual(audit,copy.audit);
  assert.equal(audit.facilities.length,3);assert.equal(census(s).money,census(start()).money);
  assert.deepEqual(audit.employmentConflicts,[]);
  for(const f of audit.facilities){assert.ok(f.owner.name);assert.equal(f.staff.length,f.capacity);assert.equal(f.unfilled,0);assert.ok(f.visualId);for(const w of f.staff){assert.ok(w.name);assert.equal(w.employment.length,1);assert.equal(w.employment[0].id,f.id);}}
  const c=s.industry.chains.find(c=>c.id===d.id);const funds=census(s).money;
- const opening=c.consumed.earthenware||0;
+ const opening=c.durableSales?.earthenware||0;
  advanceWorld(s,5);advanceWorld(copy.s,5);assert.deepEqual(s,copy.s);assert.equal(census(s).money,funds);
- assert.ok(c.created>0&&c.converted>0&&c.wages>0&&c.consumed.earthenware>opening);
+ assert.ok(c.created>0&&c.converted>0&&c.wages>0&&c.durableSales.earthenware>opening);
  assert.deepEqual(employmentConflicts(s),[]);
+ assert.equal(s.people.flatMap(p=>p.durables||[]).filter(x=>x.item==='earthenware').length,c.durableSales.earthenware);
 });
 test('authored save is readable by normal runtime and cannot overwrite a campaign',()=>{
  const folder=mkdtempSync(join(tmpdir(),'ledger-authoring-'));try{

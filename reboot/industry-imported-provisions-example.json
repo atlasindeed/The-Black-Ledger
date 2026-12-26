@@ -1,0 +1,16 @@
+{
+  "id": "imported-provisions",
+  "raw": "imported dry food lots",
+  "goods": ["preserved provisions", "dried staple portions"],
+  "main": "preserved provisions",
+  "limit": 40,
+  "outside": true,
+  "localRetail": true,
+  "employment": "ordinary-local",
+  "wageRate": 6,
+  "nodes": [
+    {"id":"regional","kind":"source","name":"Regional Provisions Merchants","role":"regional supply worker","workers":4,"ward":null,"visual":"farmstead"},
+    {"id":"carriage","kind":"carrier","name":"East Quay Food Freight","role":"food freight worker","workers":3,"ward":1,"visual":"freight-warehouse"},
+    {"id":"counter","kind":"processor","name":"Iron Quarter Provisions Warehouse","role":"provision handling and counter worker","workers":5,"ward":4,"visual":"industrial-works"}
+  ]
+}

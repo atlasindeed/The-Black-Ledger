@@ -1,0 +1,58 @@
+[
+  {
+    "file": "bakery_brick.glb",
+    "sha256": "3445c21e0fff2fffaac34931b4cc61ba57fb134e206d85cf82df332c0bc4a86c",
+    "bytes": 342560,
+    "source": {
+      "type": "exact original Blender atelier",
+      "verifiedOriginalSHA256": "3445c21e0fff2fffaac34931b4cc61ba57fb134e206d85cf82df332c0bc4a86c"
+    }
+  },
+  {
+    "file": "commercial_corner_neutral.glb",
+    "sha256": "4f4183c996dfaf123b81aab28d9b368660241edd286d4790ce0f177baa0792d3",
+    "bytes": 677192,
+    "source": {
+      "type": "derived neutral Topo",
+      "originalSHA256": "c33181b9978971e6be00f42493b9d4d0f23988e935208666acdad02b57ee9fd7",
+      "removedTriangles": 1092,
+      "repositoryRef": "403daef27e5fa4ecc28bc1c2ce96e0f34e1c9467"
+    }
+  },
+  {
+    "file": "commercial_row.glb",
+    "sha256": "4f1c7a60e81d4de6fa3f355d2d448ad588d1e3bca63d82828025b5f95dbae076",
+    "bytes": 243096,
+    "source": {
+      "type": "exact original Blender atelier",
+      "verifiedOriginalSHA256": "4f1c7a60e81d4de6fa3f355d2d448ad588d1e3bca63d82828025b5f95dbae076"
+    }
+  },
+  {
+    "file": "grocery_large.glb",
+    "sha256": "f2bb244624e75e5820fd358fad6dd790cd79fa5b591e6979c34e6d14ebc16144",
+    "bytes": 371392,
+    "source": {
+      "type": "exact original Blender atelier",
+      "verifiedOriginalSHA256": "f2bb244624e75e5820fd358fad6dd790cd79fa5b591e6979c34e6d14ebc16144"
+    }
+  },
+  {
+    "file": "grocery_small.glb",
+    "sha256": "7f49616a7ee3c6a349e41eafeef956140dc71579494be2fcdb5e26be98d4d074",
+    "bytes": 279136,
+    "source": {
+      "type": "exact original Blender atelier",
+      "verifiedOriginalSHA256": "7f49616a7ee3c6a349e41eafeef956140dc71579494be2fcdb5e26be98d4d074"
+    }
+  },
+  {
+    "file": "municipal_office.glb",
+    "sha256": "a9f3ce996ad5ca3dbc91c9c1faaa575be28e523e1e2788a16ecdef1d82b08580",
+    "bytes": 359912,
+    "source": {
+      "type": "exact original Blender atelier",
+      "verifiedOriginalSHA256": "a9f3ce996ad5ca3dbc91c9c1faaa575be28e523e1e2788a16ecdef1d82b08580"
+    }
+  }
+]

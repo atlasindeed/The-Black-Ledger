@@ -1,0 +1,14 @@
+{
+  "id": "agriculture:5:prototype-01",
+  "definition": "ordinary-flax-source",
+  "ward": 5,
+  "owner": "municipality",
+  "price": 40,
+  "siteId": "agriculture-site:5:prototype-01",
+  "buildingId": "agriculture-visual:5:prototype-01",
+  "frontageId": "agriculture-frontage:5:prototype-01",
+  "streetNodeId": "ward:5:street:0",
+  "center": {"x": -137.85, "y": 109.7},
+  "bounds": {"minX": -145.35, "maxX": -130.35, "minY": 102.2, "maxY": 117.2},
+  "frontage": {"x": -130.35, "y": 111.2}
+}

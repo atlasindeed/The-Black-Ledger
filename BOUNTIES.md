@@ -8,8 +8,8 @@ Voluntary engineering challenges, not paid rewards or promises of acceptance. **
 
 | Build | Verified baseline and scope |
 |---|---|
-| Public source / external claims | [Current exact source pin `0aae6d2`](https://github.com/atlasindeed/The-Black-Ledger/tree/0aae6d2a7fcef37a5f31b2a216146f214d93c41e): 285 native ordinary checks, 22 combined focused checks, five map checks and independent headless Godot replay. [Source preview](presentation/living/README.md). Each live claim specifies the pinned revision; older results are historical. |
-| Development gallery | Seven connected scene plates, current city diagram and published verified prepared-art archive. Offline Blender proofs are labeled separately from Godot replays. |
+| Public source / external claims | Use the reviewed public main source commit and report its exact Git revision. Current verified integrated profile: 508 ordinary engine, 36 connected-client, 34 standalone-game and five map checks; two-seed 52-week unified profile and exact native desktop replay. [Source preview](presentation/living/README.md). Live claims must identify exact public revision; older measurements are historical. |
+| Development gallery | Current native 34-state desktop gallery, registered-site map and verified prepared-art archive; illustrative local streets remain explicit. |
 
 Give the exact source revision, seed, horizon, Node/Godot version, and commands with every report. **Do not compare different revisions or horizons as though they were the same run.** A passing conservation test does not establish a healthy economy. The [development status](docs/development-status.md) records the relevant measured outcomes for this branch.
 

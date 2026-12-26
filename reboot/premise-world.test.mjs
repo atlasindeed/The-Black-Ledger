@@ -59,9 +59,11 @@ test('same actual buyer as NPC and player purchases only consenting seller’s c
  assert.equal(census(a).money,money);assert.equal(census(c).money,money);
 });
 test('natural autonomous listings, acquisitions and proprietor-funded reactivation survive terminal persistence; same ledger',()=>{
- const a=run(enablePremiseWorld(start()),29),b=run(enablePremiseWorld(start()),24),money=census(a).money;
+ // The paid-labor repair changes the autonomous cash trajectory. Allow the
+ // actual funded reopening to occur within 36 weeks, without injecting funds.
+ const a=run(enablePremiseWorld(start()),36),b=run(enablePremiseWorld(start()),24),money=census(a).money;
  const folder=mkdtempSync(tmpdir()+'/premise-');try{
-  save(b,folder+'/save');const c=run(load(folder+'/save'),5);assert.deepEqual(a,c);
+  save(b,folder+'/save');const c=run(load(folder+'/save'),12);assert.deepEqual(a,c);
  }finally{rmSync(folder,{recursive:true,force:true});}
  const ds=a.people.flatMap(p=>(p.premiseDecisions||[]).map(d=>({...d,actor:p.id})));
  assert.ok(ds.some(d=>d.kind==='buypremise'&&d.outcome==='completed'&&a.firms[d.firm].illicit&&d.actor!==a.playerId));

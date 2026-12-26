@@ -1,28 +1,35 @@
 # Development status
 
-[Home](../README.md) · [Roadmap](../ROADMAP.md) · [Architecture](architecture.md) · [Map](development-map.md) · [Bounties](../BOUNTIES.md)
+[Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development map](development-map.md) · [Bounties](../BOUNTIES.md)
 
-**Status: active integrated source prototype.** The current acceptance checkpoint and its extended audit status are documented in [release verification](release-consolidation.md).
+## Integrated playable profile
 
-## Current working systems
+The unified prototype is a deliberate new-save policy composing previously validated shared systems, retaining the legacy full-world policy unchanged. Actual terminal/Godot Daybook commands share one engine, ledger, time rules and saved state. A native headless control replay exercised the 20-frame ordinary venue-work life; final day 3 06:00, cash 20d. Two fresh seeds over 13 weeks passed shared-ledger, possession, eligibility and deterministic reload checks.
 
-- 285 native ordinary checks; 22 combined focused startup, scene and diagram tests; five development-map checks. Shared campaign startup is identical between the normal terminal and Godot player client.
-- Criminal world: real fictional goods/consumption and staffed venues, property provenance and recovery, persistent offenses and affected people, civic cases, private credit and organization continuity. Actual scenario tests include a poor character rising to syndicate leadership, consequences from a failed venue, restitution, and competing obligations. This is substantial breadth, not all possible crimes or a finished economy.
-- Named resident families and deterministic generations; finite resources, physical production chains, funded construction, opening livelihoods, actual relationships, succession and public professions.
-- Real scheduled transit boardings consume finite seats/fare. Actual displaced journeys are recorded without creating extra capacity. Coarse named work and funded route expansion remain open.
-- Seven connected registered venue/workplace views, one continuous player life and a public diagram of 64 actual commercial shell records. The user can inspect subjects and known signs without time expenditure; walking spends actual time. Rich visual staging, full active clothing/character variation, and broader street, home and vehicle scenes remain open.
+Integrated results: M31 engine 508 ordinary, current native client 36 connected-client, 34 standalone-game and five map checks. The exact checked-out public revision and shared engine fingerprint in release verification identify the current baseline; earlier entries retain their scoped evidence.
 
-## Known gaps and measurement
+## Economic findings
 
-The current ordinary 200-year native regression passed, conserving 6,033,006d and retaining valid living titles. At week 10,401 it recorded 1,160 births, 170 deaths, 647 marriages, 38,782 reopenings, 1,918,982d town cash and 271,723d municipal cash. The older 255-test run recorded 32,419 reopenings. Firm churn and cash distribution remain unresolved; the newer full-world century audit also passed. The full-world 100-year unattended audit passed all 101 annual checkpoints and the exact year-50 save/reload. At year 100: 43,765 population, 400 named residents, 50 detailed actors, 261 named jobs, 242 foundings, 256 recorded firms, 10 open firms, 3,499 reopenings, 3,711,069d town cash, and 6,033,006d conserved across accounts. This is a different starting policy from the ordinary 200-year test; neither result establishes economic health. See the [extended gate](release-consolidation.md).
+Actual week 1–104 unattended prototype recording used the same seed 1851 start as the verified life, without player actions. Twelve saved observations conserve 6,033,006d. Registered commercial shells stay 64, all level 1 and no active project at these observed times. Operating occupancy 14→12, firms recorded 14→25. Occupancy changes are not autonomous construction, and conservation is not proof of health.
 
-Partial scope: actual funded demand and enterprise viability, local named work across the clock, knowledge sharing, organizational succession, physical infrastructure and stable construction changes, broader crime markets and consequences, and complete contextual game presentation. Legacy art, source reports and earlier experiments remain distinct from the tested current client.
+Actual matched 52-week combined vs ordinary default controls within M31: hunger person-weeks 1025→1201 (1851), 985→1137 (1853); open-firm-weeks 591→671 and 732→757 respectively. Different opening policies are not a causal diagnosis of any individual feature. Hunger is worse by this measure. Autonomous durable purchases and repaired items remained zero in those two ordinary combined trajectories; explicitly played actual purchase/use and workshop repair are narrower verified behaviors.
 
-## Next sequence
+Separate source-review evidence: an ordinary reception-career replay reached week 1, day 6 07:00 with 7d after 12d wage, 3d bread and 8d rent. Seventeen unattended checkpoints, weeks 0–208, conserved 6,033,006d; population 43,140→43,231, operating firms 14→22. Do not compare this directly against the unified profile without a matched policy and revision.
 
-1. Diagnose demand, churn and legitimate financial flows from the completed extended audits without inventing money.
-2. Expand crime-first shared markets, organization agency, event/case consequence and meaningful contextual player options.
-3. Improve the actor time/location/knowledge contract, including capacity-constrained work, school and household activity.
-4. Build richer reusable 3D district, site, character and room bindings over these records; verify actual Godot interactions and Windows launch.
+## Independent household-access evidence (historical profile)
 
-See the [development map](development-map.md) for scoped acceptance evidence rather than project-completion estimates.
+A separate two-seed first-year audit of 44 adults without incoming cash, own draw or paid sponsorship in their first 13 weeks found initial savings 3,435→632d / 3,429→551d. Actual later paid support exists (1,077/1,143 provisions to 38/41 later sponsored recipients), yet differing registered home wards do not establish co-residence. All seven zero-paid opening jobs had zero actual commute/wages throughout 52 weeks. This is read-only historical evidence, not an accepted behavior fix or a matched unified-profile result.
+
+## Native and graphical readiness
+
+Existing Godot client native headless controls execute actual gameplay; renderer source and source assets are included. Actual native desktop capture was separately verified across 34 input states; a fresh gallery has been visually reviewed. Full trailer footage remains separate. No full Windows installer or all-venue 3D claim. The current native city state capture source includes actual recorded shell occupancies and a separately demonstrated funded project; no fictitious demolition, occupants or growth. Publication should attach only current native screenshots verified against the final source.
+
+## Current queue
+
+1. Improve actual economy and household access, trace named receipts and food, and avoid assuming cash concentration alone equals a bug.
+2. Continue crime-first breadth through common actor-neutral world contracts, meaningful decision and consequence; not stand-alone career engines.
+3. Resolve remaining full-world information/time/attendance and institutional service gaps.
+4. Integrate reusable physical property/site changes, actual jobs, paid goods and named actors into the native client.
+5. Validate graphical release, native captures, Windows launch and identical save/resume.
+
+Open scopes remain recorded in the [live issue list](https://github.com/atlasindeed/The-Black-Ledger/issues). Historical evidence copies linked from the development map keep their own limitations. Current status is not an overall percentage-complete claim.

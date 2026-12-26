@@ -1,0 +1,68 @@
+// A reference is not a compelled selling price. An independently owned
+// ordinary physical supplier keeps its standing offer until a qualified
+// local titleholder acts through the same clock as every other actor.
+import {commodityMarketNotice,commodityQuote} from './commodity-market.mjs';
+import {facilityWard} from './information.mjs';
+import {actionUnits,budget,clockUnits,isOccupied,timeOf} from './action-time.mjs';
+import {homeWard} from './mobility.mjs';
+import {disposition} from './disposition.mjs';
+import {event} from './actor-records.mjs';
+export const SELLER_ASK_COMMANDS=new Set(['readcommodityask','setcommodityask']);
+const positive=x=>Number.isSafeInteger(x)&&x>0;
+const adult=(s,p)=>s.people[p?.id]===p&&p.age>=18&&!p.dead&&!p.departed&&!p.sick&&!(p.restrictedUntil>clockUnits(s))&&!(p.schedule?.fatigue>=8||p.schedule?.awake>=6);
+const chainFor=(s,f)=>s.industry?.chains.find(c=>c.businessInput&&c.facilities.at(-1)===f?.id);
+export function ordinarySupplierAsk(s,c,f){return s.ordinaryCommodityPricing===true&&f.commodityAsk?.owner===f.owner&&positive(f.commodityAsk.price)?f.commodityAsk.price:c.businessInput.price;}
+function own(s,p,f){return s.ordinaryCommodityPricing===true&&adult(s,p)&&!!f&&!f.outside&&!f.closed&&!!chainFor(s,f)&&f.owner===p.id&&f.shares?.[p.id]>50&&facilityWard(f)===p.locationWard;}
+function observation(s,p,f,c){
+ const q=c.businessInput,item=q.item,ward=facilityWard(f),b=f.statement;
+ const relevant=b&&b.week>=s.week-1&&b.week<=s.week;
+ const produced=relevant?s.industry.journal.filter(r=>r.chain===c.id&&r.week===b.week&&r.from===f.name&&r.to===f.name&&['abstract conversion','farm output','ordinary source output'].includes(r.kind)&&r.qty>0):[];
+ const units=produced.reduce((n,r)=>n+r.qty,0),payroll=relevant?b.spent['industrial payroll']||0:0,materials=relevant?b.spent.goods||0:0;
+ // Cash-cost indication over all recorded output lots, NOT an imputed
+ // inventory valuation or a promise every future unit costs this much.
+ const local=commodityMarketNotice(s,'ward:'+ward,item),outside=commodityMarketNotice(s,'region',item,ward);
+ return {week:s.week,unit:clockUnits(s),ward,facility:f.id,item,ask:ordinarySupplierAsk(s,c,f),onHand:f.stock[item]||0,cash:f.cash,capacity:f.capacity,reference:commodityQuote(s,'ward:'+ward,item,q.price),local,outside,book:relevant?{week:b.week,payroll,materials,producedLots:units,outputCashCost:units?Math.ceil((payroll+materials)/units):null}:null};
+}
+export function prepareSellerAsk(s,p,line){
+ const [action,id,price,...extra]=line.trim().split(/\s+/),f=s.industry?.facilities[Number(id)];
+ if(!SELLER_ASK_COMMANDS.has(action)||!/^\d+$/.test(id??'')||extra.length||!own(s,p,f)||isOccupied(p,clockUnits(s)))throw Error('Need an available local controlling ordinary supplier proprietor');
+ if(action==='readcommodityask'&&price!=null)throw Error('readcommodityask FACILITY');
+ if(action==='setcommodityask'){
+  const k=p.knownCommodityAsk?.[f.id];if(!/^\d+$/.test(price??'')||!positive(Number(price))||k?.week!==s.week||k.ward!==p.locationWard||k.ask!==ordinarySupplierAsk(s,chainFor(s,f),f))throw Error('Need an acquired current local seller quote and positive ask');
+ }
+ return {action,facility:f.id,ward:p.locationWard,...(price!=null?{price:Number(price)}:{}),units:actionUnits(action)};
+}
+export function finishSellerAsk(s,p,a){
+ const f=s.industry?.facilities[a.facility],c=chainFor(s,f);
+ if(!own(s,p,f)||p.locationWard!==a.ward||p.schedule?.current!==a||a.until!==clockUnits(s)||a.until-a.start!==actionUnits(a.action))return null;
+ if(a.action==='readcommodityask')return (p.knownCommodityAsk??={})[f.id]=observation(s,p,f,c);
+ const k=p.knownCommodityAsk?.[f.id];if(!positive(a.price)||k?.week!==s.week||k.ward!==p.locationWard||k.ask!==ordinarySupplierAsk(s,c,f))return null;
+ const r={week:s.week,unit:clockUnits(s),owner:p.id,facility:f.id,item:c.businessInput.item,price:a.price,previous:k.ask,reason:a.reason||(k.book?.outputCashCost!=null&&a.price<k.book.outputCashCost?'explicit ask below own observed cash-cost indication':'explicit proprietor ask'),observedUnit:k.unit,observedReference:k.reference,observedCost:k.book?.outputCashCost??null};
+ f.commodityAsk=r;p.lastCommodityAsk=r;event(s,p.name+' posted an ordinary supplier ask','ordinary commodity ask',[p.id],{facility:f.id,item:r.item,price:r.price,week:r.week});return r;
+}
+// The owner has already read their actual local market and books. Existing
+// own savings/risk preferences can choose to hold versus propose a revised
+// ask. Only an explicit voluntary below-cost sale/liquidation is allowed;
+// automated ordinary decisions never cut below known cash-cost indication.
+export function chooseSellerAsk(s,p){
+ if(!adult(s,p)||p.id===s.playerId||s.ordinaryCommodityPricing!==true)return null;
+ const t=timeOf(clockUnits(s));if(t.weekday!==6||t.dayUnit<68||t.dayUnit>=80)return null;
+ const f=s.industry?.facilities.find(f=>own(s,p,f));if(!f||p.lastCommodityAsk?.week===s.week)return null;
+ const k=p.knownCommodityAsk?.[f.id];if(k?.week!==s.week){try{return prepareSellerAsk(s,p,'readcommodityask '+f.id);}catch{return null;}}
+ const observed=k.local||k.outside;if(!observed||!k.book?.outputCashCost||!k.onHand)return null;
+ const d=disposition(p),risk=(d.traits.greed+d.traits.pride+1-d.tastes.savings)/3;
+ const reference=k.local?k.reference:k.outside.nextPrice;
+ let proposed=k.ask;
+ if(reference>k.ask&&observed.stockShortage>0&&risk>=.35)proposed=reference;
+ if(reference<k.ask&&k.onHand*3>=k.capacity&&risk>=.35)proposed=Math.max(reference,k.book.outputCashCost);
+ if(proposed===k.ask)return null;
+ try{return {...prepareSellerAsk(s,p,'setcommodityask '+f.id+' '+proposed),reason:'own observed paid costs and local offers'};}catch{return null;}
+}
+export function chooseCoarseSellerAsk(s,p){
+ // Temporary scheduler adapter only, not a second eligibility rule. The
+ // same read/set actions replace real Saturday leisure, no commute grant.
+ if(p?.rep||p?.schedule?.current||p?.locationWard!==homeWard(s,p)||budget(['sleep','eat','prepare','shop',actionUnits('readcommodityask'),actionUnits('setcommodityask')])>96)return null;
+ return chooseSellerAsk(s,p);
+}
+// Owner-only read of previously acquired observation; no current rival books.
+export function sellerAskView(s,p){return Object.values(p.knownCommodityAsk||{}).filter(k=>{const f=s.industry?.facilities[k.facility];return own(s,p,f);}).map(k=>({...k,current:k.week===s.week}));}

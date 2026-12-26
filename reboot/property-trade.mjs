@@ -1,3 +1,4 @@
+import {carryingRemaining} from './carrying.mjs';
 import { business } from "./words.mjs";
 import { consignmentOptions } from "./bonded-goods.mjs";
 import { filingOptions } from "./civic-filings.mjs";
@@ -211,7 +212,7 @@ export function finishProperty(s, p, a) {
     if (
       card.goods
         ? (!card.asset && !Object.values(b.stock).some((x) => x > 0)) ||
-          Object.values(p.stock || {}).reduce((n, x) => n + x, 0) >= 16
+          carryingRemaining(p)===0
         : b.cash < 1
     )
       return cancel();

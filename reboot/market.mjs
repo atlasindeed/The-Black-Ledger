@@ -1,3 +1,5 @@
+import {rememberTrade} from "./business-judgment.mjs";
+import {recordPoolTransfer,closePoolLedgers} from "./pool-ledger.mjs";
 // Adapted from DopeWars.js Coat (assets/js/models.js). See vendor notices.
 function record(b, d, category) {
   if (!b.shares || !d) return;
@@ -9,6 +11,10 @@ function record(b, d, category) {
 // after their own operation has already settled. Reconcile retained earnings
 // once with the full weekly statement, while preserving the ordinary weekly
 // distribution schedule and later quarterly review.
+// Financing is not operating income. The shared journal preserves its actual
+// cash movements while earnings and the municipal assessment exclude capital.
+export const isCapitalReceipt=category=>category.includes('capital');
+export const receiptsWithoutCapital=account=>Object.entries(account.pending?.received||{}).filter(([category])=>!isCapitalReceipt(category)).reduce((n,[,amount])=>n+amount,0);
 const earnedReceipts = new Set(['sales','goods','freight','household bread','tuition','professional tuition','meal']);
 export const lawfulStandaloneFirm = b => !b.illicit && !b.house && !b.corporate;
 export function reconcileLawfulEarnings(b){
@@ -31,14 +37,18 @@ export function closeBooks(s) {
       closing: b.cash,
       ...(earnedNet===undefined?{}:{earnedNet}),
     };
+    if(s.premiseWorld?.enabled&&s.firms.includes(b))rememberTrade(s,b);
     delete b.pending;
   }
+  closePoolLedgers(s);
 }
 export function pay(from, to, d, category = "other") {
   if (!Number.isSafeInteger(d) || d < 0 || from.cash < d)
     throw Error("Insufficient funds");
   record(from, -d, category);
   record(to, d, category);
+  recordPoolTransfer(from,-d,category);
+  recordPoolTransfer(to,d,category);
   from.cash -= d;
   to.cash += d;
   return d;
@@ -59,7 +69,7 @@ export function fundedLawfulOrder(b,buyer,item,offered,price,week,approved=true)
   history.last=last;
   return paid;
 }
-export function trade(from, to, item, price, wanted) {
+export function trade(from, to, item, price, wanted, category="goods") {
   const room = to.capacity - Object.values(to.stock).reduce((a, b) => a + b, 0);
   const qty = Math.min(
     wanted,
@@ -67,7 +77,7 @@ export function trade(from, to, item, price, wanted) {
     from.stock[item] || 0,
     Math.floor(to.cash / price),
   );
-  pay(to, from, price * qty, "goods");
+  pay(to, from, price * qty, category);
   from.stock[item] = (from.stock[item] || 0) - qty;
   to.stock[item] = (to.stock[item] || 0) + qty;
   return qty;

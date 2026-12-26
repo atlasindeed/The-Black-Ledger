@@ -1,1 +1,8 @@
 /blackwater.save.json*
+
+# Native generated assets and personal saves (source packs are tracked).
+/presentation/living/art/
+**/.godot/
+/.local/
+/MY-LIFE/
+**/*.import

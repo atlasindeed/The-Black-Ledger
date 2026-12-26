@@ -1,21 +1,26 @@
-# Consolidation acceptance — December 25
+# Release verification
 
-This checkpoint incorporates the simulator expansion and source Godot presentation against the same current runtime. The complete criminal catalog, economic balance, citywide physical navigation and polished graphical release remain in development.
+**Current shared engine fingerprint:** `bc9617ab782bf973cd6da31632ff19d08b9181e0f84f562834490260fa3a6d0c`. Report the exact public Git checkout with any evidence. The unified native source passes 508 engine, 36 connected-client, 34 standalone-game and 5 map checks.
 
-## Independently verified
+## Prior verified M31 checkpoint
 
-- Final submitted simulator candidate passed **284/284 native ordinary tests** before consolidation. A shared campaign-start wrapper removes terminal/source-client startup drift. Integrated **285/285** native checks pass.
-- **22/22** combined focused tests cover common startup, real present actors, knowledge-gated registered sites, actual commercial activity, one continuous sixpenny life, acquisitions, and deterministic replay. This is a targeted suite, not 22 additional independent native tests.
-- Godot 4.8 Linux headless: original bakery and market demos, new full-world single-life replay, actual public map navigation, Fen Railway and North Mill workplaces, and three separate existing private workplace saves all pass. Actual purchases and introductions persist. The market frame contains 40 genuinely present named actors.
-- Actual map: 64 registered shells, eight wards, existing built crossing, no fabricated current player parcel or hidden tenants. Inspection is timeless; the verified adjacent walk consumes one hour.
-- Same default new-life policy in terminal and Godot. Older saves retain their own existing state without a silent migration; demo lives are explicitly separate.
-- Developer map checks: five pass. Original source asset archives and prepared asset files have manifest checks. Windows launch, independent graphical capture on the latest build, and fully canonical street geometry are not certified.
-- The new simulation expands fictional property/custody records, staffed vice markets and named consumption, organizations and obligations, public incidents, private credit and civic casework with shared time and persistent economic/legal consequences. The catalogs and autonomous decisions are still incomplete.
+- 508 ordinary native engine checks, 35 connected-client checks, 34 standalone-game checks, five map checks.
+- Two explicit fresh unified-profile seeds (1851 and 1853), 13 weeks each, all weekly ledger totals 6,033,006d; exact save/load and continuation.
+- Actual terminal and native headless shared Daybook controls completed the ordinary sixpence venue-work life with final day 3 06:00 and 20d; terminal state parity except recorded sign observation.
+- A separate 104-week unattended unified-profile study sampled 12 actual checkpoints; 64 registered shells throughout; 14→12 occupied, 14→25 firms; no spontaneous physical construction proven. Headless source capture state verified, no native raster verification in this review.
+- M31 integrated 52-week matched policy comparisons found hunger worsened in the combined profile. See [development status](development-status.md).
+- Separately reviewed reception-career ordinary replay: actual paid 12d shift, food3d, lodging8d, endpoint7d at unit508 (week1/day6/07:00). 17-quarter, 208-week unattended separate policy test: population43,140→43,231, operating firms14→22, conserved 6,033,006d across checkpoints. Not the same unified-profile benchmark.
 
-## Extended test status
+The previous public baseline's ordinary 200-year and full-world 100-year audits are valid historical results, not newly run unified-profile century tests. They should retain their own source pins and horizon, and conservation is not evidence of macroeconomic balance.
 
-**Current ordinary 200-year native regression passed.** Exact consolidated runtime reached week 10,401, conserved 6,033,006d, retained valid living titleholders and archived estates, and recorded 1,160 births, 170 deaths, 647 marriages, 38,782 reopenings, 1,918,982d town purchasing cash and 271,723d municipal cash. Dead-person cash was zero. This is an actual invariant test, not a stable economy; churn is higher than the prior exact 255-test checkpoint.
+## Publication limits
 
-The full-world 100-year unattended audit passed all 101 annual checkpoints and the exact year-50 save/reload. At year 100: 43,765 population, 400 named residents, 50 detailed actors, 261 named jobs, 242 foundings, 256 recorded firms, 10 open firms, 3,499 reopenings, 3,711,069d town cash, and 6,033,006d conserved across accounts. This is a different starting policy from the ordinary 200-year test; neither result establishes economic health. [Machine-readable summary](qa/consolidation-extended-summary.json).
+The 34-frame native screenshot replay is verified; no full trailer claim. Actual 34 native desktop screenshots reviewed for the integrated client. Full video footage not independently reviewed; no new trailer claim. Windows graphical QA, release packaging, comprehensive career coverage, real economic equilibrium and complete citywide physical presentation remain open.
 
-The [connected client verification](../presentation/living/connected-verification.md) includes the visual constraints. Its preview packets were captured from actual saved states. The new diagrams and Blender print-style proofs are not Godot viewport screenshots.
+## Public scope note
+
+The legacy archived 2D snapshot-test command is not exposed in this current public package, because its old presentation fixture tree is outside the published active client. The active engine tests, current Living source checks, standalone-game tests and native asset checks remain available. The public checksum asset pack reconstructs all 28 exact M31 living files locally, with a separate optional legacy staged-town art delta. The legacy model is not authoritative registered city geometry.
+
+## Integrated native client gate
+
+36/36 Living node checks passed, including registered-city rotation. The public staged copy independently passed exact base+delta+registered-city asset preparation and native scene import, 3 explicit profile/13-week tests, 34 standalone, five map checks, 2 native asset drift checks, 3 launcher checks, 34-input unified guide parity with 24 matching reference checkpoints, independent legacy itinerary and all three registered-city geometry proofs. Actual desktop Godot 4.8 input-driven unified replay: 34 native input states (including public observation), matching independent bridge orders, receipts and saves, ending day3 06:00 with 20d and ledger 6,033,006d. Existing legacy and unified saves resumed exactly. Separate legacy 25-input itinerary reaches unit508 with 7d; not the unified profile. Native opening and tavern site binders: 65 public plot records and 50 exact compatible exteriors; funded-shell completion case 66/51. 15 unsupported templates deliberately omitted. No current trailer video or Windows QA claim.

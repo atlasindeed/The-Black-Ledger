@@ -1,4 +1,5 @@
 import { related, genderOf } from './genealogy.mjs';
+import {outfitView,wardrobeAppearance} from './wardrobe.mjs';
 // General social encounters and household decisions. Fictional game values, not real-world advice.
 import { Rng } from './vendor/rng.mjs';
 import { calendar, forced, isOccupied, clockUnits } from './action-time.mjs';
@@ -25,7 +26,7 @@ export function foundFamilies(s){
   s.people[0].age=18;s.people[0].gender='man';s.people[0].residence={kind:"street"};
 }
 export function gender(p){return genderOf(p);}
-export function ownWorth(s,p){return p.cash+s.firms.reduce((n,b)=>n+(b.corporate?0:Math.floor((b.shares[p.id]||0)*(b.cash+2*b.land+100*(b.asset?.level||1))/100)),0);}
+export function ownWorth(s,p){return p.cash+savingsBalance(s,p)+s.firms.reduce((n,b)=>n+(b.corporate?0:Math.floor((b.shares[p.id]||0)*(b.cash+2*b.land+100*(b.asset?.level||1))/100)),0);}
 const parentIds=p=>(p.parents||[]);
 export function socialClass(s,p){
   const relatives=[...new Set([...parentIds(p),p.partner,p.residence?.kind==="family"?p.residence.host:null])].filter(id=>id!=null&&!p.estrangedFrom?.includes(id));
@@ -62,10 +63,12 @@ function profilePresent(s,p,q){
 }
 function publicAppearance(s,q){
   const cls=socialClass(s,q); // existing public anonymous dress depiction
+  const visible=wardrobeAppearance(s,q).map(x=>x.label);
   return {ageBand:q.age<30?'young adult':q.age<55?'adult':'older adult',gender:gender(q),
-    dress:cls==='wealthy'?'well dressed':cls==='destitute'?'threadbare clothes':'ordinary clothes'};
+    dress:cls==='wealthy'?'well dressed':cls==='destitute'?'threadbare clothes':'ordinary clothes',
+    ...(visible.length?{visibleAttire:visible}:{})};
 }
-function appearanceText(a){return a.ageBand+' '+a.gender+', '+a.dress+(a.dress==='well dressed'?' (appears wealthy)':'');}
+function appearanceText(a){return a.ageBand+' '+a.gender+', '+a.dress+(a.dress==='well dressed'?' (appears wealthy)':'')+(a.visibleAttire?.length?' · wearing '+a.visibleAttire.join(', '):'');}
 function profileRelation(s,p,q){
   const r=relation(s,p,q);if(!r)return '';
   return ' · '+r.status+(['courting','married'].includes(r.status)?(r.attachment>=85?' · deeply attached':r.attachment>=65?' · strongly attached':r.attachment>=35?' · growing affection':' · early courtship'):'');
@@ -74,8 +77,9 @@ function contactImpression(s,p,q){
   // Existing encounter feedback, recorded only after a real meeting. It
   // expresses an impression, not consent, a private trait score or a promise.
   const fit=affinity(s,q,p),yours=affinity(s,p,q);
+  const outfit=outfitView(s,q),venue=venueFor(s,q),attire=outfit.slots.length?(venue==='reading-room'&&outfit.formality>=65?'formal-looking attire':venue==='market'&&outfit.comfort>=65?'practical-looking attire':'distinctive recorded clothing'):null;
   return {interest:p.partner===q.id?'spouse':(p.parents||[]).includes(q.id)||(p.children||[]).includes(q.id)?'family contact':fit>=.48?'seems interested':fit>=.39?'friendly but uncertain':'no apparent romantic interest',
-    impression:yours>=.48?'intriguing':'ordinary acquaintance'};
+    impression:yours>=.48?'intriguing':'ordinary acquaintance',...(attire?{attire}:{})};
 }
 const contactKinds=new Set(['meet','visit','court','gift','meal','familyvisit','askfamily','reconcile','marry','elope']);
 export function prepareProfileEncounter(s,p,participants,kind){
@@ -234,12 +238,15 @@ export function socialWeek(s){
     s.social.invitations.push({from:q.id,to:p.id,week:s.week,closed:false});event(s,q.name+' invited '+p.name+' to spend time together','invitation',[q.id,p.id]);break;
   }
 }
+import {savingsBalance} from './savings.mjs';
+import {departPossessions} from './possessions.mjs';
 export function leaveCity(s,p){
   const q=s.people[p.partner];check(alive(q)&&q.age>=18&&q.locationWard===p.locationWard,'Both spouses must meet and choose to depart together');
   const r=relation(s,p,q);check(r?.status==='married','Choose a mutually established household first');
   check(!s.firms.some(b=>b.shares[p.id]||b.shares[q.id])&&!s.orgs.some(g=>g?.active&&[p.id,q.id].includes(g.leader))&&!p.debt&&!q.debt,'Settle debts, business ownership and positions before departure');
+  check(!savingsBalance(s,p)&&!savingsBalance(s,q),'Withdraw personal savings before leaving the city');
   if(r.attachment+20*personality(s,q).independence<90){event(s,q.name+' did not agree to leave Blackwater','departure declined',[p.id,q.id]);return;}
   if(p.residence?.kind==="rented")delete s.social.rooms[p.residence.tenant];
-  for(const person of [p,q]){if(person.job!=null)resign(s,person,'left Blackwater');const funds=person.cash;pay(person,s.region,funds);s.people[person.id]={id:person.id,name:person.name,age:person.age,cash:0,departed:s.week,departureBlock:s.clock.elapsed,parents:person.parents,children:person.children,health:person.health,trust:person.trust,gender:gender(person),givenName:person.givenName,surname:person.surname,birthSurname:person.birthSurname,marriages:person.marriages||[],partner:person.partner,biologicalParents:person.biologicalParents||[],adopted:person.adopted||false,departureFunds:funds,debt:person.debt};}
+  for(const person of [p,q]){if(person.job!=null)resign(s,person,'left Blackwater');const funds=person.cash,durables=departPossessions(s,person);pay(person,s.region,funds);s.people[person.id]={id:person.id,name:person.name,age:person.age,cash:0,departed:s.week,departureBlock:s.clock.elapsed,parents:person.parents,children:person.children,health:person.health,trust:person.trust,gender:gender(person),givenName:person.givenName,surname:person.surname,birthSurname:person.birthSurname,marriages:person.marriages||[],partner:person.partner,biologicalParents:person.biologicalParents||[],adopted:person.adopted||false,departureFunds:funds,debt:person.debt,...(durables?{durables}:{})};}
   event(s,p.name+' and '+q.name+' left Blackwater together; their future lies beyond the tracked city','departure from city',[p.id,q.id],{funds:s.people[p.id].departureFunds+s.people[q.id].departureFunds});s.gameOver={week:s.week,player:p.id,type:'departure'};
 }

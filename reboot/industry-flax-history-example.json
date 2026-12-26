@@ -1,0 +1,56 @@
+{
+  "id": "historical-flax-chain",
+  "raw": "historical flax harvest lot",
+  "goods": [
+    "flax",
+    "historical flax offcut lot"
+  ],
+  "main": "flax",
+  "limit": 24,
+  "outside": false,
+  "employment": "ordinary-local",
+  "wageRate": 6,
+  "businessInput": {
+    "item": "flax",
+    "price": 6
+  },
+  "transportPolicy": {
+    "loadLots": 12,
+    "handlingUnitsPerLot": 2,
+    "requiresPaidCarrier": true,
+    "openingExchange": true,
+    "landOutputLimit": 15,
+    "standingOrdinaryFreight": {
+      "fee": 9
+    }
+  },
+  "nodes": [
+    {
+      "id": "source",
+      "kind": "source",
+      "name": "West End Flax Farms",
+      "role": "flax farm worker",
+      "workers": 2,
+      "ward": 5,
+      "visual": "farmstead"
+    },
+    {
+      "id": "carrier",
+      "kind": "carrier",
+      "name": "West End Flax Cartage",
+      "role": "flax cartage worker",
+      "workers": 2,
+      "ward": 5,
+      "visual": "cartage-office"
+    },
+    {
+      "id": "processor",
+      "kind": "processor",
+      "name": "Northfields Flax Warehouse",
+      "role": "flax yard worker",
+      "workers": 2,
+      "ward": 6,
+      "visual": "freight-warehouse"
+    }
+  ]
+}

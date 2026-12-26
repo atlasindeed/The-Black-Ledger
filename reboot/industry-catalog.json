@@ -198,7 +198,12 @@
         "ward": 3,
         "visual": "industrial-works"
       }
-    ]
+    ],
+    "sourceProvision": {
+      "kind": "household-ready food",
+      "product": "milk",
+      "rawLots": 1
+    }
   },
   {
     "id": "poultry",

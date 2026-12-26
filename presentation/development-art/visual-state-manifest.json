@@ -1,0 +1,41 @@
+{
+  "scope": "Art-only asset contract; not registered in simulator or living renderer; no auto-binding",
+  "template": "commercial_row",
+  "localOrigin": [
+    0,
+    0,
+    0
+  ],
+  "candidateEnvelopeWidthDepth": [
+    7,
+    12
+  ],
+  "coordinateConvention": {
+    "Blender": "X east, Y north, Z up",
+    "Godot": "X, Z, -Y"
+  },
+  "selection": [
+    {
+      "stage": "approved-empty",
+      "when": "Actual authorized parcel exists, status offered, no current grant/project and matching proposed site not registered. No shell or title implied.",
+      "asset": "models/approved-empty.glb",
+      "sha256": "c255325dfd8e84616e726f62fc3f38e52331fb731b68da467393b008550a791b",
+      "meshCount": 1
+    },
+    {
+      "stage": "funded-works-active",
+      "when": "Same parcel status building, grant contract matches active project and construction record parcel ID, materials and escrow funded, remainingDays > 0, completed/cancelled unset, corresponding new site not yet registered.",
+      "asset": "models/funded-works-active.glb",
+      "sha256": "f663c909817f1fecc10d50046193d7304d5718a44e0dd2730c952b08ab357b93",
+      "meshCount": 2
+    },
+    {
+      "stage": "completed-commercial-row",
+      "when": "Actual parcel completed; grant contract matches completed construction record with no remaining days and not cancelled; matching registered site and building identity and matching saved plot template/placement exist. Never infer from elapsed time, allocated escrow or scaffold art.",
+      "asset": "models/completed-commercial-row.glb",
+      "sha256": "9927f16d526c7ab62056220d2c98e272d5c7e8898b6907a43f9315a605cde733",
+      "meshCount": 5
+    }
+  ],
+  "otherwise": "No placement; report unbound/unverified stage. The art module may not create simulation evidence. Occupancy labeling handled separately."
+}

@@ -500,7 +500,7 @@ export function describe(s, [week, raw, f]) {
   }
 }
 
-const privateEvents=new Set([...Object.keys(propertyCards),'street service','private credit','credit payment','credit refused','property lapse','personal incident','municipal filing','plea','fence','reclaim','duty assignment','duty completed','treatment']);
+const privateEvents=new Set([...Object.keys(propertyCards),'street service','private credit','credit payment','credit refused','property lapse','personal incident','municipal filing','plea','fence','reclaim','duty assignment','duty completed','treatment','medical consultation','public training support']);
 export function visibleEvent(s,row){
  const f=row[2];
  return !f||!privateEvents.has(f.kind)||f.actors.includes(s.playerId);

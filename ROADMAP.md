@@ -12,7 +12,7 @@ Build a crime-first Victorian sandbox in one persistent city. Every person, ente
 | 2 | Economic health and careers | Measure real demand, institutions, firm viability, capital circulation, funded work and households; conserve money without suppressing genuine inequality. |
 | 3 | Time, location, information and skills | Shared actor eligibility, actual attendance, finite transport, acquired facts, meaningful specialization and life transitions. |
 | 4 | Death, ownership and property | Persistent affected people, legal consequences, estates, title, construction, infrastructure and current known property conditions. |
-| 5 | Presentation and integration | Seven connected scene plates and a public city diagram already work; richer real city geometry, character variation, contextual actions and full graphical QA follow. |
+| 5 | Presentation and integration | Connected scene plates and a public city diagram already work. The new unified Daybook prototype runs an actual day through normal game actions. Broader native city geometry and visual state binding remain in development; graphical QA and distribution remain gates. |
 
 ## Acceptance standard
 

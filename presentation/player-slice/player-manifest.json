@@ -1,0 +1,37 @@
+{
+  "filename": "Blackwater-One-Day-Player.zip",
+  "size": 3553579,
+  "sha256": "2941564a9081c79999c543b787f13b68b947f6a9895fd737d8df9b7ebc825100",
+  "parts": [
+    {
+      "name": "player-part-000",
+      "size": 700000,
+      "sha256": "d0651b21e133f0f5a551dcdf12d6196efa6ede05ad9dc372cb0ca02fbe1bb9ad"
+    },
+    {
+      "name": "player-part-001",
+      "size": 700000,
+      "sha256": "d30a66b7256dc989ef477c993e20a92c24c53d8b12c537087a144ab0221ea61f"
+    },
+    {
+      "name": "player-part-002",
+      "size": 700000,
+      "sha256": "6950df142b97345741915870d4540caa0b4a132d0ffc66298643efe7cb358577"
+    },
+    {
+      "name": "player-part-003",
+      "size": 700000,
+      "sha256": "40cae99100faa1b633e57d7a394380311a950afbde5200db54d7ff82525e72eb"
+    },
+    {
+      "name": "player-part-004",
+      "size": 700000,
+      "sha256": "d37ceae550d733d5274bf9de13995d942a72df711117f645aed6e6ba0afdfce2"
+    },
+    {
+      "name": "player-part-005",
+      "size": 53579,
+      "sha256": "2ecc4f1ae203cc924dd3b1a43ab244d897b63fc2b9ed04790e74186a1a7d42a1"
+    }
+  ]
+}

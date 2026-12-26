@@ -1,0 +1,565 @@
+{
+  "templateId": "public-garden-study",
+  "venue": "garden",
+  "scope": "Illustrative authored scene fragment only. No simulated site ID, geometry, occupancy, actual person coordinate, capacity, actor or journey is represented.",
+  "groups": [
+    {
+      "id": "clear-standing-00",
+      "priority": 1,
+      "layer": "foreground",
+      "origin": [
+        -1.65,
+        -4,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": true,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-01",
+      "priority": 1,
+      "layer": "foreground",
+      "origin": [
+        0,
+        -4,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": true,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-02",
+      "priority": 1,
+      "layer": "foreground",
+      "origin": [
+        1.65,
+        -4,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": true,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-03",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        -1.65,
+        -2,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-04",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        0,
+        -2,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-05",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        1.65,
+        -2,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-06",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        -1.65,
+        0,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-07",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        0,
+        0,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-08",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        1.65,
+        0,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-09",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        -1.65,
+        2,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-10",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        0,
+        2,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-11",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        1.65,
+        2,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-12",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        -1.65,
+        4,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-13",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        0,
+        4,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    },
+    {
+      "id": "clear-standing-14",
+      "priority": 2,
+      "layer": "midground",
+      "origin": [
+        1.65,
+        4,
+        0.015
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "radius": 0.43,
+      "poses": [
+        "standing",
+        "turned",
+        "resting"
+      ],
+      "focus": false,
+      "actions": [
+        "leisure",
+        "visit",
+        "meet"
+      ]
+    }
+  ],
+  "sourceMeshes": [
+    "Street cluster and garden (78 source faces)",
+    "Icosphere",
+    "Icosphere.001",
+    "Icosphere.002",
+    "Icosphere.003",
+    "Icosphere.004",
+    "Icosphere.005",
+    "Icosphere.006",
+    "Icosphere.007"
+  ],
+  "sourceVertexCount": 440,
+  "sourceFaceCount": 718,
+  "sourceShift": [
+    3,
+    13,
+    -0.135
+  ],
+  "accepted": [
+    [
+      -1.65,
+      -4,
+      0.015
+    ],
+    [
+      0,
+      -4,
+      0.015
+    ],
+    [
+      1.65,
+      -4,
+      0.015
+    ],
+    [
+      -1.65,
+      -2,
+      0.015
+    ],
+    [
+      0,
+      -2,
+      0.015
+    ],
+    [
+      1.65,
+      -2,
+      0.015
+    ],
+    [
+      -1.65,
+      0,
+      0.015
+    ],
+    [
+      0,
+      0,
+      0.015
+    ],
+    [
+      1.65,
+      0,
+      0.015
+    ],
+    [
+      -1.65,
+      2,
+      0.015
+    ],
+    [
+      0,
+      2,
+      0.015
+    ],
+    [
+      1.65,
+      2,
+      0.015
+    ],
+    [
+      -1.65,
+      4,
+      0.015
+    ],
+    [
+      0,
+      4,
+      0.015
+    ],
+    [
+      1.65,
+      4,
+      0.015
+    ]
+  ],
+  "rejected": [],
+  "clearance": {
+    "radius": 0.43,
+    "height": 1.75,
+    "tested": [
+      "conservative furniture box exclusion where separate",
+      "sampled radial mesh rays",
+      "actual support rays",
+      "camera ray to torso/head",
+      "camera frame",
+      "pairwise radius separation"
+    ]
+  },
+  "camera": {
+    "blenderLocation": [
+      0.0,
+      -13.5,
+      4.650000095367432
+    ],
+    "blenderTarget": [
+      0,
+      1,
+      1.4
+    ],
+    "lensMm": 30.0,
+    "godotLocation": [
+      0.0,
+      4.650000095367432,
+      13.5
+    ],
+    "godotTarget": [
+      0,
+      1.4,
+      -1
+    ],
+    "horizontalFovDegrees": 61.92751520437556,
+    "godotVerticalFovDegreesAtProofAspect": 44.30669116982944,
+    "proofAspect": [
+      1400,
+      950
+    ],
+    "note": "Existing Godot uses x,z,-y; FOV assumes vertical KEEP_HEIGHT and 1400x950 aspect; revalidate at any new viewport."
+  }
+}

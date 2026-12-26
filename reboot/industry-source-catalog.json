@@ -1,0 +1,12 @@
+{
+ "definitions":[
+  {"id":"ordinary-flax-source","raw":"flax field lots","goods":["flax","flax crop residues"],"main":"flax","limit":30,"outside":false,"employment":"ordinary-local","wageRate":6,"businessInput":{"item":"flax","price":6},"directSource":{"lotsPerPaidWorker":8,"mappedAreaPerLot":15,"openingCapital":60,"replacesLegacyRefill":true},"nodes":[{"id":"source","kind":"source","name":"Flax Farm","role":"flax farm worker","workers":2,"ward":5,"visual":"farmstead"}]}
+ ],
+ "land":[
+  {"id":"agriculture:5:01","definition":"ordinary-flax-source","ward":5,"owner":"municipality","price":40,"siteId":"agriculture-site:5:01","buildingId":"agriculture-visual:5:01","frontageId":"agriculture-frontage:5:01","streetNodeId":"ward:5:street:3","center":{"x":-67,"y":115.9},"bounds":{"minX":-74.5,"maxX":-59.5,"minY":108.4,"maxY":123.4},"frontage":{"x":-74.5,"y":113.9}},
+  {"id":"agriculture:2:01","definition":"ordinary-flax-source","ward":2,"owner":"municipality","price":40,"siteId":"agriculture-site:2:01","buildingId":"agriculture-visual:2:01","frontageId":"agriculture-frontage:2:01","streetNodeId":"ward:2:street:0","center":{"x":63.2,"y":113.8},"bounds":{"minX":55.7,"maxX":70.7,"minY":106.3,"maxY":121.3},"frontage":{"x":70.7,"y":113.8}},
+  {"id":"agriculture:7:01","definition":"ordinary-flax-source","ward":7,"owner":"municipality","price":40,"siteId":"agriculture-site:7:01","buildingId":"agriculture-visual:7:01","frontageId":"agriculture-frontage:7:01","streetNodeId":"ward:7:street:3","center":{"x":-41.9,"y":-45.1},"bounds":{"minX":-49.4,"maxX":-34.4,"minY":-52.6,"maxY":-37.6},"frontage":{"x":-49.4,"y":-47.1}},
+  {"id":"agriculture:4:01","definition":"ordinary-flax-source","ward":4,"owner":"municipality","price":40,"siteId":"agriculture-site:4:01","buildingId":"agriculture-visual:4:01","frontageId":"agriculture-frontage:4:01","streetNodeId":"ward:4:street:3","center":{"x":114.75,"y":-48.9},"bounds":{"minX":107.25,"maxX":122.25,"minY":-56.4,"maxY":-41.4},"frontage":{"x":107.25,"y":-50.9}},
+  {"id":"agriculture:1:01","definition":"ordinary-flax-source","ward":1,"owner":"municipality","price":40,"siteId":"agriculture-site:1:01","buildingId":"agriculture-visual:1:01","frontageId":"agriculture-frontage:1:01","streetNodeId":"ward:1:street:3","center":{"x":131.65,"y":45.9},"bounds":{"minX":127.65,"maxX":135.65,"minY":40.9,"maxY":50.9},"frontage":{"x":127.65,"y":45.9}}
+ ]
+}
