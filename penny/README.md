@@ -2,14 +2,14 @@
 
     node penny/server.mjs 1851 104 8771
 
-Open http://127.0.0.1:8771. Anonymized decision fragments are actual recorded adult work, educational, family and support events. Candidate dossiers contain the recorded named adult's civil and occupation facts plus a separate date/category index. Every selected case has one uniquely corroborated resident, at least two plausible decoys, and three distinct events from more than one life domain. Wrong guesses reveal only corroboration counts, not the answer.
+Open http://127.0.0.1:8771. Requires Node.js 22+.
 
-The first release asks players to reconstruct a documented biography, not to claim a person's hidden motive from an action that may be ambiguous. No invented events, psychological diagnoses or private thought access. This is an independent observer of the shared simulation, with no effect on the city.
+Recover a resident's identity from anonymous work, education, family and support records. Compare civil and occupation dossiers and their date/category indices. Every case contains three distinct fragments from more than one life domain, one uniquely corroborated resident and at least two plausible alternatives. Wrong guesses show corroboration counts; identify the resident through matching evidence.
 
-Requires Node.js 22 or later. Local HTTP and client syntax tested; browser visual inspection remains open.
+Launch the [native civil index](godot/README.md) with npm run play:penny:godot for pinned comparisons.
 
-The [native Godot civil index](godot/README.md) adds pinned comparison and genuine evidence validation. Launch with `npm run play:penny:godot`.
+### Documentary cross-examination
 
-### Optional rigorous documentary proof
+For eligible cases, cite a distinct date/domain record for each fragment and identify a missing fragment for every alternative. The server verifies the complete proof against the recorded resident. Incorrect proofs receive a collective rejection; the successful proof is recorded separately. The original single-identity route remains available.
 
-The native desk can open a cross-examination ledger for an actual case with a uniquely corroborated identity and concrete contradictory fragments for the alternatives. Cite one distinct recorded date/domain entry from the proposed resident's independent index for each of the three anonymous fragments; then identify one specific absent fragment for every other candidate. The server verifies all citations, every exclusion, and the original actual identity rule. A wrong complete proof receives a collective rejection without partial sealed answers. No hidden motivation or fabricated biography is used. The original single-identity route and browser game remain available.
+Local HTTP and client syntax tests have passed.

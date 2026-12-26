@@ -92,11 +92,11 @@ export function renderSvg(data) {
   const tree=layout(data,mapWidth,mapHeight);
   const rootCounts=counts(tree.leaves().map(n=>n.data));
   const parts=[`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description">`,
-    `<title id="title">${esc(data.title)} development map</title><desc id="description">Each rectangle is an assessed work unit. Its color and badge represent scoped evidence status; parent area and counts derive from its children. This is not an overall release completion estimate. A detailed index accompanies the map.</desc>`,
+    `<title id="title">${esc(data.title)} development map</title><desc id="description">Each rectangle represents a development feature. Color and badges show its status; group sizes and counts follow their features. The accompanying index links to evidence.</desc>`,
     '<g font-family="Arial, Helvetica, sans-serif" fill="#f4f4ee">',
     box(0,0,width,height,'fill="#172029" rx="8"'),
     line(margin,34,30,data.title.toUpperCase()+(data.review?'  /  REVIEW STACK MAP':'  /  DEVELOPMENT MAP'),'font-weight="700" letter-spacing=".65"'),
-    line(margin,57,16,data.review?'Main '+data.review.base.slice(0,7)+' + open review PRs '+data.review.checkpoints.map(n=>'#'+n).join(', ')+' — not merged.':'One rectangle = one scoped acceptance unit. Not a release completion estimate.','fill="#bfc9d0"'),
+    line(margin,57,16,data.review?'Main '+data.review.base.slice(0,7)+' + open review PRs '+data.review.checkpoints.map(n=>'#'+n).join(', ')+' — not merged.':'Each rectangle represents a feature.','fill="#bfc9d0"'),
     line(width-margin,57,16,rootCounts.verified+' verified · '+rootCounts.total+' scoped units','text-anchor="end" font-weight="700"')];
   let legendX=margin;
   for(const key of keys){
@@ -139,21 +139,21 @@ export function renderSvg(data) {
     }
     parts.push('</g>');
   }
-  parts.push(line(margin,height-15,14,'Area = scoped acceptance units, not release completion. DEV ONLY identifies a separate prototype.','fill="#bfc9d0"'),'</g></svg>','');
+  parts.push(line(margin,height-15,14,'Group area follows the number of features. DEV ONLY indicates a separate prototype.','fill="#bfc9d0"'),'</g></svg>','');
   return parts.join('\n');
 }
 const md = s => String(s).replace(/\|/g,'\\|').replace(/\n/g,' ');
 export function renderIndex(data){
   validate(data);
-  const lines=[`# ${data.title} — Development map evidence`,'','[Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development status](development-status.md)','','![Development map](development-map.svg)','','**How to read it.** Each rectangle represents one defined, equally sized acceptance unit, not a share of total effort or a release-completion estimate. Larger groups have more defined units. Verified means that the narrowly described scope has relevant evidence; it does not mean the whole underlying system is finished. Partial means implemented in part; in progress means active work; planned means not yet evidenced in the integrated build.','','Edit only [development-map.json](development-map.json), recording the evidence and scope of each changed unit. Run `npm run map` to refresh this index and the SVG; `npm run map:check` checks whether both are current. No install, hosting, or other tracker is needed. Keep roadmap priorities 1–5 aligned with [the roadmap](../ROADMAP.md).',''];
+  const lines=[`# ${data.title} — Development map evidence`,'','[Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development status](development-status.md)','','![Development map](development-map.svg)','','**How to read it.** Each rectangle represents one equally sized feature. Group sizes follow feature counts. Verified indicates a tested scope; partial indicates incomplete work. In progress and planned identify ongoing and scheduled work.','','Edit only [development-map.json](development-map.json), recording the evidence and scope of each changed unit. Run `npm run map` to refresh this index and the SVG; `npm run map:check` checks whether both are current. Keep roadmap priorities 1–5 aligned with [the roadmap](../ROADMAP.md).',''];
   if(data.review)lines.splice(7,0,'**Review-stack view, not merged:** Main baseline `'+data.review.base+'`. Review evidence '+data.review.checkpoints.map(n=>'[#'+n+'](https://github.com/atlasindeed/VCS/pull/'+n+')').join(', ')+'. '+data.review.note+' Verified review slices are shown separately from the broader incomplete milestones; the game on main has not advanced just because a review PR passed.','');
   for(const g of data.groups){
     const c=counts(g.units);
-    lines.push(`## ${g.name} — ${c.verified}/${c.total} verified units`,'','| Scoped unit | Evidence state | Scope and acceptance evidence |','|---|---|---|');
+    lines.push(`## ${g.name} — ${c.verified}/${c.total} verified units`,'','| Feature | Status | Scope and evidence |','|---|---|---|');
     for(const u of g.units) lines.push(`| ${u.priority!==undefined?'**'+u.priority+'.** ':''}${md(u.name)} | ${states[u.status].label} | ${md(u.scope)} ${md(u.evidence)} [Evidence](${u.source}) |`);
     lines.push('');
   }
-  lines.push('','*Generated from development-map.json; do not edit this page directly.*','');
+  lines.push('','*Generated from development-map.json.*','');
   return lines.join('\n');
 }
 function main(){

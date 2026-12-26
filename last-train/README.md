@@ -1,15 +1,19 @@
-# The Last Train — Blackwater omnibus dispatch (M1)
+# The Last Train — Blackwater omnibus dispatch
 
-A real static scheduling puzzle from Blackwater. Run `node last-train/server.mjs 1851 28 8767` in the repository and visit http://127.0.0.1:8767. Node 22+, no dependencies. The historical title is a series hook; current canonical routes are omnibuses, not invented trains.
+Plan a workday using Blackwater's omnibus routes.
 
-The archive runs an actual unattended schedule through 28 days and extracts weekday dawn snapshots where there are more eligible workers than remaining round-trip boardings and at least one worker cannot walk and complete a normal shift. The operator sees actual named workers, origin/work wards, actual affordability, route fare and remaining weekly boarding count. Each plan includes one day's full work and the actual common rest/preparation/eating/shop durations. A local workday must fit 96 quarter-hours; walking uses the real ward adjacency path and an omnibus takes the real action duration for its route. One round-trip requires two remaining boardings and the current fare for a day's pass; impossible travel is rejected. There is no new rail timetable or invented seat count.
+    node last-train/server.mjs 1851 28 8767
 
-The game scores full shifts first, then minimizes total travel minutes, then fares. Dynamic programming calculates the best feasible allocation. No plan changes the actual campaign, NPC decisions or money; this is a dispatch planner using real recorded constraints. A live dispatch authority would be a later independently tested addition.
+Open http://127.0.0.1:8767. Requires Node.js 22+. The archive advances the city through 28 days and selects weekday dawn cases where workers compete for remaining round-trip boardings and at least one person cannot walk and complete a full shift.
 
-Two four-week real campaigns produce 12 nontrivial windows. Example seed 1851 day 4: 90 total weekly boardings, 75 used, 15 remain; 23 workers, five cannot walk within daily budget. The optimal dispatch uses 14 boardings (seven round-trip workers), earns 23 completed shifts instead of 18 walking-only. Seed 1853 day 12 has 18 workers and only four remaining boardings; the true optimum is 16 completed shifts, not all 18. Both archives replay exactly and the campaign ledger is conserved. Three scoped tests include actual HTTP play and invalid travel/capacity rejection.
+Inspect each worker's home and work wards, fare affordability, and daily activities. Fit preparation, meals, rest, shopping, work and travel within the shared 96-quarter-hour day. Walking follows ward links and riding uses route duration. A round trip consumes two available boardings and the fare for a day's pass.
 
-Early playable prototype, browser visual rendering unverified.
+The score prioritizes completed shifts, then travel time and fares. Dynamic programming provides the best feasible benchmark. Submit your dispatch plan to compare it with the benchmark; the archive remains unchanged. Live dispatch authority is future work.
+
+Two four-week campaigns produced 12 constrained cases. At seed 1851 day 4, 15 of 90 weekly boardings remained; seven round-trip workers used 14 boardings, completing all 23 shifts rather than 18 by walking alone. At seed 1853 day 12, 18 workers competed for four boardings and the optimum completed 16 shifts. Both archives reproduced exactly with conserved ledgers. Three scoped tests include HTTP play and invalid travel/capacity rejection.
+
+Launch the [native dispatch office](godot/README.md) with npm run play:dispatch:godot.
 
 ### Comparative assessment
 
-The valid grading response also provides named submitted and benchmark allocation rows, derived from the same existing scoring result. The audit separates actual fare affordability and time feasibility from insufficient remaining round-trip boardings in the selected plan, reports unpaired boardings, and shows which named shifts a different feasible allocation could complete. One benchmark is a best feasible plan, not necessarily the unique optimum. The native Godot client presents this side-by-side with the existing daily budget renderer; the browser retains its aggregate assessment. No route, clock departure reservation, new NPC decision or fare payment is created.
+Inspect named submitted and benchmark allocations after grading. Compare fare affordability, time feasibility, paired boardings, missed shifts, and unpaired leftover boardings. The native office displays both plans with daily budget bars. The browser version provides the aggregate assessment.

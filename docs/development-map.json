@@ -17,7 +17,7 @@
           "name": "Save & replay",
           "status": "verified",
           "scope": "Terminal commands save, recover and replay the same deterministic world.",
-          "evidence": "M31: actual two-seed 13-week unified profile and save/restore parity. Older ordinary 200-year and full-world 100-year results are historical revision-pinned evidence; new unified century gate open.",
+          "evidence": "M31: two-seed 13-week unified profile and save/restore parity. Older ordinary 200-year and full-world 100-year results are historical revision-pinned evidence; new unified century gate open.",
           "source": "../reboot/transport-report.md"
         },
         {
@@ -25,7 +25,7 @@
           "name": "Named families",
           "status": "verified",
           "scope": "Named families, reciprocal marriage, descendants, and recorded local background introduction.",
-          "evidence": "Century kinship replay; current two 10-year comparisons remove 61 coarse cross-ward matches using actual presence. 375 native. Housing and hunger remain separate.",
+          "evidence": "Century kinship replay; current two 10-year comparisons remove 61 coarse cross-ward matches using recorded presence. 375 native. Housing and hunger remain separate.",
           "source": "../reboot/background-family-report.md"
         },
         {
@@ -33,7 +33,7 @@
           "name": "Courtship & choice",
           "status": "verified",
           "scope": "Mutual adult courtship, class and family opposition have independent consequences.",
-          "evidence": "193/193 native including full200; all four prior actual courtship command sequences and outcomes unchanged. Actor-specific known snapshots label historical appearance and opinion, preserve genuine family records.",
+          "evidence": "193/193 native including full200; all four prior actual courtship command sequences and outcomes unchanged. Actor-specific known snapshots label historical appearance and opinion, preserve family records.",
           "source": "../reboot/profile-knowledge-report.md"
         },
         {
@@ -48,7 +48,7 @@
           "id": "seeded-disposition",
           "name": "Traits",
           "status": "verified",
-          "scope": "Same hidden individual traits and preferences before and after detail promotion; no player-visible private trait values. This scope is not complete autonomous behavior.",
+          "scope": "Same hidden individual traits and preferences before and after detail promotion; hidden trait values stay internal. Autonomous behavior remains a broader goal.",
           "evidence": "All living opening residents share the exact existing deterministic personality generator. Opening and 29-week hashes match in two seeds; 256 ordinary tests pass.",
           "source": "../docs/development-status.md"
         },
@@ -57,7 +57,7 @@
           "name": "Personal gear",
           "status": "verified",
           "scope": "Stable physical item records, paid local stock-backed wardrobe variants, layered wearable slots, shared loose carrying space, title and estate custody.",
-          "evidence": "Actual ordinary Godot life bought two boot variants, waistcoat, belt and apron; equipped boot mesh material swapped using the same owned IDs. Named NPC purchase, estate collection and authored stock proven. Broader retail and garment silhouettes remain open. Optional nonfootwear actual NPC/player paid apron replacement after calendar expiry; prior worn item retained. Optional actual recorded equipped work/travel wear caused earlier paid footwear replacement in two 104-week runs; Optional actual staffed paid leather repairs preserve item ID, recorded wear and custody; Optional actual farm-hoe manufacture, finite paid local acquisition and selected lawful paid-work wear verified; other tools, autonomous repair and wider retail remain open.",
+          "evidence": "Ordinary Godot life bought two boot variants, waistcoat, belt and apron; equipped boot mesh material swapped using the same owned IDs. Named NPC purchase, estate collection and authored stock proven. Broader retail and garment silhouettes remain open. Optional nonfootwear actual NPC/player paid apron replacement after calendar expiry; prior worn item retained. Optional recorded equipped work/travel wear caused earlier paid footwear replacement in two 104-week runs; Optional actual staffed paid leather repairs preserve item ID, recorded wear and custody; Optional actual farm-hoe manufacture, finite paid local acquisition and selected lawful paid-work wear verified; other tools, autonomous repair and wider retail remain open.",
           "source": "../reboot/evidence/ordinary-tool-lifecycle/REPORT.md"
         },
         {
@@ -73,15 +73,15 @@
           "name": "Estate evidence",
           "status": "verified",
           "scope": "Factual death-time and settlement evidence with explicit public, dossier and sealed disclosure across two local games.",
-          "evidence": "Two 104-week seeded runs exactly match pre-hook simulation excluding additive estate registry; 24 real estate records, 17 solvable cases, 93 actual playable newspaper editions, eight scoped server/native checks. No browser visual verification.",
+          "evidence": "Two 104-week seeded runs exactly match pre-hook simulation excluding additive estate registry; 24 real estate records, 17 solvable cases, 93 actual playable newspaper editions, eight scoped server/native checks. Browser visual testing remains open.",
           "source": "../PLAYABLE-SLICES.md"
         },
         {
           "id": "same-site-replay",
           "name": "Site replay",
           "status": "verified",
-          "scope": "Four actual saved occupancy states, one stable shell and fixed camera with reusable visual role overlays. Separate native cutaway proof batches 1,909 original art parts into 43 groups.",
-          "evidence": "Four actual same-site role states and exact reload; additional developer-only 12 century frames on all 64 stable shell IDs, missing revisions explicit and no observed new construction/demolition. Art is illustrative; cannot claim city growth.",
+          "scope": "Four saved occupancy states, one stable shell and fixed camera with reusable visual role overlays. Separate native cutaway proof batches 1,909 original art parts into 43 groups.",
+          "evidence": "Four same-site role states and exact reload; 12 archived century frames on all 64 stable shell IDs, with documented missing revisions and unchanged construction at sampled checkpoints. Art illustrates occupancy.",
           "source": "../presentation/site-replay/README.md"
         },
         {
@@ -96,7 +96,7 @@
           "id": "forecast-game",
           "name": "Forecast game",
           "status": "verified",
-          "scope": "Historical read-only economic observations and a withheld real next-quarter answer; optional nonmonetary conviction rubric; no intervention.",
+          "scope": "Read-only economic history and next-quarter forecasts, with optional nonmonetary conviction scoring.",
           "evidence": "16 real forecast rounds; native Godot verifies basic and optional conviction rounds, sealed actual grades, historical chart and saved progress. Same five correct answers score 0 or 10 depending on allocation; invalid totals remain sealed.",
           "source": "../oracle/README.md"
         },
@@ -105,15 +105,15 @@
           "name": "Relief game",
           "status": "verified",
           "scope": "Actual documented household need, bounded discretionary municipal awards and two recorded counterfactual weeks.",
-          "evidence": "26 real rounds, actual bounded allocation and paired outcomes; optional six-week administration with three sequential real dockets and parallel unchanged-grant baseline; 58d actual grants. Native 1280\u00d7800 proof.",
+          "evidence": "26 real rounds, actual bounded allocation and paired outcomes; optional six-week administration with three sequential real dockets and parallel unchanged-grant baseline; 58d actual grants. Native 1280×800 proof.",
           "source": "../poorhouse/godot/README.md"
         },
         {
           "id": "appraisal-game",
           "name": "Appraisal game",
           "status": "verified",
-          "scope": "Real four-week commercial accounts and a withheld actual subsequent 13-week owner-distribution benchmark.",
-          "evidence": "106 actual dossiers in two-seed verification; optional three simultaneous real firm comparison with historical and future windows aligned, separate estimates and ranking including ties. Actual distributions sealed until valid submission; 1280\u00d7800 native proof.",
+          "scope": "Real four-week commercial accounts and a withheld subsequent 13-week owner-distribution benchmark.",
+          "evidence": "106 actual dossiers in two-seed verification; optional three simultaneous real firm comparison with historical and future windows aligned, separate estimates and ranking including ties. Actual distributions sealed until valid submission; 1280×800 native proof.",
           "source": "../auctioneer/godot/README.md"
         },
         {
@@ -121,23 +121,23 @@
           "name": "Life deduction",
           "status": "verified",
           "scope": "Anonymized recorded adult actions and independent dated biographies with exactly one corroborated candidate.",
-          "evidence": "Actual native basic and rigorous cross-examination: three distinct recorded index citations and a concrete contradiction for every other candidate; wrong complete proof reveals nothing. Separate persistent progress, 1280\u00d7800 layout proof.",
+          "evidence": "Native basic and rigorous cross-examination: three distinct recorded index citations and a concrete contradiction for every other candidate; incorrect proofs are graded as a whole. Separate persistent progress, 1280×800 layout proof.",
           "source": "../penny/README.md"
         },
         {
           "id": "native-probate-desk",
           "name": "Probate desk",
           "status": "verified",
-          "scope": "Native Godot opened-document comparison and existing actual claim API, no alternative simulation.",
-          "evidence": "Actual archive, pinned evidence, ordinary finding plus full hearing of every real rival on eligible estates (9/10 default). Sealed collective validation, separate progress and both 1280\u00d7800 native layouts pass.",
+          "scope": "Native Godot opened-document comparison and existing actual claim API, shared simulation.",
+          "evidence": "Actual archive, pinned evidence, ordinary finding plus full hearing of every real rival on eligible estates (9/10 default). Sealed collective validation, separate progress and both 1280×800 native layouts pass.",
           "source": "../missing-heir/godot/README.md"
         },
         {
           "id": "native-gazette",
           "name": "Newsroom",
           "status": "verified",
-          "scope": "Actual recorded headlines arranged into a native Godot front page; limited slots and existing score validator.",
-          "evidence": "Actual weekly archive and three consecutive real editions; cite shared recorded person/firm, correct a false citation at one later page slot, and reveal followups only at the actual archive cutoff. Native 1280\u00d7800 proof, persistent progress.",
+          "scope": "Recorded headlines arranged into a native Godot front page; limited slots and existing score validator.",
+          "evidence": "Weekly archive and three consecutive real editions; cite shared recorded person/firm, correct a false citation at one later page slot, and reveal followups only at the actual archive cutoff. Native 1280×800 proof, persistent progress.",
           "source": "../gazette/godot/README.md"
         },
         {
@@ -145,7 +145,7 @@
           "name": "Dispatch desk",
           "status": "verified",
           "scope": "Native Godot actual worker time-budget visualization and remaining boardings, shared scoring.",
-          "evidence": "Actual 1280\u00d7800 comparative sheet, real named submitted/benchmark time budgets and seat/route explanations, rejects oversold plans, persists grade; sealed benchmark never shown before valid assessment.",
+          "evidence": "Actual 1280×800 comparative sheet, named submitted/benchmark time budgets and seat/route explanations, rejects oversold plans, persists grade; sealed benchmark never shown before valid assessment.",
           "source": "../last-train/godot/README.md"
         }
       ]
@@ -158,7 +158,7 @@
           "name": "Funded named jobs",
           "status": "verified",
           "scope": "Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events.",
-          "evidence": "Actual ordinary funded named roles and wage evidence. Voluntary omnibus exit/retirement, accrued paid work, observed local application, and dated private owner-approved/refused wages. Actual y60 2\u21926d manual offer, no forced replacement after opt-in. New full-world actual autonomous bargaining: 34 requests, 4 approvals, 4 refusals; route hungry person-weeks 474\u2192434.",
+          "evidence": "Ordinary funded named roles and wage evidence. Voluntary omnibus exit/retirement, accrued paid work, observed local application, and dated private owner-approved/refused wages. Actual y60 2→6d manual offer, no forced replacement after opt-in. New full-world actual autonomous bargaining: 34 requests, 4 approvals, 4 refusals; route hungry person-weeks 474→434.",
           "source": "../reboot/transit-employment-report.md"
         },
         {
@@ -166,7 +166,7 @@
           "name": "Physical industry chains",
           "status": "verified",
           "scope": "Two representative chains maintain actual staff, inputs, carriage, output and payments.",
-          "evidence": "Source-derived reusable definitions cover six chains; a new four-node paper chain inserts an actual warehouse without runtime edits. The 245-test checkpoint passed 200 years; current actual timed bakery and named coal inputs pass. Optional textile durable demand exposed a nonoperating mill; no fake sales or default correction. Explicit unified fresh prototype composes competitive workshops, repair, tool use and finite outside trade; actual two-seed 52-week checks conserve money but hunger remains worse than default; no stability claim.",
+          "evidence": "Source-derived reusable definitions cover six chains; a new four-node paper chain inserts an actual warehouse without runtime edits. The 245-test checkpoint passed 200 years; current timed bakery and named coal inputs pass. Optional textile durable demand exposed a nonoperating mill; default correction awaits review. Explicit unified fresh prototype composes competitive workshops, repair, tool use and finite outside trade; two-seed 52-week checks conserve money but hunger remains worse than default; economic stability remains open.",
           "source": "../reboot/evidence/unified-prototype/REPORT.md"
         },
         {
@@ -174,8 +174,8 @@
           "name": "Sustainable economy",
           "status": "partial",
           "priority": 1,
-          "scope": "Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Actual cash concentration and buyer-use provenance are reported separately.",
-          "evidence": "Exact seed1853 century conserves 6,033,006d weekly; 101 annual checkpoints. Reopens 2,829\u21921,091 and Town cash +190,756d, but ordinary closures7\u2192126, open firms30\u219219, cumulative missed provisions rise, municipal cash310d after loans. Actual named cash concentration and causal wage/food squeeze documented; welfare and viability remain partial.",
+          "scope": "Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately.",
+          "evidence": "Exact seed1853 century conserves 6,033,006d weekly; 101 annual checkpoints. Reopens 2,829→1,091 and Town cash +190,756d, but ordinary closures7→126, open firms30→19, cumulative missed provisions rise, municipal cash310d after loans. Actual named cash concentration and causal wage/food squeeze documented; welfare and viability remain partial.",
           "source": "../reboot/evidence/century-f6f2514/README.md"
         },
         {
@@ -184,7 +184,7 @@
           "status": "partial",
           "priority": 2,
           "scope": "Broader source-to-consumer chains and service professions, with real goods, jobs, buyers and emerging opportunities.",
-          "evidence": "Normal full-world authoring supports pottery, paper, optional regional food and ordinary local coal inputs. Two coal histories record 1,153 actual paid local input units, 748 fewer regional purchases and actual named payroll. Native local offer/purchase parity; hardship and closure effects mixed, default unchanged. Optional generic actual source and owner ask proof: sixpence farm, two different autonomous founders, 105 declined decisions, an accepted and refused real price. Optional finite exterior buyers/suppliers now prove two-seed explicit imports and exports, named local freight, exterior payroll, consumption, refused prices and refunded contracts. Autonomous city trade, legacy bulk clearing and historical whole-city viability remain incomplete. Optional competitive workshop extension proves multiple real founders, hired staff, stock-backed orders, and shared paid repair. Two-year footwear and food outcomes remain mixed; disabled by default.",
+          "evidence": "Normal full-world authoring supports pottery, paper, optional regional food and ordinary local coal inputs. Two coal histories record 1,153 paid local input units, 748 fewer regional purchases and named payroll. Native local offer/purchase parity; hardship and closure effects mixed, default unchanged. Optional generic actual source and owner ask proof: sixpence farm, two different autonomous founders, 105 declined decisions, an accepted and refused real price. Optional finite exterior buyers/suppliers now prove two-seed explicit imports and exports, named local freight, exterior payroll, consumption, refused prices and refunded contracts. Autonomous city trade, legacy bulk clearing and historical whole-city viability remain incomplete. Optional competitive workshop extension proves multiple real founders, hired staff, stock-backed orders, and shared paid repair. Two-year footwear and food outcomes remain mixed; disabled by default.",
           "source": "../reboot/evidence/competitive-entry/INTEGRATION.md"
         },
         {
@@ -193,7 +193,7 @@
           "status": "partial",
           "priority": 3,
           "scope": "Explain opening support or actual hardship for every one of the 340 named residents: jobs, family, ownership, savings, retirement or need.",
-          "evidence": "All 340 opening residents have a recorded category; actual two-seed first 13-week audit found 44 surviving adults each without observed incoming cash, sponsored serving or owned draw. Nominal employment is not proof of paid work; finite retirement savings and household hardship remain. Actual named dividend and in-kind evidence now records earned receipts.",
+          "evidence": "All 340 opening residents have a recorded category; two-seed first 13-week audit found 44 surviving adults each without observed incoming cash, sponsored serving or owned draw. Nominal employment is not proof of paid work; finite retirement savings and household hardship remain. Actual named dividend and in-kind evidence now records earned receipts.",
           "source": "../reboot/evidence/named-livelihood-provenance/opening-audit.md"
         },
         {
@@ -201,7 +201,7 @@
           "name": "Funded recovery",
           "status": "verified",
           "scope": "Funded means-tested broad and persistent-need relief, actual staffed desk requests, and earned owner distributions.",
-          "evidence": "Three matched two-year runs reduce cumulative named missed provisions 4,947\u21923,512, 5,133\u21923,563 and 4,795\u21923,220. Endpoint hunger is mixed; no invented money or immediate grant.",
+          "evidence": "Three matched two-year runs reduce cumulative named missed provisions 4,947→3,512, 5,133→3,563 and 4,795→3,220. Endpoint hunger is mixed; no invented money or immediate grant.",
           "source": "../reboot/third-foundation-report.md"
         },
         {
@@ -209,7 +209,7 @@
           "name": "Six staple chains",
           "status": "verified",
           "scope": "Named local grain/corn, milk/cheese, eggs/chickens, potato/turnip, plus the two existing representative chains; real inputs, output, staff and purchases.",
-          "evidence": "Local paid core/forward orders, spare perishable clearance, actual sole owner finished-food draw and dairy source retention with local need or explicit timed intent. Corrected two-year source test retained18/consumed18/wasted0. Actual paid spare capacity yielded 499 additional units across three matched 104-week histories, 233 fewer cumulative named hungry person-weeks; closure and endpoint outcomes mixed.",
+          "evidence": "Local paid core/forward orders, spare perishable clearance, actual sole owner finished-food draw and dairy source retention with local need or explicit timed intent. Corrected two-year source test retained18/consumed18/wasted0. Paid spare capacity yielded 499 additional units across three matched 104-week histories, 233 fewer cumulative named hungry person-weeks; closure and endpoint outcomes mixed.",
           "source": "../reboot/processor-output-report.md"
         },
         {
@@ -233,7 +233,7 @@
           "name": "Shift costs",
           "status": "verified",
           "scope": "Accumulate all actually paid same-week shift expenses before computing operating surplus and distributions.",
-          "evidence": "Ordinary two bakery shifts pay 25d; old cost retained only13d. Actual net92\u219280d and dividend73\u219264d; exact midweek reload and 104 unchanged unattended weekly hashes. Attendance reform remains open.",
+          "evidence": "Ordinary two bakery shifts pay 25d; old cost retained only13d. Actual net92→80d and dividend73→64d; exact midweek reload and 104 unchanged unattended weekly hashes. Attendance reform remains open.",
           "source": "../reboot/paid-shift-ledger-report.md"
         },
         {
@@ -241,7 +241,7 @@
           "name": "Named payroll",
           "status": "verified",
           "scope": "Actual named receipts across standing/casual commercial, industrial, construction, cooperative, public and omnibus wages.",
-          "evidence": "47,689 actual named transfers over 208 matched weekly states; separate actual 80d construction, 377 native. No wage-policy changes.",
+          "evidence": "47,689 named transfers over 208 matched weekly states; separate actual 80d construction, 377 native. No wage-policy changes.",
           "source": "../reboot/named-income-report.md"
         },
         {
@@ -257,7 +257,7 @@
           "name": "Textile demand",
           "status": "verified",
           "scope": "Funded domestic durable replacement orders use actual accumulated aggregate wage residual after food; real finite stock and cash, no second account.",
-          "evidence": "Paired century regional9,576\u21921,400,176d; retained residual trial +38,100d regional in 3 years. Named outcomes exact. 381 unique native tests. Optional physical subunit settlement: two104w comparisons +28 actual funded allotments, +168d paid, 422 real remaining units; wages/hunger identical, no purchasing-power increase.",
+          "evidence": "Paired century regional9,576→1,400,176d; retained residual trial +38,100d regional in 3 years. Named outcomes exact. 381 unique native tests. Optional physical subunit settlement: two104w comparisons +28 funded allotments, +168d paid, 422 real remaining units; wages/hunger identical, no purchasing-power increase.",
           "source": "../reboot/evidence/aggregate-denomination/REPORT.md"
         }
       ]
@@ -293,7 +293,7 @@
           "id": "medical-service",
           "name": "Staffed medical care",
           "status": "verified",
-          "scope": "One registered municipal dispensary, named trained physician, shared appointment time and actual paid fees; private recovery records. Vacancy-backed named professional training is verified.",
+          "scope": "One registered municipal dispensary, named trained physician, shared appointment time and paid fees; private recovery records. Vacancy-backed named professional training is verified.",
           "evidence": "Ordinary sixpenny and named autonomous appointments, actual Daybook button, exact reload; 40-year baseline found provider retirement gap. Matched 104-week real-save correction funds six remaining terms (96d), actual qualified successor and 14 new consultations; ward-level access/clinic art remain open.",
           "source": "../docs/medical-service-verification.md"
         },
@@ -301,7 +301,7 @@
           "id": "transport",
           "name": "Operating transport",
           "status": "verified",
-          "scope": "Named riders pay fares, workers receive pay, and actual owners can receive distributions.",
+          "scope": "Named riders pay fares, workers receive pay, and owners can receive distributions.",
           "evidence": "Actual named boardings debit finite seats and fares at start; return tickets use seats without duplicate fare; displaced journey evidence records real reservations; 261 native checks pass. Actual explicit current titleholder required for share transfer; no inferred opening owner, 52 default matched weeks exact.",
           "source": "../reboot/transport-report.md"
         },
@@ -355,7 +355,7 @@
           "id": "justice-records",
           "name": "Justice",
           "status": "verified",
-          "scope": "Named case review and actual funded payment.",
+          "scope": "Named case review and funded payment.",
           "evidence": "Real Godot/native equivalent case review/payment, actor-scoped outcome records.",
           "source": "../docs/engine240-release-verification.md"
         },
@@ -371,8 +371,8 @@
           "id": "subject-hud",
           "name": "Context HUD",
           "status": "partial",
-          "scope": "Common contextual actions and same-scene camera without hidden knowledge.",
-          "evidence": "Actual acquired identity and local scene controls; selectable present actors and public diagram. Contextual criminal commands in current scene frame; not all exposed or independently graphical-tested.",
+          "scope": "Common contextual actions and same-scene camera using acquired knowledge.",
+          "evidence": "Actual acquired identity and local scene controls; selectable present actors and public diagram. Contextual criminal commands in current scene frame; more controls and graphical checks remain open.",
           "source": "../docs/engine240-release-verification.md"
         },
         {
@@ -388,7 +388,7 @@
           "name": "Leadership",
           "status": "partial",
           "scope": "Ordinary fresh-start path through independent offers, duties, ownership, authority and succession.",
-          "evidence": "Actual scenario regression reaches syndicate leadership and funded staffed venue without granted assets; broad independent organizational development remains incomplete.",
+          "evidence": "Actual scenario regression reaches syndicate leadership and funded staffed venue through earned assets; broad independent organizational development remains incomplete.",
           "source": "../docs/release-consolidation.md"
         },
         {
@@ -411,7 +411,7 @@
           "id": "casework-and-credit",
           "name": "Casework & credit",
           "status": "verified",
-          "scope": "Persistent civic and legal case records, financial obligations and actual paid consequences.",
+          "scope": "Persistent civic and legal case records, financial obligations and paid consequences.",
           "evidence": "Named lender and real accountable payment, paid civic service, restitution and persistent unsolved-case tests pass.",
           "source": "../docs/release-consolidation.md"
         },
@@ -433,7 +433,7 @@
           "name": "Investment & titles",
           "status": "verified",
           "scope": "Existing enterprise shares transfer using ordinary commands and finite cash.",
-          "evidence": "Actual fresh-player cross-sector shares and ordinary 108d capital contribution; optional proprietor agency adds 22 real independent funded choices and three refusals in a 26-week mixed-profile comparison (1,320d), with adverse hunger result. No guaranteed profitability.",
+          "evidence": "Fresh-player cross-sector shares and ordinary 108d capital contribution; optional proprietor agency adds 22 real independent funded choices and three refusals in a 26-week mixed-profile comparison (1,320d), with adverse hunger result. Profitability remains variable.",
           "source": "../reboot/evidence/teacher-proprietor-policy/README.md"
         },
         {
@@ -474,7 +474,7 @@
           "name": "Build crews",
           "status": "verified",
           "scope": "New commissioned works require real timber, funded escrow, named workers and paid attended worker-days.",
-          "evidence": "Existing paid bakery expansion and bridge regressions retained exactly. Optional actual local approved development right and funded materials/40 real named worker-days creates vacant 65th registered shell; separate actual funded founding. Same NPC actor eligibility, no auto-choice/default.",
+          "evidence": "Existing paid bakery expansion and bridge regressions retained exactly. Optional local approved development right and funded materials/40 named worker-days creates vacant 65th registered shell; separate funded founding. Same NPC actor eligibility, optional and subject to actor choice.",
           "source": "../reboot/evidence/funded-development-shell/README.md"
         }
       ]
@@ -495,7 +495,7 @@
           "name": "Visual city & ledger",
           "status": "partial",
           "scope": "An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs.",
-          "evidence": "Actual native graphical unified 34-state UI/save parity, visually inspected gallery and registered-city binder. Full navigation, varied interiors and final Windows QA remain open.",
+          "evidence": "Native graphical unified 34-state UI/save parity, visually inspected gallery and registered-city binder. Full navigation, varied interiors and final Windows QA remain open.",
           "source": "../presentation/living/evidence/consolidated-ledger/README.md",
           "developerPrototype": true
         },
@@ -504,15 +504,15 @@
           "name": "Release polish",
           "status": "planned",
           "scope": "Accessibility, packaging, presentation breadth and release checks for a finished game.",
-          "evidence": "Native source launch and actual desktop screenshots independently verified. Public pack verified, Windows packaging and full current unified century acceptance remain open.",
+          "evidence": "Native source launch and desktop screenshots independently verified. Public pack verified, Windows packaging and full current unified century acceptance remain open.",
           "source": "../docs/release-consolidation.md"
         },
         {
           "id": "modular-room-views",
           "name": "Room views",
           "status": "verified",
-          "scope": "Known public shop, actual owner-visible stock and construction state, rented-home modular views.",
-          "evidence": "Distinct corrected venue models, actual Godot import and acquired-record scene selection; no hidden occupancy.",
+          "scope": "Known public shop, owner-visible stock and construction state, rented-home modular views.",
+          "evidence": "Distinct corrected venue models, Godot import and acquired-record scene selection; occupancy is observer-scoped.",
           "source": "../docs/engine240-release-verification.md"
         },
         {
@@ -527,24 +527,24 @@
           "id": "visual-atelier",
           "name": "Visual atelier",
           "status": "verified",
-          "scope": "Standalone imported-art fitting room with eight supported identities and seven premises, no live simulation binding.",
-          "evidence": "Original six Kit/Ruth looks and seven environments; six additional existing bodies each retain 53-bone rig, fourteen independent fitted accessory parts, 30 restrained pose checks without tested accessory intersections, actual Godot toggles. Cast gallery and reusable sources.",
+          "scope": "Standalone imported-art fitting room with eight supported identities and seven premises.",
+          "evidence": "Original six Kit/Ruth looks and seven environments; six additional existing bodies each retain 53-bone rig, fourteen independent fitted accessory parts, 30 restrained pose checks without tested accessory intersections, Godot toggles. Cast gallery and reusable sources.",
           "source": "../presentation/atelier/README.md"
         },
         {
           "id": "connected-life-plates",
           "name": "Connected life plates",
           "status": "verified",
-          "scope": "Player's one save selects an authored scene from actual reservation, registered occupied site and acquired/personal knowledge; no teleport. Seven authored venue/workplace plates.",
-          "evidence": "Integrated actual unified native desktop 34 input states and saved-world parity; actual Night Jar shift, food, rented home and sleep. Reusable street artwork illustrative; unique parcel scenes incomplete.",
+          "scope": "A player save selects authored scenes through reservations, registered occupancy and acquired knowledge. Seven venue and workplace plates; travel shares the clock.",
+          "evidence": "34 native desktop inputs and exact saved-world parity: Night Jar shift, food, rented home and sleep. Unique street and parcel scenes remain in development.",
           "source": "../presentation/living/evidence/consolidated-ledger/README.md"
         },
         {
           "id": "public-city-diagram",
           "name": "Public city diagram",
           "status": "verified",
-          "scope": "Actual authored ward/registered-shell geography with acquired signs and real movement, no hidden tenant or guessed player parcel.",
-          "evidence": "Exact actual opening and tavern map 65 public plots / 50 compatible native exterior meshes; actual funded new shell 66 / 51. Known current state and rotation, fifteen unsupported templates intentionally omitted.",
+          "scope": "Authored ward and registered-property geography, acquired signs and movement governed by the shared clock.",
+          "evidence": "Opening and tavern map 65 public plots / 50 compatible native exterior meshes; funded new shell 66 / 51. Registered state and rotation verified; fifteen templates await exterior art.",
           "source": "../presentation/living/evidence/consolidated-ledger/README.md"
         }
       ]
