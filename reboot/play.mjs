@@ -1,3 +1,4 @@
+import {parseCampaignArguments,campaignUsage} from './campaign-arguments.mjs';
 import {startPrototype} from './prototype-profile.mjs';
 import {toolOffers,toolView} from './ordinary-tool.mjs';
 import {repairRequests} from './durable-repair.mjs';
@@ -45,23 +46,17 @@ import {potteryScenario} from './entry-scenario.mjs';
 import { existsSync } from "node:fs";
 import { start, act, census } from "./game.mjs";
 import { save, load } from "./save.mjs";
-const args=process.argv.slice(2), seedAt=args.indexOf("--seed");
-const seed=seedAt<0 ? 1851 : Number(args[seedAt+1]);
-if(seedAt>=0 && (!Number.isSafeInteger(seed) || seed<0 || seed>0xffffffff))throw Error("Seed must be an unsigned 32-bit integer");
-if(seedAt>=0)args.splice(seedAt,2);
-const assoc=args.includes('--association-world');if(assoc)args.splice(args.indexOf('--association-world'),1);
-const pw=args.includes('--premise-world');if(pw)args.splice(args.indexOf('--premise-world'),1);
-const fullWorld=args.includes("--full-world");if(fullWorld)args.splice(args.indexOf("--full-world"),1);
-const monthlyProvisionPolicy=args.includes("--physical-provisions");if(monthlyProvisionPolicy)args.splice(args.indexOf("--physical-provisions"),1);
-const appointmentExitAutonomy=args.includes("--voluntary-work");if(appointmentExitAutonomy)args.splice(args.indexOf("--voluntary-work"),1);
-const teacherDevelopment=args.includes("--teacher-development");if(teacherDevelopment)args.splice(args.indexOf("--teacher-development"),1);
-const ordinaryProprietorChoice=args.includes("--proprietor-choice");if(ordinaryProprietorChoice)args.splice(args.indexOf("--proprietor-choice"),1);
-const ordinaryDurableRepair=args.includes("--durable-repair");if(ordinaryDurableRepair)args.splice(args.indexOf("--durable-repair"),1);
-const competitiveWorkshops=args.includes('--workshop-pilot');
-if(competitiveWorkshops)args.splice(args.indexOf('--workshop-pilot'),1);
-const ordinaryTools=args.includes("--ordinary-tools");if(ordinaryTools)args.splice(args.indexOf("--ordinary-tools"),1);
-const prototype=args.includes("--prototype");if(prototype)args.splice(args.indexOf("--prototype"),1);
-const path=args[0] || "blackwater.save.json";
+let launch;
+try {
+  launch = parseCampaignArguments(process.argv.slice(2));
+} catch (error) {
+  console.error(error.message + '\n' + campaignUsage);
+  process.exit(1);
+}
+const {seed,path,assoc,pw,fullWorld,monthlyProvisionPolicy,appointmentExitAutonomy,
+  teacherDevelopment,ordinaryProprietorChoice,ordinaryDurableRepair,
+  competitiveWorkshops,ordinaryTools,prototype,help}=launch;
+if(help){console.log(campaignUsage);process.exit(0);}
 const existing=existsSync(path);
 if(prototype&&existing)throw Error("--prototype is for a fresh save; resume without the flag.");
 if(prototype&&(assoc||pw||monthlyProvisionPolicy||appointmentExitAutonomy||teacherDevelopment||ordinaryProprietorChoice||competitiveWorkshops||ordinaryDurableRepair||ordinaryTools))throw Error("--prototype already chooses one coherent profile; omit separate optional selectors.");

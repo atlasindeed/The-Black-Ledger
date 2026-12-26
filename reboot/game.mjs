@@ -13,7 +13,7 @@ import {implicitRecruitmentAllowed} from './employment.mjs';
 import {prepareIndustrialExit} from './industrial-exit.mjs';
 import {CHILD_SCHOOL_COMMANDS,prepareChildSchool} from './child-school.mjs';
 import {STAFFED_EDUCATION_COMMANDS,prepareStaffedEducation} from './staffed-education.mjs';
-import {earnedReceipts} from './business-judgment.mjs';
+import {earnedReceipts,REOPEN_CAPITAL} from './business-judgment.mjs';
 import {businessInputCommands,prepareBusinessInput} from './local-business-input.mjs';
 import {settleLocalBusinessInput,finishBusinessInputWeek} from './industry.mjs';
 import {processorCapitalCommands,prepareProcessorCapital} from './processor-capital.mjs';
@@ -319,7 +319,7 @@ function operate(s, b, rng) {
     if (--b.closed === 0) {
       const investor = people.find(
         (p) =>
-          p.cash >= 240 &&
+          p.cash >= REOPEN_CAPITAL &&
           p.age >= 18 &&
           p.rep &&
           p.id !== s.playerId &&
@@ -332,7 +332,7 @@ function operate(s, b, rng) {
       const site=availableCommercialSite(s,b.ward,b.id);
       if(!site){b.closed=1;return;}
       claimCommercialSite(s,b,site);
-      pay(investor, b, 240);
+      pay(investor, b, REOPEN_CAPITAL);
       b.corporate = false;
       b.retainedEarnings=0;
       b.owner = investor.id;
@@ -342,7 +342,7 @@ function operate(s, b, rng) {
         investor.name + " reopened " + b.name,
         "reopening",
         [investor.id],
-        { firm: b.id, cost: 240 },
+        { firm: b.id, cost: REOPEN_CAPITAL },
       );
     }
     return;
@@ -860,8 +860,21 @@ export function actAssociation(s,actor,line){
  return activity.action===INCIDENT_COMMAND?actor.incidentChoices?.at(-1):actor.associationNotice;
 }
 export function actDevelopment(s,p,line){requireActiveActor(s,p);const a=prepareDevelopment(s,p,line),before=a.action==='readdevelopment'?p.knownDevelopment?.[a.parcel]:p.lastDevelopment;advanceActor(s,p,a);const after=a.action==='readdevelopment'?p.knownDevelopment?.[a.parcel]:p.lastDevelopment;return after&&after!==before?after:{status:'interrupted'};}
-export function actExternalTrade(s,p,line){requireActiveActor(s,p);const a=prepareExternal(s,p,line);advanceActor(s,p,a);return a.action==='readexternal'?p.knownExternal:s.industry.forwardOrders?.[p.lastExternalOrder];}
-export function actOrdinaryFreight(s,p,line){requireActiveActor(s,p);const a=prepareFreight(s,p,line);advanceActor(s,p,a);return a.action==='readfreight'?p.knownOrdinaryFreight:s.industry.forwardOrders?.[p.lastOrdinaryFreightOrder];}
+function completeFreightAction(s,p,activity,readAction,readKey,orderKey){
+ const reading=activity.action===readAction,key=reading?readKey:orderKey,before=p[key];
+ advanceActor(s,p,activity);
+ const current=p[key];
+ if(current==null||current===before)return {status:'interrupted'};
+ return reading?current:s.industry.forwardOrders?.[current]??{status:'interrupted'};
+}
+export function actExternalTrade(s,p,line){
+ requireActiveActor(s,p);
+ return completeFreightAction(s,p,prepareExternal(s,p,line),'readexternal','knownExternal','lastExternalOrder');
+}
+export function actOrdinaryFreight(s,p,line){
+ requireActiveActor(s,p);
+ return completeFreightAction(s,p,prepareFreight(s,p,line),'readfreight','knownOrdinaryFreight','lastOrdinaryFreightOrder');
+}
 export function actSource(s,p,line){requireActiveActor(s,p);const a=prepareSource(s,p,line),before=a.action==='readsource'?p.knownSourceOpportunities?.[a.parcel]:p.lastSourceDecision;advanceActor(s,p,a);const after=a.action==='readsource'?p.knownSourceOpportunities?.[a.parcel]:p.lastSourceDecision;return after&&after!==before?after:{status:'interrupted'};}
 export function actFormation(s,actor,line){
  if(s.gameOver)throw Error("Campaign ended");

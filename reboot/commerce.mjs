@@ -1,3 +1,4 @@
+import {FOUND_CAPITAL} from './business-judgment.mjs';
 import {availableCommercialSite,claimCommercialSite,releasableCommercialSite,releaseCommercialSite} from "./property-sites.mjs";
 import {stockCapacity} from './carrying.mjs';
 import {customersFor} from './consumption.mjs';
@@ -60,8 +61,8 @@ export function validateFounding(s,p,key,ward,corporate=false,reuse=null){
     payer = corporate ? g : p;
   const residual=reuse&&releasableCommercialSite(s,p,reuse)?reuse.cash:0;
   check(
-    plan && s.wards[ward] && (payer?.cash??0)+residual >= 100 && (!corporate || g),
-    "Choose a line, ward 0–7 and 100d of capital",
+    plan && s.wards[ward] && (payer?.cash??0)+residual >= FOUND_CAPITAL && (!corporate || g),
+    `Choose a line, ward 0–7 and ${FOUND_CAPITAL}d of capital`,
   );
   const site=reuse?releasableCommercialSite(s,p,reuse):foundingSite(s,p,ward,!corporate&&["freight","cloth"].includes(key));
   check(site&&site.ward===s.wards[ward].name&&(!reuse||!corporate),"Need sole local title and empty settled premises");
@@ -109,7 +110,7 @@ export function found(s,p,key,ward,corporate=false,reuse=null){
     pay(reuse,p,residual,"retirement distribution");
     reuse.retainedEarnings=0;reuse.premise.retirement.distributed=residual;
   }
-  pay(payer, b, 100, "capital");
+  pay(payer, b, FOUND_CAPITAL, "capital");
   s.firms.push(b);
   claimCommercialSite(s,b,site);
   event(

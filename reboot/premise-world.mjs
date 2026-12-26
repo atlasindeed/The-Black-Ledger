@@ -3,7 +3,7 @@ import {retainedCommercialSite,availableCommercialSite,claimCommercialSite,relea
 // never used to decide purchase, listing, or finance. No operational recipe.
 import {pay} from './market.mjs';
 import {found,lines,label} from './commerce.mjs';
-import {appraise,budget,FOUND_CAPITAL} from './business-judgment.mjs';
+import {appraise,budget,FOUND_CAPITAL,REOPEN_CAPITAL} from './business-judgment.mjs';
 import {event} from "./actor-records.mjs";
 import {resign,crew} from './careers.mjs';
 import {actionUnits,timeOf} from './action-time.mjs';
@@ -12,7 +12,6 @@ export const PREMISE_COMMANDS=new Set(['holdpremise','listpremise','readpremise'
 const now=s=>s.clock?.units??0;
 const live=p=>p?.rep&&!p.dead&&!p.departed&&p.age>=18&&!p.sick&&!p.barred;
 const ward=(s,b)=>s.wards.findIndex(w=>w.name===b.ward);
-const REOPEN_CAPITAL=240; // existing game title-reopening capital requirement
 const reject=(ok,m)=>{if(!ok)throw Error(m);};
 const local=(s,p,b)=>p.locationWard===ward(s,b);
 const sole=(b,p)=>!b.corporate&&b.owner===p.id&&b.shares?.[p.id]>50;

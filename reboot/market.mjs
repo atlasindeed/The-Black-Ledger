@@ -1,4 +1,4 @@
-import {rememberTrade} from "./business-judgment.mjs";
+import {rememberTrade,earnedReceipts} from "./business-judgment.mjs";
 import {recordPoolTransfer,closePoolLedgers} from "./pool-ledger.mjs";
 // Adapted from DopeWars.js Coat (assets/js/models.js). See vendor notices.
 function record(b, d, category) {
@@ -15,7 +15,6 @@ function record(b, d, category) {
 // cash movements while earnings and the municipal assessment exclude capital.
 export const isCapitalReceipt=category=>category.includes('capital');
 export const receiptsWithoutCapital=account=>Object.entries(account.pending?.received||{}).filter(([category])=>!isCapitalReceipt(category)).reduce((n,[,amount])=>n+amount,0);
-const earnedReceipts = new Set(['sales','goods','freight','household bread','tuition','professional tuition','meal']);
 export const lawfulStandaloneFirm = b => !b.illicit && !b.house && !b.corporate;
 export function reconcileLawfulEarnings(b){
   if(!lawfulStandaloneFirm(b))return undefined;
