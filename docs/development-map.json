@@ -67,86 +67,6 @@
           "scope": "Observed, staffed local counter purchases and resale on the shared actor clock.",
           "evidence": "Sixpenny bakery and Sunday acquaintance routes passed in Godot with exact reload. Named NPC parity and liquor tested natively. Hashish and laudanum tested under controlled conditions.",
           "source": "../docs/local-market-verification.md"
-        },
-        {
-          "id": "estate-evidence",
-          "name": "Estate evidence",
-          "status": "verified",
-          "scope": "Factual death-time and settlement evidence with explicit public, dossier and sealed disclosure across two local games.",
-          "evidence": "Two 104-week seeded runs exactly match pre-hook simulation excluding additive estate registry; 24 real estate records, 17 solvable cases, 93 actual playable newspaper editions, eight scoped server/native checks. Browser visual testing remains open.",
-          "source": "../PLAYABLE-SLICES.md"
-        },
-        {
-          "id": "same-site-replay",
-          "name": "Site replay",
-          "status": "verified",
-          "scope": "Four saved occupancy states, one stable shell and fixed camera with reusable visual role overlays. Separate native cutaway proof batches 1,909 original art parts into 43 groups.",
-          "evidence": "Four same-site role states and exact reload; 12 archived century frames on all 64 stable shell IDs, with documented missing revisions and unchanged construction at sampled checkpoints. Art illustrates occupancy.",
-          "source": "../presentation/site-replay/README.md"
-        },
-        {
-          "id": "dispatch-game",
-          "name": "Dispatch puzzle",
-          "status": "verified",
-          "scope": "Actual route capacity, named worker home/work and shared time/fare constraints projected into an independently scored single-day plan.",
-          "evidence": "Twelve real constrained snapshots; actual submitted vs optimal allocation after valid grading. 23-worker/15-boardings day: walking18 shifts, optimum23; 18-worker/4-boardings day optimum16. Four scoped tests.",
-          "source": "../last-train/godot/README.md"
-        },
-        {
-          "id": "forecast-game",
-          "name": "Forecast game",
-          "status": "verified",
-          "scope": "Read-only economic history and next-quarter forecasts, with optional nonmonetary conviction scoring.",
-          "evidence": "16 real forecast rounds; native Godot verifies basic and optional conviction rounds, sealed actual grades, historical chart and saved progress. Same five correct answers score 0 or 10 depending on allocation; invalid totals remain sealed.",
-          "source": "../oracle/README.md"
-        },
-        {
-          "id": "relief-game",
-          "name": "Relief game",
-          "status": "verified",
-          "scope": "Actual documented household need, bounded discretionary municipal awards and two recorded counterfactual weeks.",
-          "evidence": "26 real rounds, actual bounded allocation and paired outcomes; optional six-week administration with three sequential real dockets and parallel unchanged-grant baseline; 58d actual grants. Native 1280×800 proof.",
-          "source": "../poorhouse/godot/README.md"
-        },
-        {
-          "id": "appraisal-game",
-          "name": "Appraisal game",
-          "status": "verified",
-          "scope": "Real four-week commercial accounts and a withheld subsequent 13-week owner-distribution benchmark.",
-          "evidence": "106 actual dossiers in two-seed verification; optional three simultaneous real firm comparison with historical and future windows aligned, separate estimates and ranking including ties. Actual distributions sealed until valid submission; 1280×800 native proof.",
-          "source": "../auctioneer/godot/README.md"
-        },
-        {
-          "id": "social-deduction-game",
-          "name": "Life deduction",
-          "status": "verified",
-          "scope": "Anonymized recorded adult actions and independent dated biographies with exactly one corroborated candidate.",
-          "evidence": "Native basic and rigorous cross-examination: three distinct recorded index citations and a concrete contradiction for every other candidate; incorrect proofs are graded as a whole. Separate persistent progress, 1280×800 layout proof.",
-          "source": "../penny/README.md"
-        },
-        {
-          "id": "native-probate-desk",
-          "name": "Probate desk",
-          "status": "verified",
-          "scope": "Native Godot opened-document comparison and existing actual claim API, shared simulation.",
-          "evidence": "Actual archive, pinned evidence, ordinary finding plus full hearing of every real rival on eligible estates (9/10 default). Sealed collective validation, separate progress and both 1280×800 native layouts pass.",
-          "source": "../missing-heir/godot/README.md"
-        },
-        {
-          "id": "native-gazette",
-          "name": "Newsroom",
-          "status": "verified",
-          "scope": "Recorded headlines arranged into a native Godot front page; limited slots and existing score validator.",
-          "evidence": "Weekly archive and three consecutive real editions; cite shared recorded person/firm, correct a false citation at one later page slot, and reveal followups only at the actual archive cutoff. Native 1280×800 proof, persistent progress.",
-          "source": "../gazette/godot/README.md"
-        },
-        {
-          "id": "native-dispatch",
-          "name": "Dispatch desk",
-          "status": "verified",
-          "scope": "Native Godot actual worker time-budget visualization and remaining boardings, shared scoring.",
-          "evidence": "Actual 1280×800 comparative sheet, named submitted/benchmark time budgets and seat/route explanations, rejects oversold plans, persists grade; sealed benchmark never shown before valid assessment.",
-          "source": "../last-train/godot/README.md"
         }
       ]
     },
@@ -163,7 +83,7 @@
         },
         {
           "id": "chains",
-          "name": "Physical industry chains",
+          "name": "Representative chains",
           "status": "verified",
           "scope": "Two representative chains maintain actual staff, inputs, carriage, output and payments.",
           "evidence": "Source-derived reusable definitions cover six chains; a new four-node paper chain inserts an actual warehouse without runtime edits. The 245-test checkpoint passed 200 years; current timed bakery and named coal inputs pass. Optional textile durable demand exposed a nonoperating mill; default correction awaits review. Explicit unified fresh prototype composes competitive workshops, repair, tool use and finite outside trade; two-seed 52-week checks conserve money but hunger remains worse than default; economic stability remains open.",
@@ -548,6 +468,152 @@
           "source": "../presentation/living/evidence/consolidated-ledger/README.md"
         }
       ]
+    },
+    {
+      "name": "Standalone & studies",
+      "units": [
+        {
+          "id": "estate-evidence",
+          "name": "Estate evidence",
+          "status": "verified",
+          "scope": "Factual death-time and settlement evidence with explicit public, dossier and sealed disclosure across two local games.",
+          "evidence": "Two 104-week seeded runs exactly match pre-hook simulation excluding additive estate registry; 24 real estate records, 17 solvable cases, 93 actual playable newspaper editions, eight scoped server/native checks. Browser visual testing remains open.",
+          "source": "../PLAYABLE-SLICES.md"
+        },
+        {
+          "id": "same-site-replay",
+          "name": "Site replay",
+          "status": "verified",
+          "scope": "Four saved occupancy states, one stable shell and fixed camera with reusable visual role overlays. Separate native cutaway proof batches 1,909 original art parts into 43 groups.",
+          "evidence": "Four same-site role states and exact reload; 12 archived century frames on all 64 stable shell IDs, with documented missing revisions and unchanged construction at sampled checkpoints. Art illustrates occupancy.",
+          "source": "../presentation/site-replay/README.md"
+        },
+        {
+          "id": "dispatch-game",
+          "name": "Dispatch puzzle",
+          "status": "verified",
+          "scope": "Actual route capacity, named worker home/work and shared time/fare constraints projected into an independently scored single-day plan.",
+          "evidence": "Twelve real constrained snapshots; actual submitted vs optimal allocation after valid grading. 23-worker/15-boardings day: walking18 shifts, optimum23; 18-worker/4-boardings day optimum16. Four scoped tests.",
+          "source": "../last-train/godot/README.md"
+        },
+        {
+          "id": "forecast-game",
+          "name": "Forecast game",
+          "status": "verified",
+          "scope": "Read-only economic history and next-quarter forecasts, with optional nonmonetary conviction scoring.",
+          "evidence": "16 real forecast rounds; native Godot verifies basic and optional conviction rounds, sealed actual grades, historical chart and saved progress. Same five correct answers score 0 or 10 depending on allocation; invalid totals remain sealed.",
+          "source": "../oracle/README.md"
+        },
+        {
+          "id": "relief-game",
+          "name": "Relief game",
+          "status": "verified",
+          "scope": "Actual documented household need, bounded discretionary municipal awards and two recorded counterfactual weeks.",
+          "evidence": "26 real rounds, actual bounded allocation and paired outcomes; optional six-week administration with three sequential real dockets and parallel unchanged-grant baseline; 58d actual grants. Native 1280×800 proof.",
+          "source": "../poorhouse/godot/README.md"
+        },
+        {
+          "id": "appraisal-game",
+          "name": "Appraisal game",
+          "status": "verified",
+          "scope": "Real four-week commercial accounts and a withheld subsequent 13-week owner-distribution benchmark.",
+          "evidence": "106 actual dossiers in two-seed verification; optional three simultaneous real firm comparison with historical and future windows aligned, separate estimates and ranking including ties. Actual distributions sealed until valid submission; 1280×800 native proof.",
+          "source": "../auctioneer/godot/README.md"
+        },
+        {
+          "id": "social-deduction-game",
+          "name": "Life deduction",
+          "status": "verified",
+          "scope": "Anonymized recorded adult actions and independent dated biographies with exactly one corroborated candidate.",
+          "evidence": "Native basic and rigorous cross-examination: three distinct recorded index citations and a concrete contradiction for every other candidate; incorrect proofs are graded as a whole. Separate persistent progress, 1280×800 layout proof.",
+          "source": "../penny/README.md"
+        },
+        {
+          "id": "native-probate-desk",
+          "name": "Probate desk",
+          "status": "verified",
+          "scope": "Native Godot opened-document comparison and existing actual claim API, shared simulation.",
+          "evidence": "Actual archive, pinned evidence, ordinary finding plus full hearing of every real rival on eligible estates (9/10 default). Sealed collective validation, separate progress and both 1280×800 native layouts pass.",
+          "source": "../missing-heir/godot/README.md"
+        },
+        {
+          "id": "native-gazette",
+          "name": "Newsroom",
+          "status": "verified",
+          "scope": "Recorded headlines arranged into a native Godot front page; limited slots and existing score validator.",
+          "evidence": "Weekly archive and three consecutive real editions; cite shared recorded person/firm, correct a false citation at one later page slot, and reveal followups only at the actual archive cutoff. Native 1280×800 proof, persistent progress.",
+          "source": "../gazette/godot/README.md"
+        },
+        {
+          "id": "native-dispatch",
+          "name": "Dispatch desk",
+          "status": "verified",
+          "scope": "Native Godot actual worker time-budget visualization and remaining boardings, shared scoring.",
+          "evidence": "Actual 1280×800 comparative sheet, named submitted/benchmark time budgets and seat/route explanations, rejects oversold plans, persists grade; sealed benchmark never shown before valid assessment.",
+          "source": "../last-train/godot/README.md"
+        }
+      ]
     }
-  ]
+  ],
+  "readiness": {
+    "stage": "Playable prototype — not release-ready",
+    "basis": "a01013c98b9bc341bbfabfc2d1487170d4107f92",
+    "summary": "A tested opening exists. A broadly playable crime RPG and a dependable desktop release remain open.",
+    "gates": [
+      {
+        "id": "opening-week",
+        "name": "A playable first week",
+        "status": "open",
+        "short": "Three-day opening matched; sustained, divergent week still unproven.",
+        "evidence": "The native opening and independent terminal route match 34 saves; Kit reaches day three with 20d. This is one verified sequence, not a campaign or a measure of completion.",
+        "acceptance": "Two substantially different seven-day lives through ordinary UI actions, with food, lodging, paid work, relationships, a meaningful choice and persistent consequences; save/reopen and alternatives verified.",
+        "source": "../presentation/living/evidence/relief-pass/README.md"
+      },
+      {
+        "id": "economic-viability",
+        "name": "Viable everyday economy",
+        "status": "open",
+        "short": "Money reconciles; affordable necessities, durable employment and circulation remain mixed.",
+        "evidence": "The tested unified prototype conserves money, but the two-seed year-one histories report worse hunger than default; unattended tool and repair commerce remains incomplete. Real wages and market transactions are verified slices.",
+        "acceptance": "Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.",
+        "source": "../reboot/evidence/unified-prototype/REPORT.md"
+      },
+      {
+        "id": "crime-loop",
+        "name": "Crime-first agency",
+        "status": "open",
+        "short": "Incidents and casework exist; recurring, divergent player-facing crime stories are incomplete.",
+        "evidence": "Shared fictional incident records, consequences and casework exist; the affiliation, leadership, staffed market and emergent campaign units remain partial.",
+        "acceptance": "Several distinct fictional life choices use existing shared rules, knowledge, time, funds and consequences across crime, employment and relationships, with success and failure reflected in the same saved world and client.",
+        "source": "../docs/development-status.md"
+      },
+      {
+        "id": "lifetime",
+        "name": "Ownership & lifetime",
+        "status": "open",
+        "short": "Property, inheritance and paid construction proven in slices; full career-to-legacy play remains open.",
+        "evidence": "Named holdings and inheritance have long-horizon evidence; a separate construction replay adds one commercial row only on paid completion. Broad player-facing progression and independent succession are not demonstrated end to end.",
+        "acceptance": "An ordinary player and independent NPC can build or lose holdings, change livelihoods and pass a meaningful legacy through shared rules; the relevant saved consequences are readable in the client.",
+        "source": "../ROADMAP.md"
+      },
+      {
+        "id": "connected-play",
+        "name": "Connected scene experience",
+        "status": "open",
+        "short": "Selected venues and counters work; broader interactions, keyboard access and performance remain open.",
+        "evidence": "Observed people, a staffed counter, registered frontage and a paid building are connected to the real world. The registered view binds 50 of 65 opening plots; fifteen remain unbound. The waterfront is illustrative and the relief view is opt-in.",
+        "acceptance": "A single canonical Daybook/scene/map client exposes the representative playable actions, accessible navigation, meaningful scene transitions and reusable art without requiring a one-to-one rendered city.",
+        "source": "../presentation/living/evidence/relief-pass/README.md"
+      },
+      {
+        "id": "release-gate",
+        "name": "Desktop release & onboarding",
+        "status": "open",
+        "short": "Linux native checks pass; Windows launch, packaged play and user experience remain unverified.",
+        "evidence": "Source-based Linux native checks and standalone prototypes exist. The native flagship has not passed a fresh Windows desktop run or a release-ready installer and performance acceptance.",
+        "acceptance": "Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.",
+        "source": "../ROADMAP.md"
+      }
+    ]
+  }
 }
