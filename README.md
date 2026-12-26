@@ -14,50 +14,48 @@
 
 ## Blackwater
 
-The Black Ledger is a single-player Victorian crime RPG built around an independently evolving city. You begin as a person, not a faction. Residents have families, work, preferences, money, goods, homes and competing obligations; their lives continue whether or not you intervene.
+The Black Ledger is a single-player Victorian crime RPG built around an independently evolving city. Begin as a young resident and build a life across generations. Residents have families, work, preferences, money, goods, homes and competing obligations; their lives continue whether or not you intervene.
 
 The game is driven through contextual menus, a personal Daybook and the city map. The same world tracks economic conditions, legal consequences, limited knowledge and the passage of time. Wealth and businesses can change hands; family members can continue a legacy. Criminal and lawful life share the same rules and institutions.
 
 ## Play locally
 
-Requires Python 3, Node.js 22 or later and Godot 4.8 for the native source client. No runtime AI service.
+Requires Python 3, Node.js 22 or later and Godot 4.8 for the native source client.
 
 - **Windows:** after cloning the complete source, open PLAY-PROTOTYPE.cmd.
 - **Linux:** run bash PLAY-PROTOTYPE.sh.
-- **Terminal:** node reboot/play.mjs --prototype blackwater-new.json creates a new unified profile. Resume the same save with node reboot/play.mjs blackwater-new.json. The older npm start launcher retains its own full-world startup; it is not the same profile.
+- **Terminal:** node reboot/play.mjs --prototype blackwater-new.json creates a new unified profile. Resume the same save with node reboot/play.mjs blackwater-new.json. Run npm start for the separate full-world profile.
 
-The native launcher checksum-verifies/restores the included split asset pack, imports assets and creates a local save only if it does not already exist. Open the Daybook or city map to choose an available activity. This is a source preview, not an installer or a finished Windows executable. See [native source instructions](presentation/living/README.md).
+The native launcher restores the asset pack and creates or resumes your local save. Open the Daybook or city map to choose your next activity. The source release requires the installed tools above. See [native source instructions](presentation/living/README.md).
 
 ## What you can do
 
-- Find ordinary time-bound employment, earn wages, rent a room, buy food, eat and sleep.
-- Discover public premises and travel through the city; viewing already available information is distinct from spending time on an action.
-- Establish relationships and raise a family. Pursue wealth through property, businesses or different careers in the shared city.
-- Enter fictional underworld venues and organizations. Economic choices, employment, affiliation and scheduled attendance use actual saved-world records.
-- Examine named firms, finite goods and paid services, and encounter consequences of the city's ordinary decisions.
+- Find work, earn wages, rent a room and make a living.
+- Explore the city, discover businesses and travel between districts.
+- Build relationships, raise a family and pursue wealth through property, business or a new career.
+- Enter the underworld and work with its venues and organizations.
+- Trade goods, use services and respond to a changing economy.
 
-These are supported prototype systems, not a claim that every desired career or scene is complete. The actual ordinary unified replay begins with sixpence, earns wages at a venue, rents a room, attends a scheduled shift, purchases food, returns and sleeps. The real native Godot control replay and terminal share the same engine and state.
+Start with sixpence. Earn wages at a venue, rent a room, attend a scheduled shift and buy food on your way home. The Godot client and terminal use the same simulation and saves.
 
 ### Other games from the city
 
-Seven available local standalone source prototypes share actual simulation evidence: [The Missing Heir](missing-heir/README.md), [Gazette](gazette/README.md), [Last Train](last-train/README.md), [Oracle](oracle/README.md), [Poorhouse](poorhouse/README.md), [Auctioneer](auctioneer/README.md) and [Penny](penny/README.md). See the [playable-slice guide](PLAYABLE-SLICES.md). They are distinct client experiences, not alternative simulation engines.
+Seven standalone games draw on Blackwater’s simulated history: [The Missing Heir](missing-heir/godot/README.md), [Gazette](gazette/godot/README.md), [Last Train](last-train/README.md), [Oracle](oracle/README.md), [Poorhouse](poorhouse/README.md), [Auctioneer](auctioneer/README.md) and [Penny](penny/README.md). See the [playable-slice guide](PLAYABLE-SLICES.md).
 
 ## A city drawn in ink
 
-The native client uses original modular architecture, clothed characters, props and contextual interfaces. Visual placement must follow actual registered sites and known state, without fabricating actors, stock or private facts. The current native client has a registered-city exterior view: 65 public plot records, 50 compatible exact exterior meshes at opening, and 66/51 in a separate funded-shell case. Unsupported templates remain visibly unrepresented. Complete navigation and every interior remain in development. 
-[![Actual native Godot prototype: sixpence life, paid work, Night Jar, market and sleep](docs/gallery/living-prototype.jpg)](docs/gallery/living-prototype.jpg)
+Modular Victorian buildings, characters and interiors bring Blackwater to life in a printed-ink style. The city view follows registered properties as businesses change and construction is completed. Explore contextual scenes at workplaces and the market.
+[![The opening life: street, Night Jar, market and home](docs/gallery/living-prototype.jpg)](docs/gallery/living-prototype.jpg)
 
-*Actual native Godot desktop captures from the unified prototype replay. 34 real UI input/save states exactly matched the independent ledger bridge. Reusable exterior staging is illustrative, not a surveyed street or exact current parcel. The Night Jar and market shown correspond to actual recorded work and present scene context.*
+*Godot desktop screenshots from the opening life: street scenes, the Night Jar, work, shopping and a place to sleep.*
 
 ## Development
 
-[![Scoped development status](docs/development-map.svg)](docs/development-map.md)
+[![Development map](docs/development-map.svg)](docs/development-map.md)
 
-Each area of the development map represents scoped acceptance evidence, not an estimated percentage of all work.
+The development map tracks the status of individual features and links to their tests.
 
-Unified prototype verification: **508 ordinary engine checks, 36 connected-client checks, 34 standalone-game checks and five map checks**, plus two fresh seeds over 13 weeks with exact save/reload and ledger conservation. The 20-frame actual ordinary player journey and 34 native desktop UI input states matched independent terminal/bridge saves. The project remains an active prototype with uneven economic health, incomplete careers and city-wide presentation.
-
-The shared engine source fingerprint for this baseline is `bc9617ab782bf973cd6da31632ff19d08b9181e0f84f562834490260fa3a6d0c`. Reproduce against the exact checked-out public Git revision.
+The native prototype, terminal campaign and seven standalone games are playable from source. Development priorities include economic balance, career variety and city-wide presentation. See the [verification report](docs/release-consolidation.md) for current test results.
 
 [Roadmap](ROADMAP.md) · [Current status](docs/development-status.md) · [Release verification](docs/release-consolidation.md) · [Architecture](docs/architecture.md) · [Bounties](BOUNTIES.md)
 
