@@ -1,451 +1,505 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1012" viewBox="0 0 1600 1012" role="img" aria-labelledby="title description">
-<title id="title">The Black Ledger development map</title><desc id="description">Each rectangle represents a development feature. Color and badges show its status; group sizes and counts follow their features. The accompanying index links to evidence.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1312" viewBox="0 0 1600 1312" role="img" aria-labelledby="title description">
+<title id="title">The Black Ledger development map</title><desc id="description">Release readiness gates are separate from scoped development evidence. Each evidence rectangle is a tested slice or gap, not a measure of remaining effort. The index links to evidence and acceptance criteria.</desc>
 <g font-family="Arial, Helvetica, sans-serif" fill="#f4f4ee">
-<rect x="0" y="0" width="1600" height="1012" fill="#172029" rx="8"/>
-<text x="20" y="34" font-size="30" font-weight="700" letter-spacing=".65">THE BLACK LEDGER  /  DEVELOPMENT MAP</text>
-<text x="20" y="57" font-size="16" fill="#bfc9d0">Each rectangle represents a feature.</text>
-<text x="1580" y="57" font-size="16" text-anchor="end" font-weight="700">50 verified · 64 scoped units</text>
-<rect x="20" y="74" width="17" height="17" rx="3" fill="#346b54"/>
-<text x="44" y="88" font-size="16" fill="#dbe2e7">Verified slice</text>
-<rect x="188" y="74" width="17" height="17" rx="3" fill="#9a692e"/>
-<text x="212" y="88" font-size="16" fill="#dbe2e7">Partial</text>
-<rect x="293" y="74" width="17" height="17" rx="3" fill="#325f87"/>
-<text x="317" y="88" font-size="16" fill="#dbe2e7">In progress</text>
-<rect x="434" y="74" width="17" height="17" rx="3" fill="#414b56"/>
-<text x="458" y="88" font-size="16" fill="#dbe2e7">Planned</text>
-<g><title>Campaign &amp; people — 18 of 18 scoped units verified</title>
-<rect x="20" y="104" width="433" height="866" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
-<text x="32" y="129" font-size="23" font-weight="700">Campaign &amp; people</text>
-<text x="32" y="149" font-size="15" fill="#c5cfd5">18 / 18 verified</text>
-<rect x="32" y="156" width="409" height="5" fill="#346b54"/>
-<g id="unit-clock"><title>World clock — Verified slice. One 96-unit day; universal action durations, physical movement and non-overlapping reservations; dayparts are labels. Evidence: M31: 508 ordinary engine, 35 connected-client; actual shared timed ordinary Daybook replay, two-seed 13-week unified profile. Legacy chronology partial.</title>
-<rect x="25" y="168" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="34" y="220.75" font-size="22" font-weight="700">World</text>
-<text x="34" y="245.75" font-size="22" font-weight="700">clock</text>
-<text x="34" y="287.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<rect x="0" y="0" width="1600" height="1312" fill="#172029" rx="8"/>
+<text x="20" y="34" font-size="30" font-weight="700" letter-spacing=".65">THE BLACK LEDGER  /  DEVELOPMENT &amp; RELEASE READINESS</text>
+<text x="20" y="61" font-size="20" fill="#f1d4a3" font-weight="700">Playable prototype — not release-ready</text>
+<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">6 release gates open · evidence 2ddfeff</text>
+<text x="20" y="85" font-size="16" fill="#dbe2e7">A tested opening exists. A broadly playable crime RPG and a dependable desktop release remain open.</text>
+<g id="gate-opening-week"><title>A playable first week — OPEN. 34 genuine native UI frames match the independent terminal replay, including work, food and rented home; the recorded opening ends at unit 216 with 20d. A separate legacy itinerary is not a second new-game life. Acceptance: Two substantially different seven-day lives through ordinary UI actions, with food, lodging, paid work, relationships, a meaningful choice and persistent consequences; save/reopen and alternatives verified.</title>
+<rect x="20" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
+<text x="34" y="132" font-size="20" font-weight="700">A playable first week</text>
+<rect x="444" y="114" width="74" height="25" fill="#9a692e" rx="3"/>
+<text x="481" y="132" font-size="13" text-anchor="middle" font-weight="700">OPEN</text>
+<text x="34" y="157" font-size="17" fill="#dbe2e7">Three-day opening matched; sustained, divergent</text>
+<text x="34" y="178" font-size="17" fill="#dbe2e7">week still unproven.</text>
 </g>
-<g id="unit-persistence"><title>Save &amp; replay — Verified slice. Terminal commands save, recover and replay the same deterministic world. Evidence: M31: two-seed 13-week unified profile and save/restore parity. Older ordinary 200-year and full-world 100-year results are historical revision-pinned evidence; new unified century gate open.</title>
-<rect x="167.333" y="168" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="176.333" y="220.75" font-size="22" font-weight="700">Save &amp;</text>
-<text x="176.333" y="245.75" font-size="22" font-weight="700">replay</text>
-<text x="176.333" y="287.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. The tested unified prototype conserves money, but the two-seed year-one histories report worse hunger than default; unattended tool and repair commerce remains incomplete. Real wages and market transactions are verified slices. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
+<rect x="544" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
+<text x="558" y="132" font-size="20" font-weight="700">Viable everyday economy</text>
+<rect x="968" y="114" width="74" height="25" fill="#9a692e" rx="3"/>
+<text x="1005" y="132" font-size="13" text-anchor="middle" font-weight="700">OPEN</text>
+<text x="558" y="157" font-size="17" fill="#dbe2e7">Money reconciles; affordable necessities,</text>
+<text x="558" y="178" font-size="17" fill="#dbe2e7">durable employment and circulation remain</text>
+<text x="558" y="199" font-size="17" fill="#dbe2e7">mixed.</text>
 </g>
-<g id="unit-family"><title>Named families — Verified slice. Named families, reciprocal marriage, descendants, and recorded local background introduction. Evidence: Century kinship replay; current two 10-year comparisons remove 61 coarse cross-ward matches using recorded presence. 375 native. Housing and hunger remain separate.</title>
-<rect x="309.667" y="168" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="318.667" y="220.75" font-size="22" font-weight="700">Named</text>
-<text x="318.667" y="245.75" font-size="22" font-weight="700">families</text>
-<text x="318.667" y="287.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="gate-crime-loop"><title>Crime-first agency — OPEN. Shared fictional incident records, consequences and casework exist; the affiliation, leadership, staffed market and emergent campaign units remain partial. Acceptance: Several distinct fictional life choices use existing shared rules, knowledge, time, funds and consequences across crime, employment and relationships, with success and failure reflected in the same saved world and client.</title>
+<rect x="1068" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
+<text x="1082" y="132" font-size="20" font-weight="700">Crime-first agency</text>
+<rect x="1492" y="114" width="74" height="25" fill="#9a692e" rx="3"/>
+<text x="1529" y="132" font-size="13" text-anchor="middle" font-weight="700">OPEN</text>
+<text x="1082" y="157" font-size="17" fill="#dbe2e7">Incidents and casework exist; recurring,</text>
+<text x="1082" y="178" font-size="17" fill="#dbe2e7">divergent player-facing crime stories are</text>
+<text x="1082" y="199" font-size="17" fill="#dbe2e7">incomplete.</text>
 </g>
-<g id="unit-courtship"><title>Courtship &amp; choice — Verified slice. Mutual adult courtship, class and family opposition have independent consequences. Evidence: 193/193 native including full200; all four prior actual courtship command sequences and outcomes unchanged. Actor-specific known snapshots label historical appearance and opinion, preserve family records.</title>
-<rect x="25" y="301.5" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="34" y="354.25" font-size="22" font-weight="700">Courtship</text>
-<text x="34" y="379.25" font-size="22" font-weight="700">&amp; choice</text>
-<text x="34" y="421" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="gate-lifetime"><title>Ownership &amp; lifetime — OPEN. Named holdings and inheritance have long-horizon evidence; a separate construction replay adds one commercial row only on paid completion. Broad player-facing progression and independent succession are not demonstrated end to end. Acceptance: An ordinary player and independent NPC can build or lose holdings, change livelihoods and pass a meaningful legacy through shared rules; the relevant saved consequences are readable in the client.</title>
+<rect x="20" y="220" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
+<text x="34" y="247" font-size="20" font-weight="700">Ownership &amp; lifetime</text>
+<rect x="444" y="229" width="74" height="25" fill="#9a692e" rx="3"/>
+<text x="481" y="247" font-size="13" text-anchor="middle" font-weight="700">OPEN</text>
+<text x="34" y="272" font-size="17" fill="#dbe2e7">Property, inheritance and paid construction</text>
+<text x="34" y="293" font-size="17" fill="#dbe2e7">proven in slices; full career-to-legacy play</text>
+<text x="34" y="314" font-size="17" fill="#dbe2e7">remains open.</text>
 </g>
-<g id="unit-succession"><title>Heirs — Verified slice. Death, inherited holdings and generational continuity exist in the playable model. Evidence: The century report traces living descendants and named businesses changing hands.</title>
-<rect x="167.333" y="301.5" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="176.333" y="366.75" font-size="22" font-weight="700">Heirs</text>
-<text x="176.333" y="421" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="gate-connected-play"><title>Connected scene experience — OPEN. The native opening, staffed tavern and market, and registered city bind 50 of 65 opening plots (51 of 66 after one completed shell). Fifteen templates remain unbound; reused street artwork is illustrative. Acceptance: A single canonical Daybook/scene/map client exposes the representative playable actions, accessible navigation, meaningful scene transitions and reusable art without requiring a one-to-one rendered city.</title>
+<rect x="544" y="220" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
+<text x="558" y="247" font-size="20" font-weight="700">Connected scene experience</text>
+<rect x="968" y="229" width="74" height="25" fill="#9a692e" rx="3"/>
+<text x="1005" y="247" font-size="13" text-anchor="middle" font-weight="700">OPEN</text>
+<text x="558" y="272" font-size="17" fill="#dbe2e7">Selected venues and registered plots work;</text>
+<text x="558" y="293" font-size="17" fill="#dbe2e7">broader interactions and accessibility remain</text>
+<text x="558" y="314" font-size="17" fill="#dbe2e7">open.</text>
 </g>
-<g id="unit-seeded-disposition"><title>Traits — Verified slice. Same hidden individual traits and preferences before and after detail promotion; hidden trait values stay internal. Autonomous behavior remains a broader goal. Evidence: All living opening residents share the exact existing deterministic personality generator. Opening and 29-week hashes match in two seeds; 256 ordinary tests pass.</title>
-<rect x="309.667" y="301.5" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="318.667" y="366.75" font-size="22" font-weight="700">Traits</text>
-<text x="318.667" y="421" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="gate-release-gate"><title>Desktop release &amp; onboarding — OPEN. Source-based Linux native checks and standalone prototypes exist. The native flagship has not passed a fresh Windows desktop run or a release-ready installer and performance acceptance. Acceptance: Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.</title>
+<rect x="1068" y="220" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
+<text x="1082" y="247" font-size="20" font-weight="700">Desktop release &amp; onboarding</text>
+<rect x="1492" y="229" width="74" height="25" fill="#9a692e" rx="3"/>
+<text x="1529" y="247" font-size="13" text-anchor="middle" font-weight="700">OPEN</text>
+<text x="1082" y="272" font-size="17" fill="#dbe2e7">Linux native checks pass; Windows launch,</text>
+<text x="1082" y="293" font-size="17" fill="#dbe2e7">packaged play and user experience remain</text>
+<text x="1082" y="314" font-size="17" fill="#dbe2e7">unverified.</text>
 </g>
-<g id="unit-durable-possessions"><title>Personal gear — Verified slice. Stable physical item records, paid local stock-backed wardrobe variants, layered wearable slots, shared loose carrying space, title and estate custody. Evidence: Ordinary Godot life bought two boot variants, waistcoat, belt and apron; equipped boot mesh material swapped using the same owned IDs. Named NPC purchase, estate collection and authored stock proven. Broader retail and garment silhouettes remain open. Optional nonfootwear actual NPC/player paid apron replacement after calendar expiry; prior worn item retained. Optional recorded equipped work/travel wear caused earlier paid footwear replacement in two 104-week runs; Optional actual staffed paid leather repairs preserve item ID, recorded wear and custody; Optional actual farm-hoe manufacture, finite paid local acquisition and selected lawful paid-work wear verified; other tools, autonomous repair and wider retail remain open.</title>
-<rect x="25" y="435" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="34" y="487.75" font-size="22" font-weight="700">Personal</text>
-<text x="34" y="512.75" font-size="22" font-weight="700">gear</text>
-<text x="34" y="554.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<text x="20" y="347" font-size="22" font-weight="700">IMPLEMENTATION EVIDENCE  /  NOT A COMPLETION CHART</text>
+<text x="20" y="370" font-size="14" fill="#bfc9d0">Tiles record bounded demonstrations and gaps, not equal work or release readiness. Standalone studies are separate.</text>
+<rect x="20" y="383" width="17" height="17" rx="3" fill="#365664"/>
+<text x="44" y="397" font-size="16" fill="#dbe2e7">Demonstrated slice</text>
+<rect x="224" y="383" width="17" height="17" rx="3" fill="#9a692e"/>
+<text x="248" y="397" font-size="16" fill="#dbe2e7">Partial</text>
+<rect x="329" y="383" width="17" height="17" rx="3" fill="#325f87"/>
+<text x="353" y="397" font-size="16" fill="#dbe2e7">In progress</text>
+<rect x="470" y="383" width="17" height="17" rx="3" fill="#414b56"/>
+<text x="494" y="397" font-size="16" fill="#dbe2e7">Planned</text>
+<g><title>Campaign &amp; people — 8 demonstrated, 0 other scoped records</title>
+<rect x="20" y="404" width="506.5" height="324.952" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
+<text x="32" y="429" font-size="23" font-weight="700">Campaign &amp; people</text>
+<text x="32" y="449" font-size="15" fill="#c5cfd5">8 demonstrated · 0 other records</text>
+<rect x="32" y="456" width="482.5" height="1" fill="#60707c"/>
+<g id="unit-clock"><title>World clock — Demonstrated slice. One 96-unit day; universal action durations, physical movement and non-overlapping reservations; dayparts are labels. Evidence: M31: 508 ordinary engine, 35 connected-client; actual shared timed ordinary Daybook replay, two-seed 13-week unified profile. Legacy chronology partial.</title>
+<rect x="25" y="468" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="34" y="520.988" font-size="22" font-weight="700">World</text>
+<text x="34" y="545.988" font-size="22" font-weight="700">clock</text>
+<text x="34" y="583.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-local-counters"><title>Local counters — Verified slice. Observed, staffed local counter purchases and resale on the shared actor clock. Evidence: Sixpenny bakery and Sunday acquaintance routes passed in Godot with exact reload. Named NPC parity and liquor tested natively. Hashish and laudanum tested under controlled conditions.</title>
-<rect x="167.333" y="435" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="176.333" y="487.75" font-size="22" font-weight="700">Local</text>
-<text x="176.333" y="512.75" font-size="22" font-weight="700">counters</text>
-<text x="176.333" y="554.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-persistence"><title>Save &amp; replay — Demonstrated slice. Terminal commands save, recover and replay the same deterministic world. Evidence: M31: two-seed 13-week unified profile and save/restore parity. Older ordinary 200-year and full-world 100-year results are historical revision-pinned evidence; new unified century gate open.</title>
+<rect x="25" y="597.976" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="34" y="650.964" font-size="22" font-weight="700">Save &amp;</text>
+<text x="34" y="675.964" font-size="22" font-weight="700">replay</text>
+<text x="34" y="713.952" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-estate-evidence"><title>Estate evidence — Verified slice. Factual death-time and settlement evidence with explicit public, dossier and sealed disclosure across two local games. Evidence: Two 104-week seeded runs exactly match pre-hook simulation excluding additive estate registry; 24 real estate records, 17 solvable cases, 93 actual playable newspaper editions, eight scoped server/native checks. Browser visual testing remains open.</title>
-<rect x="309.667" y="435" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="318.667" y="487.75" font-size="22" font-weight="700">Estate</text>
-<text x="318.667" y="512.75" font-size="22" font-weight="700">evidence</text>
-<text x="318.667" y="554.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-family"><title>Named families — Demonstrated slice. Named families, reciprocal marriage, descendants, and recorded local background introduction. Evidence: Century kinship replay; current two 10-year comparisons remove 61 coarse cross-ward matches using recorded presence. 375 native. Housing and hunger remain separate.</title>
+<rect x="150.125" y="468" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="159.125" y="520.988" font-size="21" font-weight="700">Named</text>
+<text x="159.125" y="544.988" font-size="21" font-weight="700">families</text>
+<text x="159.125" y="583.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-same-site-replay"><title>Site replay — Verified slice. Four saved occupancy states, one stable shell and fixed camera with reusable visual role overlays. Separate native cutaway proof batches 1,909 original art parts into 43 groups. Evidence: Four same-site role states and exact reload; 12 archived century frames on all 64 stable shell IDs, with documented missing revisions and unchanged construction at sampled checkpoints. Art illustrates occupancy.</title>
-<rect x="25" y="568.5" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="34" y="621.25" font-size="22" font-weight="700">Site</text>
-<text x="34" y="646.25" font-size="22" font-weight="700">replay</text>
-<text x="34" y="688" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-courtship"><title>Courtship &amp; choice — Demonstrated slice. Mutual adult courtship, class and family opposition have independent consequences. Evidence: 193/193 native including full200; all four prior actual courtship command sequences and outcomes unchanged. Actor-specific known snapshots label historical appearance and opinion, preserve family records.</title>
+<rect x="150.125" y="597.976" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="159.125" y="650.964" font-size="19" font-weight="700">Courtship</text>
+<text x="159.125" y="672.964" font-size="19" font-weight="700">&amp; choice</text>
+<text x="159.125" y="713.952" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-dispatch-game"><title>Dispatch puzzle — Verified slice. Actual route capacity, named worker home/work and shared time/fare constraints projected into an independently scored single-day plan. Evidence: Twelve real constrained snapshots; actual submitted vs optimal allocation after valid grading. 23-worker/15-boardings day: walking18 shifts, optimum23; 18-worker/4-boardings day optimum16. Four scoped tests.</title>
-<rect x="25" y="702" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="34" y="754.75" font-size="22" font-weight="700">Dispatch</text>
-<text x="34" y="779.75" font-size="22" font-weight="700">puzzle</text>
-<text x="34" y="821.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-succession"><title>Heirs — Demonstrated slice. Death, inherited holdings and generational continuity exist in the playable model. Evidence: The century report traces living descendants and named businesses changing hands.</title>
+<rect x="275.25" y="468" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="284.25" y="533.488" font-size="22" font-weight="700">Heirs</text>
+<text x="284.25" y="583.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-forecast-game"><title>Forecast game — Verified slice. Read-only economic history and next-quarter forecasts, with optional nonmonetary conviction scoring. Evidence: 16 real forecast rounds; native Godot verifies basic and optional conviction rounds, sealed actual grades, historical chart and saved progress. Same five correct answers score 0 or 10 depending on allocation; invalid totals remain sealed.</title>
-<rect x="25" y="835.5" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="34" y="888.25" font-size="22" font-weight="700">Forecast</text>
-<text x="34" y="913.25" font-size="22" font-weight="700">game</text>
-<text x="34" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-seeded-disposition"><title>Traits — Demonstrated slice. Same hidden individual traits and preferences before and after detail promotion; hidden trait values stay internal. Autonomous behavior remains a broader goal. Evidence: All living opening residents share the exact existing deterministic personality generator. Opening and 29-week hashes match in two seeds; 256 ordinary tests pass.</title>
+<rect x="400.375" y="468" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="409.375" y="533.488" font-size="22" font-weight="700">Traits</text>
+<text x="409.375" y="583.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-relief-game"><title>Relief game — Verified slice. Actual documented household need, bounded discretionary municipal awards and two recorded counterfactual weeks. Evidence: 26 real rounds, actual bounded allocation and paired outcomes; optional six-week administration with three sequential real dockets and parallel unchanged-grant baseline; 58d actual grants. Native 1280×800 proof.</title>
-<rect x="167.333" y="568.5" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="176.333" y="621.25" font-size="22" font-weight="700">Relief</text>
-<text x="176.333" y="646.25" font-size="22" font-weight="700">game</text>
-<text x="176.333" y="688" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-durable-possessions"><title>Personal gear — Demonstrated slice. Stable physical item records, paid local stock-backed wardrobe variants, layered wearable slots, shared loose carrying space, title and estate custody. Evidence: Ordinary Godot life bought two boot variants, waistcoat, belt and apron; equipped boot mesh material swapped using the same owned IDs. Named NPC purchase, estate collection and authored stock proven. Broader retail and garment silhouettes remain open. Optional nonfootwear actual NPC/player paid apron replacement after calendar expiry; prior worn item retained. Optional recorded equipped work/travel wear caused earlier paid footwear replacement in two 104-week runs; Optional actual staffed paid leather repairs preserve item ID, recorded wear and custody; Optional actual farm-hoe manufacture, finite paid local acquisition and selected lawful paid-work wear verified; other tools, autonomous repair and wider retail remain open.</title>
+<rect x="275.25" y="597.976" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="284.25" y="650.964" font-size="21" font-weight="700">Personal</text>
+<text x="284.25" y="674.964" font-size="21" font-weight="700">gear</text>
+<text x="284.25" y="713.952" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-appraisal-game"><title>Appraisal game — Verified slice. Real four-week commercial accounts and a withheld subsequent 13-week owner-distribution benchmark. Evidence: 106 actual dossiers in two-seed verification; optional three simultaneous real firm comparison with historical and future windows aligned, separate estimates and ranking including ties. Actual distributions sealed until valid submission; 1280×800 native proof.</title>
-<rect x="309.667" y="568.5" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="318.667" y="621.25" font-size="22" font-weight="700">Appraisal</text>
-<text x="318.667" y="646.25" font-size="22" font-weight="700">game</text>
-<text x="318.667" y="688" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
-</g>
-<g id="unit-social-deduction-game"><title>Life deduction — Verified slice. Anonymized recorded adult actions and independent dated biographies with exactly one corroborated candidate. Evidence: Native basic and rigorous cross-examination: three distinct recorded index citations and a concrete contradiction for every other candidate; incorrect proofs are graded as a whole. Separate persistent progress, 1280×800 layout proof.</title>
-<rect x="167.333" y="702" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="176.333" y="754.75" font-size="22" font-weight="700">Life</text>
-<text x="176.333" y="779.75" font-size="22" font-weight="700">deduction</text>
-<text x="176.333" y="821.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
-</g>
-<g id="unit-native-probate-desk"><title>Probate desk — Verified slice. Native Godot opened-document comparison and existing actual claim API, shared simulation. Evidence: Actual archive, pinned evidence, ordinary finding plus full hearing of every real rival on eligible estates (9/10 default). Sealed collective validation, separate progress and both 1280×800 native layouts pass.</title>
-<rect x="167.333" y="835.5" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="176.333" y="888.25" font-size="22" font-weight="700">Probate</text>
-<text x="176.333" y="913.25" font-size="22" font-weight="700">desk</text>
-<text x="176.333" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
-</g>
-<g id="unit-native-gazette"><title>Newsroom — Verified slice. Recorded headlines arranged into a native Godot front page; limited slots and existing score validator. Evidence: Weekly archive and three consecutive real editions; cite shared recorded person/firm, correct a false citation at one later page slot, and reveal followups only at the actual archive cutoff. Native 1280×800 proof, persistent progress.</title>
-<rect x="309.667" y="702" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="318.667" y="767.25" font-size="22" font-weight="700">Newsroom</text>
-<text x="318.667" y="821.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
-</g>
-<g id="unit-native-dispatch"><title>Dispatch desk — Verified slice. Native Godot actual worker time-budget visualization and remaining boardings, shared scoring. Evidence: Actual 1280×800 comparative sheet, named submitted/benchmark time budgets and seat/route explanations, rejects oversold plans, persists grade; sealed benchmark never shown before valid assessment.</title>
-<rect x="309.667" y="835.5" width="138.333" height="129.5" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="318.667" y="888.25" font-size="22" font-weight="700">Dispatch</text>
-<text x="318.667" y="913.25" font-size="22" font-weight="700">desk</text>
-<text x="318.667" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-local-counters"><title>Local counters — Demonstrated slice. Observed, staffed local counter purchases and resale on the shared actor clock. Evidence: Sixpenny bakery and Sunday acquaintance routes passed in Godot with exact reload. Named NPC parity and liquor tested natively. Hashish and laudanum tested under controlled conditions.</title>
+<rect x="400.375" y="597.976" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="409.375" y="650.964" font-size="21" font-weight="700">Local</text>
+<text x="409.375" y="674.964" font-size="21" font-weight="700">counters</text>
+<text x="409.375" y="713.952" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 </g>
-<g><title>Economy &amp; work — 10 of 13 scoped units verified</title>
-<rect x="461" y="104" width="506.5" height="533.048" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
-<text x="473" y="129" font-size="23" font-weight="700">Economy &amp; work</text>
-<text x="473" y="149" font-size="15" fill="#c5cfd5">10 / 13 verified</text>
-<rect x="473" y="156" width="371.154" height="5" fill="#346b54"/>
-<rect x="844.154" y="156" width="111.346" height="5" fill="#9a692e"/>
-<g id="unit-jobs"><title>Funded named jobs — Verified slice. Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events. Evidence: Ordinary funded named roles and wage evidence. Voluntary omnibus exit/retirement, accrued paid work, observed local application, and dated private owner-approved/refused wages. Actual y60 2→6d manual offer, no forced replacement after opt-in. New full-world actual autonomous bargaining: 34 requests, 4 approvals, 4 refusals; route hungry person-weeks 474→434.</title>
-<rect x="466" y="168" width="150" height="113.012" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="475" y="212.506" font-size="22" font-weight="700">Funded</text>
-<text x="475" y="237.506" font-size="22" font-weight="700">named jobs</text>
-<text x="475" y="271.012" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g><title>Economy &amp; work — 10 demonstrated, 3 other scoped records</title>
+<rect x="20" y="736.952" width="506.5" height="533.048" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
+<text x="32" y="761.952" font-size="23" font-weight="700">Economy &amp; work</text>
+<text x="32" y="781.952" font-size="15" fill="#c5cfd5">10 demonstrated · 3 other records</text>
+<rect x="32" y="788.952" width="482.5" height="1" fill="#60707c"/>
+<g id="unit-jobs"><title>Funded named jobs — Demonstrated slice. Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events. Evidence: Ordinary funded named roles and wage evidence. Voluntary omnibus exit/retirement, accrued paid work, observed local application, and dated private owner-approved/refused wages. Actual y60 2→6d manual offer, no forced replacement after opt-in. New full-world actual autonomous bargaining: 34 requests, 4 approvals, 4 refusals; route hungry person-weeks 474→434.</title>
+<rect x="25" y="800.952" width="150" height="113.012" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="34" y="847.458" font-size="22" font-weight="700">Funded</text>
+<text x="34" y="872.458" font-size="22" font-weight="700">named jobs</text>
+<text x="34" y="903.964" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-chains"><title>Physical industry chains — Verified slice. Two representative chains maintain actual staff, inputs, carriage, output and payments. Evidence: Source-derived reusable definitions cover six chains; a new four-node paper chain inserts an actual warehouse without runtime edits. The 245-test checkpoint passed 200 years; current timed bakery and named coal inputs pass. Optional textile durable demand exposed a nonoperating mill; default correction awaits review. Explicit unified fresh prototype composes competitive workshops, repair, tool use and finite outside trade; two-seed 52-week checks conserve money but hunger remains worse than default; economic stability remains open.</title>
-<rect x="466" y="285.012" width="150" height="113.012" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="475" y="317.018" font-size="22" font-weight="700">Physical</text>
-<text x="475" y="342.018" font-size="22" font-weight="700">industry</text>
-<text x="475" y="367.018" font-size="22" font-weight="700">chains</text>
-<text x="475" y="388.024" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-chains"><title>Representative chains — Demonstrated slice. Two representative chains maintain actual staff, inputs, carriage, output and payments. Evidence: Source-derived reusable definitions cover six chains; a new four-node paper chain inserts an actual warehouse without runtime edits. The 245-test checkpoint passed 200 years; current timed bakery and named coal inputs pass. Optional textile durable demand exposed a nonoperating mill; default correction awaits review. Explicit unified fresh prototype composes competitive workshops, repair, tool use and finite outside trade; two-seed 52-week checks conserve money but hunger remains worse than default; economic stability remains open.</title>
+<rect x="25" y="917.964" width="150" height="113.012" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="34" y="964.47" font-size="15" font-weight="700">Representative</text>
+<text x="34" y="982.47" font-size="15" font-weight="700">chains</text>
+<text x="34" y="1020.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 <g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately. Evidence: Exact seed1853 century conserves 6,033,006d weekly; 101 annual checkpoints. Reopens 2,829→1,091 and Town cash +190,756d, but ordinary closures7→126, open firms30→19, cumulative missed provisions rise, municipal cash310d after loans. Actual named cash concentration and causal wage/food squeeze documented; welfare and viability remain partial.</title>
-<rect x="466" y="402.024" width="150" height="113.012" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="475" y="419.024" font-size="11" font-weight="700" fill="#e5ded0">P1</text>
-<text x="475" y="446.53" font-size="20" font-weight="700">Sustainable</text>
-<text x="475" y="469.53" font-size="20" font-weight="700">economy</text>
-<text x="475" y="505.036" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="25" y="1034.976" width="150" height="113.012" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="34" y="1051.976" font-size="11" font-weight="700" fill="#e5ded0">P1</text>
+<text x="34" y="1089.482" font-size="20" font-weight="700">Sustainable</text>
+<text x="34" y="1112.482" font-size="20" font-weight="700">economy</text>
+<text x="34" y="1137.988" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
 <g id="unit-diversity"><title>Industry diversity — Partial. Broader source-to-consumer chains and service professions, with real goods, jobs, buyers and emerging opportunities. Evidence: Normal full-world authoring supports pottery, paper, optional regional food and ordinary local coal inputs. Two coal histories record 1,153 paid local input units, 748 fewer regional purchases and named payroll. Native local offer/purchase parity; hardship and closure effects mixed, default unchanged. Optional generic actual source and owner ask proof: sixpence farm, two different autonomous founders, 105 declined decisions, an accepted and refused real price. Optional finite exterior buyers/suppliers now prove two-seed explicit imports and exports, named local freight, exterior payroll, consumption, refused prices and refunded contracts. Autonomous city trade, legacy bulk clearing and historical whole-city viability remain incomplete. Optional competitive workshop extension proves multiple real founders, hired staff, stock-backed orders, and shared paid repair. Two-year footwear and food outcomes remain mixed; disabled by default.</title>
-<rect x="466" y="519.036" width="150" height="113.012" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="475" y="536.036" font-size="11" font-weight="700" fill="#e5ded0">P2</text>
-<text x="475" y="563.542" font-size="22" font-weight="700">Industry</text>
-<text x="475" y="588.542" font-size="22" font-weight="700">diversity</text>
-<text x="475" y="622.048" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="25" y="1151.988" width="150" height="113.012" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="34" y="1168.988" font-size="11" font-weight="700" fill="#e5ded0">P2</text>
+<text x="34" y="1206.494" font-size="22" font-weight="700">Industry</text>
+<text x="34" y="1231.494" font-size="22" font-weight="700">diversity</text>
+<text x="34" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
 <g id="unit-livelihoods"><title>Opening livelihoods — Partial. Explain opening support or actual hardship for every one of the 340 named residents: jobs, family, ownership, savings, retirement or need. Evidence: All 340 opening residents have a recorded category; two-seed first 13-week audit found 44 surviving adults each without observed incoming cash, sponsored serving or owned draw. Nominal employment is not proof of paid work; finite retirement savings and household hardship remain. Actual named dividend and in-kind evidence now records earned receipts.</title>
-<rect x="620" y="168" width="111.5" height="152.016" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="629" y="185" font-size="11" font-weight="700" fill="#e5ded0">P3</text>
-<text x="629" y="232.008" font-size="14" font-weight="700">Opening</text>
-<text x="629" y="249.008" font-size="14" font-weight="700">livelihoods</text>
-<text x="629" y="310.016" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="179" y="800.952" width="111.5" height="152.016" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="188" y="817.952" font-size="11" font-weight="700" fill="#e5ded0">P3</text>
+<text x="188" y="874.96" font-size="14" font-weight="700">Opening</text>
+<text x="188" y="891.96" font-size="14" font-weight="700">livelihoods</text>
+<text x="188" y="942.968" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
-<g id="unit-funded-recovery"><title>Funded recovery — Verified slice. Funded means-tested broad and persistent-need relief, actual staffed desk requests, and earned owner distributions. Evidence: Three matched two-year runs reduce cumulative named missed provisions 4,947→3,512, 5,133→3,563 and 4,795→3,220. Endpoint hunger is mixed; no invented money or immediate grant.</title>
-<rect x="735.5" y="168" width="111.5" height="152.016" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="744.5" y="232.008" font-size="19" font-weight="700">Funded</text>
-<text x="744.5" y="254.008" font-size="19" font-weight="700">recovery</text>
-<text x="744.5" y="310.016" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-funded-recovery"><title>Funded recovery — Demonstrated slice. Funded means-tested broad and persistent-need relief, actual staffed desk requests, and earned owner distributions. Evidence: Three matched two-year runs reduce cumulative named missed provisions 4,947→3,512, 5,133→3,563 and 4,795→3,220. Endpoint hunger is mixed; no invented money or immediate grant.</title>
+<rect x="294.5" y="800.952" width="111.5" height="152.016" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="303.5" y="866.96" font-size="19" font-weight="700">Funded</text>
+<text x="303.5" y="888.96" font-size="19" font-weight="700">recovery</text>
+<text x="303.5" y="942.968" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-staples"><title>Six staple chains — Verified slice. Named local grain/corn, milk/cheese, eggs/chickens, potato/turnip, plus the two existing representative chains; real inputs, output, staff and purchases. Evidence: Local paid core/forward orders, spare perishable clearance, actual sole owner finished-food draw and dairy source retention with local need or explicit timed intent. Corrected two-year source test retained18/consumed18/wasted0. Paid spare capacity yielded 499 additional units across three matched 104-week histories, 233 fewer cumulative named hungry person-weeks; closure and endpoint outcomes mixed.</title>
-<rect x="851" y="168" width="111.5" height="152.016" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="860" y="219.508" font-size="22" font-weight="700">Six</text>
-<text x="860" y="244.508" font-size="22" font-weight="700">staple</text>
-<text x="860" y="269.508" font-size="22" font-weight="700">chains</text>
-<text x="860" y="310.016" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-staples"><title>Six staple chains — Demonstrated slice. Named local grain/corn, milk/cheese, eggs/chickens, potato/turnip, plus the two existing representative chains; real inputs, output, staff and purchases. Evidence: Local paid core/forward orders, spare perishable clearance, actual sole owner finished-food draw and dairy source retention with local need or explicit timed intent. Corrected two-year source test retained18/consumed18/wasted0. Paid spare capacity yielded 499 additional units across three matched 104-week histories, 233 fewer cumulative named hungry person-weeks; closure and endpoint outcomes mixed.</title>
+<rect x="410" y="800.952" width="111.5" height="152.016" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="419" y="854.46" font-size="22" font-weight="700">Six</text>
+<text x="419" y="879.46" font-size="22" font-weight="700">staple</text>
+<text x="419" y="904.46" font-size="22" font-weight="700">chains</text>
+<text x="419" y="942.968" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-lawful-access"><title>Reachable lawful jobs — Verified slice. Actual named employment, local funded vacancies, timed application/resignation, paid attendance and voluntary transitions from documented unpaid roles. Evidence: Actual two named unpaid workers physically visit, resign unreachable or unfunded appointments, observe and apply at real local funded cooperative. First incomplete week0d; next four paid 6d each, both fed; controls remained unpaid/hungry. Shared exact player/NPC action. Optional protected autonomy 260 matched weeks, 151 actual choices, 150 surviving retained, one death, no unexplained loss; mixed aggregate welfare, default unchanged.</title>
-<rect x="620" y="324.016" width="111.5" height="152.016" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="629" y="378.024" font-size="17" font-weight="700">Reachable</text>
-<text x="629" y="398.024" font-size="17" font-weight="700">lawful</text>
-<text x="629" y="418.024" font-size="17" font-weight="700">jobs</text>
-<text x="629" y="466.032" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-lawful-access"><title>Reachable lawful jobs — Demonstrated slice. Actual named employment, local funded vacancies, timed application/resignation, paid attendance and voluntary transitions from documented unpaid roles. Evidence: Actual two named unpaid workers physically visit, resign unreachable or unfunded appointments, observe and apply at real local funded cooperative. First incomplete week0d; next four paid 6d each, both fed; controls remained unpaid/hungry. Shared exact player/NPC action. Optional protected autonomy 260 matched weeks, 151 actual choices, 150 surviving retained, one death, no unexplained loss; mixed aggregate welfare, default unchanged.</title>
+<rect x="179" y="956.968" width="111.5" height="152.016" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="188" y="1012.976" font-size="17" font-weight="700">Reachable</text>
+<text x="188" y="1032.976" font-size="17" font-weight="700">lawful</text>
+<text x="188" y="1052.976" font-size="17" font-weight="700">jobs</text>
+<text x="188" y="1098.984" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-footwear"><title>Cobbler goods — Verified slice. One funded named workshop converts real leather using paid work and serves named local households. Evidence: 123/123 ordinary and 200-year checks; 6,554 funded pairs and 19,662d paid wages in the century audit. Closed shop, food priority and physical possession verified.</title>
-<rect x="620" y="480.032" width="111.5" height="152.016" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="629" y="544.04" font-size="22" font-weight="700">Cobbler</text>
-<text x="629" y="569.04" font-size="22" font-weight="700">goods</text>
-<text x="629" y="622.048" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-footwear"><title>Cobbler goods — Demonstrated slice. One funded named workshop converts real leather using paid work and serves named local households. Evidence: 123/123 ordinary and 200-year checks; 6,554 funded pairs and 19,662d paid wages in the century audit. Closed shop, food priority and physical possession verified.</title>
+<rect x="179" y="1112.984" width="111.5" height="152.016" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="188" y="1178.992" font-size="22" font-weight="700">Cobbler</text>
+<text x="188" y="1203.992" font-size="22" font-weight="700">goods</text>
+<text x="188" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-repeated-shift-expense"><title>Shift costs — Verified slice. Accumulate all actually paid same-week shift expenses before computing operating surplus and distributions. Evidence: Ordinary two bakery shifts pay 25d; old cost retained only13d. Actual net92→80d and dividend73→64d; exact midweek reload and 104 unchanged unattended weekly hashes. Attendance reform remains open.</title>
-<rect x="735.5" y="324.016" width="111.5" height="152.016" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="744.5" y="388.024" font-size="22" font-weight="700">Shift</text>
-<text x="744.5" y="413.024" font-size="22" font-weight="700">costs</text>
-<text x="744.5" y="466.032" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-repeated-shift-expense"><title>Shift costs — Demonstrated slice. Accumulate all actually paid same-week shift expenses before computing operating surplus and distributions. Evidence: Ordinary two bakery shifts pay 25d; old cost retained only13d. Actual net92→80d and dividend73→64d; exact midweek reload and 104 unchanged unattended weekly hashes. Attendance reform remains open.</title>
+<rect x="294.5" y="956.968" width="111.5" height="152.016" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="303.5" y="1022.976" font-size="22" font-weight="700">Shift</text>
+<text x="303.5" y="1047.976" font-size="22" font-weight="700">costs</text>
+<text x="303.5" y="1098.984" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-named-standing-payroll"><title>Named payroll — Verified slice. Actual named receipts across standing/casual commercial, industrial, construction, cooperative, public and omnibus wages. Evidence: 47,689 named transfers over 208 matched weekly states; separate actual 80d construction, 377 native. No wage-policy changes.</title>
-<rect x="851" y="324.016" width="111.5" height="152.016" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="860" y="388.024" font-size="22" font-weight="700">Named</text>
-<text x="860" y="413.024" font-size="22" font-weight="700">payroll</text>
-<text x="860" y="466.032" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-named-standing-payroll"><title>Named payroll — Demonstrated slice. Actual named receipts across standing/casual commercial, industrial, construction, cooperative, public and omnibus wages. Evidence: 47,689 named transfers over 208 matched weekly states; separate actual 80d construction, 377 native. No wage-policy changes.</title>
+<rect x="410" y="956.968" width="111.5" height="152.016" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="419" y="1022.976" font-size="22" font-weight="700">Named</text>
+<text x="419" y="1047.976" font-size="22" font-weight="700">payroll</text>
+<text x="419" y="1098.984" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-entitled-payroll-view"><title>Payroll view — Verified slice. Actual owner/deputy or own worker receipt plus own bounded named earnings, without other private wage information. Evidence: 22 living checks and isolated Godot Daybook proof; actual own receipts and owner/worker/outsider entitlements.</title>
-<rect x="735.5" y="480.032" width="111.5" height="152.016" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="744.5" y="544.04" font-size="22" font-weight="700">Payroll</text>
-<text x="744.5" y="569.04" font-size="22" font-weight="700">view</text>
-<text x="744.5" y="622.048" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-entitled-payroll-view"><title>Payroll view — Demonstrated slice. Actual owner/deputy or own worker receipt plus own bounded named earnings, without other private wage information. Evidence: 22 living checks and isolated Godot Daybook proof; actual own receipts and owner/worker/outsider entitlements.</title>
+<rect x="294.5" y="1112.984" width="111.5" height="152.016" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="303.5" y="1178.992" font-size="22" font-weight="700">Payroll</text>
+<text x="303.5" y="1203.992" font-size="22" font-weight="700">view</text>
+<text x="303.5" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-domestic-textiles"><title>Textile demand — Verified slice. Funded domestic durable replacement orders use actual accumulated aggregate wage residual after food; real finite stock and cash, no second account. Evidence: Paired century regional9,576→1,400,176d; retained residual trial +38,100d regional in 3 years. Named outcomes exact. 381 unique native tests. Optional physical subunit settlement: two104w comparisons +28 funded allotments, +168d paid, 422 real remaining units; wages/hunger identical, no purchasing-power increase.</title>
-<rect x="851" y="480.032" width="111.5" height="152.016" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="860" y="544.04" font-size="22" font-weight="700">Textile</text>
-<text x="860" y="569.04" font-size="22" font-weight="700">demand</text>
-<text x="860" y="622.048" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-domestic-textiles"><title>Textile demand — Demonstrated slice. Funded domestic durable replacement orders use actual accumulated aggregate wage residual after food; real finite stock and cash, no second account. Evidence: Paired century regional9,576→1,400,176d; retained residual trial +38,100d regional in 3 years. Named outcomes exact. 381 unique native tests. Optional physical subunit settlement: two104w comparisons +28 funded allotments, +168d paid, 422 real remaining units; wages/hunger identical, no purchasing-power increase.</title>
+<rect x="410" y="1112.984" width="111.5" height="152.016" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="419" y="1178.992" font-size="22" font-weight="700">Textile</text>
+<text x="419" y="1203.992" font-size="22" font-weight="700">demand</text>
+<text x="419" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 </g>
-<g><title>City &amp; institutions — 7 of 8 scoped units verified</title>
-<rect x="461" y="645.048" width="506.5" height="324.952" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
-<text x="473" y="670.048" font-size="23" font-weight="700">City &amp; institutions</text>
-<text x="473" y="690.048" font-size="15" fill="#c5cfd5">7 / 8 verified</text>
-<rect x="473" y="697.048" width="422.188" height="5" fill="#346b54"/>
-<rect x="895.188" y="697.048" width="60.313" height="5" fill="#9a692e"/>
-<g id="unit-civic"><title>Public finances — Verified slice. Separate finite government accounts, funded taxes, salaries and conditional credit. Evidence: Finite treasury, conditional loans, funded salaries and geographic accounts reconcile. Actual 36 financing overassessments (272d) diagnosed; shared journal now excludes capital, retains ordinary tax and levy. Actual optional independent named council case, finite prospective tax proclamation and expiry verified; default unchanged.</title>
-<rect x="466" y="709.048" width="121.125" height="125.976" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="475" y="760.036" font-size="21" font-weight="700">Public</text>
-<text x="475" y="784.036" font-size="21" font-weight="700">finances</text>
-<text x="475" y="825.024" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g><title>City &amp; institutions — 7 demonstrated, 1 other scoped records</title>
+<rect x="534.5" y="404" width="457.5" height="360" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
+<text x="546.5" y="429" font-size="23" font-weight="700">City &amp; institutions</text>
+<text x="546.5" y="449" font-size="15" fill="#c5cfd5">7 demonstrated · 1 other records</text>
+<rect x="546.5" y="456" width="433.5" height="1" fill="#60707c"/>
+<g id="unit-civic"><title>Public finances — Demonstrated slice. Separate finite government accounts, funded taxes, salaries and conditional credit. Evidence: Finite treasury, conditional loans, funded salaries and geographic accounts reconcile. Actual 36 financing overassessments (272d) diagnosed; shared journal now excludes capital, retains ordinary tax and levy. Actual optional independent named council case, finite prospective tax proclamation and expiry verified; default unchanged.</title>
+<rect x="539.5" y="468" width="108.875" height="143.5" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="548.5" y="529.75" font-size="18" font-weight="700">Public</text>
+<text x="548.5" y="550.75" font-size="18" font-weight="700">finances</text>
+<text x="548.5" y="601.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-personal-savings"><title>Personal savings — Verified slice. Fully backed personal deposits and withdrawals via actual shared staffed municipal counter; funded interest and estate transfer. Evidence: Five focused native tests; real terminal and Linux Godot daybook controls reached 5d cash and 1d savings; exact replay. Unused opening and year-one state match previous source. Commercial bank location and autonomous demand remain open.</title>
-<rect x="466" y="839.024" width="121.125" height="125.976" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="475" y="890.012" font-size="21" font-weight="700">Personal</text>
-<text x="475" y="914.012" font-size="21" font-weight="700">savings</text>
-<text x="475" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-personal-savings"><title>Personal savings — Demonstrated slice. Fully backed personal deposits and withdrawals via actual shared staffed municipal counter; funded interest and estate transfer. Evidence: Five focused native tests; real terminal and Linux Godot daybook controls reached 5d cash and 1d savings; exact replay. Unused opening and year-one state match previous source. Commercial bank location and autonomous demand remain open.</title>
+<rect x="539.5" y="615.5" width="108.875" height="143.5" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="548.5" y="677.25" font-size="18" font-weight="700">Personal</text>
+<text x="548.5" y="698.25" font-size="18" font-weight="700">savings</text>
+<text x="548.5" y="749" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-education"><title>Public careers — Verified slice. Paid schooling, timed credentials, qualification checks and salaried public careers. Evidence: Actual teacher training and five paid local career applications, 1,192d dated pay; optional explicit child seat now proves one real prepaid lesson and one missed travel/time case. Autonomous recurring pupil attendance and classroom capacity remain open.</title>
-<rect x="591.125" y="709.048" width="121.125" height="125.976" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="600.125" y="760.036" font-size="22" font-weight="700">Public</text>
-<text x="600.125" y="785.036" font-size="22" font-weight="700">careers</text>
-<text x="600.125" y="825.024" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-education"><title>Public careers — Demonstrated slice. Paid schooling, timed credentials, qualification checks and salaried public careers. Evidence: Actual teacher training and five paid local career applications, 1,192d dated pay; optional explicit child seat now proves one real prepaid lesson and one missed travel/time case. Autonomous recurring pupil attendance and classroom capacity remain open.</title>
+<rect x="652.375" y="468" width="108.875" height="143.5" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="661.375" y="529.75" font-size="21" font-weight="700">Public</text>
+<text x="661.375" y="553.75" font-size="21" font-weight="700">careers</text>
+<text x="661.375" y="601.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-medical-service"><title>Staffed medical care — Verified slice. One registered municipal dispensary, named trained physician, shared appointment time and paid fees; private recovery records. Vacancy-backed named professional training is verified. Evidence: Ordinary sixpenny and named autonomous appointments, actual Daybook button, exact reload; 40-year baseline found provider retirement gap. Matched 104-week real-save correction funds six remaining terms (96d), actual qualified successor and 14 new consultations; ward-level access/clinic art remain open.</title>
-<rect x="591.125" y="839.024" width="121.125" height="125.976" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="600.125" y="877.512" font-size="22" font-weight="700">Staffed</text>
-<text x="600.125" y="902.512" font-size="22" font-weight="700">medical</text>
-<text x="600.125" y="927.512" font-size="22" font-weight="700">care</text>
-<text x="600.125" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-medical-service"><title>Staffed medical care — Demonstrated slice. One registered municipal dispensary, named trained physician, shared appointment time and paid fees; private recovery records. Vacancy-backed named professional training is verified. Evidence: Ordinary sixpenny and named autonomous appointments, actual Daybook button, exact reload; 40-year baseline found provider retirement gap. Matched 104-week real-save correction funds six remaining terms (96d), actual qualified successor and 14 new consultations; ward-level access/clinic art remain open.</title>
+<rect x="652.375" y="615.5" width="108.875" height="143.5" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="661.375" y="665.25" font-size="21" font-weight="700">Staffed</text>
+<text x="661.375" y="689.25" font-size="21" font-weight="700">medical</text>
+<text x="661.375" y="713.25" font-size="21" font-weight="700">care</text>
+<text x="661.375" y="749" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-transport"><title>Operating transport — Verified slice. Named riders pay fares, workers receive pay, and owners can receive distributions. Evidence: Actual named boardings debit finite seats and fares at start; return tickets use seats without duplicate fare; displaced journey evidence records real reservations; 261 native checks pass. Actual explicit current titleholder required for share transfer; no inferred opening owner, 52 default matched weeks exact.</title>
-<rect x="716.25" y="709.048" width="121.125" height="125.976" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="725.25" y="760.036" font-size="19" font-weight="700">Operating</text>
-<text x="725.25" y="782.036" font-size="19" font-weight="700">transport</text>
-<text x="725.25" y="825.024" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-transport"><title>Operating transport — Demonstrated slice. Named riders pay fares, workers receive pay, and owners can receive distributions. Evidence: Actual named boardings debit finite seats and fares at start; return tickets use seats without duplicate fare; displaced journey evidence records real reservations; 261 native checks pass. Actual explicit current titleholder required for share transfer; no inferred opening owner, 52 default matched weeks exact.</title>
+<rect x="765.25" y="468" width="108.875" height="143.5" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="774.25" y="529.75" font-size="16" font-weight="700">Operating</text>
+<text x="774.25" y="548.75" font-size="16" font-weight="700">transport</text>
+<text x="774.25" y="601.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 <g id="unit-movement"><title>Travel &amp; knowledge — Partial. Complete home/work commute costs, schedules, shared time rules and fair information access. Evidence: Actual occupancy, local knowledge, time and route reservations verified; finite seat exhaustion generates named displaced journey evidence. Funded service and coarse worker chronology remain experimental.</title>
-<rect x="841.375" y="709.048" width="121.125" height="125.976" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="850.375" y="726.048" font-size="11" font-weight="700" fill="#e5ded0">P4</text>
-<text x="850.375" y="760.036" font-size="19" font-weight="700">Travel &amp;</text>
-<text x="850.375" y="782.036" font-size="19" font-weight="700">knowledge</text>
-<text x="850.375" y="825.024" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="878.125" y="468" width="108.875" height="143.5" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="887.125" y="485" font-size="11" font-weight="700" fill="#e5ded0">P4</text>
+<text x="887.125" y="537.75" font-size="16" font-weight="700">Travel &amp;</text>
+<text x="887.125" y="556.75" font-size="16" font-weight="700">knowledge</text>
+<text x="887.125" y="601.5" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
-<g id="unit-commute-notices"><title>Travel notices — Verified slice. Actual detailed and coarse commutes affect paid attendance; public share notices are observer-specific, stale quotes rejected and household information relayed. Evidence: The integrated checkpoint passes 76/76 normal and 200-year regressions with conserved ledger. Legacy wage contracts and projected social venues are not covered by this narrow verified slice.</title>
-<rect x="716.25" y="839.024" width="121.125" height="125.976" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="725.25" y="890.012" font-size="22" font-weight="700">Travel</text>
-<text x="725.25" y="915.012" font-size="22" font-weight="700">notices</text>
-<text x="725.25" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-commute-notices"><title>Travel notices — Demonstrated slice. Actual detailed and coarse commutes affect paid attendance; public share notices are observer-specific, stale quotes rejected and household information relayed. Evidence: The integrated checkpoint passes 76/76 normal and 200-year regressions with conserved ledger. Legacy wage contracts and projected social venues are not covered by this narrow verified slice.</title>
+<rect x="765.25" y="615.5" width="108.875" height="143.5" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="774.25" y="677.25" font-size="21" font-weight="700">Travel</text>
+<text x="774.25" y="701.25" font-size="21" font-weight="700">notices</text>
+<text x="774.25" y="749" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-municipal-rent"><title>Civic rent share — Verified slice. Actual public payroll receipts and finite published appropriation of existing collected rent. Evidence: 373 native tests; three-year matched late trial moves 7,541d from town to public services; two fresh seeds 208 normalized weekly states exact.</title>
-<rect x="841.375" y="839.024" width="121.125" height="125.976" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="850.375" y="877.512" font-size="22" font-weight="700">Civic</text>
-<text x="850.375" y="902.512" font-size="22" font-weight="700">rent</text>
-<text x="850.375" y="927.512" font-size="22" font-weight="700">share</text>
-<text x="850.375" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-municipal-rent"><title>Civic rent share — Demonstrated slice. Actual public payroll receipts and finite published appropriation of existing collected rent. Evidence: 373 native tests; three-year matched late trial moves 7,541d from town to public services; two fresh seeds 208 normalized weekly states exact.</title>
+<rect x="878.125" y="615.5" width="108.875" height="143.5" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="887.125" y="664.75" font-size="22" font-weight="700">Civic</text>
+<text x="887.125" y="689.75" font-size="22" font-weight="700">rent</text>
+<text x="887.125" y="714.75" font-size="22" font-weight="700">share</text>
+<text x="887.125" y="749" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 </g>
-<g><title>Crime &amp; agency — 5 of 11 scoped units verified</title>
-<rect x="975.5" y="104" width="604.5" height="376.56" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
-<text x="987.5" y="129" font-size="23" font-weight="700">Crime &amp; agency</text>
-<text x="987.5" y="149" font-size="15" fill="#c5cfd5">5 / 11 verified</text>
-<rect x="987.5" y="156" width="263.864" height="5" fill="#346b54"/>
-<rect x="1251.364" y="156" width="316.636" height="5" fill="#9a692e"/>
-<g id="unit-fictional-incidents"><title>Incidents — Verified slice. Shared fictional incident choice and actual outcome through real actor context. Evidence: Fresh sixpence graphical run earns opportunity, identical attempts and refusal persist, actual time and ledger.</title>
-<rect x="980.5" y="168" width="104.818" height="151.78" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="989.5" y="241.39" font-size="16" font-weight="700">Incidents</text>
-<text x="989.5" y="309.78" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g><title>Crime &amp; agency — 5 demonstrated, 6 other scoped records</title>
+<rect x="534.5" y="772" width="457.5" height="498" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
+<text x="546.5" y="797" font-size="23" font-weight="700">Crime &amp; agency</text>
+<text x="546.5" y="817" font-size="15" fill="#c5cfd5">5 demonstrated · 6 other records</text>
+<rect x="546.5" y="824" width="433.5" height="1" fill="#60707c"/>
+<g id="unit-fictional-incidents"><title>Incidents — Demonstrated slice. Shared fictional incident choice and actual outcome through real actor context. Evidence: Fresh sixpence graphical run earns opportunity, identical attempts and refusal persist, actual time and ledger.</title>
+<rect x="539.5" y="836" width="119.136" height="140.333" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="548.5" y="906.667" font-size="18" font-weight="700">Incidents</text>
+<text x="548.5" y="966.333" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-independent-aftermath"><title>Affected actors — Verified slice. Actual affected-party loss record and independent response. Evidence: Separate enterprise loss record and independent public report in ordinary replay; exact ledger.</title>
-<rect x="980.5" y="323.78" width="104.818" height="151.78" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="989.5" y="387.67" font-size="18" font-weight="700">Affected</text>
-<text x="989.5" y="408.67" font-size="18" font-weight="700">actors</text>
-<text x="989.5" y="465.56" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-independent-aftermath"><title>Affected actors — Demonstrated slice. Actual affected-party loss record and independent response. Evidence: Separate enterprise loss record and independent public report in ordinary replay; exact ledger.</title>
+<rect x="539.5" y="980.333" width="119.136" height="140.333" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="548.5" y="1040.5" font-size="21" font-weight="700">Affected</text>
+<text x="548.5" y="1064.5" font-size="21" font-weight="700">actors</text>
+<text x="548.5" y="1110.667" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-justice-records"><title>Justice — Verified slice. Named case review and funded payment. Evidence: Real Godot/native equivalent case review/payment, actor-scoped outcome records.</title>
-<rect x="1089.318" y="168" width="104.818" height="151.78" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1098.318" y="243.39" font-size="20" font-weight="700">Justice</text>
-<text x="1098.318" y="309.78" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-justice-records"><title>Justice — Demonstrated slice. Named case review and funded payment. Evidence: Real Godot/native equivalent case review/payment, actor-scoped outcome records.</title>
+<rect x="539.5" y="1124.667" width="119.136" height="140.333" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="548.5" y="1197.333" font-size="22" font-weight="700">Justice</text>
+<text x="548.5" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 <g id="unit-association-world"><title>Affiliation — Partial. Independent affiliation decisions and responsibilities in the same world. Evidence: Scoped actual decisions and consequences; full leadership and succession story remains unverified.</title>
-<rect x="1089.318" y="323.78" width="104.818" height="151.78" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1098.318" y="395.67" font-size="13" font-weight="700">Affiliation</text>
-<text x="1098.318" y="465.56" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="662.636" y="836" width="105.455" height="158.375" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="671.636" y="913.188" font-size="13" font-weight="700">Affiliation</text>
+<text x="671.636" y="984.375" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
 <g id="unit-subject-hud"><title>Context HUD — Partial. Common contextual actions and same-scene camera using acquired knowledge. Evidence: Actual acquired identity and local scene controls; selectable present actors and public diagram. Contextual criminal commands in current scene frame; more controls and graphical checks remain open.</title>
-<rect x="1198.136" y="168" width="104.818" height="151.78" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1207.136" y="231.89" font-size="20" font-weight="700">Context</text>
-<text x="1207.136" y="254.89" font-size="20" font-weight="700">HUD</text>
-<text x="1207.136" y="309.78" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="772.091" y="836" width="105.455" height="158.375" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="781.091" y="905.188" font-size="20" font-weight="700">Context</text>
+<text x="781.091" y="928.188" font-size="20" font-weight="700">HUD</text>
+<text x="781.091" y="984.375" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
 <g id="unit-earned-expertise"><title>Earned skills — Partial. Actual opening role expertise and ongoing shared experience, routine saturation. Evidence: Separate scoped candidate tested; existing skills and new practice records must be unified before adoption.</title>
-<rect x="1198.136" y="323.78" width="104.818" height="151.78" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1207.136" y="387.67" font-size="22" font-weight="700">Earned</text>
-<text x="1207.136" y="412.67" font-size="22" font-weight="700">skills</text>
-<text x="1207.136" y="465.56" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="881.545" y="836" width="105.455" height="158.375" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="890.545" y="905.188" font-size="22" font-weight="700">Earned</text>
+<text x="890.545" y="930.188" font-size="22" font-weight="700">skills</text>
+<text x="890.545" y="984.375" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
 <g id="unit-organization-rise"><title>Leadership — Partial. Ordinary fresh-start path through independent offers, duties, ownership, authority and succession. Evidence: Actual scenario regression reaches syndicate leadership and funded staffed venue through earned assets; broad independent organizational development remains incomplete.</title>
-<rect x="1306.955" y="168" width="132.023" height="120.624" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1315.955" y="227.312" font-size="19" font-weight="700">Leadership</text>
-<text x="1315.955" y="278.624" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="662.636" y="998.375" width="127.345" height="131.313" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="671.636" y="1064.531" font-size="18" font-weight="700">Leadership</text>
+<text x="671.636" y="1119.688" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
-<g id="unit-property-provenance"><title>Property provenance — Verified slice. Persistent actual property, custody, title and recovery records, accounting and consequences. Evidence: Ordinary named property incident, affected owner and recovery, finite stock, ownership transfer, court and save/reload regressions pass.</title>
-<rect x="1442.977" y="168" width="132.023" height="120.624" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1451.977" y="216.312" font-size="19" font-weight="700">Property</text>
-<text x="1451.977" y="238.312" font-size="19" font-weight="700">provenance</text>
-<text x="1451.977" y="278.624" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-property-provenance"><title>Property provenance — Demonstrated slice. Persistent actual property, custody, title and recovery records, accounting and consequences. Evidence: Ordinary named property incident, affected owner and recovery, finite stock, ownership transfer, court and save/reload regressions pass.</title>
+<rect x="662.636" y="1133.688" width="127.345" height="131.313" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="671.636" y="1189.344" font-size="18" font-weight="700">Property</text>
+<text x="671.636" y="1210.344" font-size="18" font-weight="700">provenance</text>
+<text x="671.636" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 <g id="unit-staffed-vice-markets"><title>Staffed vice markets — Partial. Named market actors, ordinary capital and funded consumption in fictional illicit sectors. Evidence: Distinct staffed venues, finite inventory, actual consumers and paid liabilities tested; catalog and autonomous demand coverage incomplete.</title>
-<rect x="1306.955" y="292.624" width="177.364" height="89.468" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1315.955" y="325.358" font-size="22" font-weight="700">Staffed vice</text>
-<text x="1315.955" y="350.358" font-size="22" font-weight="700">markets</text>
-<text x="1315.955" y="372.092" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="793.982" y="998.375" width="94.509" height="176.417" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="802.982" y="1066.083" font-size="18" font-weight="700">Staffed</text>
+<text x="802.982" y="1087.083" font-size="18" font-weight="700">vice</text>
+<text x="802.982" y="1108.083" font-size="18" font-weight="700">markets</text>
+<text x="802.982" y="1164.792" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
-<g id="unit-casework-and-credit"><title>Casework &amp; credit — Verified slice. Persistent civic and legal case records, financial obligations and paid consequences. Evidence: Named lender and real accountable payment, paid civic service, restitution and persistent unsolved-case tests pass.</title>
-<rect x="1306.955" y="386.092" width="177.364" height="89.468" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1315.955" y="418.826" font-size="22" font-weight="700">Casework &amp;</text>
-<text x="1315.955" y="443.826" font-size="22" font-weight="700">credit</text>
-<text x="1315.955" y="465.56" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-casework-and-credit"><title>Casework &amp; credit — Demonstrated slice. Persistent civic and legal case records, financial obligations and paid consequences. Evidence: Named lender and real accountable payment, paid civic service, restitution and persistent unsolved-case tests pass.</title>
+<rect x="892.491" y="998.375" width="94.509" height="176.417" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="901.491" y="1076.583" font-size="15" font-weight="700">Casework</text>
+<text x="901.491" y="1094.583" font-size="15" font-weight="700">&amp; credit</text>
+<text x="901.491" y="1164.792" font-size="10" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 <g id="unit-criminal-campaigns"><title>Emergent crime stories — Partial. Independently motivated ordinary actor careers and shared cross-system outcomes. Evidence: Actual syndicate/venue, financial failure, competing obligations and unrelated ordinary lives pass; broader NPC and long-run balance remain open. Full-world 100-year invariant audit passed; breadth and economic viability remain partial.</title>
-<rect x="1488.318" y="292.624" width="86.682" height="182.936" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1497.318" y="363.592" font-size="14" font-weight="700">Emergent</text>
-<text x="1497.318" y="380.592" font-size="14" font-weight="700">crime</text>
-<text x="1497.318" y="397.592" font-size="14" font-weight="700">stories</text>
-<text x="1497.318" y="465.56" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="793.982" y="1178.792" width="193.018" height="86.208" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="802.982" y="1211.896" font-size="22" font-weight="700">Emergent</text>
+<text x="802.982" y="1236.896" font-size="22" font-weight="700">crime stories</text>
+<text x="802.982" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
 </g>
-<g><title>Enterprise &amp; scale — 4 of 6 scoped units verified</title>
-<rect x="975.5" y="488.56" width="254.5" height="481.44" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
-<text x="987.5" y="513.56" font-size="21" font-weight="700">Enterprise &amp; scale</text>
-<text x="987.5" y="533.56" font-size="15" fill="#c5cfd5">4 / 6 verified</text>
-<rect x="987.5" y="540.56" width="153.667" height="5" fill="#346b54"/>
-<rect x="1141.167" y="540.56" width="76.833" height="5" fill="#9a692e"/>
-<g id="unit-capital"><title>Investment &amp; titles — Verified slice. Existing enterprise shares transfer using ordinary commands and finite cash. Evidence: Fresh-player cross-sector shares and ordinary 108d capital contribution; optional proprietor agency adds 22 real independent funded choices and three refusals in a 26-week mixed-profile comparison (1,320d), with adverse hunger result. Profitability remains variable.</title>
-<rect x="980.5" y="552.56" width="120.25" height="134.813" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="989.5" y="607.967" font-size="17" font-weight="700">Investment</text>
-<text x="989.5" y="627.967" font-size="17" font-weight="700">&amp; titles</text>
-<text x="989.5" y="677.373" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g><title>Enterprise &amp; scale — 4 demonstrated, 2 other scoped records</title>
+<rect x="1000" y="404" width="244" height="501.833" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
+<text x="1012" y="429" font-size="20" font-weight="700">Enterprise &amp; scale</text>
+<text x="1012" y="449" font-size="15" fill="#c5cfd5">4 demonstrated · 2 other records</text>
+<rect x="1012" y="456" width="220" height="1" fill="#60707c"/>
+<g id="unit-capital"><title>Investment &amp; titles — Demonstrated slice. Existing enterprise shares transfer using ordinary commands and finite cash. Evidence: Fresh-player cross-sector shares and ordinary 108d capital contribution; optional proprietor agency adds 22 real independent funded choices and three refusals in a 26-week mixed-profile comparison (1,320d), with adverse hunger result. Profitability remains variable.</title>
+<rect x="1005" y="468" width="115" height="141.611" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1014" y="528.806" font-size="16" font-weight="700">Investment</text>
+<text x="1014" y="547.806" font-size="16" font-weight="700">&amp; titles</text>
+<text x="1014" y="599.611" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 <g id="unit-creation"><title>Independent businesses — Partial. Enterprises can enter and exit based on opportunity rather than a lifetime branch cap. Evidence: Uncapped entry persists. Paid casual labor enables branch retail. Independently matched five-year runs still show repeated closures and mixed wage and hunger outcomes. Current lawful cloth matched scarcity: cash/room-fundable1,312 vs500 fixed input lots; actual dynamic source and generic actor eligibility remain open. Optional actual low-ID lawful employment receipts across two104w pairs; broader founder and timed eligibility pending.</title>
-<rect x="1104.75" y="552.56" width="120.25" height="134.813" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1113.75" y="607.967" font-size="15" font-weight="700">Independent</text>
-<text x="1113.75" y="625.967" font-size="15" font-weight="700">businesses</text>
-<text x="1113.75" y="677.373" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="1124" y="468" width="115" height="141.611" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1133" y="528.806" font-size="14" font-weight="700">Independent</text>
+<text x="1133" y="545.806" font-size="14" font-weight="700">businesses</text>
+<text x="1133" y="599.611" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
-<g id="unit-managers"><title>Named management — Verified slice. A manager can leave under competition, and a replacement is hired using ordinary actions. Evidence: The restored campaign replay verifies the portfolio against continuous and reloaded state.</title>
-<rect x="980.5" y="691.373" width="120.25" height="134.813" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="989.5" y="746.78" font-size="17" font-weight="700">Named</text>
-<text x="989.5" y="766.78" font-size="17" font-weight="700">management</text>
-<text x="989.5" y="816.187" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-managers"><title>Named management — Demonstrated slice. A manager can leave under competition, and a replacement is hired using ordinary actions. Evidence: The restored campaign replay verifies the portfolio against continuous and reloaded state.</title>
+<rect x="1005" y="613.611" width="115" height="141.611" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1014" y="674.417" font-size="16" font-weight="700">Named</text>
+<text x="1014" y="693.417" font-size="16" font-weight="700">management</text>
+<text x="1014" y="745.222" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 <g id="unit-delegation"><title>Delegated empire — Partial. Scalable authority, ownership, staff, delegation and independent rivals across a diverse network. Evidence: The integrated checkpoint verifies bounded mandates and voluntary industry/transit title transfers. Broader legacy-equity rules, authority, competing empires and late-horizon economic viability remain open.</title>
-<rect x="1104.75" y="691.373" width="120.25" height="134.813" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1113.75" y="708.373" font-size="11" font-weight="700" fill="#e5ded0">P5</text>
-<text x="1113.75" y="746.78" font-size="18" font-weight="700">Delegated</text>
-<text x="1113.75" y="767.78" font-size="18" font-weight="700">empire</text>
-<text x="1113.75" y="816.187" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="1124" y="613.611" width="115" height="141.611" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1133" y="630.611" font-size="11" font-weight="700" fill="#e5ded0">P5</text>
+<text x="1133" y="682.417" font-size="17" font-weight="700">Delegated</text>
+<text x="1133" y="702.417" font-size="17" font-weight="700">empire</text>
+<text x="1133" y="745.222" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
-<g id="unit-mandates-titles"><title>Mandates &amp; title transfers — Verified slice. Real named employee mandates with weekly funded bounds and voluntary industry/transit title transfers requiring attendance, money, authority and consent. Evidence: Actual 16-unit shared founding and local title validation; six natural minority stakes traded voluntarily. Paid sole title reuse retains old enterprise history; automatic reuse and new construction remain open.</title>
-<rect x="980.5" y="830.187" width="120.25" height="134.813" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="989.5" y="875.093" font-size="18" font-weight="700">Mandates</text>
-<text x="989.5" y="896.093" font-size="18" font-weight="700">&amp; title</text>
-<text x="989.5" y="917.093" font-size="18" font-weight="700">transfers</text>
-<text x="989.5" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-mandates-titles"><title>Mandates &amp; title transfers — Demonstrated slice. Real named employee mandates with weekly funded bounds and voluntary industry/transit title transfers requiring attendance, money, authority and consent. Evidence: Actual 16-unit shared founding and local title validation; six natural minority stakes traded voluntarily. Paid sole title reuse retains old enterprise history; automatic reuse and new construction remain open.</title>
+<rect x="1005" y="759.222" width="115" height="141.611" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1014" y="810.028" font-size="17" font-weight="700">Mandates</text>
+<text x="1014" y="830.028" font-size="17" font-weight="700">&amp; title</text>
+<text x="1014" y="850.028" font-size="17" font-weight="700">transfers</text>
+<text x="1014" y="890.833" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-construction-crews"><title>Build crews — Verified slice. New commissioned works require real timber, funded escrow, named workers and paid attended worker-days. Evidence: Existing paid bakery expansion and bridge regressions retained exactly. Optional local approved development right and funded materials/40 named worker-days creates vacant 65th registered shell; separate funded founding. Same NPC actor eligibility, optional and subject to actor choice.</title>
-<rect x="1104.75" y="830.187" width="120.25" height="134.813" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1113.75" y="885.593" font-size="22" font-weight="700">Build</text>
-<text x="1113.75" y="910.593" font-size="22" font-weight="700">crews</text>
-<text x="1113.75" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-construction-crews"><title>Build crews — Demonstrated slice. New commissioned works require real timber, funded escrow, named workers and paid attended worker-days. Evidence: Existing paid bakery expansion and bridge regressions retained exactly. Optional local approved development right and funded materials/40 named worker-days creates vacant 65th registered shell; separate funded founding. Same NPC actor eligibility, optional and subject to actor choice.</title>
+<rect x="1124" y="759.222" width="115" height="141.611" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1133" y="820.028" font-size="22" font-weight="700">Build</text>
+<text x="1133" y="845.028" font-size="22" font-weight="700">crews</text>
+<text x="1133" y="890.833" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 </g>
-<g><title>Player experience — 6 of 8 scoped units verified</title>
-<rect x="1238" y="488.56" width="342" height="481.44" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
-<text x="1250" y="513.56" font-size="23" font-weight="700">Player experience</text>
-<text x="1250" y="533.56" font-size="15" fill="#c5cfd5">6 / 8 verified</text>
-<rect x="1250" y="540.56" width="238.5" height="5" fill="#346b54"/>
-<rect x="1488.5" y="540.56" width="39.75" height="5" fill="#9a692e"/>
-<rect x="1528.25" y="540.56" width="39.75" height="5" fill="#414b56"/>
-<g id="unit-terminal"><title>Playable terminal — Verified slice. An ordinary new game exposes commands, contextual views and meaningful decisions. Evidence: Exact held Engine240 native/200-year/Godot evidence; prior 440 native, 29 connected, 34 standalone checks, terminal/source proof and actual mid-purchase save/reload. Full flagship Windows packaging and a new pinned century remain open.</title>
-<rect x="1243" y="552.56" width="108" height="152.165" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1252" y="616.642" font-size="18" font-weight="700">Playable</text>
-<text x="1252" y="637.642" font-size="18" font-weight="700">terminal</text>
-<text x="1252" y="694.725" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g><title>Player experience — 6 demonstrated, 2 other scoped records</title>
+<rect x="1252" y="404" width="328" height="501.833" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
+<text x="1264" y="429" font-size="23" font-weight="700">Player experience</text>
+<text x="1264" y="449" font-size="15" fill="#c5cfd5">6 demonstrated · 2 other records</text>
+<rect x="1264" y="456" width="304" height="1" fill="#60707c"/>
+<g id="unit-terminal"><title>Playable terminal — Demonstrated slice. An ordinary new game exposes commands, contextual views and meaningful decisions. Evidence: Exact held Engine240 native/200-year/Godot evidence; prior 440 native, 29 connected, 34 standalone checks, terminal/source proof and actual mid-purchase save/reload. Full flagship Windows packaging and a new pinned century remain open.</title>
+<rect x="1257" y="468" width="157" height="105.208" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1266" y="510.604" font-size="22" font-weight="700">Playable</text>
+<text x="1266" y="535.604" font-size="22" font-weight="700">terminal</text>
+<text x="1266" y="563.208" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 <g id="unit-visual"><title>Visual city &amp; ledger — Partial. An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs. Evidence: Native graphical unified 34-state UI/save parity, visually inspected gallery and registered-city binder. Full navigation, varied interiors and final Windows QA remain open.</title>
-<rect x="1355" y="552.56" width="108" height="152.165" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1364" y="569.56" font-size="11" font-weight="700" fill="#e5ded0">DEV ONLY</text>
-<text x="1364" y="604.142" font-size="22" font-weight="700">Visual</text>
-<text x="1364" y="629.142" font-size="22" font-weight="700">city &amp;</text>
-<text x="1364" y="654.142" font-size="22" font-weight="700">ledger</text>
-<text x="1364" y="694.725" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
+<rect x="1418" y="468" width="157" height="105.208" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1427" y="485" font-size="11" font-weight="700" fill="#e5ded0">DEV ONLY</text>
+<text x="1427" y="518.604" font-size="21" font-weight="700">Visual city</text>
+<text x="1427" y="542.604" font-size="21" font-weight="700">&amp; ledger</text>
+<text x="1427" y="563.208" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
 <g id="unit-release"><title>Release polish — Planned. Accessibility, packaging, presentation breadth and release checks for a finished game. Evidence: Native source launch and desktop screenshots independently verified. Public pack verified, Windows packaging and full current unified century acceptance remain open.</title>
-<rect x="1467" y="552.56" width="108" height="152.165" fill="#414b56" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1476" y="616.642" font-size="21" font-weight="700">Release</text>
-<text x="1476" y="640.642" font-size="21" font-weight="700">polish</text>
-<text x="1476" y="694.725" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PLANNED</text>
+<rect x="1257" y="577.208" width="157" height="105.208" fill="#414b56" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1266" y="619.812" font-size="22" font-weight="700">Release</text>
+<text x="1266" y="644.812" font-size="22" font-weight="700">polish</text>
+<text x="1266" y="672.417" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PLANNED</text>
 </g>
-<g id="unit-modular-room-views"><title>Room views — Verified slice. Known public shop, owner-visible stock and construction state, rented-home modular views. Evidence: Distinct corrected venue models, Godot import and acquired-record scene selection; occupancy is observer-scoped.</title>
-<rect x="1243" y="708.725" width="130.4" height="126.137" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1252" y="759.794" font-size="22" font-weight="700">Room</text>
-<text x="1252" y="784.794" font-size="22" font-weight="700">views</text>
-<text x="1252" y="824.862" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-modular-room-views"><title>Room views — Demonstrated slice. Known public shop, owner-visible stock and construction state, rented-home modular views. Evidence: Distinct corrected venue models, Godot import and acquired-record scene selection; occupancy is observer-scoped.</title>
+<rect x="1418" y="577.208" width="157" height="105.208" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1427" y="632.312" font-size="22" font-weight="700">Room views</text>
+<text x="1427" y="672.417" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-volumetric-cast"><title>3D cast assets — Verified slice. Original adult/youth volumetric actors with fitted modular geometry, known and actually present named residents, and anonymous public observation in real room views. Evidence: Eight named anatomically continuous weighted identities, fourteen fitted wardrobe variants and exact 53-bone rest rigs; actual day/social and wardrobe tests.</title>
-<rect x="1243" y="838.862" width="130.4" height="126.138" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1252" y="889.931" font-size="22" font-weight="700">3D cast</text>
-<text x="1252" y="914.931" font-size="22" font-weight="700">assets</text>
-<text x="1252" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-volumetric-cast"><title>3D cast assets — Demonstrated slice. Original adult/youth volumetric actors with fitted modular geometry, known and actually present named residents, and anonymous public observation in real room views. Evidence: Eight named anatomically continuous weighted identities, fourteen fitted wardrobe variants and exact 53-bone rest rigs; actual day/social and wardrobe tests.</title>
+<rect x="1257" y="686.417" width="157" height="105.208" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1266" y="729.021" font-size="22" font-weight="700">3D cast</text>
+<text x="1266" y="754.021" font-size="22" font-weight="700">assets</text>
+<text x="1266" y="781.625" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-visual-atelier"><title>Visual atelier — Verified slice. Standalone imported-art fitting room with eight supported identities and seven premises. Evidence: Original six Kit/Ruth looks and seven environments; six additional existing bodies each retain 53-bone rig, fourteen independent fitted accessory parts, 30 restrained pose checks without tested accessory intersections, Godot toggles. Cast gallery and reusable sources.</title>
-<rect x="1377.4" y="708.725" width="96.8" height="169.517" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1386.4" y="781.483" font-size="18" font-weight="700">Visual</text>
-<text x="1386.4" y="802.483" font-size="18" font-weight="700">atelier</text>
-<text x="1386.4" y="868.242" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-visual-atelier"><title>Visual atelier — Demonstrated slice. Standalone imported-art fitting room with eight supported identities and seven premises. Evidence: Original six Kit/Ruth looks and seven environments; six additional existing bodies each retain 53-bone rig, fourteen independent fitted accessory parts, 30 restrained pose checks without tested accessory intersections, Godot toggles. Cast gallery and reusable sources.</title>
+<rect x="1257" y="795.625" width="157" height="105.208" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1266" y="838.229" font-size="22" font-weight="700">Visual</text>
+<text x="1266" y="863.229" font-size="22" font-weight="700">atelier</text>
+<text x="1266" y="890.833" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-connected-life-plates"><title>Connected life plates — Verified slice. A player save selects authored scenes through reservations, registered occupancy and acquired knowledge. Seven venue and workplace plates; travel shares the clock. Evidence: 34 native desktop inputs and exact saved-world parity: Night Jar shift, food, rented home and sleep. Unique street and parcel scenes remain in development.</title>
-<rect x="1478.2" y="708.725" width="96.8" height="169.517" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1487.2" y="772.983" font-size="14" font-weight="700">Connected</text>
-<text x="1487.2" y="789.983" font-size="14" font-weight="700">life</text>
-<text x="1487.2" y="806.983" font-size="14" font-weight="700">plates</text>
-<text x="1487.2" y="868.242" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-connected-life-plates"><title>Connected life plates — Demonstrated slice. A player save selects authored scenes through reservations, registered occupancy and acquired knowledge. Seven venue and workplace plates; travel shares the clock. Evidence: 34 native desktop inputs and exact saved-world parity: Night Jar shift, food, rented home and sleep. Unique street and parcel scenes remain in development.</title>
+<rect x="1418" y="686.417" width="157" height="105.208" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1427" y="716.521" font-size="22" font-weight="700">Connected</text>
+<text x="1427" y="741.521" font-size="22" font-weight="700">life</text>
+<text x="1427" y="766.521" font-size="22" font-weight="700">plates</text>
+<text x="1427" y="781.625" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-public-city-diagram"><title>Public city diagram — Verified slice. Authored ward and registered-property geography, acquired signs and movement governed by the shared clock. Evidence: Opening and tavern map 65 public plots / 50 compatible native exterior meshes; funded new shell 66 / 51. Registered state and rotation verified; fifteen templates await exterior art.</title>
-<rect x="1377.4" y="882.242" width="197.6" height="82.758" fill="#346b54" stroke="#101820" stroke-width="1" rx="2"/>
-<text x="1386.4" y="914.242" font-size="22" font-weight="700">Public city</text>
-<text x="1386.4" y="939.242" font-size="22" font-weight="700">diagram</text>
-<text x="1386.4" y="955" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">VERIFIED</text>
+<g id="unit-public-city-diagram"><title>Public city diagram — Demonstrated slice. Authored ward and registered-property geography, acquired signs and movement governed by the shared clock. Evidence: Opening and tavern map 65 public plots / 50 compatible native exterior meshes; funded new shell 66 / 51. Registered state and rotation verified; fifteen templates await exterior art.</title>
+<rect x="1418" y="795.625" width="157" height="105.208" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1427" y="825.729" font-size="22" font-weight="700">Public</text>
+<text x="1427" y="850.729" font-size="22" font-weight="700">city</text>
+<text x="1427" y="875.729" font-size="22" font-weight="700">diagram</text>
+<text x="1427" y="890.833" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
 </g>
-<text x="20" y="997" font-size="14" fill="#bfc9d0">Group area follows the number of features. DEV ONLY indicates a separate prototype.</text>
+<g><title>Standalone &amp; studies — 10 demonstrated, 0 other scoped records</title>
+<rect x="1000" y="913.833" width="580" height="356.167" fill="#222d37" stroke="#60707c" stroke-width="1.2" rx="4"/>
+<text x="1012" y="938.833" font-size="23" font-weight="700">Standalone &amp; studies</text>
+<text x="1012" y="958.833" font-size="15" fill="#c5cfd5">10 demonstrated · 0 other records</text>
+<rect x="1012" y="965.833" width="556" height="1" fill="#60707c"/>
+<g id="unit-estate-evidence"><title>Estate evidence — Demonstrated slice. Factual death-time and settlement evidence with explicit public, dossier and sealed disclosure across two local games. Evidence: Two 104-week seeded runs exactly match pre-hook simulation excluding additive estate registry; 24 real estate records, 17 solvable cases, 93 actual playable newspaper editions, eight scoped server/native checks. Browser visual testing remains open.</title>
+<rect x="1005" y="977.833" width="110.8" height="141.583" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1014" y="1038.625" font-size="19" font-weight="700">Estate</text>
+<text x="1014" y="1060.625" font-size="19" font-weight="700">evidence</text>
+<text x="1014" y="1109.417" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
+</g>
+<g id="unit-same-site-replay"><title>Site replay — Demonstrated slice. Four saved occupancy states, one stable shell and fixed camera with reusable visual role overlays. Separate native cutaway proof batches 1,909 original art parts into 43 groups. Evidence: Four same-site role states and exact reload; 12 archived century frames on all 64 stable shell IDs, with documented missing revisions and unchanged construction at sampled checkpoints. Art illustrates occupancy.</title>
+<rect x="1005" y="1123.417" width="110.8" height="141.583" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1014" y="1184.208" font-size="22" font-weight="700">Site</text>
+<text x="1014" y="1209.208" font-size="22" font-weight="700">replay</text>
+<text x="1014" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
+</g>
+<g id="unit-dispatch-game"><title>Dispatch puzzle — Demonstrated slice. Actual route capacity, named worker home/work and shared time/fare constraints projected into an independently scored single-day plan. Evidence: Twelve real constrained snapshots; actual submitted vs optimal allocation after valid grading. 23-worker/15-boardings day: walking18 shifts, optimum23; 18-worker/4-boardings day optimum16. Four scoped tests.</title>
+<rect x="1119.8" y="977.833" width="110.8" height="141.583" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1128.8" y="1038.625" font-size="19" font-weight="700">Dispatch</text>
+<text x="1128.8" y="1060.625" font-size="19" font-weight="700">puzzle</text>
+<text x="1128.8" y="1109.417" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
+</g>
+<g id="unit-forecast-game"><title>Forecast game — Demonstrated slice. Read-only economic history and next-quarter forecasts, with optional nonmonetary conviction scoring. Evidence: 16 real forecast rounds; native Godot verifies basic and optional conviction rounds, sealed actual grades, historical chart and saved progress. Same five correct answers score 0 or 10 depending on allocation; invalid totals remain sealed.</title>
+<rect x="1119.8" y="1123.417" width="110.8" height="141.583" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1128.8" y="1184.208" font-size="19" font-weight="700">Forecast</text>
+<text x="1128.8" y="1206.208" font-size="19" font-weight="700">game</text>
+<text x="1128.8" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
+</g>
+<g id="unit-relief-game"><title>Relief game — Demonstrated slice. Actual documented household need, bounded discretionary municipal awards and two recorded counterfactual weeks. Evidence: 26 real rounds, actual bounded allocation and paired outcomes; optional six-week administration with three sequential real dockets and parallel unchanged-grant baseline; 58d actual grants. Native 1280×800 proof.</title>
+<rect x="1234.6" y="977.833" width="110.8" height="141.583" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1243.6" y="1038.625" font-size="22" font-weight="700">Relief</text>
+<text x="1243.6" y="1063.625" font-size="22" font-weight="700">game</text>
+<text x="1243.6" y="1109.417" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
+</g>
+<g id="unit-appraisal-game"><title>Appraisal game — Demonstrated slice. Real four-week commercial accounts and a withheld subsequent 13-week owner-distribution benchmark. Evidence: 106 actual dossiers in two-seed verification; optional three simultaneous real firm comparison with historical and future windows aligned, separate estimates and ranking including ties. Actual distributions sealed until valid submission; 1280×800 native proof.</title>
+<rect x="1234.6" y="1123.417" width="110.8" height="141.583" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1243.6" y="1184.208" font-size="17" font-weight="700">Appraisal</text>
+<text x="1243.6" y="1204.208" font-size="17" font-weight="700">game</text>
+<text x="1243.6" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
+</g>
+<g id="unit-social-deduction-game"><title>Life deduction — Demonstrated slice. Anonymized recorded adult actions and independent dated biographies with exactly one corroborated candidate. Evidence: Native basic and rigorous cross-examination: three distinct recorded index citations and a concrete contradiction for every other candidate; incorrect proofs are graded as a whole. Separate persistent progress, 1280×800 layout proof.</title>
+<rect x="1349.4" y="977.833" width="110.8" height="141.583" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1358.4" y="1038.625" font-size="17" font-weight="700">Life</text>
+<text x="1358.4" y="1058.625" font-size="17" font-weight="700">deduction</text>
+<text x="1358.4" y="1109.417" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
+</g>
+<g id="unit-native-probate-desk"><title>Probate desk — Demonstrated slice. Native Godot opened-document comparison and existing actual claim API, shared simulation. Evidence: Actual archive, pinned evidence, ordinary finding plus full hearing of every real rival on eligible estates (9/10 default). Sealed collective validation, separate progress and both 1280×800 native layouts pass.</title>
+<rect x="1464.2" y="977.833" width="110.8" height="141.583" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1473.2" y="1038.625" font-size="22" font-weight="700">Probate</text>
+<text x="1473.2" y="1063.625" font-size="22" font-weight="700">desk</text>
+<text x="1473.2" y="1109.417" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
+</g>
+<g id="unit-native-gazette"><title>Newsroom — Demonstrated slice. Recorded headlines arranged into a native Godot front page; limited slots and existing score validator. Evidence: Weekly archive and three consecutive real editions; cite shared recorded person/firm, correct a false citation at one later page slot, and reveal followups only at the actual archive cutoff. Native 1280×800 proof, persistent progress.</title>
+<rect x="1349.4" y="1123.417" width="110.8" height="141.583" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1358.4" y="1195.208" font-size="19" font-weight="700">Newsroom</text>
+<text x="1358.4" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
+</g>
+<g id="unit-native-dispatch"><title>Dispatch desk — Demonstrated slice. Native Godot actual worker time-budget visualization and remaining boardings, shared scoring. Evidence: Actual 1280×800 comparative sheet, named submitted/benchmark time budgets and seat/route explanations, rejects oversold plans, persists grade; sealed benchmark never shown before valid assessment.</title>
+<rect x="1464.2" y="1123.417" width="110.8" height="141.583" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
+<text x="1473.2" y="1184.208" font-size="19" font-weight="700">Dispatch</text>
+<text x="1473.2" y="1206.208" font-size="19" font-weight="700">desk</text>
+<text x="1473.2" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
+</g>
+</g>
+<text x="20" y="1297" font-size="14" fill="#bfc9d0">Group area counts scoped evidence records, not release effort. DEV ONLY indicates a separate prototype.</text>
 </g></svg>
