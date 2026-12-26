@@ -8,8 +8,8 @@ Voluntary engineering challenges. The linked issues track the current scope, cla
 
 | Build | Verified baseline and scope |
 |---|---|
-| Public source / external claims | Use the reviewed [public source pin `df95bec`](https://github.com/atlasindeed/The-Black-Ledger/tree/df95becbbf57422e2f7f12762ce7505ee691c7b2) and report its exact Git revision. Verified integrated profile: 508 ordinary engine, 36 connected-client, 34 standalone-game and five map checks; two-seed 52-week unified profile and exact native desktop replay. [Source preview](presentation/living/README.md). Use the issue’s source pin for each benchmark. |
-| Development gallery | Current native 34-state desktop gallery, registered-site map and verified prepared-art archive. |
+| Public source / external claims | Start from the reviewed [public baseline `2ddfeff`](https://github.com/atlasindeed/The-Black-Ledger/tree/2ddfeff8b4e3a544c55a5784690362398ce60145) unless your issue or existing claim specifies a benchmark. Record the full revision. Preserve the original comparison when repeating a historical audit. |
+| Native evidence | [34-state opening, 25-action reception replay and paid construction](presentation/living/evidence/december-opening/README.md) |
 
 Include the source revision, seed, horizon, Node/Godot version and commands in every report. Compare like-for-like runs and report conservation alongside other economic measurements. The [development status](docs/development-status.md) records the relevant measured outcomes for this branch.
 
@@ -24,7 +24,7 @@ Include the source revision, seed, horizon, Node/Godot version and commands in e
 | P1 — livelihoods | [#24: Trace household support and delivery](https://github.com/atlasindeed/The-Black-Ledger/issues/24) | Trace received transfers, available provisions and unpaid attendance for ten named adults over matched 52-week runs. |
 | P1 — physical production | [#25: Audit farm-tool replacement](https://github.com/atlasindeed/The-Black-Ledger/issues/25) | Trace funded tool-replacement attempts and farm output for two matched 104-week runs. |
 | P1 — physical city | [#26: Verify property placement in the city view](https://github.com/atlasindeed/The-Black-Ledger/issues/26) | Inspect three registered sites, including a completed construction project. Check anchors and document missing meshes. |
-| P1 — native interaction | [#27: Match native controls to terminal actions](https://github.com/atlasindeed/The-Black-Ledger/issues/27) | Compare purchases, paid work, travel and civic services against the terminal engine and save. |
+| P0 — native interaction | [#27: Match native controls to terminal actions](https://github.com/atlasindeed/The-Black-Ledger/issues/27) | Compare purchases, paid work, travel and civic services against the terminal engine and save. |
 | P1 — scene legibility | [#28: Market layout, roles and selection](https://github.com/atlasindeed/The-Black-Ledger/issues/28) | Give sellers, shoppers and visitors readable poses and props, with a selectable overview based on recorded attendance. |
 
 Start by reproducing the issue. Wait for a confirmed claim before implementing, and report your findings even if the proposed defect does not reproduce.

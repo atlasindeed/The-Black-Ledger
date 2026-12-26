@@ -2,11 +2,11 @@
 
 [Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development map](development-map.md) · [Bounties](../BOUNTIES.md)
 
-## Integrated playable profile
+## Local verification · 26 December 2026
 
-The unified prototype combines shared systems for new games. The full-world profile remains available. The terminal and Godot Daybook share the same engine, ledger, clock and saves. A 20-step native headless venue-work replay ended on day 3 at 06:00 with 20d. Two fresh seeds over 13 weeks passed shared-ledger, possession, eligibility and deterministic reload checks.
+For the [public baseline `2ddfeff`](https://github.com/atlasindeed/The-Black-Ledger/tree/2ddfeff8b4e3a544c55a5784690362398ce60145), the matching simulation and client passed 513 engine and 36 connected-client checks locally on Linux. The standalone games passed 44 checks and the development map passed five. The public launch scripts passed three tests and the art package passed two. All 41 restored model, binding and data files matched the source used in the desktop replay. Node 24.22.3 and Godot 4.7.2 with software OpenGL reproduced the opening and the separate reception career. [Native opening and construction replay](../presentation/living/evidence/december-opening/README.md).
 
-Integrated results: M31 engine 508 ordinary, current native client 36 connected-client, 34 standalone-game and five map checks. The exact checked-out public revision and shared engine fingerprint in release verification identify the current baseline; earlier entries retain their scoped evidence.
+Kit finished the opening with 20d at 06:00 on day three. The registered view drew 50 buildings across 65 records, then 51 across 66 after paid construction in a separate optional parcel scenario. Fifteen footprints still need models. Windows verification, independent annual audits and broader economic viability remain open. Earlier measurements below belong to their named revisions and policies.
 
 ## Economic findings
 

@@ -210,3 +210,7 @@ Current source supports an explicit unified fresh profile, preserving existing s
 ## Self-contained opening replays · 26 December 2026
 
 Both npm replay commands now create disposable references. The graphical opening matched all 34 independent states and 24 terminal comparisons, ending at 06:00 on day three with 20d. The separate reception replay matched 25 actions, five annual registers and 17 quarterly samples. Tested on Linux with Node 24.22.3 and Godot 4.7.2 using software OpenGL. Windows remains unverified. [Commands and evidence handling](presentation/living/PROTOTYPE.md#reproduce-an-opening).
+
+## Checked source and construction sequence · 26 December 2026
+
+Local regression passed 513 engine, 36 connected-client, 44 anthology and five map checks. A development proof uses the existing earning and investment route in a disposable unified campaign. Marion Cordova and Adam Toth completed 40 paid days. The shell entered the registered map before Kit invested another 100d in a cloth firm there. [Measurements and commands](presentation/living/evidence/december-opening/README.md). The textile denomination test now cleans up its own disposable save.

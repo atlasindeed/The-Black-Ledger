@@ -44,10 +44,11 @@ Seven standalone games draw on Blackwater’s simulated history: [The Missing He
 
 ## A city drawn in ink
 
-Modular Victorian buildings, characters and interiors bring Blackwater to life in a printed-ink style. The city view follows registered properties as businesses change and construction is completed. Explore contextual scenes at workplaces and the market.
-[![The opening life: street, Night Jar, market and home](docs/gallery/living-prototype.jpg)](docs/gallery/living-prototype.jpg)
+[![Kit on shift at the Night Jar and buying bread in Market Ward](presentation/living/evidence/december-opening/opening.jpg)](presentation/living/evidence/december-opening/README.md)
 
-*Godot desktop screenshots from the opening life: street scenes, the Night Jar, work, shopping and a place to sleep.*
+*Two native Godot captures from the same sixpence life. Kit works at the Night Jar, then buys bread with earned wages.*
+
+The registered view draws 50 of the opening city's 65 records. The remaining footprints need models. A separate paid construction replay adds one building after the workers finish it. The dense waterfront study is illustrative artwork.
 
 ## Development
 
