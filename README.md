@@ -53,7 +53,7 @@ Modular Victorian buildings, characters and interiors bring Blackwater to life i
 
 [![Development map](docs/development-map.svg)](docs/development-map.md)
 
-The development map tracks the status of individual features and links to their tests.
+The development map separates open flagship release gates from demonstrated implementation slices and links each to evidence. The tile counts are not a completion percentage: this is still a playable prototype.
 
 The native prototype, terminal campaign and seven standalone games are playable from source. Development priorities include economic balance, career variety and city-wide presentation. See the [verification report](docs/release-consolidation.md) for current test results.
 

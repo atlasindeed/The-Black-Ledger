@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {counts,hierarchy,layout,renderSvg,renderIndex,validate} from './render-development-map.mjs';
+import {counts,hierarchy,layout,renderSvg,renderIndex,validate,states} from './render-development-map.mjs';
 const data=JSON.parse(readFileSync(fileURLToPath(new URL('../docs/development-map.json',import.meta.url)),'utf8'));
 
 test('every named acceptance unit contributes once and groups roll up exactly',()=>{
@@ -27,10 +27,10 @@ test('changing one leaf updates its color, parent count and evidence index witho
   assert.equal(counts(group.units).total,counts(previous).total);
   const before=renderSvg(original), after=renderSvg(modified);
   assert.notEqual(before,after);
-  assert.ok(after.includes(counts(group.units).verified+' / '+group.units.length+' verified'));
+  assert.ok(after.includes(counts(group.units).verified+' demonstrated · '+(group.units.length-counts(group.units).verified)+' other records'));
   const tile=svg=>svg.split('id="unit-'+unit.id+'"')[1].split('</g>')[0];
-  assert.ok(tile(after).includes('fill="#346b54"'));
-  assert.ok(!tile(before).includes('fill="#346b54"'));
+  assert.ok(tile(after).includes('fill="'+states.verified.color+'"'));
+  assert.ok(!tile(before).includes('fill="'+states.verified.color+'"'));
   assert.ok(renderIndex(modified).includes(unit.evidence));
   const boxes=map=>layout(map,1240,664).descendants().map(n=>[n.x0,n.x1,n.y0,n.y1]);
   assert.deepEqual(boxes(original),boxes(modified));
@@ -81,3 +81,19 @@ test('review-state evidence identifies open PR checkpoints without claiming they
   assert.throws(()=>validate(modified,true));
 });
 
+
+test('release gate statuses do not follow evidence tile counts or pretend to be completion percentages',()=>{
+  validate(data,true);
+  const r=data.readiness; assert.ok(r); assert.ok(r.stage.includes('not release-ready'));
+  const svg=renderSvg(data),index=renderIndex(data);
+  assert.ok(svg.indexOf('id="gate-')<svg.indexOf('id="unit-'));
+  assert.ok(svg.includes('NOT A COMPLETION CHART'));
+  assert.ok(index.includes('No completion percentage is inferred'));
+  const modified=structuredClone(data);
+  for(const u of modified.groups.flatMap(g=>g.units))u.status='verified';
+  const allProven=renderSvg(modified);
+  const gatePanel=s=>s.slice(s.indexOf('id="gate-'),s.indexOf('IMPLEMENTATION EVIDENCE'));
+  assert.equal(gatePanel(svg),gatePanel(allProven));
+  assert.ok(allProven.includes(r.gates.filter(g=>g.status==='open').length+' release gates open'));
+  modified.readiness.percent=95; assert.throws(()=>validate(modified,true));
+});
