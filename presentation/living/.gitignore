@@ -1,3 +1,5 @@
 art/
 .godot/
 *.import
+*.gd.uid
+*.gdshader.uid

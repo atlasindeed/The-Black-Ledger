@@ -20,3 +20,9 @@ The previous recorded reception-desk itinerary remains available for documentary
 This opens the separate reception-career profile used by the earlier recording tools. The unified ledger proof compares M31 reference saves, allowing only the additional acquired venue observation. The legacy proof replays the reception route and verifies its end state.
 
 Asset licences and provenance are included with the source library.
+
+## Reproduce an opening
+
+From the source root run `npm run test:ledger-unified` or `npm run test:ledger-legacy`. Each builds its own disposable reference. To include the native client, prepare the art, import with `godot --headless --path presentation/living --import` and append `-- --smoke`. For a graphical capture use `npm run test:ledger-unified -- --record /absolute/new-directory` with a display. Set `GODOT` to use a different executable.
+
+A supplied output directory must be new. Keep it private as it contains full campaign saves. Without a path, successful checks remove their temporary evidence. Failures print the path for diagnosis. The original bridge-only proof arguments still work.

@@ -8,6 +8,6 @@ Open the Daybook for actions or the city map for navigation. The client reads th
 
 ## Verify a replay
 
-Generate a reference using node tools/replay-prototype-day.mjs REFERENCE_DIR, then run npm run test:ledger-unified -- NEW_OUTPUT_DIR REFERENCE_DIR. Use new output directories. For the reception itinerary, run npm run test:ledger-legacy -- NEW_LEGACY_DIR.
+Run `npm run test:ledger-unified` or `npm run test:ledger-legacy` from the source root. Add `-- --smoke` for a headless Godot run after import.
 
 See [current verification](evidence/consolidated-ledger/README.md) and [capture instructions](PROTOTYPE.md).
