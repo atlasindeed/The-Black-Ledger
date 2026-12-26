@@ -16,7 +16,7 @@
     "test:wardrobe": "node presentation/living/wardrobe-replay.mjs",
     "play:heir": "node missing-heir/server.mjs",
     "play:gazette": "node gazette/server.mjs",
-    "test:slices": "node --test missing-heir/cases.test.mjs gazette/gazette.test.mjs last-train/dispatch.test.mjs oracle/oracle.test.mjs poorhouse/poorhouse.test.mjs auctioneer/auctioneer.test.mjs penny/penny.test.mjs",
+    "test:slices": "node --test missing-heir/cases.test.mjs gazette/gazette.test.mjs last-train/dispatch.test.mjs oracle/oracle.test.mjs poorhouse/poorhouse.test.mjs auctioneer/auctioneer.test.mjs penny/penny.test.mjs tools/slice-web-flow.test.mjs tools/slice-web-entrypoints.test.mjs tools/slice-archive-identity.test.mjs",
     "play:dispatch": "node last-train/server.mjs",
     "play:oracle": "node oracle/server.mjs",
     "play:poorhouse": "node poorhouse/server.mjs",
