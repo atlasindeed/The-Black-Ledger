@@ -33,7 +33,7 @@ test('actual terminal and fresh prototype launcher select same persistent add-on
   const b=run(launch,[q,'1853','--integrated-experimental',...switches]);assert.equal(b.status,0,b.stderr);assert.deepEqual(JSON.parse(b.stdout).experiments,add);
   const created=load(p),manual=startIntegratedExperimental(1853,add);assert.deepEqual(created,manual);assert.deepEqual(load(q),manual);
   for(const id of add)assert.equal(created[campaignExperiments[id].flag],true);
-  const initial=startIntegratedExperimental(1853);for(const id of add)assert.equal(initial[campaignExperiments[id].flag],undefined);assert.equal(initial.experimentalAddons,undefined);
+  const initial=startIntegratedExperimental(1853);for(const id of add)assert.equal(initial[campaignExperiments[id].flag],campaignExperiments[id].included?true:undefined);assert.equal(initial.experimentalAddons,undefined);
   assert.equal(startPrototype(1853).experimentalAddons,undefined);
   const saved=readFileSync(p);for(const args of [[p,...switches],[p,'--integrated-experimental',...switches],['--experiment','inventory-reserve','--integrated-experimental',join(d,'new.save')]]){
    assert.notEqual(run(cli,args).status,0);assert.deepEqual(readFileSync(p),saved);

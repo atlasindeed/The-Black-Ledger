@@ -26,7 +26,7 @@ export function startPrototype(seed=1851){
  return s;
 }
 
-export const integratedExperimentalProfileName='blackwater-integrated-experimental-2';
+export const integratedExperimentalProfileName='blackwater-integrated-experimental-3';
 export function startIntegratedExperimental(seed=1851,experiments=[]){
  const selected=selectCampaignExperiments(experiments);
  const s=startPrototype(seed);
@@ -49,6 +49,9 @@ export function startIntegratedExperimental(seed=1851,experiments=[]){
  s.cooperativeEarnedDutyClaims=true;
  s.industrialEarnedExit=true;
  enableOrdinaryMakerProvenance(s);
+ s.ordinaryFirmWageClaims=true;
+ enableCorporateTitleCustody(s);
+ s.ordinaryVentureExpansion=true;
  for(const name of selected){
   if(name==='maker-workmanship')enableMakerQuality(s);
   else if(name==='corporate-custody')enableCorporateTitleCustody(s);

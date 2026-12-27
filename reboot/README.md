@@ -16,21 +16,21 @@ npm start -- blackwater-new.json
 node reboot/play.mjs blackwater-experimental.json --seed 1851 --integrated-experimental
 ```
 
-The named profile adds chronological and affordable commuting, service-window transit capacity, expansion and funded replacement hiring, finite regional food and textile markets with pooled food orders and partial provisions, autonomous external bids, shared retail counters, autonomous paid repairs, proprietor-authorized standing durable listings and net-income appointment choice. Employment status separates nominal roster counts from actual paid wage-equivalents. The current integrated profile also preserves earned cooperative and standard industrial wages, including unpaid former-worker claims, and records actual workshop maker provenance. Resume using the ordinary save path without a selector.
+The named profile adds chronological and affordable commuting, service-window transit capacity, expansion and funded replacement hiring, finite regional food and textile markets with pooled food orders and partial provisions, autonomous external bids, shared retail counters, autonomous paid repairs, proprietor-authorized standing durable listings and net-income appointment choice. Employment status separates nominal roster counts from actual paid wage-equivalents. The current integrated profile also preserves earned cooperative, industrial and firm wages, including unpaid former-worker claims, keeps representative corporate title distinct from personal property, enables voluntary shared funded premise expansion, and records actual workshop maker provenance. Resume using the ordinary save path without a selector.
 
 ### Select additional experiments
 
-The integrated profile accepts named, independently selectable add-ons for a fresh save:
+The integrated experimental profile v3 includes the three verified enterprise policies. For a fresh save, other independently selectable add-ons use the same named registry:
 
 ```sh
-node reboot/play.mjs blackwater-enterprise.json --integrated-experimental --experiment standing-firm-wages --experiment corporate-custody --experiment venture-expansion
+node reboot/play.mjs blackwater-enterprise.json --integrated-experimental --experiment daytime-provision --experiment stock-aware-procurement --experiment inventory-reserve
 ```
 
 | Experiment | Scope |
 |---|---|
-| standing-firm-wages | Actual unpaid enterprise wages |
-| corporate-custody | Corporate title and personal estate separation |
-| venture-expansion | Shared funded premise expansion action |
+| standing-firm-wages | Actual unpaid enterprise wages (included in v3) |
+| corporate-custody | Corporate title and personal estate separation (included in v3) |
+| venture-expansion | Shared funded premise expansion action (included in v3) |
 | stock-aware-procurement | Purchase against existing stock and actual work |
 | inventory-reserve | Bounded reserve after actual supply shortfall; requires stock-aware-procurement |
 | maker-workmanship | Paid production and service-life variants |

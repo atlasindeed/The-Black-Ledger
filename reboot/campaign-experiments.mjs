@@ -1,8 +1,8 @@
 // Explicit fresh-campaign add-ons; policy IDs are stable CLI/observer labels.
 export const campaignExperiments=Object.freeze({
- 'standing-firm-wages':Object.freeze({flag:'ordinaryFirmWageClaims',description:'Record actual unpaid standing wages against the enterprise'}),
- 'corporate-custody':Object.freeze({flag:'corporateTitleCustodyPolicy',description:'Separate corporate title and personal estate custody'}),
- 'venture-expansion':Object.freeze({flag:'ordinaryVentureExpansion',description:'Enable the shared voluntary local funded expansion action'}),
+ 'standing-firm-wages':Object.freeze({flag:'ordinaryFirmWageClaims',included:true,description:'Record actual unpaid standing wages against the enterprise'}),
+ 'corporate-custody':Object.freeze({flag:'corporateTitleCustodyPolicy',included:true,description:'Separate corporate title and personal estate custody'}),
+ 'venture-expansion':Object.freeze({flag:'ordinaryVentureExpansion',included:true,description:'Enable the shared voluntary local funded expansion action'}),
  'stock-aware-procurement':Object.freeze({flag:'ordinaryStockAwareProcurement',description:'Buy against actual paid production and existing raw stock'}),
  'inventory-reserve':Object.freeze({flag:'ordinaryInventoryReserve',requires:'stock-aware-procurement',description:'Allow a funded bounded reserve after recorded shortage'}),
  'maker-workmanship':Object.freeze({flag:'ordinaryMakerQuality',description:'Offer a real cost and service-life variant in participating workshops'}),
