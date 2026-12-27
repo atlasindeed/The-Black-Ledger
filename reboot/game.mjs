@@ -1,3 +1,4 @@
+import {closeAggregateRegionalFood} from './aggregate-regional-food.mjs';
 import {ordinaryToolAction,settleOrdinaryToolDemand} from './ordinary-tool.mjs';
 import {requestDurableRepair,expireRepairRequests} from './durable-repair.mjs';
 import {visitWorkshop} from './workshops.mjs';
@@ -652,6 +653,7 @@ function tick(s) {
   civicWeek(s);
   transitWeek(s);
   settleLateTransitProvision(s);
+  closeAggregateRegionalFood(s);
   if(s.clock)finishConstruction(s);
   closeBooks(s);
   syncPropertySites(s);

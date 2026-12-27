@@ -16,7 +16,7 @@ const purchaseTool=(s,p,q,mode)=>{
  const outcome=q.source==null?null:purchaseFromOrdinaryCounter(s,p,c,d,q,{directStaffed:staffed(s,source)});
  const x=outcome?.item??purchaseDurable(s,{payer:p,seller:f,definition:d,price:q.price,fittedFor:p.id});
  if(mode==='explicit'&&x.replaced&&p.selectedTool===x.replaced)delete p.selectedTool;
- if(outcome)industryReceipt(s,c,'ordinary durable counter wholesale',source.name,f.name,q.product,1,q.wholesale,[source.owner,f.owner],{supplier:source.id,facility:f.id,units:outcome.transfer.units,workers:outcome.transfer.workers});
+ if(outcome)industryReceipt(s,c,'ordinary durable counter wholesale',source.name,f.name,q.product,1,q.wholesale,[source.owner,f.owner],{supplier:source.id,facility:f.id,units:outcome.transfer.units,workers:outcome.transfer.workers,...(outcome.transfer.authorization?{authorization:outcome.transfer.authorization}:{})});
  c.delivered++;
  const ledger=c.durableRetailSales??={units:0,receipts:0};
  ledger.units++;ledger.receipts+=q.price;

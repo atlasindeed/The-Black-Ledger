@@ -1,5 +1,5 @@
 import {facilityWard} from './information.mjs';
-import {industryTransferPrice} from './industry-production-terms.mjs';
+import {ordinaryDurableWholesaleAsk,ordinaryDurableWholesaleListing} from './seller-commodity-ask.mjs';
 import {clockUnits,forced,isOccupied} from './action-time.mjs';
 import {wardRoundTripUnits} from './mobility.mjs';
 import {durablePurchaseSpace,purchaseDurable} from './possessions.mjs';
@@ -24,16 +24,21 @@ export function ordinaryCounterOffers(s,p,c,d,{directStaffed=false}={}){
  if(s.ordinarySharedCounters!==true||!s.clock||directStaffed||s.people[p?.id]!==p||!free(s,p)||!c.durableRetail||c.durableRetail.product!==d?.product)return [];
  const source=s.industry.facilities[c.facilities.at(-1)];if(!source)return [];
  const ward=facilityWard(source),owner=s.people[source.owner];
- if(!source||source.outside||source.closed||ward!==p.locationWard||!free(s,owner)||owner.id===s.playerId||owner.locationWard!==ward||!(source.shares?.[owner.id]>0))return [];
- const quantity=uncommittedFinished(s,source,d.product),price=c.durableRetail.price,wholesale=industryTransferPrice('processor');
- if(quantity<=0||wholesale>=price||wholesale<=industryTransferPrice('carrier'))return [];
+ if(source.outside||source.closed||ward!==p.locationWard)return [];
+ const listing=ordinaryDurableWholesaleListing(s,c,source);
+ // A completed standing titleholder action is permission to collect actual
+ // local stock, not another synchronous action by the proprietor. Passive
+ // NPC quotes still require their unoccupied local owning actor.
+ if(!listing&&(!free(s,owner)||owner.locationWard!==ward||!(source.shares?.[owner.id]>50)))return [];
+ const quantity=uncommittedFinished(s,source,d.product),price=c.durableRetail.price,wholesale=ordinaryDurableWholesaleAsk(s,c,source);
+ if(quantity<=0||!Number.isSafeInteger(wholesale)||wholesale<=0||wholesale>=price)return [];
  return s.industry.facilities.flatMap(f=>{
   const a=f.outlet;if(!a||f.closed||f.outside||f.ward!==ward)return [];
   const last=a.lastWork,trip=wardRoundTripUnits(ward,f.ward),units=trip+handlingUnits+counterUnits;
   if(a.openForWeek!==s.week||last?.week!==s.week||last.wage<=0||!last.workers.some(id=>paidWorker(s,f,id))||a.remainingUnits<units||
      last.availableUnits!==last.tripUnits+last.handlingUnits+last.serviceUnits+a.remainingUnits||
      held(f)+a.inTransit.reduce((n,x)=>n+x.quantity,0)>=f.capacity||f.cash<wholesale+(f.wageRate??6))return [];
-  return [{facility:f.id,source:source.id,seller:f.name,product:d.product,label:d.label,stock:quantity,price,wholesale,units,staffed:true,available:p.cash>=price&&durablePurchaseSpace(s,p,d,{fittedFor:p.id}).affordable}];
+  return [{facility:f.id,source:source.id,seller:f.name,product:d.product,label:d.label,stock:quantity,price,wholesale,units,...(listing?{authorization:{owner:listing.owner,unit:listing.unit,week:listing.week,product:listing.item,price:listing.price}}:{}),staffed:true,available:p.cash>=price&&durablePurchaseSpace(s,p,d,{fittedFor:p.id}).affordable}];
  });
 }
 // The quote is revalidated immediately before the only physical transfer. The
@@ -53,6 +58,6 @@ export function purchaseFromOrdinaryCounter(s,p,c,d,quote,{directStaffed=false}=
  ledger.purchased++;ledger.sold++;ledger.materialsPaid+=q.wholesale;ledger.receipts+=q.price;ledger.serviceUnits+=q.units;
  const good=ledger.byProduct[d.product]??={purchased:0,sold:0,materialsPaid:0,receipts:0};
  good.purchased++;good.sold++;good.materialsPaid+=q.wholesale;good.receipts+=q.price;
- ledger.last={week:s.week,producer:source.id,counter:f.id,buyer:p.id,item:x.id,product:d.product,wholesale:q.wholesale,retail:q.price,units:q.units,workers:[...last.workers],paidWages:last.wage};
+ ledger.last={week:s.week,producer:source.id,counter:f.id,buyer:p.id,item:x.id,product:d.product,wholesale:q.wholesale,retail:q.price,units:q.units,workers:[...last.workers],paidWages:last.wage,...(q.authorization?{authorization:q.authorization}:{})};
  return {item:x,transfer:ledger.last};
 }

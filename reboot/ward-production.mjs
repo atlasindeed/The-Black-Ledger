@@ -1,3 +1,4 @@
+import {beginAggregateRegionalFood,quoteAggregateRegionalFood,recordAggregateRegionalFoodSale} from './aggregate-regional-food.mjs';
 import {recordDurableActivity} from './durable-use.mjs';
 import {directProvisionKin,directProvisionSponsor} from './provision-sponsorship.mjs';
 import {extendedProvisionSponsor} from './kin-provision.mjs';
@@ -114,7 +115,7 @@ export function initWardFood(s){
   s.region.foodPortions??=(s.region.stock.food||0)*PORTIONS_PER_LOT;
   return s;
 }
-export function resetWardFood(s){initWardFood(s);s.region.foodPortions=400*PORTIONS_PER_LOT;s.region.stock.food=400;}
+export function resetWardFood(s){initWardFood(s);if(beginAggregateRegionalFood(s))return;s.region.foodPortions=400*PORTIONS_PER_LOT;s.region.stock.food=400;}
 const transitWages=(s,p)=>(p.namedWageEvidence?.find(x=>x.week===s.week)?.sources||[]).filter(x=>x.channel==='omnibus').reduce((n,x)=>n+x.paid,0);
 const awaitingTransitWages=(s,p)=>p.transitJob!=null||s.transport?.routes.some(r=>r.formerWageClaims?.some(c=>c.person===p.id&&c.dueWeek<=s.week&&c.amount>c.paid));
 const bakeryAt=(s,i)=>s.firms.filter(b=>b.market==='bread'&&!b.closed&&b.ward===s.wards[i].name&&b.loaves>0);
@@ -128,13 +129,15 @@ function localPurchase(s,i,payer,wanted){
   }
   return sold;
 }
-function regionalPurchase(s,payer,wanted){
+function regionalPurchase(s,payer,wanted,ward){
   initWardFood(s);
-  const quantity=Math.min(wanted,s.region.foodPortions,Math.floor(payer.cash/REGIONAL_PORTION_PRICE));
-  if(!quantity)return 0;
+  const quote=quoteAggregateRegionalFood(s,payer,wanted,ward);
+  const quantity=quote?quote.quantity:Math.min(wanted,s.region.foodPortions,Math.floor(payer.cash/REGIONAL_PORTION_PRICE));
+  if(!quantity){if(quote)recordAggregateRegionalFoodSale(s,quote);return 0;}
   const cost=quantity*REGIONAL_PORTION_PRICE;
   if(payer!==s.town)pay(payer,s.town,cost,'household provision');
   pay(s.town,s.region,cost,payer===s.town?'aggregate food imports':'named food imports');
+  if(quote)recordAggregateRegionalFoodSale(s,quote);
   s.region.foodPortions-=quantity;
   s.region.stock.food=Math.ceil(s.region.foodPortions/PORTIONS_PER_LOT);
   s.importedFoodPortions+=quantity;
@@ -177,7 +180,7 @@ export function wardFood(s,i,demand) {
     // retain this record. A funded local serving replaces the regional need.
     if(settledProvision(s,p))throw Error('Ward provision already settled');
     const bread=localPurchase(s,i,payer,1),staple=bread?null:settleStapleServing(s,i,payer,p,'core');
-    const local=bread+(staple?1:0),regional=local?0:regionalPurchase(s,payer,1);
+    const local=bread+(staple?1:0),regional=local?0:regionalPurchase(s,payer,1,i);
     const cost=bread*LOCAL_PORTION_PRICE+(staple?.paid||0)+regional*REGIONAL_PORTION_PRICE;
     localNamed+=local;localStaple+=staple?1:0;paidStaple+=staple?.paid||0;regionalNamed+=regional;paid+=cost;unmetNamed+=1-local-regional;
     p.wardProvision={week:s.week,ward:i,fulfilled:!!(local+regional),source:local?'local':regional?'region':null,payer:payer.id,paid:cost,...(cost&&extended?{familySupport:extended.relation}:{}),...(staple?{item:staple.item,facility:staple.facility}:{})};
@@ -190,7 +193,7 @@ export function wardFood(s,i,demand) {
   const localBreadAggregate=localPurchase(s,i,s.town,aggregateDemand);
   const localStapleAggregate=s.clock&&s.industry?settleExpiringStaples(s,i,aggregateDemand-localBreadAggregate):0;
   const localAggregate=localBreadAggregate+localStapleAggregate;
-  const regionalAggregate=regionalPurchase(s,s.town,aggregateDemand-localAggregate);
+  const regionalAggregate=regionalPurchase(s,s.town,aggregateDemand-localAggregate,i);
   const unmetAggregate=aggregateDemand-localAggregate-regionalAggregate;
   return {demand,localNamed,localStaple,paidStaple,localOwnProvision,ownProvisions,regionalNamed,localAggregate,localStapleAggregate,paidStapleAggregate:localStapleAggregate*REGIONAL_PORTION_PRICE,regionalAggregate,unmetNamed,unmetAggregate,
     portions:localNamed+regionalNamed+localAggregate+regionalAggregate,namedConsumed:localNamed+regionalNamed,
@@ -211,7 +214,7 @@ export function settleLateTransitProvision(s){
   if(a.cash>=price||a.cash+earned<price||p.cash<price||!bread&&stapleAvailability(s,p).length)continue;
   const district=s.wards[i].production,flow=district?.last;
   if(flow?.week!==s.week||flow.unmetNamed<1||flow.customers.some(x=>x.person===p.id))throw Error('Late provision has no unsettled named slot');
-  const paid=bread?localPurchase(s,i,p,1):regionalPurchase(s,p,1);
+  const paid=bread?localPurchase(s,i,p,1):regionalPurchase(s,p,1,i);
   if(!paid)continue;
   const source=bread?'local':'region',key=bread?'localNamed':'regionalNamed';
   p.wardProvision={week:s.week,ward:i,fulfilled:true,source,payer:p.id,paid:price,lateTransit:{cashAtAssessment:a.cash,wagesPaidAfterAssessment:earned,unit:clockUnits(s)}};
