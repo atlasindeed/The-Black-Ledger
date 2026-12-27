@@ -1,9 +1,10 @@
+import {TRANSIT_EXPANSION_COMMANDS,prepareTransitExpansion,finishTransitExpansion} from './transit-expansion.mjs';
 import {TRANSIT_BASE_WAGE,TRANSIT_CASH_RESERVE} from './transit-terms.mjs';
 // Ordinary route employee proposal and existing private controlling-owner
 // approval/refusal. Public salary authority needs a separate actual mandate.
 import {actionUnits,clockUnits,forced,isOccupied} from './action-time.mjs';import {event} from './actor-records.mjs';import {contractedWage,wageOfferBudget,recordAgreedWage} from './wage-contract.mjs';
 const alive=p=>p&&!p.dead&&!p.departed;
-export const TRANSIT_WAGE_COMMANDS=new Set(['transitwages','transitwagerequest','transitwageapprove','transitwagerefuse']);
+export const TRANSIT_WAGE_COMMANDS=new Set([...TRANSIT_EXPANSION_COMMANDS,'transitwages','transitwagerequest','transitwageapprove','transitwagerefuse']);
 const local=(p,r)=>r?.wards.includes(p.locationWard),row=(s,p,r)=>p.namedWageEvidence?.filter(x=>x.week>=s.week-4&&x.week<=s.week).flatMap(x=>x.sources.filter(q=>q.channel==='omnibus'&&q.employer===r.id&&q.paid>0).map(q=>({...q,week:x.week}))).at(-1);
 export function routeWageBudget(s,r,worker,rate){
  const effective=s.week+2,plannedPayroll=r.workers.reduce((n,id)=>n+(id===worker?rate:contractedWage(r,id,effective,TRANSIT_BASE_WAGE)),0),unpaidClaims=(r.formerWageClaims||[]).reduce((n,c)=>n+c.amount-c.paid,0);
@@ -15,6 +16,7 @@ function proposal(s,p,r,rate){
  return {worker:p.id,route:r.id,rate,current,week:s.week,ward:p.locationWard,lastPay:{week:last.week,paid:last.paid},alternative:alt?.week===s.week&&p.age<65?{ward:alt.ward,rate:alt.rate,week:alt.week}:null};
 }
 export function prepareTransitWage(s,p,line){const [action,a,b,extra]=line.trim().split(/\s+/),now=clockUnits(s);if(!TRANSIT_WAGE_COMMANDS.has(action)||extra||!alive(p)||s.people[p.id]!==p||p.age<18||p.restrictedUntil>now||forced(p)||isOccupied(p,now))throw Error('Need an available adult for the actual local wage decision.');
+ if(TRANSIT_EXPANSION_COMMANDS.has(action))return prepareTransitExpansion(s,p,action,a,b);
  if(action==='transitwages'){if(a||b||!s.transport.routes.some(r=>local(p,r)))throw Error('Visit an actual route stop.');return {action,ward:p.locationWard,week:s.week,units:actionUnits(action)};}
  if(action==='transitwagerequest'){const r=s.transport?.routes[p.transitJob];if(!/^\d+$/.test(a||'')||b||!r?.workers.includes(p.id)||!local(p,r))throw Error('Need a current route appointment at an actual stop.');const q=proposal(s,p,r,Number(a));return {action,...q,units:actionUnits(action)};}
  if(!/^\d+$/.test(a||'')||!/^\d+$/.test(b||''))throw Error('Choose route and worker from an actual current wage proposal.');const r=s.transport?.routes[Number(a)],id=Number(b),q=r?.wageRequests?.[id],notice=p.knownTransitWageRequests?.[r?.id+':'+id];
@@ -22,6 +24,7 @@ export function prepareTransitWage(s,p,line){const [action,a,b,extra]=line.trim(
  const budget=routeWageBudget(s,r,id,q.rate);if(action==='transitwageapprove'&&!budget.affordable)throw Error('Actual previous fares and remaining cash cannot support this proposed wage.');return {action,route:r.id,worker:id,rate:q.rate,week:q.week,ward:q.ward,owner:p.id,units:actionUnits(action)};
 }
 export function finishTransitWage(s,p,a){const r=s.transport?.routes[a.route],now=clockUnits(s);if(!TRANSIT_WAGE_COMMANDS.has(a.action)||!alive(p)||p.schedule?.current!==a||a.until!==now||a.until-a.start!==actionUnits(a)||p.locationWard!==a.ward||s.week!==a.week||(a.action!=='transitwages'&&!local(p,r)))return null;let outcome;
+ if(TRANSIT_EXPANSION_COMMANDS.has(a.action))return finishTransitExpansion(s,p,a);
  if(a.action==='transitwages'){
   if(!s.transport.routes.some(x=>local(p,x)))return null;const notices=[];for(const route of s.transport.routes.filter(x=>x.owner===p.id&&local(p,x))){for(const q of Object.values(route.wageRequests||{})){if(q.week!==s.week||q.ward!==a.ward||q.status!=='requested')continue;const n={route:route.id,worker:q.worker,rate:q.rate,week:q.week,ward:q.ward};(p.knownTransitWageRequests??={})[route.id+':'+q.worker]=n;notices.push(n);}}
   const ownRoute=s.transport.routes[p.transitJob],own=ownRoute?{route:ownRoute.id,currentRate:contractedWage(ownRoute,p.id,s.week+1,TRANSIT_BASE_WAGE),terms:ownRoute.wageContracts?.[p.id]?.terms.at(-1)??null}:null;outcome={status:'observed',week:s.week,ward:a.ward,unit:now,notices,own};p.lastTransitWageDecision=structuredClone(outcome);return outcome;

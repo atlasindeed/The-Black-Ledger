@@ -100,7 +100,10 @@ function transfer(s, g) {
 export function depart(s, p) {
   const g = s.orgs[p.house];
   check(g, "Already independent");
-  if (p.job != null && s.firms[p.job].org === g.id)
+  const workplace=s.firms[p.job];
+  // A lawful post without an affiliation requirement is not the same
+  // relationship as voluntary membership in its proprietor's organization.
+  if (workplace?.org === g.id && (workplace.house || workplace.illicit))
     resign(s, p, "left organization");
   p.rep[g.id] = (p.rep[g.id] || 0) - 2;
   p.house = 0;

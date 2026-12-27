@@ -1,3 +1,4 @@
+import {transitOperatingCapacity} from './transit-terms.mjs';
 import {closeWageContract} from './wage-contract.mjs';
 // Canonical employment identity and location projection over existing save fields.
 // Preserve existing serialized fields and the distinction between a booked detailed
@@ -49,7 +50,7 @@ export function releaseIndustryJob(s,p){
 // Already sold journeys are historical and never refunded or reallocated by this operation.
 export function releaseTransitJob(s,p){
  if(p.transitJob==null)return null;const r=s.transport?.routes[p.transitJob];
- if(r){closeWageContract(r,p.id,s.week);r.workers=r.workers.filter(id=>id!==p.id);r.capacity=r.workers.filter(id=>s.people[id]?.transitApplication?.week!==s.week).length*30;}
+ if(r){closeWageContract(r,p.id,s.week);r.workers=r.workers.filter(id=>id!==p.id);if(r.capacityExpansion?.worker===p.id){delete r.capacityExpansion.worker;delete r.capacityExpansion.activatedWeek;}const ready=r.workers.filter(id=>s.people[id]?.transitApplication?.week!==s.week);r.capacity=r.capacityExpansion?transitOperatingCapacity({...r,workers:ready}):ready.length*30;}
  clearEmploymentPointer(p,'transit');return r;
 }
 // Existing coarse jobs become detailed appointments without retaining a second

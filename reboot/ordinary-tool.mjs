@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';import {facilityWard} from './information.mjs';import {industryStage} from './industry-definitions.mjs';import {clockUnits,forced,isOccupied} from './action-time.mjs';import {purchaseDurable,durablePurchaseSpace} from './possessions.mjs';import {industryReceipt} from './industry.mjs';
 import {durableUseDue,recordDurableItemUse} from './durable-use.mjs';
 import {budget,UNITS_PER_DAY} from './action-time.mjs';
+import {ordinaryCounterOffers,purchaseFromOrdinaryCounter} from './ordinary-counter.mjs';
 const definitions=JSON.parse(readFileSync(new URL('./household-tool-catalog.json',import.meta.url),'utf8')).products;
 const def=k=>definitions.find(d=>d.product===k&&d.workRoles?.length);
 const present=(s,p)=>s.people[p?.id]===p&&!p.dead&&!p.departed&&p.age>=18;
@@ -10,14 +11,18 @@ const staffed=(s,f)=>!!f.weekly?.length&&(f.weeklyWeek===s.week||s.week===1&&f.s
 const due=(s,x)=>x.replaceWeek<=s.week||durableUseDue(s,x);
 const workRole=(d,f)=>!!d&&!!f&&d.workRoles.some(r=>r.chain===f.chain&&r.stage===industryStage(f));
 const purchaseTool=(s,p,q,mode)=>{
- const f=s.industry.facilities[q.facility],d=def(q.product);
- const x=purchaseDurable(s,{payer:p,seller:f,definition:d,price:q.price,fittedFor:p.id});
- const c=s.industry.chains.find(c=>c.facilities.at(-1)===f.id);
+ const f=s.industry.facilities[q.facility],d=def(q.product),source=s.industry.facilities[q.source??q.facility];
+ const c=s.industry.chains.find(c=>c.facilities.at(-1)===source.id);
+ const outcome=q.source==null?null:purchaseFromOrdinaryCounter(s,p,c,d,q,{directStaffed:staffed(s,source)});
+ const x=outcome?.item??purchaseDurable(s,{payer:p,seller:f,definition:d,price:q.price,fittedFor:p.id});
+ if(mode==='explicit'&&x.replaced&&p.selectedTool===x.replaced)delete p.selectedTool;
+ if(outcome)industryReceipt(s,c,'ordinary durable counter wholesale',source.name,f.name,q.product,1,q.wholesale,[source.owner,f.owner],{supplier:source.id,facility:f.id,units:outcome.transfer.units,workers:outcome.transfer.workers});
  c.delivered++;
  const ledger=c.durableRetailSales??={units:0,receipts:0};
  ledger.units++;ledger.receipts+=q.price;
- ledger.last={week:s.week,actor:p.id,facility:f.id,item:x.id,paid:q.price,mode,...(x.replaced?{replaced:x.replaced}:{})};
- industryReceipt(s,c,'household durable tool purchase',f.name,p.name,q.product,1,q.price,[f.owner,p.id],{facility:f.id,possession:x.id,mode,...(x.replaced?{replaced:x.replaced}:{})});
+ if(outcome){ledger.counterUnits=(ledger.counterUnits??0)+1;ledger.wholesaleReceipts=(ledger.wholesaleReceipts??0)+q.wholesale;}
+ ledger.last={week:s.week,actor:p.id,facility:f.id,item:x.id,paid:q.price,mode,...(outcome?{source:source.id,wholesale:q.wholesale,serviceUnits:outcome.transfer.units}:{}),...(x.replaced?{replaced:x.replaced}:{})};
+ industryReceipt(s,c,'household durable tool purchase',f.name,p.name,q.product,1,q.price,[f.owner,p.id],{facility:f.id,possession:x.id,mode,...(outcome?{source:source.id,wholesale:q.wholesale}:{}),...(x.replaced?{replaced:x.replaced}:{})});
  return ledger.last;
 };
 // Weekly ordinary household purchases share the explicit counter sale and
@@ -47,7 +52,7 @@ export function settleOrdinaryToolDemand(s){
  }
 }
 
-export function toolOffers(s,p){if(s.ordinaryTools!==true||!present(s,p))return [];return s.industry.chains.flatMap(c=>{const q=c.durableRetail,d=q&&def(q.product),f=d&&s.industry.facilities[c.facilities.at(-1)];if(!f||f.closed||facilityWard(f)!==p.locationWard)return [];return [{facility:f.id,seller:f.name,product:d.product,label:d.label,stock:f.stock[d.product]||0,price:q.price,staffed:staffed(s,f),available:staffed(s,f)&&available(s,p)&&p.cash>=q.price&&(f.stock[d.product]||0)>0&&durablePurchaseSpace(s,p,d,{fittedFor:p.id}).affordable}];});}
+export function toolOffers(s,p){if(s.ordinaryTools!==true||!present(s,p))return [];return s.industry.chains.flatMap(c=>{const q=c.durableRetail,d=q&&def(q.product),f=d&&s.industry.facilities[c.facilities.at(-1)];if(!f||f.closed||facilityWard(f)!==p.locationWard)return [];const open=staffed(s,f);return [{facility:f.id,seller:f.name,product:d.product,label:d.label,stock:f.stock[d.product]||0,price:q.price,staffed:open,available:open&&available(s,p)&&p.cash>=q.price&&(f.stock[d.product]||0)>0&&durablePurchaseSpace(s,p,d,{fittedFor:p.id}).affordable},...ordinaryCounterOffers(s,p,c,d,{directStaffed:open})];});}
 export function toolView(s,p){return (p.durables??[]).filter(x=>def(x.item)&&x.owner===p.id).map(x=>({id:x.id,label:x.label,selected:p.selectedTool===x.id,due:due(s,x),conditionUnits:x.wearUse?.weightedUnits??0,canSelect:available(s,p)&&owned(p,x.id)===x&&!due(s,x)&&p.selectedTool!==x.id}));}
 export function ordinaryToolAction(s,p,line,advance){const [cmd,arg,product,...rest]=line.trim().split(/\s+/);if(s.ordinaryTools!==true||!available(s,p)||rest.length)throw Error('Ordinary tool action unavailable');
  const before=clockUnits(s),temporary=!p.rep&&!p.schedule;

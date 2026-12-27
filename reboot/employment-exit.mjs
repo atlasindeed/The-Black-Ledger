@@ -1,4 +1,5 @@
-import {TRANSIT_BASE_WAGE} from './transit-terms.mjs';
+import {routeExpansionBudget} from './transit-expansion.mjs';
+import {TRANSIT_BASE_WAGE,TRANSIT_BASE_STAFF,transitStaffLimit,TRANSIT_CASH_RESERVE} from './transit-terms.mjs';
 import {contractedWage} from './wage-contract.mjs';
 import {currentAppointmentNotice} from './appointment-notice.mjs';
 // Voluntary appointment exit. No new job or wages are awarded by resigning.
@@ -6,7 +7,7 @@ import {releaseTransitJob,unappointed,attachRosterEmployment} from './employment
 export const TRANSIT_EXIT_COMMANDS=new Set(['transitresign','transitretire','transitjobs','transitapply']);
 export const transitFullWage=(r,p=null,week=Infinity)=>p?contractedWage(r,p.id,week,TRANSIT_BASE_WAGE):TRANSIT_BASE_WAGE;
 const alive=p=>p&&!p.dead&&!p.departed;
-function vacancy(s,p,r){return !!r&&r.wards.includes(p.locationWard)&&r.workers.length<3&&r.cash>=r.workers.reduce((n,id)=>n+transitFullWage(r,s.people[id],s.week+2),transitFullWage(r))+(s.appointmentExitAutonomy?(r.formerWageClaims||[]).reduce((n,c)=>n+Math.max(0,c.amount-c.paid),0):0);}
+function vacancy(s,p,r){return !!r&&r.wards.includes(p.locationWard)&&r.workers.length<transitStaffLimit(r)&&(r.workers.length<TRANSIT_BASE_STAFF||routeExpansionBudget(s,r).affordable)&&r.cash>=(r.workers.length>=TRANSIT_BASE_STAFF&&r.capacityExpansion?TRANSIT_CASH_RESERVE:0)+r.workers.reduce((n,id)=>n+transitFullWage(r,s.people[id],s.week+2),transitFullWage(r))+(s.appointmentExitAutonomy?(r.formerWageClaims||[]).reduce((n,c)=>n+Math.max(0,c.amount-c.paid),0):0);}
 export function prepareTransitExit(s,p,line){
  const [action,arg,extra]=line.trim().split(/\s+/),r=s.transport?.routes[p?.transitJob],now=clockUnits(s);
  if(!TRANSIT_EXIT_COMMANDS.has(action)||extra||!alive(p)||p.age<18||s.people[p.id]!==p||p.restrictedUntil>now||(p.schedule&&forced(p))||isOccupied(p,now))throw Error('Need an available adult and an actual route appointment action.');
@@ -28,6 +29,7 @@ export function finishTransitExit(s,p,a){
   const n=p.knownTransitJobs?.[r?.id];if(p.sick||!unappointed(s,p)||!vacancy(s,p,r)||!currentAppointmentNotice(s,n,{ward:a.ward,rate:transitFullWage(r)}))return null;
   // Written current appointment is real; new service capacity begins next
   // period, and first incomplete coarse week does not receive full pay.
+  if(r.workers.length>=TRANSIT_BASE_STAFF&&r.capacityExpansion){r.capacityExpansion.worker=p.id;delete r.capacityExpansion.activatedWeek;}
   attachRosterEmployment(p,'transit',r);r.voluntaryHiring=true;p.transitApplication={week:s.week,unit:now,ward:a.ward,route:r.id,rate:n.rate};delete p.transitExit;event(s,p.name+' voluntarily accepted a local omnibus vacancy','omnibus appointment',[p.id],p.transitApplication);return p.transitApplication;
  }
  if(!r?.wards.includes(a.ward)||p.transitJob!==r.id||!r.workers.includes(p.id))return null;

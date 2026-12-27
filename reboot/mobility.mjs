@@ -1,7 +1,7 @@
 import {recordDurableActivity} from './durable-use.mjs';
 import {ordinaryOpportunityEnabled,ordinaryCoarseCandidate} from './ordinary-opportunity.mjs';
 import {recordAppointmentAssessment} from './appointment-autonomy.mjs';
-import {TRANSIT_CASH_RESERVE} from './transit-terms.mjs';
+import {TRANSIT_CASH_RESERVE,transitOperatingCapacity} from './transit-terms.mjs';
 import {activeWageContract} from './wage-contract.mjs';
 import {transitFullWage,settleFormerTransitWages} from './employment-exit.mjs';
 import {payNamedWage,payNamedDividend} from './named-income.mjs';
@@ -155,7 +155,8 @@ export function coarseCommutePlan(s,p,work=workWard(s,p)){
 // settlement remains unchanged. The policy is explicit pending long audits.
 export function physicalCommuteEnabled(s,p){
  const e=employmentIdentity(s,p);
- return s.chronologicalCommutes===true&&alive(p)&&e?.active&&Number.isSafeInteger(e.ward)&&e.ward>=0&&e.ward!==homeWard(s,p);
+ const expansionWorker=s.transitExpansion===true&&e?.kind==='transit'&&s.transport.routes[e.id]?.capacityExpansion?.worker===p.id;
+ return alive(p)&&e?.active&&Number.isSafeInteger(e.ward)&&e.ward>=0&&(expansionWorker||s.chronologicalCommutes===true&&e.ward!==homeWard(s,p));
 }
 export function physicalCommuteRecord(s,p){
  const old=p.physicalCommute;if(old?.week===s.week)return old;
@@ -174,7 +175,7 @@ export function planCoarseCommutes(s){
  // Coarse commuters reserve actual daily round trips and pay the same posted
  // ticket as a detailed rider. Their weekly travel time is retained in the record.
  for(const p of s.people.filter(p=>alive(p)&&!p.rep&&!isClinicProvider(s,p)&&!(s.government?.publicDesk?.clerk===p.id&&p.civicJob==='clerk')&&workWard(s,p)!=null)){
-  if(s.chronologicalCommutes===true&&(p.physicalCommute?.week===s.week-1||physicalCommuteEnabled(s,p))){settlePhysicalCommute(s,p);continue;}
+  if(physicalCommuteEnabled(s,p)||(s.chronologicalCommutes===true||s.transitExpansion===true)&&p.physicalCommute?.week===s.week-1){settlePhysicalCommute(s,p);continue;}
   const plan=coarseCommutePlan(s,p);if(!plan)continue;const {record,route:r,busDays:days}=plan;
   if(r){const paid=record.paid;pay(p,r,paid,'commuter tickets');r.weeklyRevenue+=paid;r.weekly+=days*2;r.rides+=days*2;s.transport.fares+=paid;s.transport.trips+=days*2;}
   p.lastCommute=record;recordDurableActivity(s,p,'travel',record.units,{settlement:'commute'});if(r)r.riders.push({person:p.id,days,paid:record.paid,journeys:days*2,source:'weekly commute aggregate'});
@@ -199,8 +200,11 @@ export function transitWeek(s){
  for(const r of s.transport.routes){
   r.workers=r.workers.filter(i=>alive(s.people[i])&&s.people[i].transitJob===r.id&&s.people[i].job==null);
   if(!r.voluntaryHiring&&r.workers.length<3&&r.cash>=6){const p=s.people.find(p=>ordinaryOpportunityEnabled(s)?ordinaryCoarseCandidate(s,p,{owner:r.owner,funded:r.cash>=6,commuteDays:coarseCommutePlan(s,p,r.wards[0])?.record.days||0,retirement:!!(p.transitExit&&(p.transitExit.kind==='retirement'||p.transitExit.week>=s.week-1))}):alive(p)&&p.age>=18&&p.age<65&&p.id>=100&&!p.rep&&!p.industryJob&&!p.civicJob&&p.transitJob==null&&!(p.transitExit&&(p.transitExit.kind==='retirement'||p.transitExit.week>=s.week-1))&&implicitRecruitmentAllowed(s,p));if(p){attachRosterEmployment(p,'transit',r);if(ordinaryOpportunityEnabled(s))p.ordinaryTransitHireWeek=s.week;}}
-  r.capacity=r.workers.length*30;
-  let wages=settleFormerTransitWages(s,r);for(const i of r.workers){const p=s.people[i],fraction=p.rep?Math.min(1,(p.schedule?.work?.['transit:'+r.id]||0)/(WORK_DAYS_PER_WEEK*2)):(p.ordinaryTransitHireWeek!=null||r.voluntaryHiring||activeWageContract(r,p.id,s.week))?(p.ordinaryTransitHireWeek===s.week||p.transitApplication?.week===s.week-1?0:p.lastCommute?.week===s.week&&p.lastCommute.work===r.wards[0]?coarseAttendance(s,p):0):coarseAttendance(s,p);const wage=Math.floor(transitFullWage(r,p,s.week)*fraction);let actual=0;if(wage&&r.cash>=wage){actual=payNamedWage(s,r,p,wage,'omnibus payroll','omnibus',r.id);if(!p.rep&&p.lastCommute?.week===s.week&&p.lastCommute.work===r.wards[0])recordDurableActivity(s,p,'work',Math.floor(fraction*WORK_DAYS_PER_WEEK*32),{settlement:'transit:'+r.id});wages+=wage;}recordAppointmentAssessment(s,p,'transit',r.id,fraction,wage,actual);}
+  // Only the extra appointment requires a prior paid service period. Refresh
+  // its eligibility from this settlement, not a lifetime activation promise.
+  if(r.capacityExpansion)delete r.capacityExpansion.activatedWeek;
+  r.capacity=r.capacityExpansion?transitOperatingCapacity(r):r.workers.length*30;
+  let wages=settleFormerTransitWages(s,r);for(const i of r.workers){const p=s.people[i],fraction=p.rep||r.capacityExpansion?.worker===i?Math.min(1,(p.schedule?.work?.['transit:'+r.id]||0)/(WORK_DAYS_PER_WEEK*2)):(p.ordinaryTransitHireWeek!=null||r.voluntaryHiring||activeWageContract(r,p.id,s.week))?(p.ordinaryTransitHireWeek===s.week||p.transitApplication?.week===s.week-1?0:p.lastCommute?.week===s.week&&p.lastCommute.work===r.wards[0]?coarseAttendance(s,p):0):coarseAttendance(s,p);const wage=Math.floor(transitFullWage(r,p,s.week)*fraction);let actual=0;if(wage&&r.cash>=wage){actual=payNamedWage(s,r,p,wage,'omnibus payroll','omnibus',r.id);if(!p.rep&&p.lastCommute?.week===s.week&&p.lastCommute.work===r.wards[0])recordDurableActivity(s,p,'work',Math.floor(fraction*WORK_DAYS_PER_WEEK*32),{settlement:'transit:'+r.id});wages+=wage;if(r.capacityExpansion?.worker===p.id&&r.capacityExpansion.activatedWeek==null&&r.workers.length>3&&actual>0){r.capacityExpansion.firstActivatedWeek??=s.week;r.capacityExpansion.activatedWeek=s.week;r.capacity=transitOperatingCapacity(r);}}recordAppointmentAssessment(s,p,'transit',r.id,fraction,wage,actual);}
   const surplus=r.weeklyRevenue-wages;
   r.retainedEarnings=Math.max(0,(r.retainedEarnings||0)+surplus);
   const ordinary=Math.max(0,surplus)*.5,prior=Math.max(0,r.retainedEarnings-Math.max(0,surplus));

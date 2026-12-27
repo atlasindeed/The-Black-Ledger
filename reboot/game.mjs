@@ -25,6 +25,7 @@ import {publishProvisionSearches} from './provision-demand.mjs';
 import {prepareKinProvision} from './kin-provision.mjs';
 import {payNamedWage,payNamedDividend} from './named-income.mjs';
 import {settleLocalTextile,prepareLocalTextileOrders,closeLocalTextileBudget} from './local-textile.mjs';
+import {beginAggregateRegionalTextiles,acquireAggregateFibre,exportAggregateTextiles,closeAggregateRegionalTextiles} from './aggregate-regional-textiles.mjs';
 import {settleStandingPayroll} from './standing-payroll.mjs';
 import {requestHouseholdRelief} from './household-relief.mjs';
 import {FORMATION_COMMANDS,prepareFormation,formationEnabled} from "./formation.mjs";
@@ -52,7 +53,7 @@ import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, invest
 import {settleWardFinance} from './ward-finance.mjs';
 import {capitalBalances} from './ledger-accounts.mjs';
 import {enablePoolLedger} from './pool-ledger.mjs';
-import { seedWardJobs, wardWorkers, prepareWardJob, WARD_JOB_COMMANDS, wardFood, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
+import { seedWardJobs, wardWorkers, prepareWardJob, WARD_JOB_COMMANDS, wardFood, settleLateTransitProvision, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
 import { seedGenealogy, ensureGenealogy } from './genealogy.mjs';
 import { initSocial, foundFamilies, socialAction, socialParticipants, socialMarriage, socialWeek, leaveCity, known, available, onVisit, prepareProfileEncounter, completeProfileEncounter } from "./social.mjs";
 import { initPopulationHealth } from "./health.mjs";
@@ -256,21 +257,22 @@ function commerce(s) {
   s.publicPayroll=0; // actual public receipts and salaries settle through civicWeek
   s.portWages = 0;
   resetWardFood(s);
-  region.stock.fibre = 400;
+  const aggregateRegionalTextiles=beginAggregateRegionalTextiles(s);
+  if(!aggregateRegionalTextiles)region.stock.fibre = 400;
   const localTextileOrders=s.clock?prepareLocalTextileOrders(s):null;
   for (const [i,w] of s.wards.entries()) {
     const opening=w.cash,openingTextiles=w.stock.textiles||0;
     const lots = w.workers / 50;
-    const raw = trade(region, w, "fibre", 100, lots,"cooperative fibre inputs");
+    const raw = aggregateRegionalTextiles?acquireAggregateFibre(s,i,aggregateRegionalTextiles):trade(region, w, "fibre", 100, lots,"cooperative fibre inputs");
     const inputCosts=opening-w.cash,afterInputs=w.cash;
     w.stock.fibre -= raw;
     w.stock.textiles = (w.stock.textiles||0)+raw;
     const domestic=s.clock?settleLocalTextile(s,i,localTextileOrders[i]):{lots:0,paid:0};
     const beforeExport=w.cash;
-    const exported=trade(w, region, "textiles", 300, w.stock.textiles,"cooperative textile exports");
+    const exported=aggregateRegionalTextiles?exportAggregateTextiles(s,i,aggregateRegionalTextiles):trade(w, region, "textiles", 300, w.stock.textiles,"cooperative textile exports");
     const exportReceipts=w.cash-beforeExport;
     s.exports += exported;
-    region.stock.textiles = 0; // external consumption; tracked as exported lots
+    if(!aggregateRegionalTextiles)region.stock.textiles = 0; // legacy aggregate external consumption
     const budget=Math.min(w.cash, raw * 200);
     const labor=s.clock?wardWorkers(s,i,raw,budget):{workers:[],wage:0};
     const aggregateWages=pay(w,town,budget-labor.wage,"aggregate cooperative payroll");
@@ -286,6 +288,7 @@ function commerce(s) {
     productionRecord(s,i,{raw,produced:raw,exported,...(s.clock?{domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})}:{}),aggregateWages,...labor,...meals});
     settleWardFinance(w,s.week,{opening,inputCosts,exportReceipts,namedPayroll:labor.wage,aggregatePayroll:aggregateWages,rawLots:raw,exportedLots:exported,openingTextiles,domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})});
   }
+  if(aggregateRegionalTextiles)closeAggregateRegionalTextiles(s,aggregateRegionalTextiles);
   if(s.clock){closeLocalTextileBudget(s,localTextileOrders);finishStapleRetail(s);settleCityFootwear(s);settleOrdinaryToolDemand(s);expireRepairRequests(s);forwardOrderWeek(s);}
 }
 const shiftWage=(p,b)=>b.rate + Math.min(6, p.skill) + 2 * p.school + (p.house && b.house ? 4 : 0);
@@ -648,6 +651,7 @@ function tick(s) {
   informationWeek(s);
   civicWeek(s);
   transitWeek(s);
+  settleLateTransitProvision(s);
   if(s.clock)finishConstruction(s);
   closeBooks(s);
   syncPropertySites(s);

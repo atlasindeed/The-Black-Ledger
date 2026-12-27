@@ -6,8 +6,9 @@ import {pay,trade,lawfulStandaloneFirm} from './market.mjs';
 import {controls,inputs} from './commerce.mjs';
 import {controlled} from './consumption.mjs';
 import {facilityWard} from './information.mjs';
-import {wardRoundTripUnits} from './mobility.mjs';
-import {actionUnits,clockUnits,isOccupied} from './action-time.mjs';
+import {wardRoundTripUnits,homeWard} from './mobility.mjs';
+import {actionUnits,budget,clockUnits,isOccupied,timeOf} from './action-time.mjs';
+import {ordinarySupplierAsk,prepareSellerAsk} from './seller-commodity-ask.mjs';
 import {commodityMarketNotice} from './commodity-market.mjs';
 import {event} from './actor-records.mjs';
 const catalog=JSON.parse(readFileSync(new URL('./ordinary-external-catalog.json',import.meta.url),'utf8'));
@@ -24,11 +25,12 @@ export const externalExportHeld=(s,f,item)=>orders(s).filter(o=>reserved(o)&&o.d
 const outsideHeld=(s,a,item)=>orders(s).filter(o=>reserved(o)&&(o.direction==='import'&&o.external===a.id||o.direction==='outside'&&o.supplier===a.id)&&o.item===item).reduce((n,o)=>n+o.quantity,0);
 const incomingOutside=(s,a,item)=>orders(s).filter(o=>pending(o)&&(o.direction==='export'&&o.external===a.id||o.direction==='outside'&&o.outsideBuyer===a.id)&&o.item===item).reduce((n,o)=>n+o.quantity,0);
 const actualFree=(s,a,item)=>Math.max(0,(a.stock[item]||0)-outsideHeld(s,a,item));
-export function enableOrdinaryExternal(s){
- if(s.ordinaryExternal)return s.ordinaryExternal;
+export function enableOrdinaryExternal(s,{autonomousBids=false}={}){
+ if(s.ordinaryExternal){if(autonomousBids===true)s.ordinaryExternalAutonomy=true;return s.ordinaryExternal;}
  const ids=new Set(catalog.participants.map(d=>d.id)),funds=catalog.participants.reduce((n,d)=>n+d.capital,0);
  if(ids.size!==catalog.participants.length||!catalog.participants.every(d=>whole(d.capital)&&whole(d.capacity)&&(!d.household||ids.has(d.household)))||s.region.cash<funds)throw Error('Actual regional capitalization required');
  const state={products:structuredClone(catalog.products),accounts:[],capitalized:funds};s.ordinaryExternal=state;
+ if(autonomousBids===true)s.ordinaryExternalAutonomy=true;
  for(const d of catalog.participants){const a={...d,cash:0,stock:{},paidWages:0,produced:0,consumed:0,sales:0};if(d.kind==='household')a.replacementDates=Array.from({length:d.members},()=>s.week);
   pay(s.region,a,d.capital,'outside institution capital');state.accounts.push(a);
  }
@@ -116,11 +118,11 @@ function localCartOffers(s,ward){
 function visible(s,p,direction,id){
  if(!actor(s,p))return [];
  const b=direction==='import'?s.firms[id]:s.industry.facilities[id],c=direction==='export'?s.industry.chains.find(c=>c.facilities.at(-1)===id):null,item=direction==='import'?inputs[b?.market]:c?.businessInput?.item;
- if(!b||b.closed||!item||!externalTradeAllowed(s,item,direction))return [];
+ if(!b||b.closed||!item||!externalTradeAllowed(s,item,direction)||direction==='export'&&!b.weekly?.length)return [];
  const w=direction==='import'?ward(s,b):facilityWard(b);
  if(p.locationWard!==w||!(direction==='import'?controls(s,p,b)&&lawfulStandaloneFirm(b):b.owner===p.id&&c&&!b.outside))return [];
  const rows=[];for(const q of s.ordinaryExternal.offers??[]){if(q.direction!==direction||q.item!==item||q.week!==s.week)continue;const a=lookup(s,q.external);for(const freight of localCartOffers(s,w)){
-  const putAside=direction==='import'?actualFree(s,a,item):Math.max(0,(b.stock[item]||0)-externalExportHeld(s,b,item)-orders(s).filter(o=>o.kind==='ordinary input freight'&&o.status==='reserved'&&o.supplier===b.id&&o.item===item).reduce((n,o)=>n+o.quantity,0)),ask=direction==='export'?(b.commodityAsk?.price??c.businessInput.price):q.price;
+  const putAside=direction==='import'?actualFree(s,a,item):Math.max(0,(b.stock[item]||0)-externalExportHeld(s,b,item)-orders(s).filter(o=>o.kind==='ordinary input freight'&&o.status==='reserved'&&o.supplier===b.id&&o.item===item).reduce((n,o)=>n+o.quantity,0)),ask=direction==='export'?ordinarySupplierAsk(s,c,b):q.price;
   const acceptable=ask<=q.price;
   const quantity=Math.min(q.quantity,putAside,freight.cartLoad,freight.outsideLoad,direction==='export'?buyerWant(s,a):room(b)-(b.freight||[]).reduce((n,x)=>n+x.qty,0));
   if(quantity>0)rows.push({...q,...freight,postedPrice:q.price,acceptable,price:ask,quantity,local:id,localWard:w,owner:p.id});
@@ -129,25 +131,68 @@ function visible(s,p,direction,id){
 }
 const same=(a,b)=>!!a&&!!b&&Object.keys(a).filter(k=>k!=='observedUnit').every(k=>a[k]===b[k]);
 export const EXTERNAL_ACTIONS=new Set(['readexternal','tradeexternal']);
+// A standing export ask and a one-off exterior bid are separate transactions.
+// Both must be the exact locally acquired current quote; accepting an exterior
+// bid never rewrites the ordinary supplier's standing domestic ask.
+function terms(q,mode){
+ if(!q)return null;
+ if(mode==='bid')return q.direction==='export'?{...q,standingAsk:q.price,price:q.postedPrice,acceptable:true,acceptedBid:true}:null;
+ return mode==null&&q.acceptable?q:null;
+}
+function fundedTerms(q,buyer,n){
+ if(!q||!buyer||!whole(n)||!n||n>q.quantity)return false;
+ const cost=n*q.price+q.cartFee+q.outsideFee;
+ return buyer.cash>=cost&&(q.direction!=='export'||buyer.cash-cost>=buyer.wage*buyer.shifts&&cost+Math.ceil(n/buyer.unitsPerShift)*buyer.wage<=n*buyer.ask);
+}
 export function prepareExternal(s,p,line){
- const [action,direction,id,external,cart,cargo,qty,...extra]=line.trim().split(/\s+/),n=Number(qty),local=Number(id);
- if(!EXTERNAL_ACTIONS.has(action)||!['import','export'].includes(direction)||extra.length||!actor(s,p)||isOccupied(p,clockUnits(s)))throw Error('Need a real available lawful local owner');
+ const [action,direction,id,external,cart,cargo,qty,mode,...extra]=line.trim().split(/\s+/),n=Number(qty),local=Number(id);
+ if(!EXTERNAL_ACTIONS.has(action)||!['import','export'].includes(direction)||extra.length||mode!=null&&(mode!=='bid'||direction!=='export')||!actor(s,p)||isOccupied(p,clockUnits(s)))throw Error('Need a real available lawful local owner');
  const offers=visible(s,p,direction,local);
  if(action==='readexternal'){if(!offers.length||external!=null)throw Error('No eligible actual public ordinary external offer at your controlled place');return {action,direction,local,units:actionUnits(action)};}
  const q=offers.find(x=>x.external===external&&x.cart===Number(cart)&&x.externalCarrier===cargo),known=p.knownExternal?.find(x=>same(x,q)),buyer=direction==='import'?s.firms[local]:lookup(s,external);
- if(!q||!q.acceptable||!known||!whole(n)||!n||n>q.quantity||buyer.cash<n*q.price+q.cartFee+q.outsideFee||direction==='export'&&(buyer.cash-n*q.price-q.cartFee-q.outsideFee<buyer.wage*buyer.shifts||n*q.price+q.cartFee+q.outsideFee+Math.ceil(n/buyer.unitsPerShift)*buyer.wage>n*buyer.ask))throw Error('Need actual observed funded external offer and remaining stock/room');
- return {action,direction,local,offer:q,quantity:n,units:actionUnits(action)};
+ if(!known||!fundedTerms(terms(q,mode),buyer,n))throw Error('Need actual observed funded external offer and remaining stock/room');
+ return {action,direction,local,offer:q,quantity:n,...(mode?{mode}:{}),units:actionUnits(action)};
 }
 export function finishExternal(s,p,a){
  if(!actor(s,p)||p.schedule?.current!==a||a.until!==clockUnits(s)||a.until-a.start!==actionUnits(a.action))return null;
  const current=visible(s,p,a.direction,a.local);
  if(a.action==='readexternal'){p.knownExternal=current.map(q=>({...q,observedUnit:clockUnits(s)}));return p.knownExternal;}
- const q=current.find(q=>same(q,a.offer)),n=a.quantity,buyer=a.direction==='import'?s.firms[a.local]:lookup(s,q?.external);
- if(!q||!q.acceptable||n>q.quantity||buyer.cash<n*q.price+q.cartFee+q.outsideFee||a.direction==='export'&&(buyer.cash-n*q.price-q.cartFee-q.outsideFee<buyer.wage*buyer.shifts||n*q.price+q.cartFee+q.outsideFee+Math.ceil(n/buyer.unitsPerShift)*buyer.wage>n*buyer.ask))return null;
+ const observed=current.find(q=>same(q,a.offer)),q=terms(observed,a.mode),n=a.quantity,buyer=a.direction==='import'?s.firms[a.local]:lookup(s,q?.external);
+ if(!fundedTerms(q,buyer,n))return null;
  const list=s.industry.forwardOrders??=[],o={...q,id:list.length,kind:'ordinary external freight',ownerTerritory:a.direction==='import'?'local':'external',firm:a.direction==='import'?q.local:null,facility:a.direction==='export'?q.local:null,quantity:n,cash:0,status:'reserved',orderedWeek:s.week,dueWeek:s.week+1};
  const amount=n*q.price+q.cartFee+q.outsideFee;pay(buyer,o,amount,'external freight escrow');list.push(o);
  if(a.direction==='import')(buyer.freight??=[]).push({externalOrder:o.id,reserved:true,item:q.item,qty:n,due:s.week+2});
- p.lastExternalOrder=o.id;event(s,p.name+' accepted an actual funded external offer','ordinary external escrow',[p.id],{order:o.id,direction:o.direction,item:o.item,quantity:n,amount});publish(s);return o;
+ p.lastExternalOrder=o.id;event(s,p.name+' accepted an actual funded external offer','ordinary external escrow',[p.id],{order:o.id,direction:o.direction,item:o.item,quantity:n,amount,...(q.acceptedBid?{acceptedBid:true,price:q.price}:{})});publish(s);return o;
+}
+
+// Ordinary proprietor chooses whether a posted exterior bid can clear actual
+// excess stock. Preserve already reserved domestic lots and one recorded week
+// of named local input sales; no guessed consumer interest or cash transfers.
+export function chooseExternalBid(s,p){
+ if(s.ordinaryExternalAutonomy!==true||!actor(s,p)||p.id===s.playerId||isOccupied(p,clockUnits(s))||p.schedule?.fatigue>=8||p.schedule?.awake>=6)return null;
+ const t=timeOf(clockUnits(s)),units=actionUnits('readexternal')+actionUnits('readcommodityask')+actionUnits('tradeexternal');
+ if(t.weekday!==6||t.dayUnit<32||t.dayUnit+actionUnits('tradeexternal')>48||budget(['sleep','eat','prepare','shop',units])>96||!p.rep&&p.locationWard!==homeWard(s,p))return null;
+ for(const c of s.industry?.chains||[]){
+  const f=s.industry.facilities[c.facilities.at(-1)],item=c.businessInput?.item;
+  if(!item||!f||f.owner!==p.id||!f.weekly?.length||!externalTradeAllowed(s,item,'export')||orders(s).some(o=>o.facility===f.id&&o.direction==='export'&&(pending(o)||o.orderedWeek===s.week)))continue;
+  const posted=visible(s,p,'export',f.id);if(!posted.length)continue;
+  const localSold=s.industry.journal.filter(r=>r.chain===c.id&&r.week===s.week&&r.kind==='local business input'&&r.item===item).reduce((n,r)=>n+r.qty,0);
+  const localHeld=orders(s).filter(o=>o.kind==='ordinary input freight'&&o.status==='reserved'&&o.supplier===f.id&&o.item===item).reduce((n,o)=>n+o.quantity,0);
+  const surplus=Math.max(0,(f.stock[item]||0)-externalExportHeld(s,f,item)-localHeld-localSold);
+  if(!surplus)continue;
+  const known=p.knownExternal?.filter(q=>q.direction==='export'&&q.local===f.id&&posted.some(a=>same(a,q)))??[];
+  if(!known.length){try{return prepareExternal(s,p,'readexternal export '+f.id);}catch{continue;}}
+  const book=p.knownCommodityAsk?.[f.id];
+  if(book?.week!==s.week){try{return prepareSellerAsk(s,p,'readcommodityask '+f.id);}catch{continue;}}
+  const cost=book.book?.outputCashCost;if(!whole(cost)||!cost)continue;
+  for(const q of known.sort((a,b)=>b.postedPrice-a.postedPrice||a.external.localeCompare(b.external)||a.cart-b.cart)){
+   if(q.postedPrice<cost)continue;
+   // Use the same validation as a manually accepted bid, including actual
+   // funded exterior buyer room, expenses, stock, and paid carrier availability.
+   for(let n=Math.min(surplus,q.quantity);n>=1;n--)try{return prepareExternal(s,p,`tradeexternal export ${f.id} ${q.external} ${q.cart} ${q.externalCarrier} ${n} bid`);}catch{}
+  }
+ }
+ return null;
 }
 export function settleExternalDispatch(s){
  if(!s.ordinaryExternal)return;
