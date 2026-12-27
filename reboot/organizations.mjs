@@ -1,4 +1,5 @@
 import { pay } from "./market.mjs";
+import {settleCombinedDebt} from "./liability-settlement.mjs";
 import {event, bond} from "./actor-records.mjs";
 import { resign } from "./careers.mjs";
 import { check } from "./encounters.mjs";
@@ -233,7 +234,7 @@ export function organizations(s) {
           q.debt > 0 &&
           roster.some((r) => q.partner === r.id || q.parents.includes(r.id)),
       );
-      if (kin) kin.debt -= pay(g, s.court, Math.min(kin.debt, 5));
+      if (kin) settleCombinedDebt(s,kin,g,5,{payerType:"organization"});
     }
     const due =
       (g.type === "company" ? 4 : g.type === "gang" ? 1 : 2) + roster.length;

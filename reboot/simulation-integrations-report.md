@@ -10,3 +10,18 @@ December 26, 2026. Matched source: public dev `914f7459` / private dev `8b5c1778
 | Background estate possessions | Two actual ordinary purchases, one with a named heir and one without, settled by controlled mortality at a real year boundary. Property ID and physical custody preserved; exact save/reload. | Recorded unclaimed custody is not sold automatically. |
 
 Family provision selection, ordinary funded item purchases, attendance, and estate custody reuse the existing settlement paths. No new funds or actors were introduced. The scheduler option is a saved experiment, not enabled by default. The final reconciled focused run passed all 12 checks, including existing possession and terminal regressions.
+
+## Prototype integration, 26 weeks
+
+All six actual prototype replays (two seeds; prior baseline, integrated default, chronological option) maintained 6,033,006d, valid holdings, unique accounts and employment records, and exact save/reload and next-week continuation.
+
+| Seed | Prior baseline hunger person-weeks | Integrated default | Chronological option | Integrated default paid tool sales |
+|---|---:|---:|---:|---:|
+| 1851 | 157 | 163 | 287 | 4 |
+| 1853 | 170 | 190 | 218 | 7 |
+
+Closed-firm counts were unchanged (4 and 1), and the dedicated tool seller still ended without sufficient payroll. The chronological option is not a default; higher cumulative hardship in the combined prototype warrants further investigation. Standalone improvements must be evaluated in the actual combined campaign before main promotion.
+
+## Combined personal debt
+
+Two seeded ordinary campaigns reproduced a spouse payment to the wrong creditor: 68d actual bank debt, only 4d received by the bank, 64d sent to the court even though the personal combined balance went to zero. Shared settlement now routes the full 68d to the bank, while preserving the total originally owed, sponsor capacity, and cash conservation. The same helper serves self-pay, family, and existing organizational support. The legacy stale bank-only component is reconciled to the recorded total before further settlement or inheritance, never re-created or recovered a second time. Four focused tests verify actual timed loan, ordinary CLI, mixed creditor accounting, inheritance, and exact replay. Nine neighboring estate and savings tests pass.

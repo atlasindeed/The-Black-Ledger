@@ -3,7 +3,7 @@ import {clearEmploymentPointer} from './employment.mjs';
 import {seededDisposition} from './disposition.mjs';
 import {event,chance,bond} from './actor-records.mjs';
 export {event,chance,bond} from './actor-records.mjs'; // compatibility only; implementation lives in one shared module.
-import {recordCourtPayment} from './justice.mjs';
+import {reconcileBankDebt,settleCombinedDebt} from './liability-settlement.mjs';
 import { transitSuccession } from './mobility.mjs';
 import { industrySuccession } from './industry.mjs';
 import { schedule } from './action-time.mjs';
@@ -141,6 +141,7 @@ export function death(s,p,cause) {
   const relatives=heirs(s,p).filter(q=>!p.excludedChildren?.includes(q.id));
   const heir=(successor&&!p.excludedChildren?.includes(successor.id)?successor:null)||relatives.find(q=>q.age>=18)||relatives[0]||s.people.find(q=>q!==p&&!q.dead&&!q.departed&&!q.rep&&q.age>=18)||s.people.find(q=>q!==p&&!q.dead&&!q.departed&&q.age>=18)||newResident(s);
   if(!heir)throw Error("No estate custodian available");
+  reconcileBankDebt(s,p);reconcileBankDebt(s,heir);
   const probate=captureEstate(s,p,{mode:"detailed",heir,successor});
   if(!heir.rep)detail(heir);
   industrySuccession(s,p,heir);transitSuccession(s,p,heir);
@@ -197,15 +198,7 @@ export function lives(s) {
       p.sick = 2;
       event(s, p.name + " caught fever", "illness", [p.id]);
     }
-    const due = Math.min(p.cash, p.debt, 4);
-    const bankDue = Math.min(due, p.bankDebt || 0);
-    if (bankDue) {
-      pay(p, s.bank, bankDue);
-      p.bankDebt -= bankDue;
-    }
-    pay(p, s.court, due - bankDue);
-    recordCourtPayment(s,p,p,due-bankDue, p.debt-bankDue-(p.bankDebt||0));
-    p.debt -= due;
+    settleCombinedDebt(s,p,p,4);
     settleNotes(s,p);
     if (s.week % 4 === 0) {
       // Affluent households purchase domestic service and property upkeep.
@@ -240,9 +233,7 @@ export function lives(s) {
           (q) => s.people[q.id] === q && q.debt && q !== p && p.trust[q.id] > 0,
         );
         if (debtor) {
-          const nonBank=debtor.debt-(debtor.bankDebt||0);
-          const paid=pay(p, s.court, Math.min(8, debtor.debt));
-          debtor.debt-=paid;recordCourtPayment(s,debtor,p,paid,nonBank);
+          settleCombinedDebt(s,debtor,p,8);
           bond(p, debtor, 1);
         }
       }
@@ -268,8 +259,7 @@ export function lives(s) {
     }
     const mate = s.people[p.partner];
     if (mate && p.debt){
-      const nonBank=p.debt-(p.bankDebt||0),paid=pay(mate,s.court,Math.min(mate.cash,p.debt));
-      p.debt-=paid;recordCourtPayment(s,p,mate,paid,nonBank);
+      settleCombinedDebt(s,p,mate,p.debt);
     }
     if (p.id !== s.playerId && p.partner == null && rng.next() < chance(0.15, p.traits.lust)) {
       const q = active.find(
