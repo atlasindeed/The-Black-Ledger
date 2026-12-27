@@ -1,3 +1,4 @@
+import {localIndustrialOpportunity,prepareIndustrialApplication} from './industrial-application.mjs';
 import {industrialEarnedExitPreview} from './industrial-wage-claims.mjs';
 import {observedAppointmentNet} from './work-journey.mjs';
 // Opt-in ordinary employment decisions. A named worker reacts only to their
@@ -28,6 +29,8 @@ function destination(s,p,j){
 export function beginAppointmentJourney(s,p){
  if(!s.appointmentExitAutonomy||!ready(s,p)||p.locationWard!==homeWard(s,p)||p.appointmentJourney||p.lastAppointmentDecision?.week===s.week||p.schedule?.current)return false;
  const t=timeOf(clockUnits(s));if(t.weekday!==6||t.dayUnit!==32)return false;
+ const opportunity=localIndustrialOpportunity(s,p);
+ if(opportunity){p.appointmentJourney={week:s.week,started:clockUnits(s),home:p.locationWard,destination:p.locationWard,kind:'industrial-application',employer:opportunity.facility,phase:'apply-industrial',opportunity,temporarySchedule:!p.schedule};return true;}
  const jobs=employmentRecords(s,p),j=jobs[0];if(jobs.length!==1||!j.active||!['transit','industry'].includes(j.kind))return false;
  // Industrial departure cannot yet settle accrued unpaid current-week work.
  // Respect that existing shared validator before starting a wasted journey.
@@ -46,7 +49,7 @@ export function beginAppointmentJourney(s,p){
 }
 function finish(s,p,status){
  const j=p.appointmentJourney;if(!j)return;
- p.lastAppointmentDecision={...j,status,ended:clockUnits(s),location:p.locationWard,actualAppointment:p.wardJob?.ward===j.home?{ward:j.home,since:p.wardJob.since}:null};
+ p.lastAppointmentDecision={...j,status,ended:clockUnits(s),location:p.locationWard,actualAppointment:j.kind==='industrial-application'&&p.industryJob===j.employer?{facility:j.employer,week:s.week}:p.wardJob?.ward===j.home?{ward:j.home,since:p.wardJob.since}:null};
  delete p.appointmentJourney;
  if(j.temporarySchedule&&!p.rep&&!p.schedule?.current)delete p.schedule;
  const {kind:appointmentKind,...facts}=p.lastAppointmentDecision;event(s,p.name+' completed a voluntary local appointment decision','ordinary appointment decision',[p.id],{...facts,appointmentKind});
@@ -54,10 +57,15 @@ function finish(s,p,status){
 export function cancelAppointmentJourney(s,p){const j=p.appointmentJourney,a=p.schedule;if(j&&a?.current?.appointmentJourney===j.started){a.lastInterrupted={action:a.current.action,unit:clockUnits(s)};delete a.current;a.busyUntil=clockUnits(s);}finish(s,p,'interrupted');}
 export function chooseAppointmentJourney(s,p){
  const j=p.appointmentJourney,t=timeOf(clockUnits(s));if(!j)return null;
+ if(j.kind==='industrial-application'&&j.phase==='industrial-completion'&&!p.schedule?.current){finish(s,p,p.industryJob===j.employer&&p.lastIndustrialApplication?.week===s.week&&p.lastIndustrialApplication.status==='accepted'?'accepted local funded industrial appointment':'industrial vacancy no longer available');return null;}
  if(!ready(s,p)||j.week!==s.week||t.weekday!==6||t.dayUnit>=64){finish(s,p,'interrupted');return null;}
  const stamped=a=>a?{...a,appointmentJourney:j.started}:null;
  const trip=dest=>{const a=travelPlan(s,p,dest,'walk');if(!a)finish(s,p,'one-off route unavailable');return stamped(a);};
  try{
+  if(j.kind==='industrial-application'){
+   if(j.phase==='apply-industrial'){j.phase='industrial-completion';return stamped(prepareIndustrialApplication(s,p,'lawfulapply '+j.employer));}
+   if(j.phase==='industrial-completion')return null;
+  }
   if(j.phase==='outbound'){
    if(!same(s,p,j)){j.phase='returning';}
    else if(p.locationWard!==j.destination)return trip(j.destination);

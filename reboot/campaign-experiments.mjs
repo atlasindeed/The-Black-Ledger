@@ -20,6 +20,7 @@ export const campaignExperiments=Object.freeze({
  'reopening-evidence':Object.freeze({flag:'ordinaryReopeningEvidence',description:'Let ordinary proprietors inspect actual local inputs before repeating a failed reopening'}),
  'municipal-budget-review':Object.freeze({flag:'municipalBudgetCharter',description:'Require actual named council approval for a finite appropriation of collected Town rents'}),
  'outlet-portfolio-review':Object.freeze({flag:'ordinaryOutletPortfolioReview',description:'Review existing paid local outlet capacity before committing further proprietor capital'}),
+ 'industrial-applications':Object.freeze({flag:'ordinaryIndustrialApplications',description:'Use timed local voluntary industrial applications and reciprocal cooperative transfers'}),
  'recorded-enterprise-obligations':Object.freeze({flag:'strictEnterpriseObligations',description:'Require an actual current recorded counterparty and authority for fictional enterprise transfers'})
 });
 export function selectCampaignExperiments(names=[]){

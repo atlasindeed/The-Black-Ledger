@@ -17,6 +17,7 @@ import {DEVELOPMENT_COMMANDS,finishDevelopment} from './development-action.mjs';
 import {finishChildSchool} from './child-school.mjs';
 import {beginAppointmentJourney,chooseAppointmentJourney,cancelAppointmentJourney} from './appointment-autonomy.mjs';
 import {chooseLocalApplication,finishLocalApplication} from './local-firm-application.mjs';
+import {finishIndustrialApplication} from './industrial-application.mjs';
 import {LOCAL_TRAINING_COMMANDS,chooseLocalTraining,finishLocalTraining} from './civic.mjs';
 import {finishIndustrialExit} from './industrial-exit.mjs';
 import {pendingMonthlyProvision,completeMonthlyProvision,expireMonthlyProvision} from './monthly-provision.mjs';
@@ -200,6 +201,7 @@ function complete(s,p){
  if(LOCAL_TRAINING_COMMANDS.has(cur.action))finishLocalTraining(s,p,cur);
  if(CIVIC_POLICY_ACTIONS.has(cur.action))finishCivicPolicy(s,p,cur);
  if(cur.localApplication)finishLocalApplication(s,p,cur);
+ if(cur.industrialApplication)finishIndustrialApplication(s,p,cur);
  if(cur.action==='eat'&&cur.executed)completeMonthlyProvision(s,p);
  if(cur.action==='fundstall')finishOutletPayroll(s,p,cur);
  if(processorCapitalCommands.has(cur.action))finishProcessorCapital(s,p,cur);
