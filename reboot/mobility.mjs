@@ -67,17 +67,35 @@ export function buyTransit(s,p,r){
 }
 const ticket=(s,p,r)=>p.transitTicket?.route===r.id&&p.transitTicket.day===Math.floor((s.clock.units??s.clock.elapsed*16)/96);
 const affordable=(s,p,r)=>ticket(s,p,r)||p.cash>=r.fare;
+// Spread the existing weekly seat budget across named service days, not
+// across actor tiers. Weekdays have twice the weight of a weekend day.
+// The cumulative allocation preserves the exact integer weekly total.
+export const dailyTransitEnabled=s=>['daily','windows'].includes(s.transitServicePolicy)&&s.chronologicalCommutes===true;
+export function routeDailyQuota(r,day){
+ const weights=[2,2,2,2,2,1,1],i=day%7;
+ const before=weights.slice(0,i).reduce((n,x)=>n+x,0);
+ return Math.floor(r.capacity*(before+weights[i])/12)-Math.floor(r.capacity*before/12);
+}
+export function routeWindowQuota(r,day,window){const cap=routeDailyQuota(r,day),weights=[2,1,2],before=weights.slice(0,window).reduce((n,x)=>n+x,0);return Math.floor(cap*(before+weights[window])/5)-Math.floor(cap*before/5);}
+const serviceWindow=unit=>Math.floor((unit%UNITS_PER_DAY)/32);
+export function routeSeatsRemaining(s,r){
+ const weekly=Math.max(0,r.capacity-r.weekly);if(!dailyTransitEnabled(s))return weekly;
+ const now=clockUnits(s),day=Math.floor(now/UNITS_PER_DAY),rows=r.riders.filter(x=>x.day===day),used=rows.reduce((n,x)=>n+(x.journeys||1),0);
+ let remaining=Math.min(weekly,routeDailyQuota(r,day)-used);
+ if(s.transitServicePolicy==='windows'){const window=serviceWindow(now),windowUsed=rows.filter(x=>Number.isSafeInteger(x.boardedUnit)&&serviceWindow(x.boardedUnit)===window).reduce((n,x)=>n+(x.journeys||1),0);remaining=Math.min(remaining,routeWindowQuota(r,day,window)-windowUsed);}
+ return Math.max(0,remaining);
+}
 export function travelPlan(s,p,destination,routeId=null){
  const from=p.locationWard??homeWard(s,p);
  if(from===destination)return null;if(!s.wards[destination])throw Error('Unknown district');
  if(routeId!=null&&routeId!=='walk'){
-  const r=s.transport.routes[routeId];if(!r||!r.workers.length||!r.wards.includes(from)||!r.wards.includes(destination)||!affordable(s,p,r)||r.weekly>=r.capacity)throw Error('No available affordable route between these districts');
+  const r=s.transport.routes[routeId];if(!r||!r.workers.length||!r.wards.includes(from)||!r.wards.includes(destination)||!affordable(s,p,r)||!routeSeatsRemaining(s,r))throw Error('No available affordable route between these districts');
   return {action:'travel',from,to:destination,route:r.id,hops:path(from,destination).length-1};
  }
  const available=routeId==='walk'?[]:s.transport.routes.filter(r=>r.wards.includes(from)&&r.wards.includes(destination)&&affordable(s,p,r)&&r.workers.length);
- const r=available.find(r=>r.weekly<r.capacity),route=path(from,destination);
+ const r=available.find(r=>routeSeatsRemaining(s,r)>0),route=path(from,destination);
  if(r&&route.length>2)return {action:'travel',from,to:destination,route:r.id,hops:route.length-1};
- const blocked=route.length>2&&routeId==null&&!r?available.find(r=>r.weekly>=r.capacity):null;
+ const blocked=route.length>2&&routeId==null&&!r?available.find(r=>!routeSeatsRemaining(s,r)):null;
  return {action:'travel',from,to:route[1]??destination,route:null,hops:1,...(blocked?{serviceFallback:{route:blocked.id,destination,reason:'capacity'}}:{})};
 }
 // Actual capacity-displaced walking: no mutating a route merely because an
@@ -86,11 +104,11 @@ export function travelPlan(s,p,destination,routeId=null){
 export function recordServiceFallback(s,p,reservation){
  const f=reservation?.serviceFallback,r=f&&s.transport.routes[f.route],now=clockUnits(s);
  if(!r||f.reason!=='capacity'||s.people[p?.id]!==p||!alive(p)||p.schedule?.current!==reservation||reservation.action!=='travel'||reservation.route!=null||reservation.start!==now||
-  reservation.from!==(p.locationWard??homeWard(s,p))||r.weekly<r.capacity||!r.workers.length||!affordable(s,p,r)||!r.wards.includes(reservation.from)||!r.wards.includes(f.destination)||path(reservation.from,f.destination).length<=2)return false;
+  reservation.from!==(p.locationWard??homeWard(s,p))||routeSeatsRemaining(s,r)>0||!r.workers.length||!affordable(s,p,r)||!r.wards.includes(reservation.from)||!r.wards.includes(f.destination)||path(reservation.from,f.destination).length<=2)return false;
  const day=Math.floor(now/UNITS_PER_DAY),key=[p.id,day,f.destination].join(':');
  const pending=r.displacedJourneys??={};
  if(Object.hasOwn(pending,key))return false;
- pending[key]={person:p.id,day,unit:now,from:reservation.from,destination:f.destination,source:'actual walking departure after capacity block'};
+ pending[key]={person:p.id,day,unit:now,from:reservation.from,destination:f.destination,source:'actual walking departure after capacity block',...(dailyTransitEnabled(s)?{dayQuota:routeDailyQuota(r,day),...(s.transitServicePolicy==='windows'?{windowQuota:routeWindowQuota(r,day,serviceWindow(now))}:{})}:{})};
  return true;
 }
 // A seat is consumed by actual boarding, not guessed from a future arrival.
@@ -98,7 +116,7 @@ export function recordServiceFallback(s,p,reservation){
 // An already boarded traveller keeps their seat across weekly settlement.
 function board(s,p,trip){
  const r=s.transport.routes[trip.route],from=p.locationWard??homeWard(s,p);
- if(s.people[p?.id]!==p||!alive(p)||!r||!r.workers.length||from!==trip.from||!affordable(s,p,r)||r.weekly>=r.capacity||!r.wards.includes(from)||!r.wards.includes(trip.to))return false;
+ if(s.people[p?.id]!==p||!alive(p)||!r||!r.workers.length||from!==trip.from||!affordable(s,p,r)||!routeSeatsRemaining(s,r)||!r.wards.includes(from)||!r.wards.includes(trip.to))return false;
  const day=Math.floor(clockUnits(s)/UNITS_PER_DAY);
  const hasTicket=ticket(s,p,r),paid=hasTicket?0:r.fare;
  if(!hasTicket){if(paid)pay(p,r,paid,'fare');p.transitTicket={route:r.id,day};s.transport.fares+=paid;r.weeklyRevenue+=paid;}
@@ -175,7 +193,7 @@ export function planCoarseCommutes(s){
  // Coarse commuters reserve actual daily round trips and pay the same posted
  // ticket as a detailed rider. Their weekly travel time is retained in the record.
  for(const p of s.people.filter(p=>alive(p)&&!p.rep&&!isClinicProvider(s,p)&&!(s.government?.publicDesk?.clerk===p.id&&p.civicJob==='clerk')&&workWard(s,p)!=null)){
-  if(physicalCommuteEnabled(s,p)||(s.chronologicalCommutes===true||s.transitExpansion===true)&&p.physicalCommute?.week===s.week-1){settlePhysicalCommute(s,p);continue;}
+  if(physicalCommuteEnabled(s,p)||(s.chronologicalCommutes===true||s.transitExpansion===true)&&p.physicalCommute?.week===s.week-1||dailyTransitEnabled(s)&&homeWard(s,p)!==workWard(s,p)){settlePhysicalCommute(s,p);continue;}
   const plan=coarseCommutePlan(s,p);if(!plan)continue;const {record,route:r,busDays:days}=plan;
   if(r){const paid=record.paid;pay(p,r,paid,'commuter tickets');r.weeklyRevenue+=paid;r.weekly+=days*2;r.rides+=days*2;s.transport.fares+=paid;s.transport.trips+=days*2;}
   p.lastCommute=record;recordDurableActivity(s,p,'travel',record.units,{settlement:'commute'});if(r)r.riders.push({person:p.id,days,paid:record.paid,journeys:days*2,source:'weekly commute aggregate'});
