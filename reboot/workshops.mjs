@@ -1,6 +1,7 @@
 // Opt-in workshop contracts. Demand comes only from actual shopping attempts.
 // A notice contains aggregate public orders, never a buyer's wallet or traits.
 import { industryTransferPrice } from './industry-production-terms.mjs';
+import {rankNetworkSuppliers} from './establishment-priors.mjs';
 import {facilityWard} from './information.mjs';
 import { pay, trade } from './market.mjs';
 import { budget as finances } from './business-judgment.mjs';
@@ -320,7 +321,8 @@ export function workshopInputDemand(s, source, input) {
 export function operate(s, item, source, { wage, markIdleLawfulPay, chain, receipt }) {
   const d = patterns[item],
     notice = s.workshops.board[item];
-  if (item === 'footwear' && !(source.stock.leather > 0)) source = s.region;
+  const sources=Array.isArray(source)?source:null;
+  if (!sources&&item === 'footwear' && !(source.stock.leather > 0)) source = s.region;
   for (const f of shops(s, item)) {
     if (f.closed) continue;
     const b = f.workshop;
@@ -368,7 +370,8 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
       b.idle++;
       continue;
     }
-    if (item === 'footwear' && !source.stock.leather) source = s.region;
+    if(sources){source=rankNetworkSuppliers(s,f,sources.filter(q=>!q.closed&&q.stock[d.input]>0),d.input,Math.max(0,lots-f.stock[d.input]))[0]??(item==='footwear'?s.region:null);}
+    else if (item === 'footwear' && !source.stock.leather) source = s.region;
     if (source && !source.closed && source.stock[d.input] > 0 && lots > f.stock[d.input]) {
       const bought = trade(source, f, d.input, d.cost, lots - f.stock[d.input]);
       recordMakerInput(s,f,d.input,source,bought,d.cost);

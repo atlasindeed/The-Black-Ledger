@@ -165,7 +165,7 @@ export function upgrade(s) {
   initWardFood(s);
   const result=ensureGenealogy(initSocial(initClock(initPopulationHealth(s))));syncPropertySites(result);syncPremises(result);return result;
 }
-export function start(seed = 1851, {extraIndustries=[],medicalServices=false,sourceOpeningItems=[],openingLandReservations=[],wardHouseholdWallets=false} = {}) {
+export function start(seed = 1851, {extraIndustries=[],medicalServices=false,sourceOpeningItems=[],openingLandReservations=[],wardHouseholdWallets=false,competitiveStapleNetwork=false,competitiveExchangeNetwork=false} = {}) {
   const names =
     "Kit Nell Ada Percy Rose Will Tom Esther Jane Eli Arthur Mary Edwin Flora Caleb May Olive John Ruth Archie".split(
       " ",
@@ -228,6 +228,8 @@ export function start(seed = 1851, {extraIndustries=[],medicalServices=false,sou
   if(sourceOpeningItems.length)s.sourceOpeningItems=[...sourceOpeningItems];
   foundFamilies(s);
   seedGenealogy(s);
+  if(competitiveStapleNetwork)s.ordinaryCompetitiveStapleNetwork=true;
+  if(competitiveExchangeNetwork)s.ordinaryCompetitiveExchangeNetwork=true;
   initIndustry(s,extraIndustries);
   initCivic(s);
   if(medicalServices)initClinic(s);
@@ -239,7 +241,7 @@ export function start(seed = 1851, {extraIndustries=[],medicalServices=false,sou
   ensureGenealogy(initSocial(initClock(initPopulationHealth(s))));
   seedWardJobs(s);
   for(const p of s.people.filter(p=>!p.dead&&!p.departed))observeOffers(s,p);
-  initializeOpeningHousing(s);
+  initializeOpeningHousing(s,competitiveStapleNetwork?openingLandReservations:[]);
   initOpeningInfrastructure(s,openingLandReservations);
   return s;
 }

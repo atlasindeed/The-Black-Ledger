@@ -1,3 +1,4 @@
+import {openingEstablishmentSizes,allocateCapacity,stageFacilities,openingMarket,rankNetworkSuppliers} from './establishment-priors.mjs';
 import {currentIndustrialHiringOffer,industrialNoticeRate,industrialPlannedPayroll,acceptIndustrialHiringOffer} from './industrial-hiring-offer.mjs';
 import {closeWageContract} from './wage-contract.mjs';
 import {aggregateHouseholdPayer} from './ward-household-wallet.mjs';
@@ -187,6 +188,30 @@ export function initIndustry(s,extraIndustries=[]){
 
     }
   }
+  if(s.ordinaryCompetitiveStapleNetwork)for(const c of s.industry.chains){
+    const t=catalog.definitions.find(t=>t.id===c.id),market=openingMarket(t);
+    if(!market||market.channel==='exchange'&&!s.ordinaryCompetitiveExchangeNetwork)continue;
+    const original=[...c.facilities];
+    c.network={source:[],carrier:[],processor:[]};
+    for(const [stage,id] of original.entries()){
+      const f=s.industry.facilities[id],node=t.nodes[stage],kind=node.kind,parts=openingEstablishmentSizes(s.seed,c.id,kind,f.capacityWorkers,market.stages[node.id].profile);
+      const funds=allocateCapacity(f.cash,parts),storage=allocateCapacity(f.capacity,parts),primary=allocateCapacity(PROCESSOR_PRIMARY_LIMIT,parts),secondary=allocateCapacity(PROCESSOR_SECONDARY_LIMIT,parts),limit=allocateCapacity(c.limit,parts);
+      const members=c.network[kind];members.push(id);
+      f.capacityWorkers=parts[0];f.capacity=storage[0];
+      if(kind==='processor')Object.assign(f,{networkPrimaryLimit:primary[0],networkSecondaryLimit:secondary[0],networkOutputLimit:limit[0]});
+      for(let k=1;k<parts.length;k++){
+        const owner=ownerPool.find(p=>!usedOpeningOwners.has(p.id));if(!owner)throw Error('Insufficient independent proprietors');
+        usedOpeningOwners.add(owner.id);
+        const label=market.stages[node.id].label;
+        const surname=owner.surname??owner.name.split(' ').at(-1),base=surname+' '+label,name=s.industry.facilities.some(q=>q.name===base)?base+' & Co. '+(k+1):base;
+        const n={...f,id:s.industry.facilities.length,name,owner:owner.id,shares:{[owner.id]:100},workers:[],capacityWorkers:parts[k],capacity:storage[k],cash:0,stock:{},weekly:[]};
+        delete n.pending;delete n.statement;
+        if(kind==='processor')Object.assign(n,{networkPrimaryLimit:primary[k],networkSecondaryLimit:secondary[k],networkOutputLimit:limit[k]});
+        pay(f,n,funds[k],'opening capital allocation');s.industry.facilities.push(n);members.push(n.id);
+      }
+    }
+    c.facilities=[original[0],...Object.values(c.network).flat().filter(id=>!original.includes(id)),...original.slice(1)];
+  }
   // A stable opening family may all take one trade; other positions cross household lines.
   const openingOwners=familyComponents?new Set(s.industry.facilities.map(f=>f.owner)):null,allOpeningOwnerFamilies=familyComponents?new Set([...openingOwners].map(id=>familyComponents.byActor.get(id))):null;
   for(const f of s.industry.facilities){
@@ -200,7 +225,7 @@ export function initIndustry(s,extraIndustries=[]){
     worker.nodes.push({node:f.nodeId,facility:f.id,preferredSlots,preferred,independent,unmetPreferred:Math.max(0,preferredSlots-preferred.length),unfilled:Math.max(0,f.capacityWorkers-f.workers.length)});
   }
   // Opening imported/harvested lots are existing inventory from pregame history.
-  for(const c of s.industry.chains){const transport=s.industry.facilities[c.facilities.at(-2)];transport.stock[c.raw]=c.processorRecipe?0:c.limit;c.opening=c.processorRecipe?0:c.limit;if(c.seasonal){const source=s.industry.facilities[c.facilities[0]];source.stock[c.raw]=600;c.opening+=600;}}
+  for(const c of s.industry.chains){if(c.network){const carriers=stageFacilities(s,c,'carrier'),sources=stageFacilities(s,c,'source'),raw=allocateCapacity(c.limit,carriers.map(f=>f.capacityWorkers));carriers.forEach((f,i)=>f.stock[c.raw]=raw[i]);c.opening=c.limit;if(c.seasonal){const harvest=allocateCapacity(600,sources.map(f=>f.capacityWorkers));sources.forEach((f,i)=>f.stock[c.raw]=harvest[i]);c.opening+=600;}continue;}const transport=s.industry.facilities[c.facilities.at(-2)];transport.stock[c.raw]=c.processorRecipe?0:c.limit;c.opening=c.processorRecipe?0:c.limit;if(c.seasonal){const source=s.industry.facilities[c.facilities[0]];source.stock[c.raw]=600;c.opening+=600;}}
   return s;
 }
 // A paid productive land right forms one actual source facility instance,
@@ -352,7 +377,7 @@ export function footwearView(s,p){
 function initFootwear(s,orders){if(!orders.length||shoeShop(s))return shoeShop(s);const owners=new Set([...s.firms,...s.industry.facilities].map(f=>f.owner));const founder=s.people.filter(p=>capable(p)&&!p.rep&&p.id>=66&&p.cash>=SHOE_CAPITAL+16&&!owners.has(p.id)&&p.industryJob==null&&!p.civicJob&&p.transitJob==null&&p.homeWard===SHOE_WARD).sort((a,b)=>(b.traits?.greed??0)-(a.traits?.greed??0)||a.id-b.id)[0];if(!founder)return null;
  const f={id:s.industry.facilities.length,chain:'footwear',stage:2,name:founder.surname+' Cobbler Workshop',role:'cobbler',outside:false,owner:founder.id,shares:{[founder.id]:100},workers:[],capacityWorkers:1,offered:0,capacity:10,cash:0,stock:{leather:0,footwear:0},weekly:[],closed:false,footwear:{localRetail:true,openingCapital:SHOE_CAPITAL,founder:founder.id,opened:s.week,bought:0,converted:0,made:0,sold:0,localSold:0,receipts:0,materialsPaid:0,wages:0}};
  pay(founder,f,SHOE_CAPITAL,'cobbler private capital');s.industry.facilities.push(f);return f;}
-function footwearWeek(s,producer,c){if(s.workshops)return operate(s,'footwear',producer,{wage,markIdleLawfulPay,chain:c,receipt});if(!s.clock)return;const orders=shoeOrders(s),f=initFootwear(s,orders);if(!f)return;const ledger=wardrobeLedger(f);f.weekly=[];f.weeklyEffort=0;markIdleLawfulPay(s,f);if(f.closed)return;
+function footwearWeek(s,producer,c){if(s.workshops)return operate(s,'footwear',producer,{wage,markIdleLawfulPay,chain:c,receipt});if(Array.isArray(producer))producer=producer.find(f=>!f.closed&&(f.stock.leather||0)>0)??producer[0];if(!s.clock)return;const orders=shoeOrders(s),f=initFootwear(s,orders);if(!f)return;const ledger=wardrobeLedger(f);f.weekly=[];f.weeklyEffort=0;markIdleLawfulPay(s,f);if(f.closed)return;
  // Buy only a real lot from the named livestock producer, before the same lot could be exported. Preserve unsold footwear.
  const repairs=eligibleRepairOrders(s,f);
  const repairBatch=Math.min(repairs.length,2)>=Math.max(1,wardrobeStock(f)+SHOE_YIELD-f.capacity);
@@ -421,7 +446,7 @@ export function settleCityFootwear(s){
 const STAPLE_PRICE=STAPLE_RETAIL_PRICE;
 const outletReserved=(f,item)=>f.outlet?.householdReserve?.item===item?1:0;
 function localStapleOffers(s,ward,item=null){
- const chains=(s.industry?.chains||[]).filter(c=>c.localRetail),direct=chains.flatMap(c=>{const f=s.industry.facilities[c.facilities.at(-1)];return f&&!f.closed&&facilityWard(f)===ward?c.goods.filter(g=>(item==null||item===g)&&uncommittedFinished(s,f,g)>0).map(g=>({c,f,item:g})):[];});
+ const chains=(s.industry?.chains||[]).filter(c=>c.localRetail),direct=chains.flatMap(c=>stageFacilities(s,c,'processor').flatMap(f=>f&&!f.closed&&facilityWard(f)===ward?c.goods.filter(g=>(item==null||item===g)&&uncommittedFinished(s,f,g)>0).map(g=>({c,f,item:g})):[]));
  const stalls=(s.industry?.facilities||[]).filter(f=>f.outlet&&!f.closed&&f.ward===ward&&f.outlet.openForWeek===s.week&&f.outlet.remainingUnits>=2&&f.weekly.some(id=>{const p=s.people[id];return alive(p)&&!p.sick&&p.industryJob===f.id;})).flatMap(f=>Object.keys(f.stock).filter(g=>(item==null||item===g)&&f.stock[g]>outletReserved(f,g)).map(g=>({c:chains.find(c=>c.goods.includes(g)),f,item:g})).filter(x=>x.c));
  return [...direct,...stalls];
 }
@@ -449,10 +474,10 @@ function fundedSoleProprietor(f,p){
 const pendingSourceRequest=(s,p)=>{const r=p.sourceProvisionRequest;if(r?.status==='pending')return r.dueWeek>=s.week;if(r?.status!=='allocated')return false;const f=s.industry?.facilities[r.facility],lot=r.kind==='outlet'?f?.outlet?.householdReserve:f?.sourceHouseholdLot;return lot?.requestUnit===r.requestedUnit;};
 export function sourceRetentionOffers(s,p){
  if(!p?.rep||!provisionActorReady(s,p)||pendingSourceRequest(s,p))return [];
- const source=(s.industry?.chains||[]).flatMap(c=>{const def=sourceProvisionDefinition(c),f=s.industry.facilities[c.facilities[0]];
+ const source=(s.industry?.chains||[]).flatMap(c=>stageFacilities(s,c,'source').flatMap(f=>{const def=sourceProvisionDefinition(c);
   if(!def||!fundedSoleProprietor(f,p)||p.locationWard!==facilityWard(f)||f.sourceHouseholdLot&&(f.sourceHouseholdLot.expiresWeek==null||f.sourceHouseholdLot.expiresWeek>s.week))return [];
   return [{facility:f.id,name:f.name,item:def.product}];
- });
+ }));
  const chains=(s.industry?.chains||[]).filter(c=>c.localRetail);
  const outlets=(s.industry?.facilities||[]).filter(f=>f.outlet&&fundedSoleProprietor(f,p)&&p.locationWard===facilityWard(f)&&!f.outlet.householdReserve).flatMap(f=>{
   const shipment=f.outlet.inTransit.find(q=>q.arrives===s.week+1&&q.quantity>0&&q.paid>0&&chains.some(c=>c.goods.includes(q.item)));
@@ -478,10 +503,10 @@ function ownedStapleOffers(s,p){
  const ward=p.locationWard,chains=(s.industry?.chains||[]).filter(c=>c.localRetail);
  if(!s.wards[ward])return [];
  const own=f=>fundedSoleProprietor(f,p)&&facilityWard(f)===ward;
- const source=chains.flatMap(c=>{const f=s.industry.facilities[c.facilities[0]],lot=f?.sourceHouseholdLot,definition=sourceProvisionDefinition(c);
+ const source=chains.flatMap(c=>stageFacilities(s,c,'source').flatMap(f=>{const lot=f?.sourceHouseholdLot,definition=sourceProvisionDefinition(c);
   return own(f)&&definition&&lot?.item===definition.product&&lot.qty===1&&(lot.expiresWeek==null||lot.expiresWeek>s.week)&&(f.stock[lot.item]||0)>=lot.qty?[{c,f,item:lot.item,sourceLot:true}]:[];
- });
- const direct=chains.flatMap(c=>{const f=s.industry.facilities[c.facilities.at(-1)];return own(f)?c.goods.filter(item=>uncommittedFinished(s,f,item)>0).map(item=>({c,f,item})):[];});
+ }));
+ const direct=chains.flatMap(c=>stageFacilities(s,c,'processor').flatMap(f=>own(f)?c.goods.filter(item=>uncommittedFinished(s,f,item)>0).map(item=>({c,f,item})):[]));
  const carts=(s.industry?.facilities||[]).filter(f=>f.outlet&&own(f)).flatMap(f=>{
   const held=f.outlet.householdReserve,items=Object.keys(f.stock).filter(item=>f.stock[item]>0);
   if(held&&items.includes(held.item)){items.splice(items.indexOf(held.item),1);items.unshift(held.item);}
@@ -860,7 +885,7 @@ function outletWeek(s,f){
  const trip=wardRoundTripUnits(MARKET_WARD,f.ward),inTransit=a.inTransit.reduce((n,x)=>n+x.quantity,0),stock=countStock(f),reservedService=Math.min(stock,previousDemand)*2;
  const capacity=Math.max(0,Math.min(OUTLET_LOAD,previousDemand-stock-inTransit,f.capacity-stock-inTransit,Math.floor((units-reservedService-trip)/2)));
  const batches=new Map();let sent=0;
- if(ready&&capacity>=ready.held){const shipment=dispatchForwardOrder(s,f,ready),c=s.industry.chains.find(c=>c.id==='roots'),producer=s.industry.facilities[shipment.from];batches.set('forward:'+ready.id,shipment);sent+=shipment.quantity;receipt(s,c,'outlet forward pickup',producer.name,f.name,shipment.item,shipment.quantity,0,[producer.owner,f.owner,...f.weekly],{order:ready.id,departureWeek:s.week,arrivalWeek:s.week+1,ward:f.ward});}
+ if(ready&&capacity>=ready.held){const shipment=dispatchForwardOrder(s,f,ready),producer=s.industry.facilities[shipment.from],c=s.industry.chains.find(c=>stageFacilities(s,c,'processor').some(f=>f.id===producer.id));batches.set('forward:'+ready.id,shipment);sent+=shipment.quantity;receipt(s,c,'outlet forward pickup',producer.name,f.name,shipment.item,shipment.quantity,0,[producer.owner,f.owner,...f.weekly],{order:ready.id,departureWeek:s.week,arrivalWeek:s.week+1,ward:f.ward});}
  const max=Math.min(capacity-sent,Math.floor(f.cash/OUTLET_WHOLESALE));for(let n=0;n<max;n++){const offers=available();if(!offers.length)break;const {c,f:producer,item}=offers[(s.week+n)%offers.length];pay(f,producer,OUTLET_WHOLESALE,'staple wholesale dispatch');producer.stock[item]--;c.delivered++;a.purchased++;a.materialsPaid+=OUTLET_WHOLESALE;(a.byGood[item]??={purchased:0,arrived:0,sold:0}).purchased++;const key=producer.id+':'+item,shipment=batches.get(key)||{from:producer.id,item,quantity:0,paid:0,departed:s.week,arrives:s.week+1,origin:MARKET_WARD,ward:f.ward,workers:[...f.weekly]};shipment.quantity++;shipment.paid+=OUTLET_WHOLESALE;batches.set(key,shipment);receipt(s,c,'outlet dispatch',producer.name,f.name,item,1,OUTLET_WHOLESALE,[producer.owner,f.owner,...f.weekly],{departureWeek:s.week,arrivalWeek:s.week+1,ward:f.ward});sent++;}
  if(sent){a.inTransit.push(...batches.values());a.lastWork.tripUnits=trip;a.lastWork.handlingUnits=sent*2;a.remainingUnits-=trip+sent*2;a.usedUnits+=trip+sent*2;a.lastDispatch={week:s.week,quantity:sent,ward:f.ward,workers:[...f.weekly]};}
  const owner=s.people[f.owner],r=owner?.sourceProvisionRequest;
@@ -874,8 +899,88 @@ export function finishStapleRetail(s){
  // Existing periodic appetite is explicitly elective, one extra serving at
  // most, and never before the purchaser's actual household core provision.
  for(const ward of s.wards.keys())settleWardElectiveStaples(s,ward);
- for(const c of s.industry.chains.filter(c=>c.localRetail)){const f=s.industry.facilities[c.facilities.at(-1)];spoilStaples(s,c,f);dividend(s,f);}
+ for(const c of s.industry.chains.filter(c=>c.localRetail))for(const f of stageFacilities(s,c,'processor')){spoilStaples(s,c,f);dividend(s,f);}
  for(const f of s.industry.facilities.filter(f=>f.outlet&&!f.closed))dividend(s,f);
+}
+function settleIndustryHouseholds(s,c,h,localWorkshops){
+    // Actual household purchases from the conventional exchange, with named payers.
+    if(h){
+      const customers=s.people.filter(p=>(!s.criminalMarkets||!controlled.has(h.product)||p.lastControlledWeek!==s.week)&&alive(p)&&p.age>=18&&!p.rep&&p.cash>=h.price&&p.id%h.cadence===s.week%h.cadence&&(s.ordinaryDurableLifecycle!==true||!h.possession||durableReplacementDue(s,p,{...h.possession,product:h.product})));
+      let funded=0,missed=0;const workmanship=qualityByBase(s,h.product)?{funded:0,missed:0}:null;
+      if(entryMeter(s)&&householdWorkshop(c,h))entryMeter(s)(h.product,customers.filter(p=>p.homeWard===workshopWard).map(p=>p.id));
+      for(const p of h.cap==null?customers:customers.slice(0,h.cap)){
+       let qualityChoice=null;const beforeCash=p.cash,regionalAvailable=s.region.stock[h.product]>0;
+       if(localWorkshops&&p.homeWard===workshopWard&&coarseAttendance(s,p,workshopWard)){
+        funded++;
+        const observed=offers(s,p,true);
+        const best=observed.filter(q=>q.product===h.product&&q.stock&&p.cash>=q.price&&(!s.region.stock[h.product]||q.price<=h.price)).sort((a,b)=>a.price-b.price)[0];
+        if(workmanship){qualityChoice=chooseWorkmanship(s,p,h,observed,best);if(qualityChoice.interested)workmanship.funded++;if(qualityChoice.missed)workmanship.missed++;if(qualityChoice.offer){const purchase=order(s,p,qualityChoice.offer,p,true);recordWorkmanshipChoice(s,p.durables.find(x=>x.id===purchase.item),qualityChoice,beforeCash,regionalAvailable);continue;}}
+        if(best){const purchase=order(s,p,best,p,true);recordWorkmanshipChoice(s,p.durables.find(x=>x.id===purchase.item),qualityChoice,beforeCash,regionalAvailable);continue;}
+        if(!(s.region.stock[h.product]>0)){failedVisit(s,p);missed++;}
+       }
+       if(!(s.region.stock[h.product]>0)){if(localWorkshops)continue;break;}
+       if(h.possession){if(s.ordinaryDurableLifecycle===true&&!durableReplacementDue(s,p,{...h.possession,product:h.product}))continue;const purchased=purchaseDurable(s,{payer:p,seller:s.region,definition:{...h.possession,product:h.product},price:h.price,household:true,replaceExpiredHousehold:true});recordWorkmanshipChoice(s,purchased,qualityChoice,beforeCash,regionalAvailable);c.durableSales??={};c.durableSales[h.product]=(c.durableSales[h.product]||0)+1;}
+       else{pay(p,s.region,h.price);consume(s,p,h.product,h.price,{seller:{kind:"exchange"}});s.region.stock[h.product]--;c.consumed[h.product]=(c.consumed[h.product]||0)+1;}
+       receipt(s,c,h.kind,'regional exchange',p.name,h.product,1,h.price,[p.id]);
+      }
+      if(localWorkshops)publishOrders(s,h.product,funded,missed,workmanship);
+    }
+}
+function settleCompetitiveStaples(s,c){
+ const sources=stageFacilities(s,c,'source'),carriers=stageFacilities(s,c,'carrier'),processors=stageFacilities(s,c,'processor');
+ const transfer=(sellers,buyer,wanted,kind)=>{
+  let remaining=Math.max(0,wanted);
+  const eligible=sellers.filter(f=>!f.closed&&(f.stock[c.raw]||0)>0);
+  const ordered=rankNetworkSuppliers(s,buyer,eligible,c.raw,wanted);
+  for(const seller of ordered){
+   if(!remaining)break;
+   const room=Math.max(0,buyer.capacity-Object.values(buyer.stock).reduce((a,b)=>a+b,0)),request=Math.min(remaining,room);
+   if(!request)break;
+   remaining-=move(s,c,seller,buyer,c.raw,request,kind,{supplier:seller.id,buyer:buyer.id});
+  }
+  return wanted-remaining;
+ };
+ const sourceEffort=sources.map(f=>{if(s.clock)expireSourceProvision(s,c,f);return wage(s,f,c);}),carrierEffort=carriers.map(f=>wage(s,f,c));
+ const prior=processors.map(f=>settleRootForward(s,c,f));
+ const secondary=c.goods[1],ordersByBuyer=new Map();
+ if(!c.localRetail&&s.ordinaryCoproductAllocation===true&&(s.region.stock[secondary]||0)===0)
+  for(const f of processors)for(const o of workshopInputDemand(s,f,secondary))ordersByBuyer.set(o.buyer,o);
+ let coproductNeed=[...ordersByBuyer.values()].reduce((n,o)=>n+o.quantity,0);
+ const exchangeStock=item=>(s.region.stock[item]||0)+processors.reduce((n,p)=>n+(p.stock[item]||0),0);
+ for(const [i,f] of processors.entries()){
+  const forward=prior[i],paid=Math.floor(wage(s,f,c,forward)*PROCESSOR_RAW_PER_WORKER),completed=Array.isArray(forward)?forward:forward?[forward]:[];
+  for(const order of completed){const carrier=s.industry.facilities[order.carrier];receipt(s,c,'forward raw delivery',carrier.name,f.name,c.raw,order.quantity,order.materials,[carrier.owner,f.owner,order.worker],{order:order.id,supplier:carrier.id,buyer:f.id});receipt(s,c,'forward order finished',f.name,f.name,order.item,order.quantity,order.paid,[order.worker,f.owner],{order:order.id});}
+  const reservedPrimary=completed.filter(o=>o.item===c.main).reduce((n,o)=>n+o.quantity,0);
+  const mainRoom=c.localRetail?f.networkOutputLimit-(f.stock[c.main]||0):c.limit-exchangeStock(c.main);
+  const desired=Math.max(0,Math.min(f.networkPrimaryLimit-reservedPrimary,mainRoom));
+  const secondaryRoom=c.localRetail?f.networkSecondaryLimit-(f.stock[secondary]||0):Math.min(f.networkSecondaryLimit,PROCESSOR_SECONDARY_LIMIT-exchangeStock(secondary));
+  const extraRoom=Math.max(0,secondaryRoom);
+  transfer(carriers,f,Math.max(0,Math.min(paid,desired+extraRoom)-(f.stock[c.raw]||0)),'delivered');
+  const raw=f.stock[c.raw]||0,reserve=Math.min(raw,paid,extraRoom,coproductNeed);
+  const primary=Math.min(raw-reserve,paid-reserve,desired),extra=Math.min(Math.max(0,raw-primary),Math.max(0,paid-primary),extraRoom);
+  coproductNeed-=reserve;
+  for(const [item,q] of [[c.main,primary],[secondary,extra]])if(q){f.stock[c.raw]-=q;f.stock[item]=(f.stock[item]||0)+q;c.converted+=q;c.byGood[item]=(c.byGood[item]||0)+q;receipt(s,c,'abstract conversion',f.name,f.name,item,q,0,f.weekly,{facility:f.id});}
+  if(c.localRetail&&c.id==='grain')for(const bakery of s.firms.filter(b=>b.market==='bread'&&!b.closed)){const q=move(s,c,f,bakery,'grain',Math.min(uncommittedFinished(s,f,'grain'),Math.max(0,12-(bakery.stock.grain||0))),'local business supply',{supplier:f.id,buyer:bakery.id});c.delivered+=q;}
+ }
+ if(c.localRetail&&!s.clock){for(const p of s.people.filter(p=>alive(p)&&p.age>=18&&!p.rep&&p.cash>=16&&(p.id+s.week)%7===0).sort((a,b)=>a.id-b.id)){
+  const goods=c.id==='grain'?['corn','grain']:p.id%2?[...c.goods].reverse():c.goods;
+  const item=goods.find(g=>processors.some(f=>(f.stock[g]||0)>0));const f=processors.find(f=>(f.stock[item]||0)>0);if(!f)break;
+  pay(p,f,4,'household provisions');f.stock[item]--;c.delivered++;c.consumed[item]=(c.consumed[item]||0)+1;receipt(s,c,'household consumption',f.name,p.name,item,1,4,[f.owner,p.id]);
+ }for(const f of processors)spoilStaples(s,c,f);}
+ if(!c.localRetail){
+  if(c.id==='livestock')footwearWeek(s,processors,c);
+  for(const f of processors)for(const good of c.goods){const q=move(s,c,f,s.region,good,f.stock[good]||0,'exchange sale',{supplier:f.id});c.delivered+=q;}
+ }
+ const h=demandDefinition(c),localWorkshops=s.workshops&&householdWorkshop(c,h);
+ if(localWorkshops)operate(s,h.product,carriers,{wage,markIdleLawfulPay,chain:c,receipt});
+ const season=s.week%52,yieldPerWorker=c.seasonal?(season>=28&&season<=43?24:0):12;
+ for(const [i,f] of sources.entries()){
+  const made=Math.min(Math.floor(sourceEffort[i]*yieldPerWorker),Math.max(0,f.capacity-Object.values(f.stock).reduce((a,b)=>a+b,0)));
+  if(made){f.stock[c.raw]=(f.stock[c.raw]||0)+made;c.created+=made;receipt(s,c,'farm output',f.name,f.name,c.raw,made,0,f.weekly,{facility:f.id});}
+  if(s.clock)prepareSourceProvision(s,c,f,made);
+ }
+ for(const [i,f] of carriers.entries())transfer(sources,f,Math.floor(carrierEffort[i]*12),'transport departure');
+ settleIndustryHouseholds(s,c,h,localWorkshops);
 }
 export function industryWeek(s){
   const d=s.industry;if(!d)return;
@@ -884,6 +989,7 @@ export function industryWeek(s){
   for(const c of d.chains)for(const id of c.facilities)settleIndustrialFormerClaims(s,d.facilities[id],c);
   const primaryPlans=planProcessorPrimary(s);
   for(const c of d.chains){
+    if(c.network){settleCompetitiveStaples(s,c);continue;}
     if(c.processorRecipe&&!s.clock)continue;
     if(c.directSource){directSourceWeek(s,c,d.facilities[c.facilities[0]]);continue;}
     const facilities=c.facilities.map(id=>d.facilities[id]),source=facilities[0],processor=facilities.at(-1),carriers=facilities.slice(1,-1),carrier=carriers.at(-1);
@@ -935,7 +1041,7 @@ export function industryWeek(s){
       // customer; households purchase only from available physical inventory.
       if(c.id==='grain'){
         const bakery=s.firms.find(b=>b.market==='bread'&&!b.closed);
-        if(bakery){const qty=move(s,c,processor,bakery,'grain',Math.min(processor.stock.grain||0,Math.max(0,12-(bakery.stock.grain||0))),'local business supply');c.delivered+=qty;}
+        if(bakery){const qty=move(s,c,processor,bakery,'grain',Math.min(s.ordinaryForwardOrderTemplates===true?uncommittedFinished(s,processor,'grain'):processor.stock.grain||0,Math.max(0,12-(bakery.stock.grain||0))),'local business supply');c.delivered+=qty;}
       }
       // The historical opening settlement has no named weekly provision
       // record. Preserve its original paid purchases; playable weeks use
@@ -960,28 +1066,7 @@ export function industryWeek(s){
     if(s.clock)prepareSourceProvision(s,c,source,made);
     // Settle upstream edges in reverse so a shipment cannot teleport through several carriers in one period.
     for(let i=carriers.length-1;i>=0;i--){const from=i===0?source:carriers[i-1],to=carriers[i],wanted=Math.min(Math.floor(carrierEffort[i]*12),from.stock[c.raw]||0);if(c.transportPolicy)carrierMove(s,c,to,from,to,c.raw,wanted,'transport departure');else move(s,c,from,to,c.raw,wanted,'transport departure');}
-    // Actual household purchases from the conventional exchange, with named payers.
-    if(h){
-      const customers=s.people.filter(p=>(!s.criminalMarkets||!controlled.has(h.product)||p.lastControlledWeek!==s.week)&&alive(p)&&p.age>=18&&!p.rep&&p.cash>=h.price&&p.id%h.cadence===s.week%h.cadence&&(s.ordinaryDurableLifecycle!==true||!h.possession||durableReplacementDue(s,p,{...h.possession,product:h.product})));
-      let funded=0,missed=0;const workmanship=qualityByBase(s,h.product)?{funded:0,missed:0}:null;
-      if(entryMeter(s)&&householdWorkshop(c,h))entryMeter(s)(h.product,customers.filter(p=>p.homeWard===workshopWard).map(p=>p.id));
-      for(const p of h.cap==null?customers:customers.slice(0,h.cap)){
-       let qualityChoice=null;const beforeCash=p.cash,regionalAvailable=s.region.stock[h.product]>0;
-       if(localWorkshops&&p.homeWard===workshopWard&&coarseAttendance(s,p,workshopWard)){
-        funded++;
-        const observed=offers(s,p,true);
-        const best=observed.filter(q=>q.product===h.product&&q.stock&&p.cash>=q.price&&(!s.region.stock[h.product]||q.price<=h.price)).sort((a,b)=>a.price-b.price)[0];
-        if(workmanship){qualityChoice=chooseWorkmanship(s,p,h,observed,best);if(qualityChoice.interested)workmanship.funded++;if(qualityChoice.missed)workmanship.missed++;if(qualityChoice.offer){const purchase=order(s,p,qualityChoice.offer,p,true);recordWorkmanshipChoice(s,p.durables.find(x=>x.id===purchase.item),qualityChoice,beforeCash,regionalAvailable);continue;}}
-        if(best){const purchase=order(s,p,best,p,true);recordWorkmanshipChoice(s,p.durables.find(x=>x.id===purchase.item),qualityChoice,beforeCash,regionalAvailable);continue;}
-        if(!(s.region.stock[h.product]>0)){failedVisit(s,p);missed++;}
-       }
-       if(!(s.region.stock[h.product]>0)){if(localWorkshops)continue;break;}
-       if(h.possession){if(s.ordinaryDurableLifecycle===true&&!durableReplacementDue(s,p,{...h.possession,product:h.product}))continue;const purchased=purchaseDurable(s,{payer:p,seller:s.region,definition:{...h.possession,product:h.product},price:h.price,household:true,replaceExpiredHousehold:true});recordWorkmanshipChoice(s,purchased,qualityChoice,beforeCash,regionalAvailable);c.durableSales??={};c.durableSales[h.product]=(c.durableSales[h.product]||0)+1;}
-       else{pay(p,s.region,h.price);consume(s,p,h.product,h.price,{seller:{kind:"exchange"}});s.region.stock[h.product]--;c.consumed[h.product]=(c.consumed[h.product]||0)+1;}
-       receipt(s,c,h.kind,'regional exchange',p.name,h.product,1,h.price,[p.id]);
-      }
-      if(localWorkshops)publishOrders(s,h.product,funded,missed,workmanship);
-    }
+    settleIndustryHouseholds(s,c,h,localWorkshops);
   }
   if(s.clock){
    settleFreight(s);
@@ -989,7 +1074,7 @@ export function industryWeek(s){
    for(const f of outlets(s)){outletWeek(s,f);reviewOutletDormancy(s,f);}publishWholesale(s);initOutlets(s);
    for(const p of s.people){const r=p.sourceProvisionRequest;if(r?.status==='pending'&&r.dueWeek<=s.week){r.status='lapsed';r.endedWeek=s.week;r.reason=r.kind==='outlet'?'No eligible local paid cart allocation at settlement':'No eligible local paid source allocation at settlement';}}
   }
-  for(const f of d.facilities)if(!f.construction&&!f.outlet&&f.chain!=='footwear'&&!(s.clock&&d.chains.some(c=>(c.localRetail||c.businessInput)&&c.facilities.at(-1)===f.id)))dividend(s,f);
+  for(const f of d.facilities)if(!f.construction&&!f.outlet&&f.chain!=='footwear'&&!(s.clock&&d.chains.some(c=>(c.localRetail||c.businessInput)&&stageFacilities(s,c,'processor').some(p=>p.id===f.id))))dividend(s,f);
 }
 // Optional authored ordinary business-input channel. The existing firm's
 // funded restocking decision remains authority; only actual local physical

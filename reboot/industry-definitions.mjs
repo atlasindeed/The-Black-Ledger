@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {validateProcessorRecipe} from './multi-input-production.mjs';
 import {validatePossessionDefinition} from './possessions.mjs';
+import {validateOpeningMarket} from './establishment-priors.mjs';
 const rows=JSON.parse(readFileSync(new URL('./industry-catalog.json',import.meta.url),'utf8'));
 const visuals=JSON.parse(readFileSync(new URL('./premise-visuals.json',import.meta.url),'utf8'));
 const positive=x=>Number.isSafeInteger(x)&&x>0;
@@ -47,6 +48,7 @@ export function validateIndustryDefinitions(definitions){
   if(d.durableRetail){const q=d.durableRetail;if(d.localRetail||d.householdDemand||d.businessInput||d.directSource||d.outside||d.employment!=='ordinary-local'||q.product!==d.main||!positive(q.price)||Object.keys(q).some(k=>!['product','price'].includes(k)))throw Error('Invalid durable retail definition '+d.id);}
   if(d.householdDemand){const h=d.householdDemand;if(!d.goods.includes(h.product)||!positive(h.price)||!positive(h.cadence)||h.cap!=null&&!positive(h.cap)||!label(h.kind))throw Error('Invalid abstract household demand: '+d.id);if(h.possession)validatePossessionDefinition({...h.possession,product:h.product});}
   if(d.processorRecipe)validateProcessorRecipe(d);
+  if(d.openingMarket!=null)validateOpeningMarket(d,d.openingMarket);
   ids.add(d.id);raw.add(d.raw);for(const g of d.goods)goods.add(g);
  }
  return definitions;

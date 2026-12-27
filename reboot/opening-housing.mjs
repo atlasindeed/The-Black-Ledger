@@ -65,7 +65,7 @@ function livingGroups(s){
  }
  return {groups,street:[...street],unresolved};
 }
-function geometry(s,groups){
+function geometry(s,groups,reserved=[]){
  const g=s.spatialLayout,plots=Object.values(g.plots),edges=Object.values(g.edges).flatMap(e=>e.polyline.slice(1).map((b,i)=>[e.polyline[i],b]));
  const used=[],buildings=[],anchors={};
  const wardRows=[
@@ -100,6 +100,7 @@ function geometry(s,groups){
     if(b.minX<g.geography.landBounds[0]+1||b.maxX>140||b.minY<g.geography.landBounds[1]+1||b.maxY>g.geography.landBounds[3]-1)continue;
     if(!(b.minY>10||b.maxY< -10))continue;
     if(plots.some(q=>overlap(b,q.bounds,.4))||used.some(q=>overlap(b,q,.38)))continue;
+    if(reserved.some(q=>overlap(b,q.bounds,.5)||intersects(q.frontage,g.nodes[q.streetNodeId],b,.3)))continue;
     if(edges.some(([a,z])=>intersects(a,z,b,3.55)))continue;
     chosen={...p,bounds:b};break;
    }
@@ -130,10 +131,10 @@ function geometry(s,groups){
  }
  return {buildings,anchors};
 }
-export function initializeOpeningHousing(s){
+export function initializeOpeningHousing(s,reserved=[]){
  if(s.openingHousing)return s.openingHousing;
  if(!s.spatialLayout||s.week!==1)throw Error('Opening housing initialization may only be called at new campaign start');
- const r=livingGroups(s),{buildings,anchors}=geometry(s,r.groups);
+ const r=livingGroups(s),{buildings,anchors}=geometry(s,r.groups,reserved);
  for(const id of r.street)anchors[id]={kind:'recorded street hardship',ward:s.people[id].homeWard,buildingId:null};
  for(const x of r.unresolved)anchors[x.person]={kind:'unresolved hardship',ward:x.ward,buildingId:null};
  const all=s.people.filter(alive);

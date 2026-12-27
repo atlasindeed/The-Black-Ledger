@@ -1,0 +1,22 @@
+{
+  "grain": {
+    "channel": "local-retail",
+    "stages": {"source": {"profile":"farm","label":"Arable Farm"}, "transport": {"profile":"smallTrade","label":"Cartage"}, "processor": {"profile":"smallTrade","label":"Grain Mill"}}
+  },
+  "dairy": {
+    "channel": "local-retail",
+    "stages": {"source": {"profile":"farm","label":"Dairy Farm"}, "transport": {"profile":"smallTrade","label":"Cartage"}, "processor": {"profile":"smallTrade","label":"Dairy Works"}}
+  },
+  "poultry": {
+    "channel": "local-retail",
+    "stages": {"source": {"profile":"farm","label":"Poultry Farm"}, "transport": {"profile":"smallTrade","label":"Cartage"}, "processor": {"profile":"smallTrade","label":"Poultry Market"}}
+  },
+  "roots": {
+    "channel": "local-retail",
+    "stages": {"source": {"profile":"farm","label":"Market Gardens"}, "transport": {"profile":"smallTrade","label":"Cartage"}, "processor": {"profile":"smallTrade","label":"Greengrocery"}}
+  },
+  "livestock": {
+    "channel": "exchange",
+    "stages": {"source": {"profile":"farm","label":"Stock Farm"}, "transport": {"profile":"smallTrade","label":"Cartage"}, "processor": {"profile":"smallTrade","label":"Provisions Works"}}
+  }
+}

@@ -1,3 +1,4 @@
+import {stageFacilities} from './establishment-priors.mjs';
 import {planProcessorPrimary} from './processor-output-plan.mjs';
 import {PROCESSOR_RAW_PER_WORKER,PROCESSOR_PRIMARY_LIMIT,PROCESSOR_SECONDARY_LIMIT,STAPLE_RETAIL_PRICE,STAPLE_WHOLESALE_PRICE,industryTransferPrice} from './industry-production-terms.mjs';
 // Experimental voluntary existing shareholder capital. All units are ordinary game lots.
@@ -5,14 +6,14 @@ import {pay} from './market.mjs';import {facilityWard} from './information.mjs';
 const alive=p=>p&&!p.dead&&!p.departed&&!p.sick&&p.age>=18;
 export const processorCapitalCommands=new Set(['offercapital','fundwork','declinecapital']);
 export function processorCapitalQuote(s,p,f,command='fundwork'){
- const fail=reason=>({eligible:false,reason}),c=s.industry?.chains.find(c=>c.facilities?.at(-1)===f?.id),carrier=c&&s.industry.facilities[c.facilities.at(-2)],ward=f&&facilityWard(f);
+ const fail=reason=>({eligible:false,reason}),c=s.industry?.chains.find(c=>stageFacilities(s,c,'processor').some(p=>p?.id===f?.id)),carrier=c&&(c.network?stageFacilities(s,c,'carrier').filter(q=>!q.closed&&facilityWard(q)===facilityWard(f)).sort((a,b)=>(b.stock[c.raw]||0)-(a.stock[c.raw]||0)||a.id-b.id)[0]:s.industry.facilities[c.facilities.at(-2)]),ward=f&&facilityWard(f);
  if(!s.clock||!f||!carrier||!c?.localRetail||f.closed||carrier.closed||f.outside||industryStage(f)!=='processor'||!industryPolicy(f).local)return fail('Need an open ordinary local processor and its real supplier.');
  if(!alive(p)||s.people[p.id]!==p||p.locationWard!==ward||facilityWard(carrier)!==ward)return fail('Need an available local actor at both establishments.');
  if(!(f.shares?.[p.id]>0))return fail('Need an existing shareholder title.');
  const observed=s.wards[ward].production?.last,localPaid=(observed?.regionalNamed||0)+Math.floor((observed?.paidStaple||0)/STAPLE_RETAIL_PRICE),localMarketSellers=new Set(s.industry.facilities.filter(v=>industryStage(v)==='processor'&&facilityWard(v)===ward&&!v.outside).map(v=>v.name)),paidWholesale=s.industry.journal.filter(r=>r.week===observed?.week&&r.kind==='outlet dispatch'&&r.amount>0&&localMarketSellers.has(r.from)).reduce((n,r)=>n+r.qty,0),paid=localPaid+paidWholesale;
  if(![s.week-1,s.week].includes(observed?.week)||!paid)return fail('No current previous paid provisions at this district.');
- const primaryLimit=planProcessorPrimary(s,observed?.week).get(f.id)?.primaryLimit??PROCESSOR_PRIMARY_LIMIT;
- const rate=industryPolicy(f).rate,maxWorkers=f.capacityWorkers,room=f.capacity-Object.values(f.stock).reduce((a,b)=>a+b,0),raw=Math.min(maxWorkers*PROCESSOR_RAW_PER_WORKER,room,carrier.stock[c.raw]||0),expected=Math.min(raw,Math.max(0,Math.min(primaryLimit,c.limit-(f.stock[c.main]||0)))+Math.max(0,PROCESSOR_SECONDARY_LIMIT-(f.stock[c.goods[1]]||0)),paid);
+ const primaryLimit=f.networkPrimaryLimit??planProcessorPrimary(s,observed?.week).get(f.id)?.primaryLimit??PROCESSOR_PRIMARY_LIMIT;
+ const rate=industryPolicy(f).rate,maxWorkers=f.capacityWorkers,room=f.capacity-Object.values(f.stock).reduce((a,b)=>a+b,0),raw=Math.min(maxWorkers*PROCESSOR_RAW_PER_WORKER,room,carrier.stock[c.raw]||0),expected=Math.min(raw,Math.max(0,Math.min(primaryLimit,(f.networkOutputLimit??c.limit)-(f.stock[c.main]||0)))+Math.max(0,(f.networkSecondaryLimit??PROCESSOR_SECONDARY_LIMIT)-(f.stock[c.goods[1]]||0)),paid);
  // Existing industryWeek can staff up to capacity and buy up to eight raw lots per worker.
  // Fund all payable potential payroll plus all feasible raw transfer, not only the first worker.
  const wages=maxWorkers*rate,inputPrice=industryTransferPrice(industryStage(carrier)),inputs=raw*inputPrice,required=wages+inputs,cost=Math.max(0,required-f.cash);
