@@ -13,9 +13,10 @@ import {street} from './ledger.mjs';
 import {nativeSegment,checksum,digest} from './route-proof.mjs';
 
 const [opening,out,...flags]=process.argv.slice(2);
-assert(opening&&out&&flags.every(x=>['--native','--graphic','--compact'].includes(x)),
- 'Pass the real unit-216 save and a new output directory, optionally --native or --graphic and --compact');
+assert(opening&&out&&flags.every(x=>['--native','--graphic','--compact','--bookings'].includes(x)),
+ 'Pass the real unit-216 save and a new output directory, optionally --native or --graphic, --compact and --bookings');
 const root=resolve(out), source=resolve(opening), inputHash=checksum(source);
+const bookings=flags.includes('--bookings'), choiceUnit=bookings?600:598;
 const compact=flags.includes('--compact'),graphic=flags.includes('--graphic');
 mkdirSync(root);
 copyFileSync(source,join(root,'life.json'));
@@ -30,27 +31,39 @@ function play(...orders){
  for(const order of orders){
   const before=s.clock.units;
   const menu=street(s,projectPlayer(s,calendar));
-  assert(menu.options.some(o=>o.line===order),order+' unavailable at '+before);
-  if(order==='step')step(s);else act(s,order);
+  const booking=bookings&&menu.booking?.line===order;
+  assert(booking||menu.options.some(o=>o.line===order),order+' unavailable at '+before);
+  // Independent oracle always uses individual ticks, including settlement.
+  if(booking){
+   const end=Number(order.split(' ')[2]);
+   while(s.clock.units<end)step(s);
+  }else if(order==='step')step(s);else act(s,order);
   assert.equal(census(s).money,money);
   const unit=s.clock.units;
   const file=(alternate?'extra-':'state-')+trace.length+'.json';
-  const keep=!compact||[230,598,672].includes(unit);
+  const keep=!compact||[230,choiceUnit,672].includes(unit);
   if(keep)save(s,join(root,file));
   trace.push({order,before,unit,cash:p.cash,food:projectPlayer(s,calendar).food_portions,
    sha256:digest(JSON.stringify(s)),...(keep?{file}:{})});
  }
 }
-function follow(n){play(...Array(n).fill('step'))}
+function follow(n){
+ const until=s.clock.units+n;
+ while(s.clock.units<until){
+  const reservation=bookings&&street(s,projectPlayer(s,calendar)).booking;
+  play(reservation&&Number(reservation.line.split(' ')[2])<=until?reservation.line:'step');
+ }
+ if(bookings&&until<672)assert(!p.schedule.current,'Do not interrupt a reservation');
+}
 play('go market','buybread','meet 16','buybread','walk 2','walk 1','eat');
 assert(known(p,s.people[16]));
 follow(18);
 play('idle 5h','sleep 8h','idle 5h','eat');
-follow(14);
+follow(bookings?16:14);
 play('idle 5h','sleep 8h','go market','buybread','buybread','walk 2','walk 1','eat');
-follow(24);
-play('idle 5h','sleep 8h','idle 5h','eat','idle 4h','idle 5h','sleep 8h','go market','buybread');
-assert.equal(s.clock.units,598);
+follow(bookings?28:24);
+play(bookings?'idle 4h':'idle 5h','sleep 8h','idle 5h','eat','idle 4h','idle 5h','sleep 8h','go market','buybread');
+assert.equal(s.clock.units,choiceUnit);
 const fork=join(root,trace.at(-1).file),prefix=trace.slice(),forkHash=checksum(fork);
 function finish(extra){
  alternate=extra;
@@ -58,14 +71,20 @@ function finish(extra){
  s=load(fork);
  p=s.people[s.playerId];
  assert.equal(digest(JSON.stringify(s)),forkHash);
- if(extra)play('buybread');else follow(2);
- play('walk 2','walk 1','eat','idle 5h','idle 2h','sleep 8h');
- follow(2);
+ if(extra)play('buybread');
+ else if(bookings)play('eat');
+ else follow(2);
+ play('walk 2','walk 1');
+ if(extra||!bookings)play('eat');
+ play('idle 5h','idle 2h','sleep 8h');
+ if(!extra||!bookings)follow(2);
  const h=projectPlayer(s,calendar);
  assert.equal(s.clock.units,672);
  assert.equal(h.home.kind,'rented');
  assert.equal(p.locationWard,h.home.id);
  assert.equal(p.job,0);
+ assert.equal(h.hungry,false);
+ assert(s.events.some(([, ,e])=>e?.kind==="lodging rent"&&e.unit===672&&e.cost===4&&e.actors.includes(p.id)));
  assert.equal(h.cash,extra?10:13);
  assert.equal(h.food_portions,extra?1:0);
  assert(known(p,s.people[16]));
@@ -78,7 +97,7 @@ function finish(extra){
 const normal=finish(false),extra=finish(true);
 assert.notEqual(normal.at(-1).sha256,extra.at(-1).sha256);
 if(graphic||flags.includes('--native')){
- const atMarket=nativeSegment({directory:join(root,'week'),source,trace:prefix,graphic,frames:[2,7,46,83]});
+ const atMarket=nativeSegment({directory:join(root,'week'),source,trace:prefix,graphic,frames:[2,7,bookings?prefix.length-2:46,prefix.length-1]});
  assert.equal(checksum(atMarket),forkHash);
  for(const [name,tail] of [['keep',normal],['buy',extra]]){
   const end=nativeSegment({directory:join(root,name),source:atMarket,trace:tail,graphic,frames:[0,tail.length-1]});

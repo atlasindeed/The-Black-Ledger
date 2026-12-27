@@ -1,3 +1,4 @@
+import {currentBooking,followBooking,describeOrder} from './scene-time.mjs';
 import {streetBookView,resolveCard,withConsequences} from './street-book-view.mjs';
 import {venueWorkView,venueWorkAction} from './venue-work.mjs';
 import {wardrobeAppearance} from '../../reboot/wardrobe.mjs';
@@ -31,7 +32,9 @@ export function street(s,hud){
  const p=s.people[s.playerId], duties=assignmentProjection(s,p);
  const people=visiblePeople(s,p).filter(q=>q!==p).map(q=>profileProjection(s,p,q)).filter(x=>x?.present);
  const options=[],unified=unifiedProfile(s),venueWork=venueWorkView(s);
- function add(line,label){options.push({line,label});}
+ const booking=unified?currentBooking(s):null;
+ function add(line,label){options.push({line,label:unified?describeOrder(s,line,label):label});}
+ if(booking)add(booking.line,booking.button);
  for(const x of people){
    if(!known(p,s.people[x.id]))add('meet '+x.id,'Meet '+(x.name??'visitor '+(people.indexOf(x)+1)+' · '+x.appearance.dress));
    else add('askduty '+x.id+' venue-reception','Ask '+(/^Known contact #/.test(x.name)?'about reception work':x.name+' for reception work'));
@@ -72,7 +75,7 @@ export function street(s,hud){
  }
  const streetBook=unified?streetBookView(s,hud,people):null;
  for(const person of people)if(/^Known contact #/.test(person.name))person.name='Familiar face';
- return {streetBook,service,profile:unified?'unified':'legacy',venueWork,people,duties,options,local,market,cast,venue,bakery:bakery?.name,suggestion:options.find(x=>x.line===next)??null};
+ return {booking,streetBook,service,profile:unified?'unified':'legacy',venueWork,people,duties,options,local,market,cast,venue,bakery:bakery?.name,suggestion:options.find(x=>x.line===next)??null};
 }
 export function streetOrder(s,hud,line,step){
  return withConsequences(s,()=>dispatch(s,hud,line,step));
@@ -81,10 +84,11 @@ function dispatch(s,hud,line,step){
  const menu=street(s,hud),card=menu.streetBook?.actions.find(row=>row.order===line);
  if(card)return resolveCard(s,card);
  if(!menu.options.some(x=>x.line===line))throw Error('That opportunity is no longer here.');
+ if(line===menu.booking?.line&&menu.booking)return followBooking(s,line,step);
  if(line.startsWith('venue-')){
   const [choice,site]=line.split(' '),kind=choice.slice(6),r=venueWorkAction(s,kind,site);
   if(kind==='observe')return 'Observed '+r.observation.name+' · public tavern frontage.';
-  if(kind==='shift')return r.actualWage>0?'Actual venue shift paid '+r.actualWage+'d.':'Shift not completed or unpaid.';
+  if(kind==='shift')return r.actualWage>0?'Earned '+r.actualWage+'d at '+menu.venueWork.observed.find(x=>x.siteId===site).name+'.':'Shift not completed or unpaid.';
   if(kind==='affiliation')return r.affiliationHeld?'Recorded affiliation accepted.':'Affiliation not accepted.';
   return r.appointed?'Regular venue appointment recorded.':'Appointment not accepted.';
  }

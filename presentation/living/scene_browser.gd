@@ -229,6 +229,8 @@ func draw(rows):
  controls.clear()
  var p=host.frame.player
  var r=host.frame.street
+ var booking=r.get("booking")
+ var busy=booking!=null and booking.occupied
  var journal=r.get("streetBook")
  var actions=journal.actions if journal!=null else []
  if not pending.is_empty():
@@ -247,7 +249,10 @@ func draw(rows):
  if not host.feedback.is_empty() and page in ["Here","Counter","Frontage"]:book.line(list,host.feedback,16)
  if page in ["Here","Frontage"]:
   if p.hungry:book.line(list,"Hungry    ·    %d portions on hand"%p.food_portions,16,book.GOLD)
-  if host.frame.get("ownActivity")!=null:book.line(list,"Now    /    "+str(host.frame.ownActivity).capitalize(),16)
+  if booking!=null:
+   book.line(list,booking.label,17,book.GOLD)
+   choice(booking.line,booking.button,book.submit.bind(booking.line),list)
+  elif host.frame.get("ownActivity")!=null:book.line(list,"Now    /    "+str(host.frame.ownActivity).capitalize(),16)
   if journal!=null:
    for notice in journal.limits:book.line(list,notice,16,book.GOLD)
   if counters.size():choice("Counters","Local counters    ·    %d"%counters.size(),select.bind("Counters"),list)
@@ -283,9 +288,13 @@ func draw(rows):
  elif page=="People":
   for person in r.people:
    choice("person-"+str(int(person.id)),identity(person),select.bind("Person",person.id),list)
+ if busy and page in ["Rest","Time","Travel"]:
+  book.line(list,booking.label+". Starting another activity interrupts it.",16,book.GOLD)
+  choice(booking.line,booking.button,book.submit.bind(booking.line),list)
  for x in r.options:
   var parts=x.line.split(" ")
   var verb=parts[0]
+  if verb=="follow":continue
   var group="Here"
   var label=x.label
   if verb in ["walk","go"]:group="Travel"
