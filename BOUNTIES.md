@@ -15,7 +15,7 @@ Include the source revision, seed, horizon, Node/Godot version and commands in e
 
 ### Current simulator development reference
 
-See [simulation integration evidence](reboot/simulation-integrations-report.md) for the latest development experiments. For #22, trace actual receipts and funded orders rather than merely raising quotas; for #24, distinguish actual household sponsorship and purchase timing from lack of income; for #25, measure stock, paid wear/replacement and repair against the pinned comparison. Keep the issue's historical benchmark unchanged when reproducing its results.
+See [simulation integration evidence](reboot/simulation-integrations-report.md) for the latest development experiments, and the [resumable annual observer](reboot/README.md#resumable-annual-audit) for #7. Independent benchmark verification remains useful. For #22, trace actual receipts and funded orders rather than merely raising quotas; for #24, distinguish actual household sponsorship and purchase timing from lack of income; for #25, measure stock, paid wear/replacement and repair against the pinned comparison. Keep the issue's historical benchmark unchanged when reproducing its results.
 
 ## Available challenges
 

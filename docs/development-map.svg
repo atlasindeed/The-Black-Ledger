@@ -4,8 +4,8 @@
 <rect x="0" y="0" width="1600" height="1312" fill="#172029" rx="8"/>
 <text x="20" y="34" font-size="30" font-weight="700" letter-spacing=".65">THE BLACK LEDGER  /  DEVELOPMENT &amp; RELEASE READINESS</text>
 <text x="20" y="61" font-size="20" fill="#f1d4a3" font-weight="700">Playable prototype — not release-ready</text>
-<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence f823c69</text>
-<text x="20" y="85" font-size="16" fill="#dbe2e7">Two native first weeks reached different outcomes. Longer campaigns, economic viability and a dependable desktop release remain open.</text>
+<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence a536992</text>
+<text x="20" y="85" font-size="16" fill="#dbe2e7">Two native first weeks replay exactly; measured economic autonomy expands, with long-horizon viability and desktop release open.</text>
 <g id="gate-opening-week"><title>A playable first week — PASSED. The regular post route and a separate casual worker route cover wages, food, introductions and housing. Native and terminal saves agree after every order. One branch records a shop loss, a later bootleg liquor conviction, an 18d fine and loss of the room. One seed and one employer. Acceptance: Two substantially different seven-day lives through ordinary UI actions, with food, lodging, paid work, relationships, a meaningful choice and persistent consequences; save/reopen and alternatives verified.</title>
 <rect x="20" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="34" y="132" font-size="20" font-weight="700">A playable first week</text>
@@ -14,7 +14,7 @@
 <text x="34" y="157" font-size="17" fill="#dbe2e7">Regular post or casual work, four verified</text>
 <text x="34" y="178" font-size="17" fill="#dbe2e7">endings after seven days on seed 1851.</text>
 </g>
-<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. Two 104-week seed pairs conserved 6,033,006d and reopened exactly. Hungry-person-weeks 3,602→3,503 and 3,502→3,199; both experimental endpoints had 16 open firms. Real funded replacement hiring, late bakery transactions and earned wage claims are verified separately; wider viability remains open. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
+<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. Two actual year-one integrated pairs: hungry-person-weeks 972→865 and 1,016→899; open firms 14→13 and 13→15. Total money6,033,006d, exact quarterly continuation. Earlier two-year evidence and remaining workforce/market risks are tracked in the report. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
 <rect x="544" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="558" y="132" font-size="20" font-weight="700">Viable everyday economy</text>
 <rect x="968" y="114" width="74" height="25" fill="#9a692e" rx="3"/>
@@ -79,13 +79,13 @@
 <text x="34" y="545.988" font-size="22" font-weight="700">clock</text>
 <text x="34" y="583.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-persistence"><title>Save &amp; replay — Demonstrated slice. Terminal commands save, recover and replay the same deterministic world. Evidence: M31: two-seed 13-week unified profile and save/restore parity. Older ordinary 200-year and full-world 100-year results are historical revision-pinned evidence; new unified century gate open.</title>
+<g id="unit-persistence"><title>Save &amp; replay — Demonstrated slice. Terminal commands save, recover and replay the same deterministic world. Evidence: All four campaign profiles support source fingerprint, annual save hash and next-week exact replay. An actual uninterrupted experimental two-year campaign matches the direct resumed equivalent, including annual/event records and final save.</title>
 <rect x="25" y="597.976" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="650.964" font-size="22" font-weight="700">Save &amp;</text>
 <text x="34" y="675.964" font-size="22" font-weight="700">replay</text>
 <text x="34" y="713.952" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-family"><title>Named families — Demonstrated slice. Named families, reciprocal marriage, descendants, and recorded local background introduction. Evidence: Century kinship replay; current two 10-year comparisons remove 61 coarse cross-ward matches using recorded presence. 375 native. Housing and hunger remain separate.</title>
+<g id="unit-family"><title>Named families — Demonstrated slice. Named families, reciprocal marriage, descendants, and recorded local background introduction. Evidence: Actual seeded kinship supports family-defined proprietor and workforce groups. The mature year-11 city records legal great-/great-great-parent paths; actual Abraham Chase tree shows 25 instead of nine people. Viewer access and existing kinship policy remain unchanged.</title>
 <rect x="150.125" y="468" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="159.125" y="520.988" font-size="21" font-weight="700">Named</text>
 <text x="159.125" y="544.988" font-size="21" font-weight="700">families</text>
@@ -107,7 +107,7 @@
 <text x="409.375" y="533.488" font-size="22" font-weight="700">Traits</text>
 <text x="409.375" y="583.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-durable-possessions"><title>Personal gear — Demonstrated slice. Stable physical item records, paid local stock-backed wardrobe variants, layered wearable slots, shared loose carrying space, title and estate custody. Evidence: Finite goods, paid lifecycle replacement and workshop repairs. Two matched 104-week continuations retire 344 actually replaced household vessels with unchanged sales, balances and wages. Optional maker histories trace 76 actual held workshop articles in two 13-week campaigns.</title>
+<g id="unit-durable-possessions"><title>Personal gear — Demonstrated slice. Stable physical item records, paid local stock-backed wardrobe variants, layered wearable slots, shared loose carrying space, title and estate custody. Evidence: Actual paid replacements retire344 expired household items and preserve35 fitted maker histories. Optional 31 paid premium pottery choices use two actual work units vs one and share ordinary replacement function; maker origin remains tied to actual title.</title>
 <rect x="275.25" y="597.976" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="284.25" y="650.964" font-size="21" font-weight="700">Personal</text>
 <text x="284.25" y="674.964" font-size="21" font-weight="700">gear</text>
@@ -125,19 +125,19 @@
 <text x="32" y="761.952" font-size="23" font-weight="700">Economy &amp; work</text>
 <text x="32" y="781.952" font-size="15" fill="#c5cfd5">10 demonstrated · 3 other records</text>
 <rect x="32" y="788.952" width="482.5" height="1" fill="#60707c"/>
-<g id="unit-jobs"><title>Funded named jobs — Demonstrated slice. Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events. Evidence: Actual local funded appointments and earned work; optional resignation preserves 40 real former-worker liabilities (78d paid, 18d outstanding across two 26-week trials). Existing cooperative duty pays actual partial claims from employer cash; default state parity verified.</title>
+<g id="unit-jobs"><title>Funded named jobs — Demonstrated slice. Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events. Evidence: Actual funded local appointments and paid named work. Earned former-worker wages persist as actual dated liability and settle only from employer receipts. Annual matched industrial claims366d, paid340d/owed26d. Optional physical early departure preserves actual home sleep, fare and attendance.</title>
 <rect x="25" y="800.952" width="150" height="113.012" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="847.458" font-size="22" font-weight="700">Funded</text>
 <text x="34" y="872.458" font-size="22" font-weight="700">named jobs</text>
 <text x="34" y="903.964" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-chains"><title>Representative chains — Demonstrated slice. Two representative chains maintain actual staff, inputs, carriage, output and payments. Evidence: Source-derived reusable definitions cover six chains; a new four-node paper chain inserts an actual warehouse without runtime edits. The 245-test checkpoint passed 200 years; current timed bakery and named coal inputs pass. Optional textile durable demand exposed a nonoperating mill; default correction awaits review. Explicit unified fresh prototype composes competitive workshops, repair, tool use and finite outside trade; two-seed 52-week checks conserve money but hunger remains worse than default; economic stability remains open.</title>
+<g id="unit-chains"><title>Representative chains — Demonstrated slice. Two representative chains maintain actual staff, inputs, carriage, output and payments. Evidence: Reusable four-stage definitions compile ordinary funded premises, owners and ten staff; two proprietor families and a worker family selected from actual graph; 13-week actual output, wages and consumers, unique employment and exact resume.</title>
 <rect x="25" y="917.964" width="150" height="113.012" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="964.47" font-size="15" font-weight="700">Representative</text>
 <text x="34" y="982.47" font-size="15" font-weight="700">chains</text>
 <text x="34" y="1020.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately. Evidence: Two 104-week paired campaigns: hunger person-weeks 3,602→3,503 and 3,502→3,199; both experimental endpoints had 16 open firms. 6,033,006d conserved and quarter saves reopen exactly. Long-horizon firm, household and circulation viability remains partial.</title>
+<g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately. Evidence: Two annual integrated matched pairs: hunger 972→865 and1,016→899; open14→13 and13→15; actual earned industrial claims366d, paid340d/owed26d. 6,033,006d conserved; broader long-term viability remains partial.</title>
 <rect x="25" y="1034.976" width="150" height="113.012" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="1051.976" font-size="11" font-weight="700" fill="#e5ded0">P1</text>
 <text x="34" y="1089.482" font-size="20" font-weight="700">Sustainable</text>
@@ -315,7 +315,7 @@
 <text x="671.636" y="1210.344" font-size="18" font-weight="700">provenance</text>
 <text x="671.636" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-staffed-vice-markets"><title>Staffed vice markets — Partial. Named market actors, ordinary capital and funded consumption in fictional illicit sectors. Evidence: Distinct staffed venues, finite inventory, actual consumers and paid liabilities tested; catalog and autonomous demand coverage incomplete.</title>
+<g id="unit-staffed-vice-markets"><title>Staffed vice markets — Partial. Named market actors, ordinary capital and funded consumption in fictional illicit sectors. Evidence: Shared named retail and actual finite stock: four26-week pairs corrected 1,101 wrong product labels;2,104 candidate purchases reconcile actual buyer, seller, item, price and stock. Recurring and wider independent venue agency still partial.</title>
 <rect x="793.982" y="998.375" width="94.509" height="176.417" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="802.982" y="1066.083" font-size="18" font-weight="700">Staffed</text>
 <text x="802.982" y="1087.083" font-size="18" font-weight="700">vice</text>
@@ -358,7 +358,7 @@
 <text x="1014" y="693.417" font-size="16" font-weight="700">management</text>
 <text x="1014" y="745.222" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-delegation"><title>Delegated empire — Partial. Scalable authority, ownership, staff, delegation and independent rivals across a diverse network. Evidence: The integrated checkpoint verifies bounded mandates and voluntary industry/transit title transfers. Broader legacy-equity rules, authority, competing empires and late-horizon economic viability remain open.</title>
+<g id="unit-delegation"><title>Delegated empire — Partial. Scalable authority, ownership, staff, delegation and independent rivals across a diverse network. Evidence: Existing enrolled organization successor assumes actual office/title; old personally funded mandate expires, actual earlier receipt remains paid. Two actual withdrawal/death pairs, exact replay; broader delegated empire remains partial.</title>
 <rect x="1124" y="613.611" width="115" height="141.611" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="1133" y="630.611" font-size="11" font-weight="700" fill="#e5ded0">P5</text>
 <text x="1133" y="682.417" font-size="17" font-weight="700">Delegated</text>
@@ -372,7 +372,7 @@
 <text x="1014" y="850.028" font-size="17" font-weight="700">transfers</text>
 <text x="1014" y="890.833" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-construction-crews"><title>Build crews — Demonstrated slice. New commissioned works require real timber, funded escrow, named workers and paid attended worker-days. Evidence: Existing paid bakery expansion and bridge regressions retained exactly. Optional local approved development right and funded materials/40 named worker-days creates vacant 65th registered shell; separate funded founding. Same NPC actor eligibility, optional and subject to actor choice.</title>
+<g id="unit-construction-crews"><title>Build crews — Demonstrated slice. New commissioned works require real timber, funded escrow, named workers and paid attended worker-days. Evidence: Two actual named NPC bakery expansions commission an existing mapped local property through shared timed action. Actual 120d company funds,4 timber and40 paid worker-days; level1→2, rent14→18, same title and footprint.</title>
 <rect x="1124" y="759.222" width="115" height="141.611" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="1133" y="820.028" font-size="22" font-weight="700">Build</text>
 <text x="1133" y="845.028" font-size="22" font-weight="700">crews</text>

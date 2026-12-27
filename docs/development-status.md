@@ -4,19 +4,30 @@
 
 ## Simulator development · 27 December 2026
 
-The integrated experimental profile combines finite transport, funded local appointments, regional food and textile supply, paid repairs and proprietor-authorized stock offers. It uses the same clock, custody and payment records as ordinary play.
+The integrated experimental profile builds on the shared clock and accounting. The second selected profile includes actual earned cooperative and industrial wages, durable owed balances and workshop production histories.
 
-| Matched two-year campaign | Ordinary prototype | Integrated experimental |
+| Same-engine annual comparison | Previous integrated profile | Current experimental profile |
 |---|---:|---:|
-| Seed 1851 hungry-person-weeks | 3,602 | 3,503 |
-| Seed 1853 hungry-person-weeks | 3,502 | 3,199 |
-| Currency throughout each campaign | 6,033,006d | 6,033,006d |
+| Seed 1851 hungry-person-weeks | 972 | 865 |
+| Seed 1853 hungry-person-weeks | 1,016 | 899 |
+| Seed 1851 open firms | 14 | 13 |
+| Seed 1853 open firms | 13 | 15 |
+| Currency | 6,033,006d | 6,033,006d |
 
-Each campaign reopens from quarterly snapshots with exact continuation. Both experimental endpoints had 16 open firms. Household replacement and six missed affordable bakery purchases have direct transaction evidence; competing individual effects on livelihoods vary.
+Both 52-week pairs reopen quarterly with exact next-week continuation. Actual industrial former-work obligations total 366d, of which 340d were paid and 26d remain outstanding. Earlier two-year matched prototype comparisons record 3,602→3,503 and 3,502→3,199 hungry-person-weeks.
 
-Further development options preserve earned cooperative and industrial wages and trace finished workshop units to paid inputs and named labour. Actual two-seed industrial exit trials recorded 40 former-worker liabilities, with 78d paid and 18d still outstanding. Two provenance comparisons followed 76 purchased articles with the rest of the simulation state unchanged. Stock-aware procurement is separately selectable. Household departure now respects industrial and transport holdings, and the estate display distinguishes the actual legal recipient from the next playable descendant.
+Recent system work:
 
-[Simulation integration report](../reboot/simulation-integrations-report.md) · [Terminal campaign profiles](../reboot/README.md). The next release gate is combined economic viability and the exact current native regression.
+- The definition-only four-stage paper chain assigns two actual proprietor families, a third supplying four workers, and six unrelated eligible staff. The actual two 13-week seeded chains paid wages and recorded 283 and 278 purchases.
+- Mature year-11 family records now show actual great- and great-great-relatives; the sampled family tree contains 25 recorded people rather than nine.
+- Existing local proprietors can choose funded venture expansion through the shared timed commission. Two seeded bakery expansions use 40 paid worker-days, 120d company funds and existing mapped premises; level1→2 with real rent.
+- Optional workmanship has a genuine paid manufacturing-capacity tradeoff; 31 premium household purchases were observed. Paid replacements preserve actual maker history.
+- 2,104 actual venue purchases now reconcile sold item, buyer, seller, price, stock and consumption history. Office changes expire stale personal spending authority without rewinding prior genuine receipts.
+- The annual observer supports all four campaign profiles with source/state hashes, persistent checkpoints and exact continuation. An uninterrupted two-year run and resumed equivalent have identical logs and save.
+
+[Detailed integration report](../reboot/simulation-integrations-report.md) · [Terminal profiles and annual audit](../reboot/README.md) · [Family industry authoring](../reboot/industry-opening-family-authoring.md).
+
+Broader household viability and complete native release checks remain active development gates. The earlier reviewed release results below retain their original source pins.
 
 ## Opt-in native view
 
