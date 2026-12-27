@@ -1,5 +1,7 @@
+import {identifyWorkJourney,recordWorkJourneyBoard,recordWorkJourneyArrival} from './work-journey.mjs';
 import {chooseTransitExpansion} from './autonomous-transit-expansion.mjs';
 import {affordableCommutePlan} from './commute-choice.mjs';
+import {recordOwnerInputAttendance} from './owner-input-attendance.mjs';
 import {recordDurableActivity} from './durable-use.mjs';
 import {SELLER_ASK_COMMANDS,finishSellerAsk,chooseSellerAsk,chooseCoarseSellerAsk} from './seller-commodity-ask.mjs';
 import {EXTERNAL_ACTIONS,finishExternal,chooseExternalBid} from './ordinary-external.mjs';
@@ -55,9 +57,10 @@ function choose(p,owned,s){
  const now=clockUnits(s),t=timeOf(now),day=t.dayUnit,a=schedule(p),house=homeWard(s,p);
  const clinicProvider=isClinicProvider(s,p),clinicOnly=clinicProvider&&!p.rep;
  const deskOnly=(s.government?.publicDesk?.clerk===p.id&&p.civicJob==='clerk'&&!p.rep)||clinicOnly;
- const go=(destination,intent=null)=>s.transport&&destination!=null&&destination>=0&&(p.locationWard??house)!==destination?(intent&&s.affordableCommutes===true?affordableCommutePlan(s,p,destination,intent):travelPlan(s,p,destination)):null;
+ const go=(destination,intent=null)=>s.transport&&destination!=null&&destination>=0&&(p.locationWard??house)!==destination?identifyWorkJourney(s,p,intent&&s.affordableCommutes===true?affordableCommutePlan(s,p,destination,intent):travelPlan(s,p,destination),intent,destination):null;
  if(p.restrictedUntil>now)return {action:day<24||day>=88?'sleep':'recovery',units:Math.min(4,p.restrictedUntil-now)};
- if(forced(p)){if(p.civicReviewJourney)cancelCivicReviewJourney(s,p);return {action:'forced rest'};}
+ if(forced(p)){if(p.civicReviewJourney)cancelCivicReviewJourney(s,p);if(s.ordinaryNetAppointmentChoice&&p.appointmentJourney)cancelAppointmentJourney(s,p);return {action:'forced rest'};}
+ if(s.ordinaryNetAppointmentChoice===true&&s.appointmentExitAutonomy){if(!p.appointmentJourney&&t.weekday===6&&day===32)beginAppointmentJourney(s,p);if(p.appointmentJourney){const decision=chooseAppointmentJourney(s,p);if(decision)return decision;}}
  if(s.civicPolicyCharter===true&&p.rep){if(!p.civicReviewJourney)beginCivicReviewJourney(s,p);if(p.civicReviewJourney){const review=chooseCivicReviewJourney(s,p);if(review)return review;}}
  const care=chooseMedical(s,p,now);if(care)return care;
  if(p.sick)return {action:'sleep',units:16};
@@ -135,6 +138,7 @@ function begin(s,p,activity,units){const a=schedule(p),act=asAction(activity);
  if(reservation.commuteChoice){const witness={...reservation.commuteChoice,unit:clockUnits(s),week:s.week,from:reservation.from,to:reservation.to};const summary=p.commuteChoiceSummary?.week===s.week?p.commuteChoiceSummary:(p.commuteChoiceSummary={week:s.week,workDecisions:0,homeDecisions:0});summary[witness.intent+'Decisions']++;p.lastCommuteChoice=witness;}
  if(reservation.mealDestination!=null&&p.mealTrip?.day!==reservation.mealDay)p.mealTrip={day:reservation.mealDay,ward:reservation.mealDestination,status:'travelling'};
  if(reservation.action==='travel'&&reservation.route!=null){boardTransitRide(s,p,reservation);const record=p.physicalCommute;if(record?.week===s.week&&reservation.boarding?.status==='boarded'){record.paid+=reservation.boarding.paid;record.rides++;if(!record.routes.includes(reservation.route))record.routes.push(reservation.route);}}
+ if(reservation.action==='travel'&&reservation.workJourney)recordWorkJourneyBoard(s,p,reservation);
  if(reservation.serviceFallback)recordServiceFallback(s,p,reservation);
  // Same purchase boundary as an explicit player command. A real local sale
  // atomically moves money and stock at action start, then consumes time.
@@ -165,7 +169,7 @@ function complete(s,p){
  if(cur.action==='industryresign')finishIndustrialExit(s,p,cur);
  if(cur.action==='wardapply'||cur.action==='wardresign')finishWardJob(s,p,cur);
  if(cur.action==='consultclinic')finishMedical(s,p,cur);
- if(cur.action==='travel'){travelStep(s,p,cur);if(cur.mealDestination!=null&&p.locationWard===cur.mealDestination&&p.mealTrip?.day===cur.mealDay){p.mealTrip.status='arrived';p.mealTrip.arrivedUnit=clockUnits(s);event(s,p.name+' reached a remembered public food destination','provision journey',[p.id],{ward:p.locationWard,day:cur.mealDay});}}
+ if(cur.action==='travel'){const moved=travelStep(s,p,cur);if(moved&&cur.workJourney)recordWorkJourneyArrival(s,p,cur);if(cur.mealDestination!=null&&p.locationWard===cur.mealDestination&&p.mealTrip?.day===cur.mealDay){p.mealTrip.status='arrived';p.mealTrip.arrivedUnit=clockUnits(s);event(s,p.name+' reached a remembered public food destination','provision journey',[p.id],{ward:p.locationWard,day:cur.mealDay});}}
  if(ASSOCIATION_COMMANDS.has(cur.action))finishAssociation(s,p,cur);
  if(cur.action===INCIDENT_COMMAND)finishIncident(s,p,cur);
  if(PREMISE_COMMANDS.has(cur.action))finishPremise(s,p,cur);
@@ -199,7 +203,7 @@ function accrue(s,p,delta){
  if(!observed||p.rep||cur.action!=='work')recordDurableActivity(s,p,cur.action,delta);const f=delta/UNITS_PER_DAYPART;
  if(cur.action==='sleep'||cur.action==='forced rest'){a.fatigue=Math.max(0,a.fatigue-f*2);a.awake=0;a.slept+=f;}
  else if(['idle','recovery','leisure'].includes(cur.action)){a.fatigue=Math.max(0,a.fatigue-f*.25);a.awake+=f;}
- else {a.fatigue+=f;a.awake+=f;if(cur.action==='work'&&cur.firm!=null){a.work[cur.firm]=(a.work[cur.firm]||0)+f;a.workDayUnits+=delta;}}
+ else {a.fatigue+=f;a.awake+=f;if(cur.action==='work'&&cur.firm!=null){a.work[cur.firm]=(a.work[cur.firm]||0)+f;a.workDayUnits+=delta;recordOwnerInputAttendance(s,p,cur,delta);}}
 }
 function scheduleActor(s,p,activity,units){
  const a=schedule(p);if(a.current){a.lastInterrupted={action:a.current.action,unit:clockUnits(s)};delete a.current;a.busyUntil=clockUnits(s);}

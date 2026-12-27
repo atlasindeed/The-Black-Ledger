@@ -103,19 +103,30 @@ export function possessionView(s,p){
   canEquip:available&&x.type==='person'&&x.holder===p.id&&!!x.slot&&!x.equipped&&fitMatches(p,x)&&carryingRemaining(p)+durableVolume(x)>=displaced(p,x).reduce((n,y)=>n+durableVolume(y),0),
   canPutAway:available&&x.type==='person'&&x.holder===p.id&&x.equipped&&carryingRemaining(p)>=durableVolume(x)}));
 }
-export function possessionAction(s,p,line,advance){
+function possessionIntent(s,p,line){
  const [command,id,...rest]=line.trim().split(/\s+/);
  if(!['equipitem','putawayitem','collectitem'].includes(command)||!id||rest.length)throw Error('Choose an owned possession');
  if(s.people[p?.id]!==p||!alive(p)||p.age<18||(!p.rep&&s.ordinaryDurableRepair!==true)||p.sick||p.schedule&&forced(p)||isOccupied(p,clockUnits(s))||p.restrictedUntil>clockUnits(s))throw Error('The owner is unavailable');
  const x=items(p).find(q=>q.id===id&&q.owner===p.id),v=possessionView(s,p).find(q=>q.id===id);
  const permitted=command==='equipitem'?'canEquip':command==='putawayitem'?'canPutAway':'canCollect';
  if(!x||!v?.[permitted])throw Error('Possession unavailable for that action');
- const now=clockUnits(s),temporary=!p.rep&&!p.schedule;advance(p,{action:'prepare'},1);if(temporary&&!p.schedule?.current)delete p.schedule;
- if(clockUnits(s)!==now+1||s.people[p.id]!==p||!alive(p)||!items(p).includes(x))throw Error('Possession action interrupted');
+ return {command,id,x};
+}
+function completePossession(s,p,{command,id,x}){
  if(command==='equipitem')wear(p,x);
  else if(command==='putawayitem')x.equipped=false;
  else{transfer(s,x,'person',p.id);delete x.ward;}
- return {item:x.id,action:command,unit:clockUnits(s)};
+ return {item:id,action:command,unit:clockUnits(s)};
+}
+export function possessionAction(s,p,line,advance){
+ const intent=possessionIntent(s,p,line),x=intent.x,now=clockUnits(s),temporary=!p.rep&&!p.schedule;
+ advance(p,{action:'prepare'},1);if(temporary&&!p.schedule?.current)delete p.schedule;
+ if(clockUnits(s)!==now+1||s.people[p.id]!==p||!alive(p)||!items(p).includes(x))throw Error('Possession action interrupted');
+ return completePossession(s,p,intent);
+}
+export function coarsePossessionAction(s,p,line,spend){
+ if(p?.rep||p?.id===s.playerId)throw Error('Detailed actor uses the timed possession action');
+ const intent=possessionIntent(s,p,line);spend(s,p,1);return completePossession(s,p,intent);
 }
 export function verifyPossessions(s){
  const ids=new Set();

@@ -1,7 +1,7 @@
 import {parseCampaignArguments,campaignUsage} from './campaign-arguments.mjs';
 import {startPrototype} from './prototype-profile.mjs';
 import {toolOffers,toolView} from './ordinary-tool.mjs';
-import {repairRequests} from './durable-repair.mjs';
+import {repairOffers} from './durable-repair.mjs';
 import {sellerAskView} from './seller-commodity-ask.mjs';
 import {civicPolicyView} from './civic-policy.mjs';
 import {monthlyProvisionText} from './monthly-provision-view.mjs';
@@ -221,7 +221,7 @@ for await (const line of rl) {
   if(line==="shoes"){console.log(footwearView(s,me));rl.prompt();continue;}
   if(line==="wardrobe"){const w=wardrobeOffers(s,me);console.log(w.local?w.seller+"\n"+w.offers.map(x=>(x.seller?x.seller+" · ":"")+x.product+" · "+x.label+" · "+x.price+"d · "+x.stock+" available").join("\n"):"Visit Market Ward for actual wardrobe offers.");rl.prompt();continue;}
   if(line==="tools"){console.log(JSON.stringify({localOffers:toolOffers(s,me),ownedTools:toolView(s,me)},null,2));rl.prompt();continue;}
-  if(line==="repairs"){const rows=repairRequests(s,me);console.log(rows.length?rows.map(q=>q.item+" · "+q.seller+" · "+q.price+"d on completed repair, possible condition "+q.condition+"→"+q.possibleCondition+"%, deposit now, collect locally after settlement").join("\n"):"No eligible observed local repair offers.");rl.prompt();continue;}
+  if(line==="repairs"){const rows=repairOffers(s,me);console.log(rows.length?rows.map(q=>q.item+" · ["+q.facility+"] "+q.seller+" · "+q.price+"d on completed repair, possible condition "+q.condition+"→"+q.possibleCondition+"%, deposit now, collect locally after settlement").join("\n"):"No eligible observed local repair offers.");rl.prompt();continue;}
   if(line==="possessions"){const a=possessionView(s,me);console.log(a.length?a.map(x=>x.id+" · "+x.label+" · "+x.condition+" · "+(x.equipped?"equipped":x.custody)+(x.wardName?" in "+x.wardName:"")).join("\n"):"No recorded durable personal possessions.");const c=carryingView(me);console.log("Carried space "+c.used+"/"+c.limit);rl.prompt();continue;}
   if(line==="provisions"){console.log([monthlyProvisionText(me),provisionsView(s,me)].filter(Boolean).join("\n"));rl.prompt();continue;}
   if(line==="processorcapital"){

@@ -74,7 +74,12 @@ export function chooseSellerAsk(s,p){
  const reference=k.local?k.reference:k.outside.nextPrice;
  let proposed=k.ask;
  if(reference>k.ask&&observed.stockShortage>0&&risk>=.35)proposed=reference;
- if(reference<k.ask&&k.onHand*3>=k.capacity&&risk>=.35)proposed=Math.max(reference,k.book.outputCashCost);
+ if(reference<k.ask&&k.onHand*3>=k.capacity&&risk>=.35){
+  // This is a surplus-driven reduction, not upward margin repricing.
+  // A cost floor above the existing ask rules out a reduction; it does
+  // not create a price increase on a falling reference.
+  const lower=Math.max(reference,k.book.outputCashCost);if(lower<k.ask)proposed=lower;
+ }
  if(proposed===k.ask)return null;
  try{return {...prepareSellerAsk(s,p,'setcommodityask '+f.id+' '+proposed),reason:'own observed paid costs and local offers'};}catch{return null;}
 }

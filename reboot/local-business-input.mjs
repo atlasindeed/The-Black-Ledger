@@ -20,7 +20,7 @@ export function prepareBusinessInput(s,p,line){
  }
  if(!int(supplier)||!int(qty)||Number(qty)<1)throw Error('buybusinessinput FIRM SUPPLIER QUANTITY');
  const known=p.knownBusinessInputs?.[b.id],offer=known?.offers?.find(x=>x.supplier===Number(supplier));
- if(known?.week!==s.week||known.ward!==p.locationWard||!offer||offer.item!==inputs[b.market]||Number(qty)>offer.quantity||!fundedBusinessBuyer(s,b)||room(b)<Number(qty)||b.cash<offer.price*Number(qty))throw Error('Need your acquired current local offer, actual paid workplace, cash and capacity');
+ if(known?.week!==s.week||known.ward!==p.locationWard||!offer||offer.item!==inputs[b.market]||Number(qty)>offer.quantity||!fundedBusinessBuyer(s,b)||room(b)<Number(qty)||b.cash<offer.price*Number(qty))throw Error('Need your acquired current local offer, actual recorded workplace attendance, cash and capacity');
  const live=localBusinessInputOffers(s,b,offer.item).find(x=>x.supplier===offer.supplier&&x.price===offer.price&&x.quantity>=Number(qty));
  if(!live)throw Error('The acquired counter offer is no longer available');
  return {action,buyer:b.id,ward:p.locationWard,offer:{...offer},quantity:Number(qty),units:actionUnits(action)};

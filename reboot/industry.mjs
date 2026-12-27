@@ -1,3 +1,5 @@
+import {ownerInputAttendance} from './owner-input-attendance.mjs';
+import {beneficialTitleAccount} from './title-holder.mjs';
 import {remoteCoreSponsor} from './provision-sponsorship.mjs';
 import {recordPaidToolWork} from './ordinary-tool.mjs';
 import {eligibleRepairOrders,performDurableRepair} from './durable-repair.mjs';
@@ -899,9 +901,12 @@ export function industryWeek(s){
 function staffedBusinessSupplier(s,f){
  return !!f&&!f.closed&&!f.outside&&f.weeklyWeek===s.week&&f.weekly.some(id=>{const p=s.people[id];return alive(p)&&!p.sick&&p.industryJob===f.id&&p.lastLawfulPay?.week===s.week&&p.lastLawfulPay.facility===f.id&&p.lastLawfulPay.amount>0;});
 }
+function paidBusinessWorker(s,b){
+ return b.payrollReceipt?.week===s.week?b.payrollReceipt.employees.find(x=>{const p=s.people[x.person];return x.paid>0&&!x.sick&&x.recordedWorkUnits>0&&alive(p)&&!p.sick&&p.job===b.id;})?.person:null;
+}
 export function fundedBusinessBuyer(s,b){
  if(!b||!s.firms.includes(b)||b.closed||!lawfulStandaloneFirm(b))return false;
- return b.shiftCost>0||b.payrollReceipt?.week===s.week&&b.payrollReceipt.employees.some(x=>{const p=s.people[x.person];return x.paid>0&&!x.sick&&x.recordedWorkUnits>0&&alive(p)&&!p.sick&&p.job===b.id;});
+ return b.shiftCost>0||paidBusinessWorker(s,b)!=null||!!ownerInputAttendance(s,b);
 }
 const ordinaryInput=(b,item)=>!!b&&!b.closed&&lawfulStandaloneFirm(b)&&inputs[b.market]===item&&!controlled.has(item)&&item!=='smuggled silk';
 const reservedBuyerRoom=b=>Math.max(0,b.capacity-Object.values(b.stock).reduce((a,x)=>a+x,0)-(b.freight||[]).reduce((a,x)=>a+x.qty,0));
@@ -936,7 +941,8 @@ export function tradeObservedBusinessInput(s,b,offer,wanted,{exact=false,observe
  const before=f.stock[live.item],buyerBefore=b.stock[live.item]||0;
  const quantity=s.ordinaryCommodityPricing===true?tradeCommodity(s,{scope:'ward:'+live.ward,seller:f,buyer:b,item:live.item,baseline:live.baseline,wanted:flexible?wanted:cap,category:'local business inputs',available:live.quantity,room:reservedBuyerRoom(b),buyerWard:live.ward,buyerId:b.id,supplierId:'facility:'+f.id,quotedPrice:live.price,ask:live.price}).quantity:trade(f,b,live.item,live.price,cap,'local business inputs');if(!quantity)return null;
  c.delivered+=quantity;
- const r={week:s.week,buyer:b.id,supplier:f.id,ward:live.ward,item:live.item,quantity,price:live.price,paid:quantity*live.price,stockBefore:before,stockAfter:f.stock[live.item],buyerStockBefore:buyerBefore,buyerStockAfter:b.stock[live.item],supplierWorkers:[...f.weekly],buyerPaidLabor:b.payrollReceipt?.week===s.week?b.payrollReceipt.paid:0,buyerCasualPaid:b.shiftCost||0,observation:{week:offer.week,ward:offer.ward,price:offer.price,quantity:offer.quantity,mode,observer}};
+ const ownerWork=b.shiftCost>0||paidBusinessWorker(s,b)!=null?null:ownerInputAttendance(s,b);
+ const r={week:s.week,buyer:b.id,supplier:f.id,ward:live.ward,item:live.item,quantity,price:live.price,paid:quantity*live.price,...(ownerWork?{buyerOwnerWork:ownerWork}:{}),stockBefore:before,stockAfter:f.stock[live.item],buyerStockBefore:buyerBefore,buyerStockAfter:b.stock[live.item],supplierWorkers:[...f.weekly],buyerPaidLabor:b.payrollReceipt?.week===s.week?b.payrollReceipt.paid:0,buyerCasualPaid:b.shiftCost||0,observation:{week:offer.week,ward:offer.ward,price:offer.price,quantity:offer.quantity,mode,observer}};
  const totals=c.businessInputFlow??={quantity:0,paid:0};totals.quantity+=quantity;totals.paid+=r.paid;totals.last=r;
  receipt(s,c,'local business input',f.name,b.name,live.item,quantity,r.paid,[f.owner,b.owner,...f.weekly],r);
  event(s,b.name+' paid a local named business supplier for '+live.item,'local business input',[f.owner,b.owner,...f.weekly],r);
@@ -951,11 +957,11 @@ function canPayPremiumInput(b,price){
 export function settleLocalBusinessInput(s,b,item,wanted,regionalPrice,{premium=false}={}){
  if(!s.clock||!(s.industry?.chains||[]).some(c=>c.businessInput)||!fundedBusinessBuyer(s,b)||!Number.isSafeInteger(wanted)||wanted<=0)return 0;
  let bought=0;
- // The actual paid worker at the buyer's own ward observes the local public
- // counter during the same ordinary workplace restock; no remote query.
+ // The actual paid worker or recorded working owner at the buyer's ward
+ // observes the local counter during ordinary restock; no remote query.
  const offers=localBusinessInputOffers(s,b,item,regionalPrice).filter(o=>s.ordinaryCommodityPricing!==true||(!premium?o.price<=regionalPrice:o.price>regionalPrice&&canPayPremiumInput(b,o.price)));
  for(const [i,offer] of offers.entries()){
-  const observer=b.shiftCost>0?b.lastShift?.worker:b.payrollReceipt?.employees.find(x=>x.paid>0&&!x.sick&&x.recordedWorkUnits>0&&alive(s.people[x.person])&&s.people[x.person].job===b.id)?.person;
+  const observer=b.shiftCost>0?b.lastShift?.worker:paidBusinessWorker(s,b)??ownerInputAttendance(s,b)?.person;
   const requested=s.ordinaryCommodityPricing===true&&i===offers.length-1?wanted-bought:Math.min(wanted-bought,offer.quantity);
   const r=tradeObservedBusinessInput(s,b,offer,requested,{observer:observer??null});if(r)bought+=r.quantity;
   if(bought===wanted)break;
@@ -1003,7 +1009,7 @@ function dividend(s,f){
   f.retainedEarnings=Math.max(0,(f.retainedEarnings||0)+surplus);
   const ordinary=Math.max(0,surplus)*.5,prior=Math.max(0,f.retainedEarnings-Math.max(0,surplus));
   const pool=Math.min(Math.floor(ordinary+(s.week%13===0?prior*.5:0)),f.retainedEarnings,Math.max(0,f.cash-300));
-  let distributed=0;for(const [id,share] of Object.entries(f.shares)){const p=s.people[id],amount=Math.floor(pool*share/100);if(p&&amount){payNamedDividend(s,f,p,amount,'industrial');distributed+=amount;}}
+  let distributed=0;for(const [id,share] of Object.entries(f.shares)){const p=beneficialTitleAccount(s,"industry",f,id),amount=Math.floor(pool*share/100);if(p&&amount){payNamedDividend(s,f,p,amount,'industrial');distributed+=amount;}}
   f.retainedEarnings-=distributed;if(f.outlet)f.outlet.dividends+=distributed;
 }
 

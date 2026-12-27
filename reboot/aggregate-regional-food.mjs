@@ -1,3 +1,4 @@
+import {planPooledFoodProcurement} from './pooled-food-procurement.mjs';
 // Optional representative regional food delivery. Existing physical portions
 // carry between settlements subject to expiry; fresh outside supply is made
 // available only when a real funded purchase clears, within a finite weekly
@@ -24,7 +25,7 @@ function initialize(s){
  return s.aggregateRegionalFoodMarket={firstWeek:s.week,calibratedPriorPaidPortions:priorPaidPortions,productionCapacityPortions,carryWeeks,firstStock:stock(s),firstImported:s.importedFoodPortions,stockWeek:stock(s)?s.week-1:null,totals:{...blank(),expired:0}};
 }
 export function beginAggregateRegionalFood(s){
- if(!s.aggregateRegionalFood){if(s.aggregateRegionalFoodMarket)throw Error('Saved regional food market cannot silently revert to legacy restock');return null;}
+ if(!s.aggregateRegionalFood){if(s.aggregateRegionalFoodMarket||s.aggregateRegionalFoodProcurement===true)throw Error('Pooled or saved regional food policy requires the finite regional market');return null;}
  // This option is a playable settlement boundary. Keep original opening
  // settlement migration intact and calibrate from its actual receipts.
  if(!s.clock)throw Error('Regional food policy requires the playable calendar');
@@ -37,6 +38,11 @@ export function beginAggregateRegionalFood(s){
  if(expired){s.region.foodPortions-=expired;s.region.stock.food=Math.ceil(stock(s)/PORTIONS_PER_LOT);m.stockWeek=null;}
  const prior=s.region.poolLedger?.pending?.received??{};
  const current={week:s.week,opening,expired,openingImportCounter:s.importedFoodPortions,openingCashReceipts:{aggregate:prior['aggregate food imports']??0,named:prior['named food imports']??0},named:blank(),aggregate:blank(),byWard:s.wards.map((w,ward)=>({ward,named:blank(),aggregate:blank()})),...blank()};
+ if(s.aggregateRegionalFoodProcurement===true){
+  const gross=s.wards.reduce((n,w)=>n+w.workers,0),offered=stock(s)+Math.min(m.productionCapacityPortions,remainingPortionStorage(s));
+  if(!whole(gross)||!whole(offered))throw Error('Invalid municipal provision planning notice');
+  if(offered<gross||s.town.cash<gross*PRICE)current.procurement={status:'collecting',gross,offered,openingTownCash:s.town.cash,reason:offered<gross?'regional capacity below planned gross need':'opening town budget below planned gross need',requests:s.wards.map(()=>null)};
+ }
  m.current=current;return current;
 }
 function remainingPortionStorage(s){
@@ -47,6 +53,45 @@ function remainingPortionStorage(s){
  if(!whole(capacity)||!whole(other))throw Error('Invalid regional food storage');
  return Math.max(0,capacity-stock(s));
 }
+// One existing pooled public buyer, not a levy or transfer between private
+// households. In a constrained settlement, local purchases and independent
+// household payments clear before the town consolidates its import orders.
+export function deferAggregateRegionalFood(s,ward,wanted){
+ const p=s.aggregateRegionalFoodMarket?.current?.procurement;
+ if(!p)return false;
+ if(p.status!=='collecting'||ward<0||ward>=p.requests.length||!whole(wanted)||p.requests[ward]!==null)throw Error('Invalid or repeated pooled food request');
+ p.requests[ward]=wanted;return true;
+}
+export function beginPooledRegionalFoodOrders(s){
+ const m=s.aggregateRegionalFoodMarket,c=m?.current,p=c?.procurement;
+ if(!p)return null;
+ if(p.status!=='collecting'||p.requests.some(q=>!whole(q)))throw Error('Pooled regional food orders incomplete');
+ const available=stock(s)+Math.min(m.productionCapacityPortions-c.freshProduced,remainingPortionStorage(s));
+ const plan=planPooledFoodProcurement(p.requests,s.town.cash,available,PRICE,s.week);
+ Object.assign(p,plan,{status:'settling',available,settlementTownCash:s.town.cash,settlementRegionCash:s.region.cash});
+ return p;
+}
+export function closePooledRegionalFoodOrders(s){
+ const p=s.aggregateRegionalFoodMarket?.current?.procurement;
+ if(!p||p.status!=='settling'||p.orders.some(r=>!r.settled||r.sold!==r.allocated||r.paid!==r.sold*PRICE))throw Error('Incomplete pooled regional food purchase');
+ const sold=sum(p.orders,'sold'),paid=sum(p.orders,'paid');
+ if(sold!==p.allocated||s.town.cash!==p.settlementTownCash-paid||s.region.cash!==p.settlementRegionCash+paid)throw Error('Pooled regional food receipts do not reconcile');
+ Object.assign(p,{status:'complete',sold,paid,closingTownCash:s.town.cash,closingRegionCash:s.region.cash});
+ return p;
+}
+function foodQuoteTerms(s,payer,wanted,ward,cash){
+ const m=s.aggregateRegionalFoodMarket,c=m.current,p=payer===s.town?c.procurement:null;
+ const order=p?.orders?.[ward];
+ if(p&&(p.status!=='settling'||!order||order.settled||order.wanted!==wanted))throw Error('Actual pooled food order allocation required');
+ const payable=Math.min(wanted,Math.floor(cash/PRICE)),fundable=order?order.fundable:payable;
+ if(!whole(fundable)||fundable>payable)throw Error('Pooled food order exceeds actual funded request');
+ const target=order?order.allocated:fundable,remainingCapacity=m.productionCapacityPortions-c.freshProduced;
+ if(!whole(target)||target>fundable||!whole(remainingCapacity))throw Error('Invalid regional food production balance');
+ const fromCarry=Math.min(target,stock(s)),freshProduced=Math.min(target-fromCarry,remainingCapacity,remainingPortionStorage(s));
+ const quantity=fromCarry+freshProduced;
+ if(order&&quantity!==order.allocated)throw Error('Pooled regional food allocation exceeds physical offer');
+ return {fundable,fromCarry,freshProduced,quantity,order};
+}
 // Read-only quote used by the existing shared provision payment boundary.
 // This is a purchase attempt (including a later genuine wage-funded retry),
 // not a count of unique household needs. Closing ward records show those.
@@ -54,11 +99,7 @@ export function quoteAggregateRegionalFood(s,payer,wanted,ward){
  if(!s.aggregateRegionalFood)return null;
  const m=s.aggregateRegionalFoodMarket,c=m?.current;
  if(!c||c.week!==s.week||!c.byWard[ward]||!whole(wanted)||!whole(payer?.cash)||!whole(stock(s))||payer!==s.town&&s.people[payer.id]!==payer)throw Error('Invalid regional food purchase request');
- const fundable=Math.min(wanted,Math.floor(payer.cash/PRICE));
- const remainingCapacity=m.productionCapacityPortions-c.freshProduced;
- if(!whole(remainingCapacity))throw Error('Invalid regional food production balance');
- const fromCarry=Math.min(fundable,stock(s)),freshProduced=Math.min(fundable-fromCarry,remainingCapacity,remainingPortionStorage(s));
- const quantity=fromCarry+freshProduced;
+ const {fundable,fromCarry,freshProduced,quantity}=foodQuoteTerms(s,payer,wanted,ward,payer.cash);
  return {payer,payerCash:payer.cash,regionCash:s.region.cash,stockBefore:stock(s),previousProduction:c.freshProduced,ward,side:payer===s.town?'aggregate':'named',requested:wanted,fundable,fromCarry,freshProduced,quantity,paid:quantity*PRICE};
 }
 // Commit the exact paid delivery. Current stock is incremented only for the
@@ -67,10 +108,11 @@ export function quoteAggregateRegionalFood(s,payer,wanted,ward){
 export function recordAggregateRegionalFoodSale(s,q){
  const m=s.aggregateRegionalFoodMarket,c=m?.current;
  if(!c||!q||!q.payer||!c.byWard[q.ward]||!whole(q.requested)||!whole(q.payerCash)||!whole(q.paid)||stock(s)!==q.stockBefore||c.freshProduced!==q.previousProduction||q.payer.cash!==q.payerCash-q.paid||s.region.cash!==q.regionCash+q.paid||q.payer!==s.town&&s.people[q.payer.id]!==q.payer||q.side!==(q.payer===s.town?'aggregate':'named'))throw Error('Regional food delivery requires the exact paid transfer');
- const fundable=Math.min(q.requested,Math.floor(q.payerCash/PRICE)),fromCarry=Math.min(fundable,stock(s)),freshProduced=Math.min(fundable-fromCarry,m.productionCapacityPortions-c.freshProduced,remainingPortionStorage(s));
- if(q.fundable!==fundable||q.fromCarry!==fromCarry||q.freshProduced!==freshProduced||q.quantity!==fromCarry+freshProduced||q.paid!==q.quantity*PRICE)throw Error('Regional food delivery quote mismatch');
+ const {fundable,fromCarry,freshProduced,quantity,order}=foodQuoteTerms(s,q.payer,q.requested,q.ward,q.payerCash);
+ if(q.fundable!==fundable||q.fromCarry!==fromCarry||q.freshProduced!==freshProduced||q.quantity!==quantity||q.paid!==q.quantity*PRICE)throw Error('Regional food delivery quote mismatch');
  const values={requested:q.requested,fundable:q.fundable,sold:q.quantity,fromCarry:q.fromCarry,freshProduced:q.freshProduced,paid:q.paid,unfunded:q.requested-q.fundable,fundedUnfilled:q.fundable-q.quantity,attempts:q.requested?1:0};
  for(const r of [c,c[q.side],c.byWard[q.ward][q.side]])for(const k of columns)r[k]+=values[k];
+ if(order)Object.assign(order,{settled:true,sold:q.quantity,paid:q.paid});
  if(q.freshProduced)s.region.foodPortions+=q.freshProduced;
  // Newly produced portions are exactly the purchased shortfall. Every fresh
  // portion is consumed immediately, so only the actual aged opening surplus
@@ -80,7 +122,7 @@ export function recordAggregateRegionalFoodSale(s,q){
 export function closeAggregateRegionalFood(s){
  if(!s.aggregateRegionalFood)return null;
  const m=s.aggregateRegionalFoodMarket,c=m?.current;
- if(!c||c.week!==s.week)throw Error('Regional food closure requires current settlement');
+ if(!c||c.week!==s.week||c.procurement&&c.procurement.status!=='complete')throw Error('Regional food closure requires current settlement');
  const closing=stock(s),paid=s.region.poolLedger?.pending?.received??{};
  const wardFlows=s.wards.map(w=>w.production?.last);
  if(wardFlows.some(r=>r?.week!==s.week))throw Error('Regional food closure requires settled ward provision records');

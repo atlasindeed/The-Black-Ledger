@@ -1,4 +1,6 @@
+import {beneficialTitleAccount} from './title-holder.mjs';
 import {closeAggregateRegionalFood} from './aggregate-regional-food.mjs';
+import {settleAutonomousRepairDemand} from './autonomous-repair.mjs';
 import {ordinaryToolAction,settleOrdinaryToolDemand} from './ordinary-tool.mjs';
 import {requestDurableRepair,expireRepairRequests} from './durable-repair.mjs';
 import {visitWorkshop} from './workshops.mjs';
@@ -54,7 +56,7 @@ import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, invest
 import {settleWardFinance} from './ward-finance.mjs';
 import {capitalBalances} from './ledger-accounts.mjs';
 import {enablePoolLedger} from './pool-ledger.mjs';
-import { seedWardJobs, wardWorkers, prepareWardJob, WARD_JOB_COMMANDS, wardFood, settleLateTransitProvision, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
+import { seedWardJobs, wardWorkers, prepareWardJob, WARD_JOB_COMMANDS, wardFood, settlePooledRegionalFood, settleLateTransitProvision, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
 import { seedGenealogy, ensureGenealogy } from './genealogy.mjs';
 import { initSocial, foundFamilies, socialAction, socialParticipants, socialMarriage, socialWeek, leaveCity, known, available, onVisit, prepareProfileEncounter, completeProfileEncounter } from "./social.mjs";
 import { initPopulationHealth } from "./health.mjs";
@@ -289,8 +291,9 @@ function commerce(s) {
     productionRecord(s,i,{raw,produced:raw,exported,...(s.clock?{domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})}:{}),aggregateWages,...labor,...meals});
     settleWardFinance(w,s.week,{opening,inputCosts,exportReceipts,namedPayroll:labor.wage,aggregatePayroll:aggregateWages,rawLots:raw,exportedLots:exported,openingTextiles,domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})});
   }
+  settlePooledRegionalFood(s);
   if(aggregateRegionalTextiles)closeAggregateRegionalTextiles(s,aggregateRegionalTextiles);
-  if(s.clock){closeLocalTextileBudget(s,localTextileOrders);finishStapleRetail(s);settleCityFootwear(s);settleOrdinaryToolDemand(s);expireRepairRequests(s);forwardOrderWeek(s);}
+  if(s.clock){closeLocalTextileBudget(s,localTextileOrders);finishStapleRetail(s);settleCityFootwear(s);settleOrdinaryToolDemand(s);expireRepairRequests(s);settleAutonomousRepairDemand(s);forwardOrderWeek(s);}
 }
 const shiftWage=(p,b)=>b.rate + Math.min(6, p.skill) + 2 * p.school + (p.house && b.house ? 4 : 0);
 function work(s, b, p) {
@@ -504,7 +507,7 @@ function operate(s, b, rng) {
   for (const [id, share] of Object.entries(b.shares)) {
     const d = payNamedDividend(
       s,b,
-      b.corporate ? s.orgs[b.org] : people[id],
+      beneficialTitleAccount(s,"firm",b,id),
       Math.floor((pool * share) / 100),
       "firm",
     );
@@ -940,7 +943,7 @@ export function actWardrobe(s,p,line){
 }
 export function actOrdinaryTool(s,actor,line){requireActiveActor(s,actor);return ordinaryToolAction(s,actor,line,actorAdvance(s));}
 export function actDurableRepair(s,actor,line){
- requireActiveActor(s,actor);const [cmd,id,...rest]=line.trim().split(/\s+/);if(cmd!=="requestrepair"||!id||rest.length)throw Error("requestrepair ITEM");return requestDurableRepair(s,actor,id,actorAdvance(s));
+ requireActiveActor(s,actor);const [cmd,id,facility,...rest]=line.trim().split(/\s+/);if(cmd!=="requestrepair"||!id||rest.length||facility!=null&&!/^\d+$/.test(facility))throw Error("requestrepair ITEM [FACILITY]");return requestDurableRepair(s,actor,id,actorAdvance(s),facility==null?null:Number(facility));
 }
 export function actPossession(s,actor,line){
  requireActiveActor(s,actor);

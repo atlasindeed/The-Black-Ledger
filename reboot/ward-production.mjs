@@ -1,4 +1,4 @@
-import {beginAggregateRegionalFood,quoteAggregateRegionalFood,recordAggregateRegionalFoodSale} from './aggregate-regional-food.mjs';
+import {beginAggregateRegionalFood,quoteAggregateRegionalFood,recordAggregateRegionalFoodSale,deferAggregateRegionalFood,beginPooledRegionalFoodOrders,closePooledRegionalFoodOrders} from './aggregate-regional-food.mjs';
 import {recordDurableActivity} from './durable-use.mjs';
 import {directProvisionKin,directProvisionSponsor} from './provision-sponsorship.mjs';
 import {extendedProvisionSponsor} from './kin-provision.mjs';
@@ -193,11 +193,26 @@ export function wardFood(s,i,demand) {
   const localBreadAggregate=localPurchase(s,i,s.town,aggregateDemand);
   const localStapleAggregate=s.clock&&s.industry?settleExpiringStaples(s,i,aggregateDemand-localBreadAggregate):0;
   const localAggregate=localBreadAggregate+localStapleAggregate;
-  const regionalAggregate=regionalPurchase(s,s.town,aggregateDemand-localAggregate,i);
+  const residual=aggregateDemand-localAggregate;
+  const regionalAggregate=deferAggregateRegionalFood(s,i,residual)?0:regionalPurchase(s,s.town,residual,i);
   const unmetAggregate=aggregateDemand-localAggregate-regionalAggregate;
   return {demand,localNamed,localStaple,paidStaple,localOwnProvision,ownProvisions,regionalNamed,localAggregate,localStapleAggregate,paidStapleAggregate:localStapleAggregate*REGIONAL_PORTION_PRICE,regionalAggregate,unmetNamed,unmetAggregate,
     portions:localNamed+regionalNamed+localAggregate+regionalAggregate,namedConsumed:localNamed+regionalNamed,
     paid,customers,aggregateConsumed:localAggregate+regionalAggregate};
+}
+// After actual named and pooled local provision, the town can fulfill
+// its consolidated regional order. Update each provisional ward record with
+// the physically delivered share; no new household allocation or cash grant.
+export function settlePooledRegionalFood(s){
+ const p=beginPooledRegionalFoodOrders(s);if(!p)return;
+ for(const order of p.orders){
+  const district=s.wards[order.ward].production,flow=district?.last;
+  if(flow?.week!==s.week||flow.regionalAggregate!==0||flow.unmetAggregate!==order.wanted)throw Error('Pooled regional food lacks an unsettled ward demand');
+  const sold=regionalPurchase(s,s.town,order.wanted,order.ward);
+  flow.regionalAggregate+=sold;flow.unmetAggregate-=sold;flow.portions+=sold;flow.aggregateConsumed+=sold;
+  district.provision.regionalAggregate+=sold;district.provision.unmetAggregate-=sold;district.food+=sold;
+ }
+ closePooledRegionalFoodOrders(s);
 }
 // Omnibus payroll clears after household settlement. Close a previously
 // unfunded named slot with its own newly paid wages, using remaining stock.

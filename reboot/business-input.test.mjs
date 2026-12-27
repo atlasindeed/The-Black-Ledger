@@ -21,7 +21,7 @@ test('same shared input authority rejects remote, incompatible, unaffordable, un
   t=>{t.industry.facilities[f.id].stock.coal=0;},
   t=>{const x=t.firms[b.id];pay(x,t.town,x.cash,'test operating expense');},
   t=>{t.industry.chains.find(x=>x.id===d.id).businessInput.price=7;},
-  t=>{t.firms[b.id].payrollReceipt.employees=[];t.firms[b.id].shiftCost=0;},
+  t=>{t.firms[b.id].payrollReceipt.employees=[];t.firms[b.id].shiftCost=0;delete t.firms[b.id].ownerInputAttendance;},
   t=>{t.firms[b.id].market='cloth';}
  ]){const t=structuredClone(s);variant(t);const prior=structuredClone(t);assert.equal(settleLocalBusinessInput(t,t.firms[b.id],'coal',1,6),0);assert.deepEqual(t,prior);}
  const stock=f.stock.coal,buyerStock=b.stock.coal||0,buyerCash=b.cash,supplierCash=f.cash;

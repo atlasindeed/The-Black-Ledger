@@ -1,0 +1,19 @@
+// Resolve existing title records without creating a new holder or account.
+// Registered title, operating authority and beneficiary are separate concepts.
+// An estate or trust will need a real registered account before it can enter
+// these boundaries; this adapter only interprets the current schema.
+export function registeredOwnerId(asset) {
+ return asset?.owner;
+}
+export function registeredOwner(s,asset) {
+ const id=registeredOwnerId(asset);
+ return id==null?undefined:s.people[id];
+}
+export function controllingOwnerId(s,kind,asset) {
+ return kind==='firm'&&asset?.corporate?s.orgs[asset.org]?.leader:registeredOwnerId(asset);
+}
+export function beneficialTitleAccount(s,kind,asset,holder) {
+ if(kind==='firm'&&asset.corporate)return s.orgs[asset.org];
+ if(kind==='route'&&holder==='public')return s.government;
+ return s.people[holder];
+}

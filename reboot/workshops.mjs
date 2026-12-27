@@ -88,6 +88,25 @@ function spend(s, p, units) {
   if (!fits(s, p, units)) throw Error('No time left for workshop business');
   p.workshopTime = { week: s.week, units: used(s, p) + units };
 }
+// Existing settlement-day workshop visit allowance, additionally respecting
+// actual current commute units for an intermittent repair visit.
+export function repairVisitFits(s,p,units){
+ const commute=p.lastCommute?.week===s.week&&p.lastCommute.days>0?Math.ceil(p.lastCommute.units/p.lastCommute.days):0;
+ return !p.rep&&p.id!==s.playerId&&p.locationWard===p.homeWard&&fits(s,p,units+commute);
+}
+export function spendRepairVisit(s,p,units){
+ if(!repairVisitFits(s,p,units))throw Error('No time left for repair visit');
+ spend(s,p,units);
+}
+export function fundedRepairWorkshop(s,f){
+ const d=patterns.footwear;
+ if(!s.workshops||!f?.footwear||!f.workshop||f.closed||!address(s,f)||f.weeklyWeek!==s.week||!f.weekly.some(id=>s.people[id]?.industryJob===f.id&&s.people[id]?.lastLawfulPay?.week===s.week&&s.people[id]?.lastLawfulPay?.facility===f.id&&s.people[id]?.lastLawfulPay?.amount>0))return false;
+ const local=s.industry.chains.find(c=>c.id==='livestock'),supplier=local&&s.industry.facilities[local.facilities.at(-1)];
+ const raw=f.stock[d.input]||0,buyable=!supplier?.closed&&(supplier?.stock?.[d.input]||0)>0||(s.region.stock[d.input]||0)>0;
+ if(!raw&&!buyable||f.cash<d.rate+d.rent+(raw?0:d.cost))return false;
+ const queued=s.people.filter(p=>p.repairRequest?.facility===f.id&&p.repairRequest.requestedWeek===s.week).length;
+ return queued<d.yield&&Math.floor((f.capacity-total(f)+raw+queued+1)/d.yield)>=1;
+}
 const visit = 1 + actionUnits('buyshoes');
 function record(s, type, f, reason) {
   const x = {

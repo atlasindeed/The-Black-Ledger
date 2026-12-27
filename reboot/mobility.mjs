@@ -1,3 +1,4 @@
+import {beneficialTitleAccount} from './title-holder.mjs';
 import {recordDurableActivity} from './durable-use.mjs';
 import {ordinaryOpportunityEnabled,ordinaryCoarseCandidate} from './ordinary-opportunity.mjs';
 import {recordAppointmentAssessment} from './appointment-autonomy.mjs';
@@ -53,7 +54,7 @@ export function postedTransitSeller(s,r){
  const id=String(r.offerSeller);
  if(id!=='public'&&!/^\d+$/.test(id))return null;
  if((r.shares?.[id]||0)<25)return null;
- const account=id==='public'?s.government:s.people[Number(id)];
+ const account=beneficialTitleAccount(s,'route',r,id);
  if(!account||id!=='public'&&(String(account.id)!==id||account.dead))return null;
  return {id,account};
 }
@@ -227,7 +228,7 @@ export function transitWeek(s){
   r.retainedEarnings=Math.max(0,(r.retainedEarnings||0)+surplus);
   const ordinary=Math.max(0,surplus)*.5,prior=Math.max(0,r.retainedEarnings-Math.max(0,surplus));
   const pool=Math.min(Math.floor(ordinary+(s.week%13===0?prior*.5:0)),r.retainedEarnings,Math.max(0,r.cash-TRANSIT_CASH_RESERVE));
-  r.lastDistributions=[];for(const [id,share] of Object.entries(r.shares)){const a=id==='public'?s.government:s.people[id];if(a&&!a.dead){const amount=payNamedDividend(s,r,a,Math.floor(pool*share/100),'omnibus');r.lastDistributions.push({holder:id,amount});}}
+  r.lastDistributions=[];for(const [id,share] of Object.entries(r.shares)){const a=beneficialTitleAccount(s,'route',r,id);if(a&&!a.dead){const amount=payNamedDividend(s,r,a,Math.floor(pool*share/100),'omnibus');r.lastDistributions.push({holder:id,amount});}}
   r.retainedEarnings-=r.lastDistributions.reduce((n,x)=>n+x.amount,0);
   r.lastWeekRides=r.weekly;r.lastRevenue=r.weeklyRevenue;r.lastWages=wages;r.lastDividend=pool;r.lastRiders=r.riders;r.weekly=0;r.weeklyRevenue=0;r.riders=[];if(r.displacedJourneys){r.lastDisplacedJourneys=Object.values(r.displacedJourneys);delete r.displacedJourneys;}else if(r.lastDisplacedJourneys)r.lastDisplacedJourneys=[];
  }
