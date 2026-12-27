@@ -8,6 +8,18 @@ The actual year-20 city was examined under the existing policy and the optional 
 
 [Full five-year comparison and chart](mature-portfolio-five-year.md) · [Annual evidence](provision-outlet-mature-5y-data.json).
 
+## Independently funded forward orders · 27 December 2026
+
+Reviewed source [f93e363](https://github.com/atlasindeed/The-Black-Ledger/tree/f93e363049f000749577a7cb638372e0e660f8bd): 734 ordinary engine, 47 connected-client and six development-map checks, plus two separately enabled long-observer checks.
+
+The selectable `multi-forward-orders` experiment removes the single outstanding order limit for the existing roots supply market. Each real buyer funds separate escrow against an actual available worker, physical raw inputs and processor output space. Settlement pays the agreed existing wage; changed terms or unavailable workers refund only the affected buyer. Produced and paid goods remain titled to the buyer until physical collection.
+
+At week 58 of two actual constrained campaigns, the same processor has a staffed roster but only 3d or 4d cash. Over the next 13 weeks, the compared policy permits up to four and three simultaneous allocations instead of one. Actual paid escrow rises 192d→528d and 288d→336d; raw conversion rises 146→196 and 100→118 portions; wages rise 774d→852d and 750d→756d. Hunger person-weeks are 448→448 and 420→432, so this is an expansion of funded order access rather than a general livelihood improvement. All four runs conserve 6,033,006d with exact save and next-week replay.
+
+In both fresh 104-week histories no additional early ordering occurs; the selected and control final states match apart from the explicit option fields. The previous thirteen-option controls match their existing final save bytes. Legacy single-order behavior is unchanged unless the option is selected.
+
+[Matched order and checkpoint evidence](multi-forward-orders-2026-12-27.json).
+
 ## Industrial company accounts · 27 December 2026
 
 Reviewed source [86a9ee9](https://github.com/atlasindeed/The-Black-Ledger/tree/86a9ee9d897e1c2c16ded7e5d6155ce44d380c04): 47 connected-client checks; the preceding 732-engine baseline is unchanged by this read-only projection.
