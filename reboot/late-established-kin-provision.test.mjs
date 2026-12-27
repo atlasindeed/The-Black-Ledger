@@ -34,10 +34,10 @@ test('no fresh consent, repeat, forced asset sale, hypothetical or non-wage mone
  const before=structuredClone(s);settleLateEstablishedKinProvision(s);assert.deepEqual(s,before,blocked);
  }
 });
-test('ordinary seed1851 actual prior sponsorship and later named payroll settle old recipient 267; default option remains unchanged',async()=>{
+test('ordinary seed1851 actual prior sponsorship and later named payroll settle old recipient 234; default option remains unchanged',async()=>{
  const {startCampaign}=await import('./campaign-start.mjs'),{advanceWorld,census}=await import('./game.mjs'),{save,load}=await import('./save.mjs'),{mkdtempSync,rmSync}=await import('node:fs'),{tmpdir}=await import('node:os'),{join}=await import('node:path');
- const s=startCampaign(1851),money=census(s).money;advanceWorld(s,24);assert.equal(s.week,25);const baseline=structuredClone(s);s.lateEstablishedKinSupport=true;advanceWorld(s,1);advanceWorld(baseline,1);const p=s.people[267],q=s.people[270],r=p.wardProvision;
- assert.equal(s.week,26);assert.equal(p.hungry,false);assert.equal(baseline.people[267].hungry,true);assert.equal(r.payer,270);assert.equal(r.paid,4);assert.deepEqual(r.lateEstablishedKin,{priorWeek:25,priorPaid:4,cashAtAssessment:7,wagesPaidAfterAssessment:6,unit:16800});assert.equal(q.cash,baseline.people[270].cash-4);
+ const s=startCampaign(1851),money=census(s).money;advanceWorld(s,19);assert.equal(s.week,20);const baseline=structuredClone(s);s.lateEstablishedKinSupport=true;advanceWorld(s,1);advanceWorld(baseline,1);const p=s.people[234],q=s.people[236],r=p.wardProvision;
+ assert.equal(s.week,21);assert.equal(p.hungry,false);assert.equal(baseline.people[234].hungry,true);assert.equal(r.payer,236);assert.equal(r.paid,4);assert.deepEqual(r.lateEstablishedKin,{priorWeek:20,priorPaid:4,cashAtAssessment:7,wagesPaidAfterAssessment:6,unit:13440});assert.equal(q.cash,baseline.people[236].cash-4);
  assert.equal(census(s).money,money);assert.equal(census(baseline).money,money);
  const d=mkdtempSync(join(tmpdir(),'established-family-'));try{save(s,join(d,'save'));let t=load(join(d,'save'));assert.deepEqual(s,t);advanceWorld(s,1);advanceWorld(t,1);assert.deepEqual(s,t);}finally{rmSync(d,{recursive:true,force:true});}
 });

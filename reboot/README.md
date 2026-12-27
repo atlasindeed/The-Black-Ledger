@@ -37,6 +37,7 @@ node reboot/play.mjs blackwater-enterprise.json --integrated-experimental --expe
 | late-family-support | Established family's newly paid senior support |
 | early-shift-planning | Feasible earlier departure after completed home sleep |
 | daytime-provision | Actual funded food journey during free daytime |
+| joint-family-provision | Voluntary joint contributions by two actual eligible guardians |
 
 Resume the saved game without selectors. Annual observers and fresh prototype launchers accept the same repeated experiment names.
 

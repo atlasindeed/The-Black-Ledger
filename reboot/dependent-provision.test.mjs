@@ -25,10 +25,10 @@ test('ordinary solvent parent sponsorship remains available to a minor with own 
  assert.equal(p.cash,6);assert.equal(c.cash,8);assert.equal(c.wardProvision.payer,p.id);assert.equal(c.wardProvision.paid,4);
  assert.equal(r.customers.filter(x=>x.person===c.id).length,1);
 });
-test('natural seed1853 week32 guardian retains the remaining reserve while the funded child buys their own basic portion',()=>{
- const s=startCampaign(1853),money=census(s).money;advanceWorld(s,31);assert.equal(s.week,32);
+test('natural seed1853 week46 guardian retains the remaining reserve while the funded child buys their own basic portion',()=>{
+ const s=startCampaign(1853),money=census(s).money;advanceWorld(s,45);assert.equal(s.week,46);
  const p=s.people[78],c=s.people[336],r=c.wardProvision;
- assert.ok(p.children.includes(c.id));assert.equal(r.week,32);assert.equal(r.fulfilled,true);assert.equal(r.payer,c.id);assert.equal(r.paid,4);assert.equal(p.cash,6);assert.equal(c.cash,76);
+ assert.ok(p.children.includes(c.id));assert.equal(r.week,46);assert.equal(r.fulfilled,true);assert.equal(r.payer,c.id);assert.equal(r.paid,4);assert.equal(p.cash,6);assert.equal(c.cash,76);
  assert.equal(s.wards[r.ward].production.last.customers.filter(x=>x.person===c.id).length,1);assert.equal(census(s).money,money);
  const d=mkdtempSync(join(tmpdir(),'dependent-reserve-'));try{save(s,join(d,'s'));const t=load(join(d,'s'));assert.deepEqual(s,t);advanceWorld(s,1);advanceWorld(t,1);assert.deepEqual(s,t);}finally{rmSync(d,{recursive:true,force:true});}
 });

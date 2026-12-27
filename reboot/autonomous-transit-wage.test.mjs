@@ -31,7 +31,9 @@ test('full-world startup explicitly records shared ordinary bargaining policy; l
  const normal=startCampaign(1853);assert.equal(normal.transitWageAutonomy,true);const s=startCampaign(1853,{transitWageAutonomy:false});assert.equal(s.transitWageAutonomy,undefined);assert.equal(startCampaign(1853,{fullWorld:false}).transitWageAutonomy,undefined);const money=census(s).money;advanceWorld(s,31);assert.equal(s.events.some(e=>e[2].autonomous&&['omnibus wage request','omnibus wage decision'].includes(e[2].kind)),false);assert.equal(census(s).money,money);
 });
 test('actual independently greedy owner can refuse even a funded offer, without invented terms',()=>{
- const s=startCampaign(1851,{transitWageAutonomy:true}),money=census(s).money;
- const q=actualOwnerDecision(s,'refused',60);verifyOwnerAcquisition(s,q);
+ // Revised ordinary product accounting changes the natural hardship path;
+ // seed 1852 still supplies the same independent funded refusal contract.
+ const s=startCampaign(1852,{transitWageAutonomy:true}),money=census(s).money;
+ const q=actualOwnerDecision(s,'refused',40);verifyOwnerAcquisition(s,q);
  assert.equal(q[2].status,'refused');assert.equal(q[2].terms,null);assert.equal(q[2].autonomous.willing,false);assert.ok(q[2].autonomous.greed>=.55&&q[2].autonomous.virtue!=='diligence');assert.equal(s.transport.routes[q[2].route].wageContracts?.[q[2].worker],undefined);assert.equal(census(s).money,money);
 });

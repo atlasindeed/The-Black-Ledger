@@ -1,7 +1,8 @@
 import {WARD_DUTY_RATE as WAGE,WARD_DUTY_FULL_UNITS as FULL_WORK_UNITS,recordWardDutyClaim,outstandingWardDutyClaims,prepareWardDutyClaims,creditWardDutyOrdinaryPayment,settleWardDutyClaims} from './ward-duty-claims.mjs';
-import {beginAggregateRegionalFood,quoteAggregateRegionalFood,recordAggregateRegionalFoodSale,deferAggregateRegionalFood,beginPooledRegionalFoodOrders,closePooledRegionalFoodOrders} from './aggregate-regional-food.mjs';
+import {beginAggregateRegionalFood,quoteAggregateRegionalFood,namedRegionalPortionOffered,recordAggregateRegionalFoodSale,deferAggregateRegionalFood,beginPooledRegionalFoodOrders,closePooledRegionalFoodOrders} from './aggregate-regional-food.mjs';
 import {recordDurableActivity} from './durable-use.mjs';
-import {directProvisionKin,directProvisionSponsor} from './provision-sponsorship.mjs';
+import {directProvisionKin,directProvisionSponsor,emergencyProvisionWilling} from './provision-sponsorship.mjs';
+import {proposeJointFamilyProvision,fundJointFamilyProvision,recordJointFamilyProvision} from './joint-family-provision.mjs';
 import {extendedProvisionSponsor} from './kin-provision.mjs';
 import {payNamedWage} from './named-income.mjs';
 import {clearEmploymentPointer,unappointed} from './employment.mjs';
@@ -13,7 +14,6 @@ import {stapleAvailability,settleStapleServing,settleExpiringStaples,settleWardE
 import {actionUnits,budget as timeBudget,clockUnits,forced,isOccupied,timeOf,UNITS_PER_DAY,WORK_DAYS_PER_WEEK} from './action-time.mjs';
 import {event} from './actor-records.mjs';
 import {currentAppointmentNotice} from './appointment-notice.mjs';
-import {disposition} from './disposition.mjs';
 const alive=p=>!!p&&!p.dead&&!p.departed;
 export const wardScheduleKey=i=>'ward:'+i;
 const postedSlots=(s,i)=>{const last=s.wards[i]?.production?.last;return last?Math.min(Math.floor(last.raw),Math.floor((last.wage+last.aggregateWages)/WAGE)):0;};
@@ -170,29 +170,35 @@ export function wardFood(s,i,demand) {
         // voluntarily spend the last small reserve on their local child.
         if(!q||!alive(q)||q.id===s.playerId||q.rep||q.age<18||q.cash<REGIONAL_PORTION_PRICE||
            homeWard(s,q)!==i||q.locationWard!==i||q.wardProvision?.week!==s.week||!q.wardProvision?.fulfilled)return false;
-        const d=disposition(q);
         // A present parent has the child's last actual local provision
-        // record. An unmet previous week changes willingness modestly;
-        // no new resources, forced payment or private remote knowledge.
+        // record. An unmet previous week changes willingness modestly.
         const repeated=p.wardProvision?.week===s.week-1&&p.wardProvision.ward===i&&p.wardProvision.fulfilled===false;
-        const greedLimit=repeated ? .72 : .6,savingsLimit=repeated ? .82 : .7;
-        return d.virtue==='charity'||d.virtue==='mercy'||(d.traits.greed<greedLimit&&d.tastes.savings<savingsLimit);
+        return emergencyProvisionWilling(q,repeated);
       }):null);
     const extended=!sponsor?extendedProvisionSponsor(s,p,i,REGIONAL_PORTION_PRICE):null;
     const payer=p.age<18?sponsor||extended?.payer||p:p.cash>=4?p:sponsor||p;
     // Each named person is assigned one need slot; promotion and later routines
     // retain this record. A funded local serving replaces the regional need.
     if(settledProvision(s,p))throw Error('Ward provision already settled');
+    let joint=null;
+    if(s.jointFamilyProvision===true&&p.age<18&&payer===p&&!sponsor&&!extended){
+      const hasBread=bakeryAt(s,i).length>0,price=hasBread?LOCAL_PORTION_PRICE:REGIONAL_PORTION_PRICE;
+      if(hasBread||stapleAvailability(s,p).length||namedRegionalPortionOffered(s,p,i)){
+       const proposal=proposeJointFamilyProvision(s,p,i,price);
+       if(proposal)joint=fundJointFamilyProvision(s,p,proposal);
+      }
+    }
     const bread=localPurchase(s,i,payer,1),staple=bread?null:settleStapleServing(s,i,payer,p,'core');
     const local=bread+(staple?1:0),regional=local?0:regionalPurchase(s,payer,1,i);
     const cost=bread*LOCAL_PORTION_PRICE+(staple?.paid||0)+regional*REGIONAL_PORTION_PRICE;
+    const jointFamilySupport=joint?recordJointFamilyProvision(s,p,joint,cost,local?'local':'region'):null;
     localNamed+=local;localStaple+=staple?1:0;paidStaple+=staple?.paid||0;regionalNamed+=regional;paid+=cost;unmetNamed+=1-local-regional;
-    p.wardProvision={week:s.week,ward:i,fulfilled:!!(local+regional),source:local?'local':regional?'region':null,payer:payer.id,paid:cost,...(cost&&extended?{familySupport:extended.relation}:{}),...(staple?{item:staple.item,facility:staple.facility}:{})};
+    p.wardProvision={week:s.week,ward:i,fulfilled:!!(local+regional),source:local?'local':regional?'region':null,payer:payer.id,paid:cost,...(cost&&extended?{familySupport:extended.relation}:{}),...(jointFamilySupport?{jointFamilySupport}:{}),...(staple?{item:staple.item,facility:staple.facility}:{})};
     p.hungry=!p.wardProvision.fulfilled;
     if(p.hungry&&payer===p&&priorSupport&&priorSupport.cash<8)p.wardProvision.awaitingEstablishedKinWage=priorSupport;
     if(p.hungry&&payer===p&&p.age>=18&&p.cash>=LOCAL_PORTION_PRICE&&s.firms.some(b=>b.market==='bread'&&!b.closed&&b.ward===s.wards[i].name))p.wardProvision.awaitingBakedStock={cash:p.cash};
     if(p.hungry&&payer===p&&p.age>=18&&p.cash<REGIONAL_PORTION_PRICE&&awaitingTransitWages(s,p))p.wardProvision.unfundedTransit={cash:p.cash,paidWages:transitWages(s,p)};
-    if(cost)customers.push({person:p.id,payer:payer.id,source:p.wardProvision.source,paid:cost,...(extended?{familySupport:extended.relation}:{}),...(staple?{item:staple.item,facility:staple.facility}:{})});
+    if(cost)customers.push({person:p.id,payer:payer.id,source:p.wardProvision.source,paid:cost,...(extended?{familySupport:extended.relation}:{}),...(jointFamilySupport?{jointFamilySupport}:{}),...(staple?{item:staple.item,facility:staple.facility}:{})});
   }
   const aggregateDemand=demand-residents.length;
   if(s.clock&&s.industry)settleWardElectiveStaples(s,i);

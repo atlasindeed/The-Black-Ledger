@@ -92,6 +92,15 @@ function foodQuoteTerms(s,payer,wanted,ward,cash){
  if(order&&quantity!==order.allocated)throw Error('Pooled regional food allocation exceeds physical offer');
  return {fundable,fromCarry,freshProduced,quantity,order};
 }
+// Read-only stock/capacity witness for an actual named resident's potential
+// funded portion. Cash remains with its owners until the ordinary payment.
+export function namedRegionalPortionOffered(s,p,ward){
+ if(!p||s.people[p.id]!==p||!s.wards[ward])return false;
+ if(!s.aggregateRegionalFood)return stock(s)>0;
+ const c=s.aggregateRegionalFoodMarket?.current;
+ if(c?.week!==s.week||!c.byWard[ward])return false;
+ return foodQuoteTerms(s,p,1,ward,PRICE).quantity===1;
+}
 // Read-only quote used by the existing shared provision payment boundary.
 // This is a purchase attempt (including a later genuine wage-funded retry),
 // not a count of unique household needs. Closing ward records show those.

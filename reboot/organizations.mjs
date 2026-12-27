@@ -118,6 +118,20 @@ function transfer(s, g) {
   }
   return changes;
 }
+// Shared office reconciliation performs only the existing representative
+// transition. Periodic dues, organizational support and trade remain in
+// organizations(), not in the immediate mortality boundary.
+export function reconcileOrganizationOffice(s,g,reason,{dissolveIfVacant=false}={}){
+  if(!g?.active||s.people[g.leader]?.house===g.id)return false;
+  successor(s,g,reason);
+  if(dissolveIfVacant&&g.leader==null)dissolve(s,g);
+  return true;
+}
+export function reconcileCorporateOfficeDeath(s,personId){
+  if(s.corporateTitleCustodyPolicy!==true)return;
+  for(const g of s.orgs.filter(g=>g?.active&&g.leader===personId&&holdings(s,g).some(b=>b.corporate)))
+    reconcileOrganizationOffice(s,g,'death',{dissolveIfVacant:true});
+}
 export function depart(s, p) {
   const g = s.orgs[p.house];
   check(g, "Already independent");
@@ -129,8 +143,7 @@ export function depart(s, p) {
   p.rep[g.id] = (p.rep[g.id] || 0) - 2;
   p.house = 0;
   if (g.leader === p.id) {
-    successor(s, g, "membership withdrawal");
-    if (g.leader == null) dissolve(s, g);
+    reconcileOrganizationOffice(s,g,'membership withdrawal',{dissolveIfVacant:true});
   }
   event(s, p.name + " left " + g.name, "membership", [p.id], { org: g.id });
 }
@@ -224,7 +237,7 @@ function dissolve(s, g) {
 export function organizations(s) {
   for (const g of s.orgs.slice(1)) {
     if (!g.active) continue;
-    if (s.people[g.leader]?.house !== g.id) {const old=s.people[g.leader];successor(s,g,old?.dead?"death":old?.departed?"departure":"office holder unavailable");}
+    if (s.people[g.leader]?.house !== g.id) {const old=s.people[g.leader];reconcileOrganizationOffice(s,g,old?.dead?"death":old?.departed?"departure":"office holder unavailable");}
     const roster = members(s, g);
     if (!roster.length) {
       dissolve(s, g);

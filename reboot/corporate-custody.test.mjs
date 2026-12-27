@@ -3,7 +3,7 @@ import {startCampaign} from './campaign-start.mjs';
 import {act,census} from './game.mjs';
 import {enableCorporateTitleCustody,verifyCorporateCustody} from './corporate-custody.mjs';
 import {cleanPersonalEstate,death,heirs} from './lives.mjs';
-import {organizations} from './organizations.mjs';
+import {organizations,reconcileCorporateOfficeDeath} from './organizations.mjs';
 import {beneficialTitleAccount,registeredOwner,controllingOwnerId,hasRegisteredBusinessInterest,personalFirmTitle} from './title-holder.mjs';
 import {trade} from './market.mjs';
 import {authorize} from './delegation.mjs';
@@ -55,3 +55,15 @@ for(const seed of [1851,1853]){
   });
  });
 }
+
+for(const seed of [1851,1853])test('mid-period sole corporate officer death immediately enters retained custody, seed '+seed,()=>{
+ const s=startCampaign(seed),p=s.people[15];enableCorporateTitleCustody(s);control(s,p);
+ run(s,['work 12','sleep 8h','charter company MayTrade','dues 40','sleep 8h','branch freight 3']);
+ const b=s.firms.at(-1),g=s.orgs.at(-1),money=census(s).money;assert.equal(trade(s.region,b,'coal',3,2),2);control(s,s.people[0]);const unit=s.clock.units,town=s.town.cash;
+ replay(s,world=>{death(world,world.people[p.id],'controlled vacancy witness');const f=world.firms[b.id],org=world.orgs[g.id],estate=world.estateRegistry.at(-1);
+  assert.equal(world.clock.units,unit);assert.equal(world.town.cash,town+5);assert.equal(estate.settlement.recipient,null);assert.deepEqual(estate.estate.firmHoldings,[]);
+  assert.equal(org.active,false);assert.equal(org.leader,null);assert.equal(f.corporate,true);assert.ok(f.closed);assert.equal(f.cash,94);assert.equal(f.stock.coal,2);assert.equal(org.cash,0);assert.equal(f.corporateCustody.representative,p.id);assert.equal(controllingOwnerId(world,'firm',f),null);assert.ok(verifyCorporateCustody(world));
+  const before=JSON.stringify(world);reconcileCorporateOfficeDeath(world,p.id);assert.equal(JSON.stringify(world),before);
+  act(world,'next');assert.equal(f.cash,94);assert.equal(f.stock.coal,2);assert.equal(org.cash,0);assert.equal(world.events.filter(e=>e[2].kind==='office vacancy'&&e[2].org===org.id).length,1);assert.equal(world.events.filter(e=>e[2].kind==='dissolution'&&e[2].org===org.id).length,1);assert.equal(census(world).money,money);
+ });
+});
