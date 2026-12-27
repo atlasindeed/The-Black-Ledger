@@ -6,6 +6,8 @@ Build a crime-first Victorian sandbox in one persistent city. Every person, ente
 
 ## Etched view in development
 
+[First-week evidence](presentation/living/evidence/first-week/README.md) covers regular and casual employment on seed 1851. A choice at Cobb Bakery changes pay and legal exposure. Native and terminal replays agree on all four endings. Wider employer, seed and lifetime coverage remains open.
+
 [Native relief gallery and replay](presentation/living/evidence/relief-pass/README.md). Two ordinary journeys now use contextual controls. Remaining work includes wider venue coverage, measured performance on desktop GPUs and native views of tenancy changes. The fifteen unmatched city templates remain visible as footprints.
 
 ## Playable today

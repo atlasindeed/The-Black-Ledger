@@ -456,8 +456,8 @@
           "name": "Connected life plates",
           "status": "verified",
           "scope": "A player save selects authored scenes through reservations, registered occupancy and acquired knowledge. Seven venue and workplace plates; travel shares the clock.",
-          "evidence": "34 native desktop inputs and exact saved-world parity: Night Jar shift, food, rented home and sleep. Unique street and parcel scenes remain in development.",
-          "source": "../presentation/living/evidence/consolidated-ledger/README.md"
+          "evidence": "34 opening saves, then 103 native state comparisons on the regular route. Another 131 comparisons cover a different start, an actual property loss, court receipt and housing outcomes. Free inspection and cancellation preserve the save. The earlier legacy route has its own evidence.",
+          "source": "../presentation/living/evidence/first-week/README.md"
         },
         {
           "id": "public-city-diagram",
@@ -557,17 +557,17 @@
   ],
   "readiness": {
     "stage": "Playable prototype — not release-ready",
-    "basis": "a01013c98b9bc341bbfabfc2d1487170d4107f92",
-    "summary": "A tested opening exists. A broadly playable crime RPG and a dependable desktop release remain open.",
+    "basis": "f823c695a24c0992ed0fdc6e18133535431ca19c",
+    "summary": "Two native first weeks reached different outcomes. Longer campaigns, economic viability and a dependable desktop release remain open.",
     "gates": [
       {
         "id": "opening-week",
         "name": "A playable first week",
-        "status": "open",
-        "short": "Three-day opening matched; sustained, divergent week still unproven.",
-        "evidence": "The native opening and independent terminal route match 34 saves; Kit reaches day three with 20d. This is one verified sequence, not a campaign or a measure of completion.",
+        "status": "passed",
+        "short": "Regular post or casual work, four verified endings after seven days on seed 1851.",
+        "evidence": "The regular post route and a separate casual worker route cover wages, food, introductions and housing. Native and terminal saves agree after every order. One branch records a shop loss, a later bootleg liquor conviction, an 18d fine and loss of the room. One seed and one employer.",
         "acceptance": "Two substantially different seven-day lives through ordinary UI actions, with food, lodging, paid work, relationships, a meaningful choice and persistent consequences; save/reopen and alternatives verified.",
-        "source": "../presentation/living/evidence/relief-pass/README.md"
+        "source": "../presentation/living/evidence/first-week/README.md"
       },
       {
         "id": "economic-viability",

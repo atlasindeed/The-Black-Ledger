@@ -4,6 +4,8 @@
 
 ## Opt-in native view
 
+[First-week evidence](../presentation/living/evidence/first-week/README.md) covers regular and casual employment on seed 1851. A choice at Cobb Bakery changes pay and legal exposure. Native and terminal replays agree on all four endings. Wider employer, seed and lifetime coverage remains open.
+
 [Contextual opening and counter verification](../presentation/living/evidence/relief-pass/README.md) covers all 34 opening states, one additional sixpence save through a purchase and resale, and a five-date construction survey. The renderer is still experimental. The following release results retain their own source pins.
 
 ## Local verification · 26 December 2026
