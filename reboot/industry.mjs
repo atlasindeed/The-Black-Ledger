@@ -1,3 +1,4 @@
+import {chooseAssortmentOffer,recordAssortmentPeriod} from './storefront-assortment.mjs';
 import {openingEstablishmentSizes,allocateCapacity,stageFacilities,openingMarket,rankNetworkSuppliers} from './establishment-priors.mjs';
 import {currentIndustrialHiringOffer,industrialNoticeRate,industrialPlannedPayroll,acceptIndustrialHiringOffer} from './industrial-hiring-offer.mjs';
 import {closeWageContract} from './wage-contract.mjs';
@@ -389,7 +390,7 @@ function footwearWeek(s,producer,c){if(s.workshops)return operate(s,'footwear',p
  const repairBatch=Math.min(repairs.length,2)>=Math.max(1,wardrobeStock(f)+SHOE_YIELD-f.capacity);
  if((repairBatch||orders.length>footwearStock(f)&&wardrobeStock(f)<=f.capacity-SHOE_YIELD)&&f.cash>=SHOE_WAGE+((f.stock.leather||0)>0?0:SHOE_INPUT)){
   if(!(f.stock.leather>0)){const source=(producer.stock.leather||0)>0?producer:s.region;const got=trade(source,f,'leather',SHOE_INPUT,1);if(got){ledger.bought+=got;ledger.materialsPaid+=got*SHOE_INPUT;if(source===producer){ledger.namedLeather=(ledger.namedLeather||0)+got;c.delivered+=got;}else ledger.exchangeLeather=(ledger.exchangeLeather||0)+got;receipt(s,c,'cobbler leather purchase',source===producer?producer.name:'regional exchange',f.name,'leather',got,got*SHOE_INPUT,[...(source===producer?[producer.owner]:[]),f.owner]);}}
-  if(f.stock.leather>0){const before=ledger.wages;wage(s,f,ledger);ledger.workCredit=(ledger.workCredit||0)+ledger.wages-before;if(ledger.workCredit>=SHOE_WAGE&&(wardrobeStock(f)<=f.capacity-SHOE_YIELD||repairBatch&&f.weekly.length&&ledger.wages-before>=SHOE_WAGE)){ledger.workCredit-=SHOE_WAGE;f.stock.leather--;let products=batchProducts(f);ledger.converted++;if(repairBatch&&f.weekly.length&&ledger.wages-before>=SHOE_WAGE){const n=Math.min(repairs.length,2);(f.durableRepair??={performed:0,receipts:0,lastBatch:[]}).lastBatch=[];products=products.slice(n);for(const order of repairs.slice(0,n))performDurableRepair(s,f,order,f.weekly,"leather");}for(const product of products){f.stock[product]=(f.stock[product]||0)+1;const row=ledger.byProduct[product]??={made:0,sold:0,receipts:0};row.made++;}ledger.made+=products.length;ledger.lastProduction={week:s.week,workers:[...f.weekly],paid:ledger.wages-before,leather:1,units:products.length,pairs:products.filter(k=>wardrobeDesign(k).category==='footwear').length,products};}}
+  if(f.stock.leather>0){const before=ledger.wages;wage(s,f,ledger);ledger.workCredit=(ledger.workCredit||0)+ledger.wages-before;if(ledger.workCredit>=SHOE_WAGE&&(wardrobeStock(f)<=f.capacity-SHOE_YIELD||repairBatch&&f.weekly.length&&ledger.wages-before>=SHOE_WAGE)){ledger.workCredit-=SHOE_WAGE;f.stock.leather--;let products=batchProducts(f,s);ledger.converted++;if(repairBatch&&f.weekly.length&&ledger.wages-before>=SHOE_WAGE){const n=Math.min(repairs.length,2);(f.durableRepair??={performed:0,receipts:0,lastBatch:[]}).lastBatch=[];products=products.slice(n);for(const order of repairs.slice(0,n))performDurableRepair(s,f,order,f.weekly,"leather");}for(const product of products){f.stock[product]=(f.stock[product]||0)+1;const row=ledger.byProduct[product]??={made:0,sold:0,receipts:0};row.made++;}ledger.made+=products.length;ledger.lastProduction={week:s.week,workers:[...f.weekly],paid:ledger.wages-before,leather:1,units:products.length,pairs:products.filter(k=>wardrobeDesign(k).category==='footwear').length,products};}}
  }
 }
 export function settleCityFootwear(s){
@@ -451,9 +452,14 @@ export function settleCityFootwear(s){
 // No nutritional conversion is claimed; a named need may settle only once.
 const STAPLE_PRICE=STAPLE_RETAIL_PRICE;
 const outletReserved=(f,item)=>f.outlet?.householdReserve?.item===item?1:0;
+const mobileReserved=(s,f,item)=>f.outlet?.mobileVisit?.week===s.week?(f.outlet.mobileVisit.remaining[item]||0):0;
 function localStapleOffers(s,ward,item=null){
  const chains=(s.industry?.chains||[]).filter(c=>c.localRetail),direct=chains.flatMap(c=>stageFacilities(s,c,'processor').flatMap(f=>f&&!f.closed&&facilityWard(f)===ward?c.goods.filter(g=>(item==null||item===g)&&uncommittedFinished(s,f,g)>0).map(g=>({c,f,item:g})):[]));
- const stalls=(s.industry?.facilities||[]).filter(f=>f.outlet&&!f.closed&&f.ward===ward&&f.outlet.openForWeek===s.week&&f.outlet.remainingUnits>=2&&f.weekly.some(id=>{const p=s.people[id];return alive(p)&&!p.sick&&p.industryJob===f.id;})).flatMap(f=>Object.keys(f.stock).filter(g=>(item==null||item===g)&&f.stock[g]>outletReserved(f,g)).map(g=>({c:chains.find(c=>c.goods.includes(g)),f,item:g})).filter(x=>x.c));
+ const stalls=(s.industry?.facilities||[]).filter(f=>f.outlet&&!f.closed&&f.outlet.openForWeek===s.week&&f.outlet.remainingUnits>=2&&f.weekly.some(id=>{const p=s.people[id];return alive(p)&&!p.sick&&p.industryJob===f.id;})).flatMap(f=>{
+  const mobile=f.outlet.mobileVisit?.week===s.week&&f.outlet.mobileVisit.ward===ward;
+  if(!mobile&&f.ward!==ward)return [];
+  return Object.keys(f.stock).filter(g=>(item==null||item===g)&&(mobile?mobileReserved(s,f,g)>0&&f.stock[g]>0:f.stock[g]>outletReserved(f,g)+mobileReserved(s,f,g))).map(g=>({c:chains.find(c=>c.goods.includes(g)),f,item:g,...(mobile?{mobile:true}: {})})).filter(x=>x.c);
+ });
  return [...direct,...stalls];
 }
 // A physical in-kind proprietor draw, never a sale or wage. Only the sole
@@ -486,7 +492,7 @@ export function sourceRetentionOffers(s,p){
  }));
  const chains=(s.industry?.chains||[]).filter(c=>c.localRetail);
  const outlets=(s.industry?.facilities||[]).filter(f=>f.outlet&&fundedSoleProprietor(f,p)&&p.locationWard===facilityWard(f)&&!f.outlet.householdReserve).flatMap(f=>{
-  const shipment=f.outlet.inTransit.find(q=>q.arrives===s.week+1&&q.quantity>0&&q.paid>0&&chains.some(c=>c.goods.includes(q.item)));
+  const shipment=f.outlet.inTransit.find(q=>q.mobileWard==null&&q.arrives===s.week+1&&q.quantity>0&&q.paid>0&&chains.some(c=>c.goods.includes(q.item)));
   return shipment?[{facility:f.id,name:f.name,item:shipment.item,kind:'outlet',shipment:{from:shipment.from,departed:shipment.departed,arrives:shipment.arrives}}]:[];
  });
  return [...source,...outlets];
@@ -514,7 +520,7 @@ function ownedStapleOffers(s,p){
  }));
  const direct=chains.flatMap(c=>stageFacilities(s,c,'processor').flatMap(f=>own(f)?c.goods.filter(item=>uncommittedFinished(s,f,item)>0).map(item=>({c,f,item})):[]));
  const carts=(s.industry?.facilities||[]).filter(f=>f.outlet&&own(f)).flatMap(f=>{
-  const held=f.outlet.householdReserve,items=Object.keys(f.stock).filter(item=>f.stock[item]>0);
+  const held=f.outlet.householdReserve,items=Object.keys(f.stock).filter(item=>f.stock[item]>mobileReserved(s,f,item));
   if(held&&items.includes(held.item)){items.splice(items.indexOf(held.item),1);items.unshift(held.item);}
   return items.map(item=>({c:chains.find(c=>c.goods.includes(item)),f,item})).filter(x=>x.c);
  });
@@ -557,13 +563,13 @@ export function takeOwnedProvision(s,p,facility,item,purpose='stocked'){
  receipt(s,c,'owner provision draw',f.name,p.name,good,1,0,[p.id],{purpose:'own '+purpose,facility:f.id,owner:p.id,consumer:p.id,ward,unit:clockUnits(s),units:actionUnits('takeprovision')});
  return {item:good,facility:f.id,paid:0};
 }
-export function stapleAvailability(s,p){return localStapleOffers(s,p.locationWard??homeWard(s,p)).map(({f,item})=>({shop:f.name,item,price:STAPLE_PRICE}));}
+export function stapleAvailability(s,p){return localStapleOffers(s,p.locationWard??homeWard(s,p)).map(({f,item,mobile})=>({shop:mobile?f.name+' (visiting cart)':f.name,item,price:STAPLE_PRICE,...(mobile?{visiting:true,facility:f.id}: {})}));}
 function coreFed(s,p){const children=(p.children||[]).map(id=>s.people[id]).filter(q=>alive(q)&&!q.rep&&q.age<18&&homeWard(s,q)===homeWard(s,p));return [p,...children].every(q=>q.wardProvision?.week===s.week&&q.wardProvision.fulfilled);}
 // Single sale authority for named and anonymous provision consumers. A bulk
 // household settlement is limited to real uncommitted units and paid service time.
-function settleStapleSale(s,{c,f,item:good},payer,purpose,quantity=1){
+function settleStapleSale(s,{c,f,item:good,mobile},payer,purpose,quantity=1){
  pay(payer,f,STAPLE_PRICE*quantity,'household staple '+purpose);f.stock[good]-=quantity;
- if(f.outlet){const o=f.outlet;o.sold+=quantity;o.soldThisWeek+=quantity;o.receipts+=STAPLE_PRICE*quantity;o.remainingUnits-=2*quantity;o.usedUnits+=2*quantity;o.lastWork.serviceUnits+=2*quantity;(o.byGood[good]??={purchased:0,arrived:0,sold:0}).sold+=quantity;}else c.delivered+=quantity;
+ if(f.outlet){const o=f.outlet;o.sold+=quantity;o.soldThisWeek+=quantity;o.receipts+=STAPLE_PRICE*quantity;o.remainingUnits-=2*quantity;o.usedUnits+=2*quantity;o.lastWork.serviceUnits+=2*quantity;if(mobile){o.mobileVisit.remaining[good]-=quantity;o.mobileVisit.sold+=quantity;if(s.ordinaryStorefrontAssortments===true)(o.assortmentMobileSales??={})[good]=(o.assortmentMobileSales[good]||0)+quantity;}(o.byGood[good]??={purchased:0,arrived:0,sold:0}).sold+=quantity;}else c.delivered+=quantity;
  if(purpose!=='stocked')c.consumed[good]=(c.consumed[good]||0)+quantity;
  const a=c.stapleFlow??={core:0,extra:0,stocked:0,paidCore:0,paidExtra:0,paidStocked:0,byGood:{}};
  const byGood=a.byGood[good]??={core:0,extra:0,stocked:0};
@@ -602,11 +608,11 @@ export function settleStapleServing(s,ward,payer,consumer=payer,purpose='core',i
  else if(homeWard(s,consumer)!==ward||homeWard(s,payer)!==ward&&(purpose!=='core'||!remoteCoreSponsor(s,payer,consumer)))return null;
  if(purpose==='core'&&consumer.wardProvision?.week===s.week)return null;
  if(purpose==='extra'&&(payer!==consumer||payer.age<18||payer.rep||!coreFed(s,payer)||payer.stapleExtraWeek===s.week))return null;
- const offers=localStapleOffers(s,ward,item);if(!offers.length)return null;const {c,f,item:good}=offers[(consumer.id+s.week)%offers.length];
- settleStapleSale(s,{c,f,item:good},payer,purpose);
+ const offers=localStapleOffers(s,ward,item);if(!offers.length)return null;const {c,f,item:good,mobile}=offers[(consumer.id+s.week)%offers.length];
+ settleStapleSale(s,{c,f,item:good,mobile},payer,purpose);
  if(purpose==='core'){consumer.wardProvision={week:s.week,ward,fulfilled:true,source:'local',payer:payer.id,paid:STAPLE_PRICE,item:good,facility:f.id};consumer.hungry=false;}
  if(purpose==='extra')consumer.stapleExtraWeek=s.week;
- receipt(s,c,purpose==='stocked'?'household provision stock':'household consumption',f.name,consumer.name,good,1,STAPLE_PRICE,[f.owner,payer.id,consumer.id],{purpose,payer:payer.id,consumer:consumer.id});
+ receipt(s,c,purpose==='stocked'?'household provision stock':'household consumption',f.name,consumer.name,good,1,STAPLE_PRICE,[f.owner,payer.id,consumer.id],{purpose,payer:payer.id,consumer:consumer.id,...(mobile?{mobileWard:ward,facility:f.id}: {})});
  return {item:good,facility:f.id,paid:STAPLE_PRICE};
 }
 // An authored source output may include a ready household serving. The
@@ -809,7 +815,7 @@ export function outletPortfolioView(s,p){
   let payrollBlock=ended?'The current life has ended.':'';
   if(payroll.eligible&&!payrollBlock)try{prepareOutletPayroll(s,{...p,schedule:p.schedule?{...p.schedule}:undefined},'fundstall '+f.id);}catch(e){payrollBlock=e.message;}
   return {id:f.id,name:f.name,ward:f.ward,wardName:s.wards[f.ward]?.name??'Unknown district',share:f.shares[p.id],proprietor:f.owner===p.id,
-   cash:f.cash,stock:Object.values(f.stock).reduce((n,v)=>n+v,0),shipments:a.inTransit.reduce((n,x)=>n+x.quantity,0),workers:f.workers.length,status,
+   cash:f.cash,stock:Object.values(f.stock).reduce((n,v)=>n+v,0),...(s.ordinaryStorefrontAssortments?{products:Object.entries(a.byGood).map(([item,r])=>({item,stock:f.stock[item]||0,inTransit:a.inTransit.filter(x=>x.item===item).reduce((n,x)=>n+x.quantity,0),sold:r.sold,purchased:r.purchased,observed:a.assortment?.observed[item]||0}))}:{}),shipments:a.inTransit.reduce((n,x)=>n+x.quantity,0),workers:f.workers.length,status,
    titleWeek:a.opened,dormantSince:a.dormantSince??null,reopenedWeek:a.reopenedWeek??null,reopenings:a.reopenings||0,
    reopening:{...quote,available:quote.eligible&&!actorBlock,reason:quote.reason||actorBlock,durationUnits:actionUnits('reopenstall')},
    payrollFunding:{...payroll,available:payroll.eligible&&!payrollBlock,reason:payroll.reason||payrollBlock,durationUnits:actionUnits('fundstall')}};
@@ -872,32 +878,80 @@ function initOutlets(s){
 const countStock=f=>Object.values(f.stock).reduce((n,v)=>n+v,0);
 function outletWeek(s,f){
  const a=f.outlet;
+ if(a.mobileVisit){a.lastMobileVisit=a.mobileVisit;delete a.mobileVisit;}
  if(a.householdReserve){const held=a.householdReserve,r=s.people[held.owner]?.sourceProvisionRequest;if(r?.kind==='outlet'&&r.status==='allocated'&&r.requestedUnit===held.requestUnit){r.status='released';r.endedWeek=s.week;}delete a.householdReserve;}
  if(s.ordinaryOutletPortfolioReview===true){
   const paidWork=a.openForWeek===s.week-1&&a.lastWork?.week===s.week-1&&a.lastWork.wage>0&&a.lastWork.availableUnits>0;
-  a.previousExpansionPeriod={week:s.week-1,sold:a.soldThisWeek,receipts:STAPLE_PRICE*a.soldThisWeek,paidWork,remainingUnits:a.remainingUnits,stock:countStock(f),shipments:a.inTransit.reduce((n,x)=>n+x.quantity,0)};
+  a.previousExpansionPeriod={week:s.week-1,sold:a.soldThisWeek-(a.lastMobileVisit?.week===s.week-1?a.lastMobileVisit.sold:0),receipts:STAPLE_PRICE*(a.soldThisWeek-(a.lastMobileVisit?.week===s.week-1?a.lastMobileVisit.sold:0)),paidWork,remainingUnits:a.remainingUnits,stock:countStock(f),shipments:a.inTransit.reduce((n,x)=>n+x.quantity,0)};
  }
- const previousDemand=outletDemand(s,f.ward)+a.soldThisWeek;a.soldThisWeek=0;a.openForWeek=null;a.remainingUnits=0;f.weekly=[];f.weeklyEffort=0;
+ const assortment=s.ordinaryStorefrontAssortments===true?recordAssortmentPeriod(a,s.week,Object.fromEntries(Object.entries(a.byGood).map(([k,r])=>[k,{sold:r.sold-(a.assortmentMobileSales?.[k]||0)}]))):null;
+ const previousDemand=outletDemand(s,f.ward)+a.soldThisWeek-(a.lastMobileVisit?.week===s.week-1?a.lastMobileVisit.sold:0);a.soldThisWeek=0;a.openForWeek=null;a.remainingUnits=0;f.weekly=[];f.weeklyEffort=0;
  // Already paid, physically dispatched stock arrives regardless of the
  // subsequent shop closure; no new retail sale or procurement while closed.
  const pending=[],delivered=[];for(const shipment of a.inTransit){if(shipment.arrives>s.week){pending.push(shipment);continue;}if(countStock(f)+shipment.quantity>f.capacity)throw Error('Outlet transit capacity violated');f.stock[shipment.item]=(f.stock[shipment.item]||0)+shipment.quantity;a.arrived+=shipment.quantity;a.byGood[shipment.item].arrived+=shipment.quantity;delivered.push(shipment);markForwardArrival(s,f,shipment);const c=s.industry.chains.find(c=>c.goods.includes(shipment.item));receipt(s,c,'outlet delivery',s.industry.facilities[shipment.from].name,f.name,shipment.item,shipment.quantity,0,shipment.workers,{dispatchWeek:shipment.departed,arrivalWeek:s.week,ward:f.ward});}a.inTransit=pending;
  markIdleLawfulPay(s,f);
- if(f.closed||!previousDemand||f.cash<6)return;
+ if(f.closed||(!previousDemand&&!delivered.some(q=>q.mobileWard!=null))||f.cash<6)return;
  const available=()=>localStapleOffers(s,MARKET_WARD).filter(x=>!x.f.outlet&&x.item!=='milk');
  const ready=readyForwardOrder(s,f);if(!countStock(f)&&!available().length&&!ready)return;
  const before=a.wages,effort=wage(s,f,a),units=Math.floor(effort*WORK_DAYS_PER_WEEK*32);if(!units||a.wages===before)return;
  if(f.weekly.length!==1)throw Error("Each cart crew must reserve one paid worker");
  a.workerUnits+=units;for(const id of f.weekly){const work=a.workByPerson[id]??={weeks:0,units:0,wage:0};work.weeks++;work.units+=units;work.wage+=a.wages-before;}a.remainingUnits=units;a.openForWeek=s.week;a.lastWork={week:s.week,workers:[...f.weekly],availableUnits:units,tripUnits:0,handlingUnits:0,serviceUnits:0,wage:a.wages-before};
- const trip=wardRoundTripUnits(MARKET_WARD,f.ward),inTransit=a.inTransit.reduce((n,x)=>n+x.quantity,0),stock=countStock(f),reservedService=Math.min(stock,previousDemand)*2;
- const capacity=Math.max(0,Math.min(OUTLET_LOAD,previousDemand-stock-inTransit,f.capacity-stock-inTransit,Math.floor((units-reservedService-trip)/2)));
+ // Extra goods bought and paid on a previous shift physically arrive at the
+ // home cart first. One actual funded return trip serves the intended ward.
+ const mobileDelivery=delivered.filter(x=>x.mobileWard!=null);
+ if(s.ordinaryMobileOutletVisits===true&&mobileDelivery.length&&f.weekly.length===1){
+  const ward=mobileDelivery[0].mobileWard,round=wardRoundTripUnits(f.ward,ward),lots=mobileDelivery.reduce((n,x)=>n+x.quantity,0);
+  if(mobileDelivery.every(x=>x.mobileWard===ward)&&Number.isFinite(round)&&round+lots*2<=a.remainingUnits){
+   const remaining={};for(const x of mobileDelivery)remaining[x.item]=(remaining[x.item]||0)+x.quantity;
+   a.mobileVisit={week:s.week,origin:f.ward,ward,worker:f.weekly[0],tripUnits:round,stockAtDeparture:lots,sold:0,remaining};
+   a.remainingUnits-=round;a.usedUnits+=round;a.lastWork.mobileTripUnits=round;
+   event(s,f.name+' served a visiting provision counter in '+s.wards[ward].name,'ordinary mobile outlet visit',[f.owner,f.weekly[0]],{facility:f.id,origin:f.ward,ward,tripUnits:round,stock:lots});
+  }
+ }
+ const trip=wardRoundTripUnits(MARKET_WARD,f.ward),inTransit=a.inTransit.reduce((n,x)=>n+x.quantity,0),stock=countStock(f),mobileLots=a.mobileVisit?.stockAtDeparture||0,homeStock=stock-mobileLots,reservedService=(Math.min(homeStock,previousDemand)+mobileLots)*2;
+ const capacity=Math.max(0,Math.min(OUTLET_LOAD,previousDemand-homeStock-inTransit,f.capacity-stock-inTransit,Math.floor((a.remainingUnits-reservedService-trip)/2)));
  const batches=new Map();let sent=0;
  if(ready&&capacity>=ready.held){const shipment=dispatchForwardOrder(s,f,ready),producer=s.industry.facilities[shipment.from],c=s.industry.chains.find(c=>stageFacilities(s,c,'processor').some(f=>f.id===producer.id));batches.set('forward:'+ready.id,shipment);sent+=shipment.quantity;receipt(s,c,'outlet forward pickup',producer.name,f.name,shipment.item,shipment.quantity,0,[producer.owner,f.owner,...f.weekly],{order:ready.id,departureWeek:s.week,arrivalWeek:s.week+1,ward:f.ward});}
- const max=Math.min(capacity-sent,Math.floor(f.cash/OUTLET_WHOLESALE));for(let n=0;n<max;n++){const offers=available();if(!offers.length)break;const {c,f:producer,item}=offers[(s.week+n)%offers.length];pay(f,producer,OUTLET_WHOLESALE,'staple wholesale dispatch');producer.stock[item]--;c.delivered++;a.purchased++;a.materialsPaid+=OUTLET_WHOLESALE;(a.byGood[item]??={purchased:0,arrived:0,sold:0}).purchased++;const key=producer.id+':'+item,shipment=batches.get(key)||{from:producer.id,item,quantity:0,paid:0,departed:s.week,arrives:s.week+1,origin:MARKET_WARD,ward:f.ward,workers:[...f.weekly]};shipment.quantity++;shipment.paid+=OUTLET_WHOLESALE;batches.set(key,shipment);receipt(s,c,'outlet dispatch',producer.name,f.name,item,1,OUTLET_WHOLESALE,[producer.owner,f.owner,...f.weekly],{departureWeek:s.week,arrivalWeek:s.week+1,ward:f.ward});sent++;}
+ const max=Math.min(capacity-sent,Math.floor(f.cash/OUTLET_WHOLESALE));for(let n=0;n<max;n++){const offers=available();if(!offers.length)break;const selected=assortment?chooseAssortmentOffer(offers,Object.fromEntries(Object.entries(f.stock).map(([k,v])=>[k,v-mobileReserved(s,f,k)])),
+ Object.fromEntries([...a.inTransit,...batches.values()].filter(x=>x.mobileWard==null).reduce((m,x)=>m.set(x.item,(m.get(x.item)||0)+x.quantity),new Map())),
+ Object.fromEntries(offers.map(x=>[x.item,Math.max(assortment.observed[x.item]||0,Math.ceil(previousDemand/new Set(offers.map(q=>q.item)).size))])),()=>({margin:STAPLE_PRICE-OUTLET_WHOLESALE,cost:OUTLET_WHOLESALE})):offers[(s.week+n)%offers.length];
+ if(!selected)break;const {c,f:producer,item}=selected;
+ if(assortment)assortment.purchases[item]=(assortment.purchases[item]||0)+1;
+ pay(f,producer,OUTLET_WHOLESALE,'staple wholesale dispatch');producer.stock[item]--;c.delivered++;a.purchased++;a.materialsPaid+=OUTLET_WHOLESALE;(a.byGood[item]??={purchased:0,arrived:0,sold:0}).purchased++;const key=producer.id+':'+item,shipment=batches.get(key)||{from:producer.id,item,quantity:0,paid:0,departed:s.week,arrives:s.week+1,origin:MARKET_WARD,ward:f.ward,workers:[...f.weekly]};shipment.quantity++;shipment.paid+=OUTLET_WHOLESALE;batches.set(key,shipment);receipt(s,c,'outlet dispatch',producer.name,f.name,item,1,OUTLET_WHOLESALE,[producer.owner,f.owner,...f.weekly],{departureWeek:s.week,arrivalWeek:s.week+1,ward:f.ward});sent++;}
  if(sent){a.inTransit.push(...batches.values());a.lastWork.tripUnits=trip;a.lastWork.handlingUnits=sent*2;a.remainingUnits-=trip+sent*2;a.usedUnits+=trip+sent*2;a.lastDispatch={week:s.week,quantity:sent,ward:f.ward,workers:[...f.weekly]};}
  const owner=s.people[f.owner],r=owner?.sourceProvisionRequest;
- if(r?.kind==='outlet'&&r.status==='pending'&&r.dueWeek===s.week&&r.facility===f.id&&r.ward===f.ward&&owner.rep&&ownProvisionActor(s,owner)&&owner.locationWard===f.ward&&fundedSoleProprietor(f,owner)&&!s.industry.facilities.some(q=>q!==f&&q.owner===owner.id&&(q.sourceHouseholdLot&&(q.sourceHouseholdLot.expiresWeek==null||q.sourceHouseholdLot.expiresWeek>s.week)||q.outlet?.householdReserve?.week===s.week))&&delivered.some(q=>q.item===r.item&&q.paid>0&&q.quantity>0&&q.from===r.shipment.from&&q.departed===r.shipment.departed&&q.arrives===r.shipment.arrives)&&(f.stock[r.item]||0)>0){
+ if(r?.kind==='outlet'&&r.status==='pending'&&r.dueWeek===s.week&&r.facility===f.id&&r.ward===f.ward&&owner.rep&&ownProvisionActor(s,owner)&&owner.locationWard===f.ward&&fundedSoleProprietor(f,owner)&&!s.industry.facilities.some(q=>q!==f&&q.owner===owner.id&&(q.sourceHouseholdLot&&(q.sourceHouseholdLot.expiresWeek==null||q.sourceHouseholdLot.expiresWeek>s.week)||q.outlet?.householdReserve?.week===s.week))&&delivered.some(q=>q.mobileWard==null&&q.item===r.item&&q.paid>0&&q.quantity>0&&q.from===r.shipment.from&&q.departed===r.shipment.departed&&q.arrives===r.shipment.arrives)&&(f.stock[r.item]||0)>mobileReserved(s,f,r.item)){
   a.householdReserve={item:r.item,qty:1,week:s.week,owner:owner.id,requestUnit:r.requestedUnit};r.status='allocated';r.allocatedWeek=s.week;r.allocatedUnit=clockUnits(s);
   const c=s.industry.chains.find(c=>c.localRetail&&c.goods.includes(r.item));receipt(s,c,'outlet household reservation',f.name,f.name,r.item,1,0,[owner.id],{facility:f.id,requestUnit:r.requestedUnit,dispatchWeek:r.shipment.departed,arrivalWeek:s.week});
+ }
+}
+// Buy extra physical stock only after normal home dispatches. A second actual
+// round trip spends paid crew time, retains one next wage, and never diverts
+// existing home stock. Destination stock remains part of the same legal firm.
+export function planMobileOutletDispatches(s){
+ if(s.ordinaryMobileOutletVisits!==true)return;
+ const carts=outlets(s).filter(f=>!f.closed&&f.outlet.openForWeek===s.week&&f.weekly.length===1);
+ const demand=s.wards.map((w,i)=>({ward:i,week:w.production?.last?.week??null,regional:w.production?.last?.regionalNamed||0}));s.outletWardDemandNotice={week:s.week,wards:demand};
+ const committed=new Set(outlets(s).flatMap(f=>f.outlet.inTransit.filter(x=>x.mobileWard!=null).map(x=>x.mobileWard)));
+ const staffed=i=>carts.some(f=>f.ward===i&&countStock(f)>0);
+ // Local core and elective household purchases have already cleared this
+ // settlement. Additional deliveries acquire only the actual stock left.
+ const surplusOffers=()=>localStapleOffers(s,MARKET_WARD).filter(x=>!x.f.outlet&&x.item!=='milk');
+ for(const f of carts){
+  const a=f.outlet,worker=s.people[f.weekly[0]],home=f.ward;
+  if(!worker||worker.rep||a.lastWork?.wage<=0||a.lastDispatch?.week!==s.week||a.inTransit.some(x=>x.mobileWard!=null))continue;
+  const round=wardRoundTripUnits(home,MARKET_WARD),stock=countStock(f),pipeline=a.inTransit.reduce((n,x)=>n+x.quantity,0);
+  const payrollReserve=f.workers.reduce((n,id)=>n+industrialActualWage(f,a,id,s.week+1),0),cap=Math.min(OUTLET_LOAD,f.capacity-stock-pipeline,Math.floor((f.cash-payrollReserve)/OUTLET_WHOLESALE),Math.floor((a.remainingUnits-2*stock-round)/2));
+  if(!Number.isFinite(round)||cap<1)continue;
+  const choices=demand.filter(q=>q.ward!==home&&q.ward!==MARKET_WARD&&q.regional>0&&!staffed(q.ward)&&!committed.has(q.ward)).map(q=>({...q,trip:wardRoundTripUnits(home,q.ward)})).filter(q=>Number.isFinite(q.trip)&&q.trip+2*cap<=WORK_DAYS_PER_WEEK*32).sort((x,y)=>y.regional-x.regional||x.trip-y.trip||x.ward-y.ward);
+  const target=choices[0];if(!target)continue;
+  let sent=0;const batches=new Map(),limit=Math.min(cap,target.regional);
+  for(let n=0;n<limit;n++){
+   const offers=surplusOffers();if(!offers.length)break;
+   const {c,f:producer,item}=offers[(s.week+n)%offers.length];pay(f,producer,OUTLET_WHOLESALE,'staple wholesale dispatch');producer.stock[item]--;c.delivered++;a.purchased++;a.materialsPaid+=OUTLET_WHOLESALE;(a.byGood[item]??={purchased:0,arrived:0,sold:0}).purchased++;
+   const key=producer.id+':'+item,shipment=batches.get(key)||{from:producer.id,item,quantity:0,paid:0,departed:s.week,arrives:s.week+1,origin:MARKET_WARD,ward:home,mobileWard:target.ward,workers:[...f.weekly]};shipment.quantity++;shipment.paid+=OUTLET_WHOLESALE;batches.set(key,shipment);receipt(s,c,'outlet mobile stock dispatch',producer.name,f.name,item,1,OUTLET_WHOLESALE,[producer.owner,f.owner,...f.weekly],{departureWeek:s.week,arrivalWeek:s.week+1,ward:home,mobileWard:target.ward});sent++;
+  }
+  if(sent){a.inTransit.push(...batches.values());a.lastWork.tripUnits+=round;a.lastWork.handlingUnits+=sent*2;a.remainingUnits-=round+sent*2;a.usedUnits+=round+sent*2;committed.add(target.ward);a.lastMobileDispatch={week:s.week,ward:target.ward,quantity:sent,tripUnits:round,workers:[...f.weekly],paidDemand:target.regional};}
  }
 }
 export function finishStapleRetail(s){
@@ -905,6 +959,7 @@ export function finishStapleRetail(s){
  // Existing periodic appetite is explicitly elective, one extra serving at
  // most, and never before the purchaser's actual household core provision.
  for(const ward of s.wards.keys())settleWardElectiveStaples(s,ward);
+ if(s.ordinaryMobileOutletVisits===true){planMobileOutletDispatches(s);publishWholesale(s);}
  for(const c of s.industry.chains.filter(c=>c.localRetail))for(const f of stageFacilities(s,c,'processor')){spoilStaples(s,c,f);dividend(s,f);}
  for(const f of s.industry.facilities.filter(f=>f.outlet&&!f.closed))dividend(s,f);
 }

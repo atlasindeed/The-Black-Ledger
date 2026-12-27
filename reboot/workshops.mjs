@@ -425,7 +425,7 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
     }
     for (let n = 0; n < made; n++) {
       const isCareful=careful&&n===0;
-      let goods = f.footwear ? batchProducts(f) : [isCareful?quality.product:item];
+      let goods = f.footwear ? batchProducts(f,s) : [isCareful?quality.product:item];
       if (f.footwear) {
         f.footwear.converted++;
         if (paidRepairs.length) {

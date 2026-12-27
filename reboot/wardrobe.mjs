@@ -1,3 +1,4 @@
+import {assortmentScore,recordAssortmentPeriod} from './storefront-assortment.mjs';
 import {durableUsePercent} from './durable-use.mjs';
 // Data-only period clothing designs and bounded descriptive game attributes.
 // No appearance grants: visible outfit data comes only from equipped items.
@@ -16,9 +17,18 @@ export const footwearDesigns=()=>wardrobeProducts().filter(d=>d.category==='foot
 // Stock category partition: these are the shop's actual saleable units.
 export const wardrobeStock=f=>wardrobeProducts().reduce((n,d)=>n+(f?.stock?.[d.product]||0),0);
 export const footwearStock=f=>footwearDesigns().reduce((n,d)=>n+(f?.stock?.[d.product]||0),0);
-export function batchProducts(f){
+export function batchProducts(f,s=null){
  const n=f.footwear.converted;
- const batch=n<shop.openingBatches.length?shop.openingBatches[n]:shop.batches[(n-shop.openingBatches.length)%shop.batches.length];
+ let batch=n<shop.openingBatches.length?shop.openingBatches[n]:shop.batches[(n-shop.openingBatches.length)%shop.batches.length];
+ if(s?.ordinaryStorefrontAssortments===true&&n>=shop.openingBatches.length){
+  const a=recordAssortmentPeriod(f.footwear,s.week,f.footwear.byProduct||{});
+  // Only choose existing authored production batches. The base footwear unit
+  // remains; select the complementary product by observed counter sales.
+  const rank=b=>{const k=b[1],stock=f.stock[k]||0,sold=a.observed[k]||0;return stock===0&&sold>=2?assortmentScore({onHand:stock,sold,margin:1}):-Infinity;};
+  const cycle=(n-shop.openingBatches.length)%shop.batches.length;
+  const best=[...shop.batches.slice(cycle),...shop.batches.slice(0,cycle)].sort((x,y)=>rank(y)-rank(x))[0];
+  if(rank(best)>0)batch=best;
+ }
  return batch.map(k=>k!=='footwear'&&(f.stock[k]||0)>=shop.displayLimit?'footwear':k);
 }
 const sizeFor=p=>String(p.age<13?'child':p.age<18?'youth':'adult')+'-'+['small','medium','large'][Math.abs(p.personalitySeed??p.id)%3];
