@@ -1,0 +1,661 @@
+{
+  "scope": "Optional ordinary distribution and assortment mechanisms; no default change. Development trials, not an economy-wide viability claim.",
+  "source": "3387e62af167652d80ec1c484d46d09f734f80e0",
+  "paired": [
+    {
+      "seed": 1851,
+      "mode": "control",
+      "hunger": 2099,
+      "paidRosterWeeks": 3086,
+      "horizon": 52,
+      "openingWeek": 105,
+      "closingWeek": 157,
+      "money": 6033006
+    },
+    {
+      "seed": 1851,
+      "mode": "assortments",
+      "hunger": 2077,
+      "paidRosterWeeks": 3092,
+      "horizon": 52,
+      "openingWeek": 105,
+      "closingWeek": 157,
+      "money": 6033006
+    },
+    {
+      "seed": 1851,
+      "mode": "combined",
+      "hunger": 2085,
+      "paidRosterWeeks": 3082,
+      "horizon": 52,
+      "openingWeek": 105,
+      "closingWeek": 157,
+      "money": 6033006
+    },
+    {
+      "seed": 1851,
+      "mode": "mobile",
+      "hunger": 2085,
+      "paidRosterWeeks": 3101,
+      "horizon": 52,
+      "openingWeek": 105,
+      "closingWeek": 157,
+      "money": 6033006
+    },
+    {
+      "seed": 1851,
+      "mode": "control",
+      "hunger": 2294,
+      "paidRosterWeeks": 8854,
+      "horizon": 104,
+      "openingWeek": 1,
+      "closingWeek": 105,
+      "money": 6033006
+    },
+    {
+      "seed": 1851,
+      "mode": "assortments",
+      "hunger": 2449,
+      "paidRosterWeeks": 8620,
+      "horizon": 104,
+      "openingWeek": 1,
+      "closingWeek": 105,
+      "money": 6033006
+    },
+    {
+      "seed": 1851,
+      "mode": "mobile",
+      "hunger": 2482,
+      "paidRosterWeeks": 9304,
+      "horizon": 104,
+      "openingWeek": 1,
+      "closingWeek": 105,
+      "money": 6033006
+    },
+    {
+      "seed": 1853,
+      "mode": "control",
+      "hunger": 2339,
+      "paidRosterWeeks": 3247,
+      "horizon": 52,
+      "openingWeek": 105,
+      "closingWeek": 157,
+      "money": 6033006
+    },
+    {
+      "seed": 1853,
+      "mode": "assortments",
+      "hunger": 2338,
+      "paidRosterWeeks": 3242,
+      "horizon": 52,
+      "openingWeek": 105,
+      "closingWeek": 157,
+      "money": 6033006
+    },
+    {
+      "seed": 1853,
+      "mode": "combined",
+      "hunger": 2343,
+      "paidRosterWeeks": 3249,
+      "horizon": 52,
+      "openingWeek": 105,
+      "closingWeek": 157,
+      "money": 6033006
+    },
+    {
+      "seed": 1853,
+      "mode": "mobile",
+      "hunger": 2339,
+      "paidRosterWeeks": 3247,
+      "horizon": 52,
+      "openingWeek": 105,
+      "closingWeek": 157,
+      "money": 6033006
+    },
+    {
+      "seed": 1853,
+      "mode": "control",
+      "hunger": 2248,
+      "paidRosterWeeks": 9287,
+      "horizon": 104,
+      "openingWeek": 1,
+      "closingWeek": 105,
+      "money": 6033006
+    },
+    {
+      "seed": 1853,
+      "mode": "assortments",
+      "hunger": 2271,
+      "paidRosterWeeks": 9365,
+      "horizon": 104,
+      "openingWeek": 1,
+      "closingWeek": 105,
+      "money": 6033006
+    },
+    {
+      "seed": 1853,
+      "mode": "mobile",
+      "hunger": 2108,
+      "paidRosterWeeks": 9098,
+      "horizon": 104,
+      "openingWeek": 1,
+      "closingWeek": 105,
+      "money": 6033006
+    }
+  ],
+  "matureProductSales": {
+    "1851": {
+      "baseline": 3021,
+      "assortments": 3055,
+      "combined": 3164,
+      "HolmesBaseline": 14,
+      "HolmesAssortments": 18,
+      "HolmesLines": 6
+    },
+    "1853": {
+      "baseline": 2430,
+      "assortments": 2397,
+      "combined": 2441,
+      "HolmesBaseline": 0,
+      "HolmesAssortments": 0
+    }
+  },
+  "mobileMatureVisitingSales": {
+    "1851": 356,
+    "1853": 21
+  },
+  "mobileFreshVisitingSales": {
+    "1851": 492,
+    "1853": 409
+  },
+  "assortmentDetails": [
+    {
+      "seed": 1851,
+      "mode": "on",
+      "week": 157,
+      "hungry": 2077,
+      "paid": 3092,
+      "rows": [
+        {
+          "id": 56,
+          "name": "Holmes Shoemakers \u00b7 Market Ward",
+          "kind": "footwear",
+          "ward": 3,
+          "cash": 124,
+          "sales": {
+            "footwear": 9,
+            "work-boots": 2,
+            "dress-boots": 1,
+            "leather-belt": 2,
+            "work-apron": 2,
+            "leather-waistcoat": 2
+          },
+          "wages": 42,
+          "stock": {
+            "leather": 0,
+            "footwear": 0,
+            "work-boots": 0,
+            "dress-boots": 0,
+            "leather-belt": 0,
+            "work-apron": 1,
+            "leather-waistcoat": 0
+          }
+        },
+        {
+          "id": 58,
+          "name": "Parke Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 6,
+          "cash": 268,
+          "sales": {
+            "grain": 52,
+            "corn": 104,
+            "cheese": 104,
+            "eggs": 78,
+            "chickens": 78,
+            "turnips": 78,
+            "potatoes": 78
+          },
+          "wages": 312,
+          "stock": {
+            "grain": 0,
+            "corn": 0,
+            "cheese": 0,
+            "eggs": 0,
+            "chickens": 0,
+            "turnips": 0,
+            "potatoes": 0,
+            "farm-hoe": 0
+          }
+        },
+        {
+          "id": 59,
+          "name": "Hickman Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 6,
+          "cash": 252,
+          "sales": {
+            "grain": 53,
+            "cheese": 103,
+            "chickens": 104,
+            "potatoes": 79,
+            "turnips": 25,
+            "corn": 104,
+            "eggs": 104
+          },
+          "wages": 312,
+          "stock": {
+            "grain": 0,
+            "cheese": 0,
+            "chickens": 0,
+            "potatoes": 0,
+            "turnips": 0,
+            "corn": 0,
+            "eggs": 0
+          }
+        },
+        {
+          "id": 60,
+          "name": "Kinney Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 6,
+          "cash": 252,
+          "sales": {
+            "grain": 104,
+            "cheese": 53,
+            "eggs": 155,
+            "potatoes": 129,
+            "corn": 52,
+            "chickens": 78,
+            "turnips": 1
+          },
+          "wages": 312,
+          "stock": {
+            "grain": 0,
+            "cheese": 0,
+            "eggs": 0,
+            "potatoes": 0,
+            "corn": 0,
+            "chickens": 0,
+            "turnips": 0
+          }
+        },
+        {
+          "id": 62,
+          "name": "Grady Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 2,
+          "cash": 36,
+          "sales": {
+            "eggs": 116,
+            "potatoes": 132,
+            "grain": 163
+          },
+          "wages": 312,
+          "stock": {
+            "eggs": 0,
+            "potatoes": 0,
+            "grain": 0,
+            "corn": 0,
+            "turnips": 0,
+            "cheese": 0,
+            "chickens": 0
+          }
+        },
+        {
+          "id": 64,
+          "name": "English Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 2,
+          "cash": 6,
+          "sales": {
+            "potatoes": 56,
+            "grain": 161,
+            "eggs": 154
+          },
+          "wages": 312,
+          "stock": {
+            "potatoes": 0,
+            "grain": 0,
+            "eggs": 0,
+            "corn": 0,
+            "cheese": 0,
+            "chickens": 0,
+            "turnips": 0
+          }
+        },
+        {
+          "id": 72,
+          "name": "Fish Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 4,
+          "cash": 28,
+          "sales": {
+            "eggs": 156,
+            "potatoes": 17,
+            "grain": 139
+          },
+          "wages": 312,
+          "stock": {
+            "eggs": 0,
+            "potatoes": 0,
+            "grain": 0,
+            "corn": 0,
+            "chickens": 0,
+            "cheese": 0
+          }
+        },
+        {
+          "id": 77,
+          "name": "Chase Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 2,
+          "cash": 48,
+          "sales": {
+            "eggs": 142,
+            "grain": 96,
+            "potatoes": 7
+          },
+          "wages": 258,
+          "stock": {
+            "eggs": 0,
+            "grain": 0,
+            "potatoes": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1853,
+      "mode": "on",
+      "week": 157,
+      "hungry": 2338,
+      "paid": 3242,
+      "rows": [
+        {
+          "id": 58,
+          "name": "Connelly Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 6,
+          "cash": 50,
+          "sales": {
+            "grain": 52,
+            "corn": 52,
+            "cheese": 52,
+            "chickens": 26,
+            "eggs": 52,
+            "turnips": 26,
+            "potatoes": 52
+          },
+          "wages": 312,
+          "stock": {
+            "grain": 0,
+            "corn": 0,
+            "cheese": 0,
+            "chickens": 0,
+            "eggs": 0,
+            "turnips": 0,
+            "potatoes": 0,
+            "farm-hoe": 0
+          }
+        },
+        {
+          "id": 59,
+          "name": "Connelly Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 6,
+          "cash": 49,
+          "sales": {
+            "grain": 52,
+            "cheese": 52,
+            "eggs": 52,
+            "potatoes": 52,
+            "turnips": 52,
+            "corn": 52
+          },
+          "wages": 312,
+          "stock": {
+            "grain": 0,
+            "cheese": 0,
+            "eggs": 0,
+            "chickens": 0,
+            "potatoes": 0,
+            "turnips": 0,
+            "corn": 0
+          }
+        },
+        {
+          "id": 60,
+          "name": "Sheehan Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 6,
+          "cash": 131,
+          "sales": {
+            "grain": 98,
+            "cheese": 59,
+            "eggs": 77,
+            "chickens": 26,
+            "potatoes": 119,
+            "corn": 100,
+            "turnips": 75
+          },
+          "wages": 312,
+          "stock": {
+            "grain": 0,
+            "cheese": 0,
+            "eggs": 0,
+            "chickens": 0,
+            "potatoes": 0,
+            "corn": 0,
+            "turnips": 0
+          }
+        },
+        {
+          "id": 62,
+          "name": "Mccauley Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 2,
+          "cash": 48,
+          "sales": {
+            "potatoes": 152,
+            "grain": 156,
+            "corn": 4
+          },
+          "wages": 312,
+          "stock": {
+            "eggs": 0,
+            "potatoes": 0,
+            "grain": 0,
+            "cheese": 0,
+            "chickens": 0,
+            "turnips": 0,
+            "corn": 0
+          }
+        },
+        {
+          "id": 66,
+          "name": "Friedman Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 0,
+          "cash": 22,
+          "sales": {
+            "potatoes": 62,
+            "eggs": 39,
+            "grain": 63,
+            "corn": 26,
+            "cheese": 13
+          },
+          "wages": 168,
+          "stock": {
+            "potatoes": 0,
+            "eggs": 0,
+            "turnips": 0,
+            "grain": 0,
+            "corn": 0,
+            "cheese": 0,
+            "chickens": 0
+          }
+        },
+        {
+          "id": 67,
+          "name": "Dempsey Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 0,
+          "cash": 6,
+          "sales": {
+            "eggs": 28,
+            "potatoes": 43,
+            "grain": 53,
+            "corn": 23,
+            "cheese": 20,
+            "turnips": 3
+          },
+          "wages": 198,
+          "stock": {
+            "eggs": 0,
+            "potatoes": 0,
+            "grain": 4,
+            "corn": 0,
+            "cheese": 0,
+            "chickens": 0,
+            "turnips": 0
+          }
+        },
+        {
+          "id": 74,
+          "name": "Connelly Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 6,
+          "cash": 6,
+          "sales": {
+            "eggs": 4,
+            "cheese": 2,
+            "grain": 24,
+            "potatoes": 19
+          },
+          "wages": 72,
+          "stock": {
+            "eggs": 0,
+            "cheese": 0,
+            "grain": 0,
+            "potatoes": 0,
+            "chickens": 0,
+            "turnips": 0
+          }
+        },
+        {
+          "id": 75,
+          "name": "Murguia Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 0,
+          "cash": 0,
+          "sales": {
+            "potatoes": 9,
+            "grain": 9
+          },
+          "wages": 48,
+          "stock": {
+            "eggs": 0,
+            "potatoes": 0,
+            "grain": 0,
+            "cheese": 0,
+            "corn": 0,
+            "turnips": 0,
+            "chickens": 0
+          }
+        },
+        {
+          "id": 82,
+          "name": "Mccauley Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 4,
+          "cash": 40,
+          "sales": {
+            "grain": 69,
+            "potatoes": 70
+          },
+          "wages": 150,
+          "stock": {
+            "grain": 0,
+            "potatoes": 0
+          }
+        },
+        {
+          "id": 84,
+          "name": "Wolf Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 2,
+          "cash": 2,
+          "sales": {
+            "potatoes": 54,
+            "eggs": 4,
+            "grain": 65,
+            "corn": 3,
+            "cheese": 2
+          },
+          "wages": 138,
+          "stock": {
+            "potatoes": 0,
+            "eggs": 0,
+            "turnips": 0,
+            "grain": 0,
+            "corn": 0,
+            "cheese": 0
+          }
+        },
+        {
+          "id": 85,
+          "name": "Iverson Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 0,
+          "cash": 0,
+          "sales": {
+            "grain": 51,
+            "potatoes": 42
+          },
+          "wages": 108,
+          "stock": {
+            "grain": 0,
+            "potatoes": 0
+          }
+        },
+        {
+          "id": 87,
+          "name": "Fleming Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 1,
+          "cash": 0,
+          "sales": {
+            "potatoes": 14,
+            "grain": 39,
+            "cheese": 1,
+            "eggs": 1
+          },
+          "wages": 96,
+          "stock": {
+            "potatoes": 0,
+            "grain": 0,
+            "cheese": 0,
+            "eggs": 0
+          }
+        },
+        {
+          "id": 88,
+          "name": "Iverson Provision Cart and Stall",
+          "kind": "outlet",
+          "ward": 0,
+          "cash": 2,
+          "sales": {
+            "grain": 33,
+            "potatoes": 19
+          },
+          "wages": 96,
+          "stock": {
+            "grain": 0,
+            "potatoes": 0
+          }
+        }
+      ]
+    }
+  ]
+}

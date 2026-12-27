@@ -243,3 +243,20 @@ The Godot source client passed 34 desktop input states; the gallery shows the re
 5. Validate graphical release, native captures, Windows launch and identical save/resume.
 
 Open scopes remain recorded in the [live issue list](https://github.com/atlasindeed/The-Black-Ledger/issues). Historical evidence copies linked from the development map keep their own limitations.
+
+## Ordinary mobile distribution and storefront assortments · 27 December 2026
+
+Reviewed source [3387e62](https://github.com/atlasindeed/The-Black-Ledger/tree/3387e62af167652d80ec1c484d46d09f734f80e0): 748 native engine, 47 connected-client, six map and two long-observer checks. 
+
+The selectable `mobile-outlet-visits` policy lets an existing paid cart crew acquire actual unsold goods after ordinary local purchases, without drawing down its home stock. Supplemental goods arrive in the next period; the visiting counter uses the same paid crew, actual round-trip route, handling and sales capacity. The selectable `storefront-assortments` policy uses recorded per-product sales, stock on hand, incoming orders and applicable margins to select actual goods within one establishment's cash and physical capacity. The clothier chooses among authored batches, preserving rotation unless observed previous sales support a stockout replacement. No alternate shop, worker, payment, or product inventory is created by the assortment selection.
+
+| Matched opening and period | Startup baseline hungry person-weeks / paid roster-weeks | Mobile only | Assortment only | Combined |
+|---|---:|---:|---:|---:|
+| 1851 mature 52 weeks | 2,099 / 3,086 | 2,085 / 3,101 | 2,077 / 3,092 | 2,085 / 3,082 |
+| 1853 mature 52 weeks | 2,339 / 3,247 | 2,339 / 3,247 | 2,338 / 3,242 | 2,343 / 3,249 |
+| 1851 fresh 104 weeks | 2,294 / 8,854 | 2,482 / 9,304 | 2,449 / 8,620 | — |
+| 1853 fresh 104 weeks | 2,248 / 9,287 | 2,108 / 9,098 | 2,271 / 9,365 | — |
+
+Actual mature visiting counter sales: 356 and 21 by seed; fresh: 492 and 409. Market Ward's ordinary household purchases precede extra dispatch. Parke and other local grocers sold seven distinct physical provisions. Seed 1851 Holmes Shoemakers sold 18 rather than 14 actual clothing and accessory articles and retained six distinct merchandise lines. Seed 1853 had no active cobbler sales in either mature run. All measured monetary, physical stock and paid worker constraints reconcile. Fresh 104-week controls with both new options disabled match the exact earlier startup-enabled save bytes for both seeds. The two policies remain independently selectable because fresh welfare and mature sales are mixed; general cloth tailoring, wider storefront founding and distribution still require work.
+
+[Matched retail and distribution evidence](storefront-distribution-2026-12-27.json).

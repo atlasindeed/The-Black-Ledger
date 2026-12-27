@@ -47,10 +47,13 @@ node reboot/play.mjs blackwater-enterprise.json --integrated-experimental --expe
 | ward-household-wallets | Fresh ward cohort cash backed by actual wages, funding food and clothing without drawing from employer capital |
 | reopening-evidence | Ordinary proprietor inspects current local inputs before repeating unsuccessful capital investment |
 | municipal-budget-review | Named council approval of finite collected Town rent appropriations |
+| storefront-assortments | Shared product-level stocking and actual sold-unit observations for grocers and clothiers |
+| mobile-outlet-visits | Paid visiting carts buy supplemental goods after ordinary local sales; requires outlet-portfolio-review |
 | outlet-portfolio-review | Review existing paid outlet capacity before further capital investment |
 | outlet-payroll-review | Stocked outlet owner reviews viable funded payroll; requires outlet-portfolio-review |
 | industrial-applications | Timed voluntary industrial applications and reciprocal cooperative transfers |
 | industrial-wage-offers | Owners post truly funded competitive wage offers; requires industrial-applications |
+| industrial-startup-offers | Funded startup payroll and upstream supply review; requires industrial-wage-offers |
 | industrial-input-wage-offers | Local industrial input trading receipts can fund wage offers; requires industrial-wage-offers |
 | recorded-enterprise-obligations | Require a valid recorded counterparty and current authority for fictional enterprise ledger transfers |
 
