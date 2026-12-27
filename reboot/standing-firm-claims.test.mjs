@@ -19,7 +19,9 @@ test('real standing appointment full attendance accrues unpaid wage on actual em
  // Controlled genuine liquidity loss before actual settlement; work already
  // happened through the clock, no invented attendance or cash injection.
  pay(b,s.town,b.cash,'controlled firm cash shortfall');assert.deepEqual({cash:owner.cash,debt:owner.debt},personal);
- const old=structuredClone(s);s.ordinaryFirmWageClaims=true;advanceWorld(s,1);advanceWorld(old,1);
+ // The integrated profile now enables this policy by default. Use the
+ // same actual attended period, disable only the control before settlement.
+ const old=structuredClone(s);delete old.ordinaryFirmWageClaims;assert.equal(old.firms[b.id].firmWageClaims,undefined);s.ordinaryFirmWageClaims=true;advanceWorld(s,1);advanceWorld(old,1);
  const oldFirm=old.firms[b.id],claim=b.firmWageClaims?.find(r=>r.person===p.id&&r.dueWeek===dueWeek);
  assert.ok(claim&&claim.recordedWorkUnits>=160&&claim.amount>0);assert.equal(claim.amount,claim.contractDue-claim.paidAtPayroll);assert.equal(claim.firm,b.id);assert.equal(outstandingFirmWages(b),b.firmWageClaims.reduce((n,r)=>n+r.amount-r.paid,0));
  assert.equal(claim.paid,claim.payments.reduce((n,r)=>n+r.amount,0));assert.ok(claim.payments.every(r=>r.recipient===p.id));

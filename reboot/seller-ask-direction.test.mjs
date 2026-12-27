@@ -12,12 +12,12 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
 test('ordinary surplus-price policy never raises standing ask just because observed cost makes a reduction impossible', {timeout:180000},()=>{
- const s=startCampaign(1851);enableOrdinarySources(s);advanceWorld(s,31);
+ const s=startCampaign(1851);enableOrdinarySources(s);advanceWorld(s,11);
  const f=s.industry.facilities.find(f=>f.sourceLand==='agriculture:6:01'),p=s.people[f.owner],money=census(s).money;
- assert.equal(s.week,32);
- const at=21382,unexpected=()=>{throw Error('Crossed weekly settlement in same local observation');};
+ assert.equal(s.week,12);
+ const at=7942,unexpected=()=>{throw Error('Crossed weekly settlement in same local observation');};
  advanceUnits(s,unexpected,at-clockUnits(s),null,true);
- const k=p.knownCommodityAsk[f.id];assert.equal(k.unit,at);assert.equal(k.week,32);assert.equal(timeOf(at).weekday,6);assert.ok(k.onHand*3>=k.capacity);assert.ok(k.reference<k.ask&&k.book.outputCashCost>k.ask);
+ const k=p.knownCommodityAsk[f.id];assert.equal(k.unit,at);assert.equal(k.week,12);assert.equal(timeOf(at).weekday,6);assert.ok(k.onHand*3>=k.capacity);assert.ok(k.reference<k.ask&&k.book.outputCashCost>k.ask);
  const old=f.commodityAsk.price,events=s.events.length;
  assert.equal(chooseSellerAsk(s,p),null);
  advanceUnits(s,unexpected,4,null,true);

@@ -33,9 +33,9 @@ test('no sale without actual stock, previously funded need, current physical pre
  const before=structuredClone(s);settleNewBreadProvision(s,bakery);assert.deepEqual(s,before,blocked);
  }
 });
-test('seed 1851 actual ordinary resident purchases the newly baked physical loaf from existing 3d at week25',async()=>{
+test('seed 1851 actual ordinary resident purchases the newly baked physical loaf from existing 3d at week17',async()=>{
  const {startCampaign}=await import('./campaign-start.mjs'),{advanceWorld,census}=await import('./game.mjs');
- const s=startCampaign(1851),money=census(s).money;advanceWorld(s,24);const p=s.people[297],b=s.firms[12],r=p.wardProvision;
- assert.equal(s.week,25);assert.equal(p.cash,0);assert.equal(p.hungry,false);assert.deepEqual(r.newlyBaked,{firm:12,cashAtAssessment:3});
+ const s=startCampaign(1851),money=census(s).money;advanceWorld(s,16);const p=s.people[168],b=s.firms[12],r=p.wardProvision;
+ assert.equal(s.week,17);assert.equal(p.cash,0);assert.equal(p.hungry,false);assert.deepEqual(r.newlyBaked,{firm:12,cashAtAssessment:3});
  assert.equal(r.paid,3);assert.equal(r.source,'local');assert.equal(b.sales,b.statement.received['household bread']);assert.ok(b.statement.received['household bread']>=3);assert.equal(census(s).money,money);
 });

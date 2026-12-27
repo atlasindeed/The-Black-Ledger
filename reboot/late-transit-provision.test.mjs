@@ -39,8 +39,8 @@ test('no wage, merely other receipts, moved or detailed actor, exhausted region 
  }
 });
 test('actual seed 1851 transit worker meets previously unfunded meal after the ordinary 2d payroll, exact continuation',()=>{
- const s=startCampaign(1851),money=census(s).money;advanceWorld(s,16);const p=s.people[112],r=p.wardProvision;
- assert.equal(s.week,17);assert.equal(p.cash,1);assert.equal(p.hungry,false);assert.equal(r.source,'region');assert.equal(r.paid,4);assert.deepEqual(r.lateTransit,{cashAtAssessment:3,wagesPaidAfterAssessment:2,unit:10752});
+ const s=startCampaign(1851),money=census(s).money;advanceWorld(s,22);const p=s.people[105],r=p.wardProvision;
+ assert.equal(s.week,23);assert.equal(p.cash,1);assert.equal(p.hungry,false);assert.equal(r.source,'region');assert.equal(r.paid,4);assert.deepEqual(r.lateTransit,{cashAtAssessment:3,wagesPaidAfterAssessment:2,unit:14784});
  const f=s.wards[r.ward].production.last;assert.equal(f.customers.filter(x=>x.person===p.id).length,1);assert.equal(f.demand,f.portions+f.unmetNamed+f.unmetAggregate);assert.equal(census(s).money,money);
  const d=mkdtempSync(join(tmpdir(),'late-transit-provision-'));try{save(s,join(d,'save'));const t=load(join(d,'save'));assert.deepEqual(s,t);advanceWorld(s,1);advanceWorld(t,1);assert.deepEqual(s,t);}finally{rmSync(d,{recursive:true,force:true});}
 });

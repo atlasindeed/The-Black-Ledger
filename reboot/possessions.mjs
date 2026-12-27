@@ -26,6 +26,29 @@ export function validatePossessionDefinition(d){
  if(!d||typeof d.product!=='string'||!d.product||typeof d.label!=='string'||!d.label||!(d.slot===null||typeof d.slot==='string'&&d.slot.length>0)||d.volume!=null&&(!Number.isSafeInteger(d.volume)||d.volume<1)||d.serviceWeeks!=null&&(!Number.isSafeInteger(d.serviceWeeks)||d.serviceWeeks<1))throw Error('Invalid durable possession definition');
  if(d.wearProfile!=null)validateWearProfile(d.wearProfile);return d;
 }
+// Repair only a legacy unclaimed record whose complete estate chain confirms
+// that the saved holder was left behind by a second (or later) inheritance.
+// The last entry already records the correct custody; no event is reconstructed.
+function reconcileLegacyEstateCustody(s){
+ const estates=s.estateRegistry??[];
+ for(const estate of estates)for(const x of estate.settlement?.unclaimedPossessions??[]){
+  const id=estate.subject.id,former=x.holder,last=x.history?.at(-1);
+  if(x.type!=='estate'||former===id||x.owner!==id||x.equipped||!s.wards[x.ward]||!s.people[id]?.dead||!s.people[former]?.dead||estate.settlement.recipient!=null||!estate.estate.possessions?.some(y=>y.id===x.id&&y.item===x.item&&y.type==='estate'&&y.holder===former)||last?.reason!=='unclaimed estate custody'||last.type!=='estate'||last.id!==id||last.previousOwner!==id||last.owner!==id||last.price!==0||last.unit!==(estate.unit??0))continue;
+  // Trace backwards through the uninterrupted estate-custody inheritance
+  // entries, corroborating each transfer in the independent archived probate.
+  let owner=id,index=x.history.length-2;
+  for(;index>=0&&owner!==former;index--){
+   const h=x.history[index];
+   if(h.reason!=='inheritance'||h.type!=='estate'||h.id!==former||h.owner!==owner||h.price!==0||!s.people[h.previousOwner]?.dead||!estates.some(e=>e.subject.id===h.previousOwner&&e.settlement.recipient===owner&&h.unit===(e.unit??0)&&e.estate.possessions?.some(y=>y.id===x.id&&y.item===x.item)))break;
+   owner=h.previousOwner;
+  }
+  if(owner!==former||index<0)continue;
+  const prior=x.history[index];
+  if(prior.type!=='estate'||prior.id!==former||prior.reason!=null)continue;
+  // Strict verifier still checks that the asset is unique and well-formed.
+  x.holder=id;
+ }
+}
 export function migrateLegacyPossessions(s){
  for(const p of s.people??[]){
   const old=p.footwear;if(!old)continue;
@@ -34,6 +57,7 @@ export function migrateLegacyPossessions(s){
   const x={id:'legacy-footwear-'+p.id+'-'+old.boughtWeek,item:'footwear',label:FOOTWEAR.label,slot:'feet',owner:p.id,fittedFor:p.id,origin:{type:'facility',facility:old.source},boughtWeek:old.boughtWeek,replaceWeek:old.replaceWeek,paid:null,equipped:true,history:[]};
   transfer(s,x,'person',p.id);(p.durables??=[]).push(x);delete p.footwear;
  }
+ reconcileLegacyEstateCustody(s);
  return s;
 }
 const displaced=(p,x)=>items(p).filter(y=>y!==x&&y.equipped&&conflicts(y,x));
@@ -81,7 +105,7 @@ export function inheritPossessions(s,p,heir){
  for(const x of items(p)){
   if(x.type==='person'){x.ward=p.locationWard??home(p);transfer(s,x,'estate',p.id);}
   else if(x.type==='household'){x.ward??=home(p);transfer(s,x,'estate',p.id);}
-  else if(!heir&&x.type!=='estate'){x.ward??=home(p);transfer(s,x,'estate',p.id);}
+  else if(!heir&&(x.type!=='estate'||x.holder!==p.id)){x.ward??=home(p);transfer(s,x,'estate',p.id);}
   x.equipped=false;
   if(heir){
    x.owner=heir.id;x.history.push({unit:s.clock?.units??0,type:x.type,id:x.holder,price:0,previousOwner:p.id,owner:heir.id,reason:'inheritance'});(heir.durables??=[]).push(x);
