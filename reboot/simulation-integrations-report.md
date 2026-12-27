@@ -498,3 +498,20 @@ The selectable `mobile-outlet-visits` policy lets an existing paid cart crew acq
 Actual mature visiting counter sales: 356 and 21 by seed; fresh: 492 and 409. Market Ward's ordinary household purchases precede extra dispatch. Parke and other local grocers sold seven distinct physical provisions. Seed 1851 Holmes Shoemakers sold 18 rather than 14 actual clothing and accessory articles and retained six distinct merchandise lines. Seed 1853 had no active cobbler sales in either mature run. All measured monetary, physical stock and paid worker constraints reconcile. Fresh 104-week controls with both new options disabled match the exact earlier startup-enabled save bytes for both seeds. The two policies remain independently selectable because fresh welfare and mature sales are mixed; general cloth tailoring, wider storefront founding and distribution still require work.
 
 [Matched retail and distribution evidence](../docs/storefront-distribution-2026-12-27.json).
+
+## Registered neighborhood retail · 27 December 2026
+
+Reviewed source [c5fe433](https://github.com/atlasindeed/The-Black-Ledger/tree/c5fe433ea19cadecdbbd628daeba2ce79d898437): 750 native engine, 47 connected-client, six map and two long-observer checks.
+
+The optional `retail-premises` policy lets merchants keep actual itinerant ward carts. An existing proprietor may lease a compatible commercial shell only after two profitable paid periods, constrained physical capacity, recorded unmet demand and a three-period reserve in business cash. The proprietor pays actual rent to Town through the common ledger, and the larger leased location increases physical storage. Existing retained titles are not displaced. Grocery and clothing profiles favour households; worker-facing suppliers favour actual paid workplaces; freight hubs require appropriate warehouse premises. The street layout uses candidate geometry, not individually proven residential addresses. True physical carrier assets and address-level travel remain gaps.
+
+| Fresh 104-week matched comparison | 1851 baseline | 1851 selected | 1853 baseline | 1853 selected |
+|---|---:|---:|---:|---:|
+| Hungry resident-weeks | 2,494 | 2,468 | 2,144 | 2,085 |
+| Paid industrial roster-weeks | 8,433 | 8,502 | 9,352 | 9,341 |
+| Actual outlet sales | 6,390 | 6,544 | 7,734 | 7,715 |
+| Fixed retail leases at end | 0 | 2 | 0 | 1 |
+
+Beatrice Kinney and Forrest Parke independently leased registered Northfields sites after actual paid cart trade, and Eunice Connelly did the same in the second seed. Both controls with the option disabled match previous saved bytes exactly. Actual Kit walked to Northfields in 16 quarter-hours and the isolated Godot city-map control displayed two local registered shop signs and two paid street-cart markers. The authored ward junction is not an exact cart doorstep or a new parcel-level travel path. Mandatory shop rent from the first experiment reduced food access and was discarded.
+
+[Matched neighborhood retail evidence](../docs/neighborhood-retail-2026-12-27.json).

@@ -48,6 +48,7 @@ node reboot/play.mjs blackwater-enterprise.json --integrated-experimental --expe
 | reopening-evidence | Ordinary proprietor inspects current local inputs before repeating unsuccessful capital investment |
 | municipal-budget-review | Named council approval of finite collected Town rent appropriations |
 | storefront-assortments | Shared product-level stocking and actual sold-unit observations for grocers and clothiers |
+| retail-premises | Voluntary fixed commercial lease after paid demand and reserve; requires outlet-portfolio-review |
 | mobile-outlet-visits | Paid visiting carts buy supplemental goods after ordinary local sales; requires outlet-portfolio-review |
 | outlet-portfolio-review | Review existing paid outlet capacity before further capital investment |
 | outlet-payroll-review | Stocked outlet owner reviews viable funded payroll; requires outlet-portfolio-review |

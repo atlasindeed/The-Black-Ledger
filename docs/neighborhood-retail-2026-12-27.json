@@ -1,0 +1,93 @@
+{
+  "source": "c5fe433ea19cadecdbbd628daeba2ce79d898437",
+  "scope": "104 week actual paid outlet trial and local registered occupancy",
+  "pair": [
+    {
+      "seed": 1851,
+      "mode": "off",
+      "hunger": 2494,
+      "paidRosterWeeks": 8433,
+      "outletSales": 6390,
+      "leases": [],
+      "money": 6033006
+    },
+    {
+      "seed": 1851,
+      "mode": "on",
+      "hunger": 2468,
+      "paidRosterWeeks": 8502,
+      "outletSales": 6544,
+      "leases": [
+        {
+          "id": 60,
+          "name": "Kinney Provision Cart and Stall",
+          "ward": 6,
+          "closed": false,
+          "site": "site:6:06",
+          "rent": 38,
+          "sold": 1159,
+          "wages": 612,
+          "cash": 278,
+          "locationBasis": {
+            "clientele": "households",
+            "accessDistance": 17.32513910652546,
+            "anchors": 22
+          }
+        },
+        {
+          "id": 61,
+          "name": "Parke Provision Cart and Stall",
+          "ward": 6,
+          "closed": false,
+          "site": "site:6:03",
+          "rent": 5,
+          "sold": 1005,
+          "wages": 612,
+          "cash": 157,
+          "locationBasis": {
+            "clientele": "households",
+            "accessDistance": 23.012440779346548,
+            "anchors": 22
+          }
+        }
+      ],
+      "money": 6033006
+    },
+    {
+      "seed": 1853,
+      "mode": "off",
+      "hunger": 2144,
+      "paidRosterWeeks": 9352,
+      "outletSales": 7734,
+      "leases": [],
+      "money": 6033006
+    },
+    {
+      "seed": 1853,
+      "mode": "on",
+      "hunger": 2085,
+      "paidRosterWeeks": 9341,
+      "outletSales": 7715,
+      "leases": [
+        {
+          "id": 59,
+          "name": "Connelly Provision Cart and Stall",
+          "ward": 6,
+          "closed": false,
+          "site": "site:6:06",
+          "rent": 54,
+          "sold": 1180,
+          "wages": 612,
+          "cash": 269,
+          "locationBasis": {
+            "clientele": "households",
+            "accessDistance": 17.32513910652546,
+            "anchors": 24
+          }
+        }
+      ],
+      "money": 6033006
+    }
+  ],
+  "nativeDiagram": "2 actual signs, 2 ward-level paid cart markers"
+}
