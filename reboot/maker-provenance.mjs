@@ -31,10 +31,10 @@ function takeRaw(l){
  const x=l.raw[0];if(!x)throw Error('Missing actual workshop material provenance');
  const {units,...r}=x;x.units--;if(!x.units)l.raw.shift();return r;
 }
-export function recordMakerOutput(s,f,input,products,{workers,priorCredit,weeklyWages,effort,plannedBatches,batchOrdinal,repairs}){
+export function recordMakerOutput(s,f,input,products,{workers,priorCredit,weeklyWages,effort,plannedBatches,batchOrdinal,repairs,workmanship}){
  if(!enabled(s))return;
  const l=ledger(s,f,input),material=takeRaw(l),batch=++l.sequence;
- const source={facility:f.id,maker:f.name,week:s.week,batch,input,material,work:{workers:structuredClone(workers),priorCredit,weeklyWages,effort,plannedBatches,batchOrdinal,repairs}};
+ const source={facility:f.id,maker:f.name,week:s.week,batch,input,material,work:{workers:structuredClone(workers),priorCredit,weeklyWages,effort,plannedBatches,batchOrdinal,repairs,...(workmanship?{workmanship}: {})}};
  for(let i=0;i<products.length;i++){const product=products[i],row={...structuredClone(source),product,unit:i+1};(l.finished[product]??=[]).push(row);l.produced++;}
 }
 export function visibleMakerOrigin(s,f,product){
@@ -51,6 +51,14 @@ export function transferMakerOrigin(s,f,input,product,x){
  const r=l.finished[product]?.shift();if(!r)throw Error('Missing sold workshop unit provenance');
  x.makerOrigin=r;l.sold++;
 }
+function makerTitleRecords(s){
+ return [...s.people.flatMap(p=>p.durables??[]),...(s.estateRegistry??[]).flatMap(e=>e.settlement?.unclaimedPossessions??[]),...Object.values(s.retiredPossessions?.household??{}),...Object.values(s.retiredPossessions?.maker??{})];
+}
+export function makerTitleReconciliation(s){
+ if(!enabled(s))return [];
+ const count={};for(const x of makerTitleRecords(s)){const r=x.makerOrigin;if(r)count[r.facility]=(count[r.facility]||0)+1;}
+ return s.industry.facilities.filter(f=>f.workshop?.makerProvenance).map(f=>{const l=f.workshop.makerProvenance,identified=count[f.id]||0;return {facility:f.id,produced:l.produced,stock:l.produced-l.sold,sold:l.sold,identified,unidentifiedSold:l.sold-identified};});
+}
 export function verifyMakerProvenance(s){
  if(!enabled(s))return true;
  const ids=new Set(),key=r=>[r.facility,r.batch,r.unit].join(':');
@@ -64,7 +72,8 @@ export function verifyMakerProvenance(s){
    for(const r of q){if(r.facility!==f.id||r.product!==k||ids.has(key(r)))throw Error('Duplicate workshop unit provenance');ids.add(key(r));}
   }
  }
- const records=[...s.people.flatMap(p=>p.durables??[]),...(s.estateRegistry??[]).flatMap(e=>e.settlement?.unclaimedPossessions??[]),...Object.values(s.retiredPossessions?.household??{})];
+ const records=makerTitleRecords(s);
  for(const x of records){const r=x.makerOrigin;if(!r)continue;if(x.item!==r.product||ids.has(key(r))||!s.industry.facilities[r.facility]?.workshop||!r.work||r.work.workers.some(w=>w.paidThisWeek<=0))throw Error('Invalid or duplicate maker unit title');ids.add(key(r));}
+ if(makerTitleReconciliation(s).some(r=>r.unidentifiedSold<0))throw Error('Maker sold title count exceeded');
  return true;
 }

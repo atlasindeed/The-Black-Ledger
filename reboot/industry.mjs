@@ -1,3 +1,5 @@
+import {qualityByBase,chooseWorkmanship,recordWorkmanshipChoice} from './maker-quality.mjs';
+import {inventoryReserveQuote,recordInventoryReserve} from './ordinary-inventory-reserve.mjs';
 import {industryPayrollRate,industrialWageForUnits,closedIndustrialWork,settleIndustrialFormerClaims} from './industrial-wage-claims.mjs';
 import {ownerInputAttendance} from './owner-input-attendance.mjs';
 import {beneficialTitleAccount} from './title-holder.mjs';
@@ -835,10 +837,13 @@ export function industryWeek(s){
     // have already settled through their own reservation and are unchanged.
     const secondaryRoom=Math.max(0,PROCESSOR_SECONDARY_LIMIT-(processor.stock[c.goods[1]]||0));
     const currentRawRequirement=Math.min(paidCapacity,desired+secondaryRoom);
-    const inbound=s.ordinaryStockAwareProcurement===true&&c.localRetail
+    const reserve=s.ordinaryStockAwareProcurement===true&&s.ordinaryInventoryReserve===true&&c.localRetail
+      ?inventoryReserveQuote(s,c,processor,carrier,paidCapacity,currentRawRequirement):null;
+    const inbound=reserve?reserve.wanted:s.ordinaryStockAwareProcurement===true&&c.localRetail
       ?Math.min(legacyInbound,Math.max(0,currentRawRequirement-(processor.stock[c.raw]||0)))
       :legacyInbound;
     if(c.transportPolicy)carrierMove(s,c,carrier,carrier,processor,c.raw,inbound,'delivered');else move(s,c,carrier,processor,c.raw,inbound,'delivered');
+    if(reserve)recordInventoryReserve(s,c,processor,reserve);
     const raw=processor.stock[c.raw]||0;
     const n=Math.min(raw,Math.floor(pc*PROCESSOR_RAW_PER_WORKER),desired);
     if(n){
@@ -882,21 +887,24 @@ export function industryWeek(s){
     // Actual household purchases from the conventional exchange, with named payers.
     if(h){
       const customers=s.people.filter(p=>(!s.criminalMarkets||!controlled.has(h.product)||p.lastControlledWeek!==s.week)&&alive(p)&&p.age>=18&&!p.rep&&p.cash>=h.price&&p.id%h.cadence===s.week%h.cadence&&(s.ordinaryDurableLifecycle!==true||!h.possession||durableReplacementDue(s,p,{...h.possession,product:h.product})));
-      let funded=0,missed=0;
+      let funded=0,missed=0;const workmanship=qualityByBase(s,h.product)?{funded:0,missed:0}:null;
       if(entryMeter(s)&&householdWorkshop(c,h))entryMeter(s)(h.product,customers.filter(p=>p.homeWard===workshopWard).map(p=>p.id));
       for(const p of h.cap==null?customers:customers.slice(0,h.cap)){
+       let qualityChoice=null;const beforeCash=p.cash,regionalAvailable=s.region.stock[h.product]>0;
        if(localWorkshops&&p.homeWard===workshopWard&&coarseAttendance(s,p,workshopWard)){
         funded++;
-        const best=offers(s,p,true).filter(q=>q.product===h.product&&q.stock&&p.cash>=q.price&&(!s.region.stock[h.product]||q.price<=h.price)).sort((a,b)=>a.price-b.price)[0];
-        if(best){order(s,p,best,p,true);continue;}
+        const observed=offers(s,p,true);
+        const best=observed.filter(q=>q.product===h.product&&q.stock&&p.cash>=q.price&&(!s.region.stock[h.product]||q.price<=h.price)).sort((a,b)=>a.price-b.price)[0];
+        if(workmanship){qualityChoice=chooseWorkmanship(s,p,h,observed,best);if(qualityChoice.interested)workmanship.funded++;if(qualityChoice.missed)workmanship.missed++;if(qualityChoice.offer){const purchase=order(s,p,qualityChoice.offer,p,true);recordWorkmanshipChoice(s,p.durables.find(x=>x.id===purchase.item),qualityChoice,beforeCash,regionalAvailable);continue;}}
+        if(best){const purchase=order(s,p,best,p,true);recordWorkmanshipChoice(s,p.durables.find(x=>x.id===purchase.item),qualityChoice,beforeCash,regionalAvailable);continue;}
         if(!(s.region.stock[h.product]>0)){failedVisit(s,p);missed++;}
        }
        if(!(s.region.stock[h.product]>0)){if(localWorkshops)continue;break;}
-       if(h.possession){if(s.ordinaryDurableLifecycle===true&&!durableReplacementDue(s,p,{...h.possession,product:h.product}))continue;purchaseDurable(s,{payer:p,seller:s.region,definition:{...h.possession,product:h.product},price:h.price,household:true,replaceExpiredHousehold:true});c.durableSales??={};c.durableSales[h.product]=(c.durableSales[h.product]||0)+1;}
+       if(h.possession){if(s.ordinaryDurableLifecycle===true&&!durableReplacementDue(s,p,{...h.possession,product:h.product}))continue;const purchased=purchaseDurable(s,{payer:p,seller:s.region,definition:{...h.possession,product:h.product},price:h.price,household:true,replaceExpiredHousehold:true});recordWorkmanshipChoice(s,purchased,qualityChoice,beforeCash,regionalAvailable);c.durableSales??={};c.durableSales[h.product]=(c.durableSales[h.product]||0)+1;}
        else{pay(p,s.region,h.price);consume(s,p,h.product,h.price);s.region.stock[h.product]--;c.consumed[h.product]=(c.consumed[h.product]||0)+1;}
        receipt(s,c,h.kind,'regional exchange',p.name,h.product,1,h.price,[p.id]);
       }
-      if(localWorkshops)publishOrders(s,h.product,funded,missed);
+      if(localWorkshops)publishOrders(s,h.product,funded,missed,workmanship);
     }
   }
   if(s.clock){

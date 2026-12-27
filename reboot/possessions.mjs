@@ -1,3 +1,4 @@
+import {matchingDurableFamily} from './maker-quality.mjs';
 import {verifyMakerProvenance} from './maker-provenance.mjs';
 import {verifyRepairHistory} from './durable-repair.mjs';
 import {durableUseDue,validateWearProfile,durableWearProfile,verifyDurableWear} from './durable-use.mjs';
@@ -60,7 +61,7 @@ export function purchaseDurable(s,{payer,recipient=payer,seller,definition,price
  if(s.people[payer?.id]!==payer||s.people[recipient?.id]!==recipient||!alive(payer)||!alive(recipient)||!(seller===s.region||s.industry?.facilities?.includes(seller)||s.firms?.includes(seller))||seller.closed||!Number.isSafeInteger(price)||price<=0||payer.cash<price||!(seller.stock?.[d.product]>0)||wearNow&&!d.slot)throw Error('Need real durable stock, funds and valid owner');
  if(fittedFor!=null&&fittedFor!==recipient.id)throw Error('Invalid fitted owner');
  const {old:equippedOld,affordable}=durablePurchaseSpace(s,recipient,d,{wearNow,fittedFor,household});
- const householdOld=replaceExpiredHousehold&&s.ordinaryDurableLifecycle===true&&household&&payer===recipient&&fittedFor==null&&durableReplacementDue(s,recipient,d)?items(recipient).find(x=>x.owner===recipient.id&&x.item===d.product&&x.type==='household'&&x.holder===recipient.id&&x.ward===home(recipient)):null;
+ const householdOld=replaceExpiredHousehold&&s.ordinaryDurableLifecycle===true&&household&&payer===recipient&&fittedFor==null&&durableReplacementDue(s,recipient,d)?items(recipient).find(x=>x.owner===recipient.id&&matchingDurableFamily(s,x.item,d.product)&&x.type==='household'&&x.holder===recipient.id&&x.ward===home(recipient)):null;
  const old=equippedOld??householdOld;
  if(!affordable)throw Error('Insufficient carrying space for durable purchase');
  pay(payer,seller,price,d.category==='footwear'||d.product==='footwear'?'footwear sale':'durable household goods');
@@ -70,7 +71,7 @@ export function purchaseDurable(s,{payer,recipient=payer,seller,definition,price
  transfer(s,x,household?'household':'person',recipient.id,price);
  x.history.at(-1).owner=recipient.id;
  if(household)x.ward=home(recipient);
- if(old){x.replaced=old.id;retire(s,recipient,old);if(householdOld){(s.retiredPossessions.household??={})[old.id]={id:old.id,item:old.item,owner:old.owner,origin:old.origin,boughtWeek:old.boughtWeek,replaceWeek:old.replaceWeek??null,ward:old.ward,paid:old.paid,...(old.makerOrigin?{makerOrigin:structuredClone(old.makerOrigin)}:{}),replacedBy:x.id,history:structuredClone(old.history)};}}
+ if(old){x.replaced=old.id;retire(s,recipient,old);if(householdOld||old.makerOrigin){const records=householdOld?(s.retiredPossessions.household??={}):(s.retiredPossessions.maker??={});records[old.id]={id:old.id,item:old.item,owner:old.owner,origin:old.origin,boughtWeek:old.boughtWeek,replaceWeek:old.replaceWeek??null,ward:old.ward??recipient.locationWard??home(recipient),paid:old.paid,...(old.makerOrigin?{makerOrigin:structuredClone(old.makerOrigin)}:{}),replacedBy:x.id,history:structuredClone(old.history)};}}
  (recipient.durables??=[]).push(x);
  if(wearNow)wear(recipient,x);
  return x;
@@ -148,6 +149,6 @@ export function verifyPossessions(s){
    ids.add(x.id);verifyDurableWear(x);verifyRepairHistory(s,x);
   }
  }
- for(const [id,r] of Object.entries(s.retiredPossessions?.household??{})){if(id!==r.id||ids.has(id)||r.history?.at(-1)?.type!=='retired'||r.history.at(-1).id!==null||r.replacedBy===id||typeof r.replacedBy!=='string')throw Error('Invalid retired household possession');}
+ for(const archive of [s.retiredPossessions?.household??{},s.retiredPossessions?.maker??{}])for(const [id,r] of Object.entries(archive)){if(id!==r.id||ids.has(id)||r.history?.at(-1)?.type!=='retired'||r.history.at(-1).id!==null||r.replacedBy===id||typeof r.replacedBy!=='string')throw Error('Invalid retired possession');ids.add(id);}
  return verifyMakerProvenance(s);
 }

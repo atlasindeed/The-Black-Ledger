@@ -1,0 +1,16 @@
+[
+  {
+    "baseProduct":"earthenware",
+    "baseServiceWeeks":156,
+    "variant":{
+      "product":"careful-earthenware",
+      "label":"Carefully finished household vessel",
+      "slot":null,
+      "price":4,
+      "serviceWeeks":260,
+      "workUnits":2,
+      "materialLots":1,
+      "labelledBenefit":"Longer expected service life"
+    }
+  }
+]

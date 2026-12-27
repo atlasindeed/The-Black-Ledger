@@ -117,6 +117,7 @@ export function initWardFood(s){
   return s;
 }
 export function resetWardFood(s){initWardFood(s);if(beginAggregateRegionalFood(s))return;s.region.foodPortions=400*PORTIONS_PER_LOT;s.region.stock.food=400;}
+const namedEarnedWages=(s,p)=>(p.namedWageEvidence?.find(x=>x.week===s.week)?.sources||[]).reduce((n,x)=>n+x.paid,0);
 const transitWages=(s,p)=>(p.namedWageEvidence?.find(x=>x.week===s.week)?.sources||[]).filter(x=>x.channel==='omnibus').reduce((n,x)=>n+x.paid,0);
 const awaitingTransitWages=(s,p)=>p.transitJob!=null||s.transport?.routes.some(r=>r.formerWageClaims?.some(c=>c.person===p.id&&c.dueWeek<=s.week&&c.amount>c.paid));
 const bakeryAt=(s,i)=>s.firms.filter(b=>b.market==='bread'&&!b.closed&&b.ward===s.wards[i].name&&b.loaves>0);
@@ -160,7 +161,9 @@ export function wardFood(s,i,demand) {
   }
   for(const p of residents){
     if(own.has(p.id)){const draw=own.get(p.id);localNamed++;localOwnProvision++;ownProvisions.push({person:p.id,facility:draw.facility,item:draw.item});continue;}
-    const kin=directProvisionKin(s,p);
+    const kin=directProvisionKin(s,p),prior=p.wardProvision;
+    const established=s.lateEstablishedKinSupport===true&&p.age>=65&&prior?.week===s.week-1&&prior.fulfilled&&!prior.lateEstablishedKin&&prior.paid>0&&prior.payer!==p.id?kin.find(q=>q?.id===prior.payer):null;
+    const priorSupport=established?{sponsor:established.id,cash:established.cash,wages:namedEarnedWages(s,established),priorWeek:prior.week,priorPaid:prior.paid}:null;
     const sponsor=directProvisionSponsor(s,p)||
       (p.age<18&&p.cash<REGIONAL_PORTION_PRICE?kin.find(q=>{
         // A parent who has already secured their own current provision may
@@ -186,6 +189,7 @@ export function wardFood(s,i,demand) {
     localNamed+=local;localStaple+=staple?1:0;paidStaple+=staple?.paid||0;regionalNamed+=regional;paid+=cost;unmetNamed+=1-local-regional;
     p.wardProvision={week:s.week,ward:i,fulfilled:!!(local+regional),source:local?'local':regional?'region':null,payer:payer.id,paid:cost,...(cost&&extended?{familySupport:extended.relation}:{}),...(staple?{item:staple.item,facility:staple.facility}:{})};
     p.hungry=!p.wardProvision.fulfilled;
+    if(p.hungry&&payer===p&&priorSupport&&priorSupport.cash<8)p.wardProvision.awaitingEstablishedKinWage=priorSupport;
     if(p.hungry&&payer===p&&p.age>=18&&p.cash>=LOCAL_PORTION_PRICE&&s.firms.some(b=>b.market==='bread'&&!b.closed&&b.ward===s.wards[i].name))p.wardProvision.awaitingBakedStock={cash:p.cash};
     if(p.hungry&&payer===p&&p.age>=18&&p.cash<REGIONAL_PORTION_PRICE&&awaitingTransitWages(s,p))p.wardProvision.unfundedTransit={cash:p.cash,paidWages:transitWages(s,p)};
     if(cost)customers.push({person:p.id,payer:payer.id,source:p.wardProvision.source,paid:cost,...(extended?{familySupport:extended.relation}:{}),...(staple?{item:staple.item,facility:staple.facility}:{})});
@@ -216,10 +220,10 @@ export function settlePooledRegionalFood(s){
  }
  closePooledRegionalFoodOrders(s);
 }
-function recordLateNamedPortion(district,p,source,price,details){
+function recordLateNamedPortion(district,p,source,price,details,payer=p){
  const flow=district.last,key=source==='local'?'localNamed':'regionalNamed';
  flow[key]++;flow.unmetNamed--;flow.portions++;flow.namedConsumed++;flow.paid+=price;
- flow.customers.push({person:p.id,payer:p.id,source,paid:price,...details});
+ flow.customers.push({person:p.id,payer:payer.id,source,paid:price,...details});
  district.provision[key]++;district.provision.unmetNamed--;district.food++;district.namedFood++;district.foodPayments+=price;
 }
 // A bakery makes this week's physical bread after the ward's initial
@@ -263,6 +267,30 @@ export function settleLateTransitProvision(s){
   // historical observations and the actual earlier civic review.
   if(p.householdNeed){p.householdNeed=p.householdNeed.filter(x=>x.week!==s.week);if(!p.householdNeed.length)delete p.householdNeed;}
   recordLateNamedPortion(district,p,source,price,{lateTransit:true});
+ }
+}
+// An established direct family sponsor can complete an earlier missed
+// older relative's purchase if an actual wage makes the existing reserve
+// threshold reachable this week. Do not create new supporters or relief.
+export function settleLateEstablishedKinProvision(s){
+ if(s.lateEstablishedKinSupport!==true||!s.clock)return;
+ for(const p of s.people){
+  const r=p.wardProvision,a=r?.awaitingEstablishedKinWage,i=r?.ward,q=s.people[a?.sponsor];
+  if(!a||r.week!==s.week||a.priorWeek!==s.week-1||a.priorPaid<=0||r.fulfilled||r.payer!==p.id||!alive(p)||p.rep||p.age<65||!p.hungry||p.foodStock>0||p.sick||p.locationWard!==i||homeWard(s,p)!==i||p.cash>=REGIONAL_PORTION_PRICE)continue;
+  if(!alive(q)||q.rep||q.age<18||q.sick||q.id===s.playerId||q.hungry||q.wardProvision?.week!==s.week||!q.wardProvision.fulfilled||directProvisionSponsor(s,p)!==q||!((p.partner===q.id&&q.partner===p.id)||(p.children?.includes(q.id)&&q.parents?.includes(p.id)))||p.estrangedFrom?.includes(q.id)||q.estrangedFrom?.includes(p.id))continue;
+  if((q.children||[]).map(id=>s.people[id]).some(c=>alive(c)&&c.age<18&&(c.hungry||c.wardProvision?.week!==s.week||!c.wardProvision.fulfilled)))continue;
+  const earned=namedEarnedWages(s,q)-a.wages;
+  if(a.cash>=8||earned<=0||a.cash+earned<8||q.cash<8)continue;
+  const bread=bakeryAt(s,i).length>0,price=bread?LOCAL_PORTION_PRICE:REGIONAL_PORTION_PRICE;
+  if(!bread&&stapleAvailability(s,p).length)continue;
+  const district=s.wards[i].production,flow=district?.last;
+  if(flow?.week!==s.week||flow.unmetNamed<1||flow.customers.some(x=>x.person===p.id))throw Error('Late family provision has no unsettled named slot');
+  const paid=bread?localPurchase(s,i,q,1):regionalPurchase(s,q,1,i);if(!paid)continue;
+  const source=bread?'local':'region',details={priorWeek:a.priorWeek,priorPaid:a.priorPaid,cashAtAssessment:a.cash,wagesPaidAfterAssessment:earned,unit:clockUnits(s)};
+  p.wardProvision={week:s.week,ward:i,fulfilled:true,source,payer:q.id,paid:price,lateEstablishedKin:details};
+  p.hungry=false;
+  if(p.householdNeed){p.householdNeed=p.householdNeed.filter(x=>x.week!==s.week);if(!p.householdNeed.length)delete p.householdNeed;}
+  recordLateNamedPortion(district,p,source,price,{lateEstablishedKin:true},q);
  }
 }
 export function productionRecord(s,i,flow){

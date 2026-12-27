@@ -57,7 +57,7 @@ import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, invest
 import {settleWardFinance} from './ward-finance.mjs';
 import {capitalBalances} from './ledger-accounts.mjs';
 import {enablePoolLedger} from './pool-ledger.mjs';
-import { seedWardJobs, wardWorkers, prepareWardJob, WARD_JOB_COMMANDS, wardFood, settlePooledRegionalFood, settleNewBreadProvision, settleLateTransitProvision, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
+import { seedWardJobs, wardWorkers, prepareWardJob, WARD_JOB_COMMANDS, wardFood, settlePooledRegionalFood, settleNewBreadProvision, settleLateTransitProvision, settleLateEstablishedKinProvision, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
 import { seedGenealogy, ensureGenealogy } from './genealogy.mjs';
 import { initSocial, foundFamilies, socialAction, socialParticipants, socialMarriage, socialWeek, leaveCity, known, available, onVisit, prepareProfileEncounter, completeProfileEncounter } from "./social.mjs";
 import { initPopulationHealth } from "./health.mjs";
@@ -659,6 +659,7 @@ function tick(s) {
   civicWeek(s);
   transitWeek(s);
   settleLateTransitProvision(s);
+  settleLateEstablishedKinProvision(s);
   closeAggregateRegionalFood(s);
   if(s.clock)finishConstruction(s);
   closeBooks(s);
