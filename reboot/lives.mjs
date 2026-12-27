@@ -309,7 +309,8 @@ export function lives(s) {
       const cause=healthWeek(s,p,()=>{},52);
       if(cause){
         const heir=heirs(s,p)[0],estate=p.cash;const probate=captureEstate(s,p,{mode:"background",heir});industrySuccession(s,p,heir);transitSuccession(s,p,heir);pay(p,heir||s.town,estate);
-        archiveEstate(s,probate,{cause,transferredCash:estate});
+        const unclaimedPossessions=inheritPossessions(s,p,heir);
+        archiveEstate(s,probate,{cause,transferredCash:estate,unclaimedPossessions});
         if(p.partner!=null)s.people[p.partner].partner=null;
         s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:p.age,cash:0,dead:s.week,cause,parents:p.parents,children:p.children,biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,health:p.health};continue;
       }

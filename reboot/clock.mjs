@@ -33,7 +33,7 @@ import {employmentIdentity} from './employment.mjs';
 import {chooseAssociation,finishAssociation,ASSOCIATION_COMMANDS,chooseIncident,finishIncident,INCIDENT_COMMAND} from './association-world.mjs';
 import {choosePremise,finishPremise,PREMISE_COMMANDS} from './premise-world.mjs';
 import {chooseIncidentResponse,completeIncidentResponse} from './incident-impacts.mjs';
-import {travelStep,homeWard,workWard,travelPlan,boardTransitRide,recordServiceFallback} from './mobility.mjs';
+import {travelStep,homeWard,workWard,travelPlan,boardTransitRide,recordServiceFallback,physicalCommuteEnabled,physicalCommuteRecord} from './mobility.mjs';
 import {schedule,WEEK_BLOCKS,clockUnits,forced,actionUnits,timeOf,reserveActor,UNITS_PER_DAY,UNITS_PER_WEEK,UNITS_PER_DAYPART,WORK_DAYS_PER_WEEK,PUBLIC_VENUES,preferredVenue} from './action-time.mjs';
 import {provisionBakery,buyBread,eatBread,nearbyStaples,buyStaple,collectOwnProvision} from './provisions.mjs';
 export {UNITS_PER_DAY,UNITS_PER_WEEK};
@@ -118,7 +118,9 @@ function choose(p,owned,s){
 function roster(s,participants=[]){
  const owned=new Map();for(const b of s.firms)if(!b.closed&&b.plan?.manager==null){if(!owned.has(b.owner))owned.set(b.owner,[]);owned.get(b.owner).push(b.id);}
  const explicit=new Set([s.playerId,...participants]),people=[];let background=0;
- for(const p of s.people){if(p.dead||p.departed)continue;if(p.rep||explicit.has(p.id)||isClinicProvider(s,p)||s.government?.publicDesk?.clerk===p.id&&p.civicJob==='clerk')people.push(p);else background++;}
+ for(const p of s.people){if(p.dead||p.departed)continue;if(p.rep||explicit.has(p.id)||isClinicProvider(s,p)||s.government?.publicDesk?.clerk===p.id&&p.civicJob==='clerk'||physicalCommuteEnabled(s,p)){
+   if(physicalCommuteEnabled(s,p))physicalCommuteRecord(s,p);people.push(p);
+  }else background++;}
  return {owned,people,residents:s.wards.reduce((n,w)=>n+w.residents,0)+background,workers:s.wards.reduce((n,w)=>n+w.workers,0)};
 }
 function begin(s,p,activity,units){const a=schedule(p),act=asAction(activity);
@@ -128,7 +130,7 @@ function begin(s,p,activity,units){const a=schedule(p),act=asAction(activity);
  if((p.restrictedUntil??Infinity)<=clockUnits(s)){s.events.push([s.week,p.name+' returned from '+p.restriction+'.',{kind:'release',actors:[p.id],unit:clockUnits(s)}]);delete p.restriction;delete p.restrictedUntil;}
  const reservation=reserveActor(p,act,clockUnits(s),units);
  if(reservation.mealDestination!=null&&p.mealTrip?.day!==reservation.mealDay)p.mealTrip={day:reservation.mealDay,ward:reservation.mealDestination,status:'travelling'};
- if(reservation.action==='travel'&&reservation.route!=null)boardTransitRide(s,p,reservation);
+ if(reservation.action==='travel'&&reservation.route!=null){boardTransitRide(s,p,reservation);const record=p.physicalCommute;if(record?.week===s.week&&reservation.boarding?.status==='boarded'){record.paid+=reservation.boarding.paid;record.rides++;if(!record.routes.includes(reservation.route))record.routes.push(reservation.route);}}
  if(reservation.serviceFallback)recordServiceFallback(s,p,reservation);
  // Same purchase boundary as an explicit player command. A real local sale
  // atomically moves money and stock at action start, then consumes time.
@@ -185,7 +187,12 @@ function complete(s,p){
  delete a.current;a.busyUntil=clockUnits(s);
 }
 function accrue(s,p,delta){
- const a=schedule(p),cur=a.current;if(!cur)return;recordDurableActivity(s,p,cur.action,delta);const f=delta/UNITS_PER_DAYPART;
+ const a=schedule(p),cur=a.current;if(!cur)return;const observed=p.physicalCommute?.week===s.week?p.physicalCommute:null;
+ if(observed&&cur.action==='travel')observed.travelUnits+=delta;
+ if(observed&&cur.action==='work'&&cur.firm===observed.scheduleKey&&p.locationWard===observed.work){const date=timeOf(clockUnits(s)).day;observed.workByDay[date]=(observed.workByDay[date]||0)+delta;}
+ // Coarse physical actors have actual travel wear now; work wear is still
+ // recorded by the relevant existing settlement, once paid.
+ if(!observed||p.rep||cur.action!=='work')recordDurableActivity(s,p,cur.action,delta);const f=delta/UNITS_PER_DAYPART;
  if(cur.action==='sleep'||cur.action==='forced rest'){a.fatigue=Math.max(0,a.fatigue-f*2);a.awake=0;a.slept+=f;}
  else if(['idle','recovery','leisure'].includes(cur.action)){a.fatigue=Math.max(0,a.fatigue-f*.25);a.awake+=f;}
  else {a.fatigue+=f;a.awake+=f;if(cur.action==='work'&&cur.firm!=null){a.work[cur.firm]=(a.work[cur.firm]||0)+f;a.workDayUnits+=delta;}}

@@ -46,7 +46,7 @@ function retire(s,p,x){
  const a=s.retiredPossessions??={count:0,byKind:{}};a.count++;a.byKind[x.item]=(a.byKind[x.item]||0)+1;a.last={id:x.id,item:x.item,week:s.week,reason:'worn replacement'};
 }
 export function durablePurchaseSpace(s,recipient,d,{wearNow=false,fittedFor=null,household=false}={}){
- const old=fittedFor!=null?items(recipient).find(x=>(x.category===d.category||x.item===d.product||(d.category==='footwear'&&x.item==='footwear'))&&x.fittedFor===fittedFor&&x.type==='person'&&x.holder===recipient.id&&(x.replaceWeek<=s.week||durableUseDue(s,x))):null;
+ const old=fittedFor!=null?items(recipient).find(x=>(d.category!=null&&x.category===d.category||x.item===d.product||(d.category==='footwear'&&x.item==='footwear'))&&x.fittedFor===fittedFor&&x.type==='person'&&x.holder===recipient.id&&(x.replaceWeek<=s.week||durableUseDue(s,x))):null;
  const previous=wearNow?displaced(recipient,d):[];
  const freed=old&&!old.equipped?durableVolume(old):0;
  const needed=household?0:wearNow?previous.filter(x=>x!==old).reduce((n,x)=>n+durableVolume(x),0):durableVolume(d);
@@ -73,12 +73,21 @@ export function purchaseDurable(s,{payer,recipient=payer,seller,definition,price
  return x;
 }
 export function inheritPossessions(s,p,heir){
+ const unclaimed=[];
  for(const x of items(p)){
   if(x.type==='person'){x.ward=p.locationWard??home(p);transfer(s,x,'estate',p.id);}
   else if(x.type==='household'){x.ward??=home(p);transfer(s,x,'estate',p.id);}
-  x.owner=heir.id;x.equipped=false;x.history.push({unit:s.clock?.units??0,type:x.type,id:x.holder,price:0,previousOwner:p.id,owner:heir.id,reason:'inheritance'});(heir.durables??=[]).push(x);
+  else if(!heir&&x.type!=='estate'){x.ward??=home(p);transfer(s,x,'estate',p.id);}
+  x.equipped=false;
+  if(heir){
+   x.owner=heir.id;x.history.push({unit:s.clock?.units??0,type:x.type,id:x.holder,price:0,previousOwner:p.id,owner:heir.id,reason:'inheritance'});(heir.durables??=[]).push(x);
+  }else{
+   x.history.push({unit:s.clock?.units??0,type:'estate',id:p.id,price:0,previousOwner:p.id,owner:p.id,reason:'unclaimed estate custody'});
+   unclaimed.push(x);
+  }
  }
  delete p.durables;
+ return unclaimed;
 }
 export function departPossessions(s,p){
  for(const x of items(p)){if(x.type==="person"){transfer(s,x,"outside",p.id);x.equipped=false;}}
@@ -116,6 +125,12 @@ export function verifyPossessions(s){
    if(p.dead||x.owner!==p.id||ids.has(x.id)||!['person','household','estate','outside','repair'].includes(x.type)||x.type==='person'&&(x.holder!==p.id||p.departed)||x.type==='outside'&&!p.departed||x.type==='repair'&&(!s.industry?.facilities[x.holder]||!Number.isSafeInteger(x.ward)||x.equipped))throw Error('Invalid or duplicate physical possession');
    ids.add(x.id);verifyDurableWear(x);verifyRepairHistory(s,x);
    if(x.equipped){if(x.type!=='person'||!x.slot||occupiedSlots(x).some(k=>slots.has(k)))throw Error('Invalid equipped slot');for(const k of occupiedSlots(x))slots.add(k);}
+  }
+ }
+ for(const estate of s.estateRegistry??[]){
+  for(const x of estate.settlement?.unclaimedPossessions??[]){
+   if(estate.settlement.recipient!=null||!s.people[estate.subject.id]?.dead||x.owner!==estate.subject.id||x.type!=='estate'||x.holder!==estate.subject.id||x.equipped||ids.has(x.id)||!s.wards[x.ward]||!estate.estate.possessions?.some(p=>p.id===x.id))throw Error('Invalid or duplicate unclaimed estate possession');
+   ids.add(x.id);verifyDurableWear(x);verifyRepairHistory(s,x);
   }
  }
  return true;

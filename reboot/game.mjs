@@ -1,4 +1,4 @@
-import {ordinaryToolAction} from './ordinary-tool.mjs';
+import {ordinaryToolAction,settleOrdinaryToolDemand} from './ordinary-tool.mjs';
 import {requestDurableRepair,expireRepairRequests} from './durable-repair.mjs';
 import {visitWorkshop} from './workshops.mjs';
 import {SELLER_ASK_COMMANDS,prepareSellerAsk} from './seller-commodity-ask.mjs';
@@ -286,7 +286,7 @@ function commerce(s) {
     productionRecord(s,i,{raw,produced:raw,exported,...(s.clock?{domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})}:{}),aggregateWages,...labor,...meals});
     settleWardFinance(w,s.week,{opening,inputCosts,exportReceipts,namedPayroll:labor.wage,aggregatePayroll:aggregateWages,rawLots:raw,exportedLots:exported,openingTextiles,domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})});
   }
-  if(s.clock){closeLocalTextileBudget(s,localTextileOrders);finishStapleRetail(s);settleCityFootwear(s);expireRepairRequests(s);forwardOrderWeek(s);}
+  if(s.clock){closeLocalTextileBudget(s,localTextileOrders);finishStapleRetail(s);settleCityFootwear(s);settleOrdinaryToolDemand(s);expireRepairRequests(s);forwardOrderWeek(s);}
 }
 const shiftWage=(p,b)=>b.rate + Math.min(6, p.skill) + 2 * p.school + (p.house && b.house ? 4 : 0);
 function work(s, b, p) {

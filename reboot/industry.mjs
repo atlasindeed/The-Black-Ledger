@@ -1,3 +1,4 @@
+import {remoteCoreSponsor} from './provision-sponsorship.mjs';
 import {recordPaidToolWork} from './ordinary-tool.mjs';
 import {eligibleRepairOrders,performDurableRepair} from './durable-repair.mjs';
 import {durableUseDue,recordDurableActivity} from './durable-use.mjs';
@@ -207,7 +208,7 @@ function markIdleLawfulPay(s,f){
 }
 function wage(s,f,c,forward=null){
   const lawful=lawfulLocal(f)&&!!s.clock;if(!lawful)staffing(s,f);else f.weeklyWeek=s.week;if(lawful&&f.closed){f.weekly=[];f.weeklyEffort=0;return 0;}
-  const paid=[],rate=c.wageRate??(c.localRetail?6:2);let effort=0;for(const id of f.workers){const p=s.people[id];if(id===forward?.worker||!workerOk(s,p,f.id))continue;const actual=p.lastCommute?.week===s.week&&p.lastCommute.work===facilityWard(f)?Math.min(1,p.lastCommute.days/WORK_DAYS_PER_WEEK):0;const fraction=f.outside||!s.clock?1:p.rep?Math.min(1,(p.schedule?.work?.['industry:'+f.id]||0)/(WORK_DAYS_PER_WEEK*2)):lawful?actual:coarseAttendance(s,p);const wage=Math.floor(rate*fraction);if(lawful)p.lastLawfulPay={week:s.week,facility:f.id,amount:0};let actualPaid=0;if(wage&&f.cash>=wage){actualPaid=payNamedWage(s,f,p,wage,'industrial payroll','industrial',f.id);if(lawful)p.lastLawfulPay.amount=wage;if(lawful&&!p.rep&&p.lastCommute?.week===s.week)recordDurableActivity(s,p,'work',Math.floor(fraction*WORK_DAYS_PER_WEEK*32),{settlement:'industrial:'+f.id});if(lawful&&s.ordinaryTools===true)recordPaidToolWork(s,p,f,Math.floor(fraction*WORK_DAYS_PER_WEEK*32),actualPaid);paid.push(id);c.wages+=wage;effort+=fraction;}if(!f.outside&&!f.construction)recordAppointmentAssessment(s,p,'industry',f.id,fraction,wage,actualPaid);}
+  const paid=[],rate=c.wageRate??(c.localRetail?6:2);let effort=0;for(const id of f.workers){const p=s.people[id];if(id===forward?.worker||!workerOk(s,p,f.id))continue;const actual=p.lastCommute?.week===s.week&&p.lastCommute.work===facilityWard(f)?coarseAttendance(s,p,facilityWard(f)):0;const fraction=f.outside||!s.clock?1:p.rep?Math.min(1,(p.schedule?.work?.['industry:'+f.id]||0)/(WORK_DAYS_PER_WEEK*2)):lawful?actual:coarseAttendance(s,p);const wage=Math.floor(rate*fraction);if(lawful)p.lastLawfulPay={week:s.week,facility:f.id,amount:0};let actualPaid=0;if(wage&&f.cash>=wage){actualPaid=payNamedWage(s,f,p,wage,'industrial payroll','industrial',f.id);if(lawful)p.lastLawfulPay.amount=wage;if(lawful&&!p.rep&&p.lastCommute?.week===s.week)recordDurableActivity(s,p,'work',Math.floor(fraction*WORK_DAYS_PER_WEEK*32),{settlement:'industrial:'+f.id});if(lawful&&s.ordinaryTools===true)recordPaidToolWork(s,p,f,Math.floor(fraction*WORK_DAYS_PER_WEEK*32),actualPaid);paid.push(id);c.wages+=wage;effort+=fraction;}if(!f.outside&&!f.construction)recordAppointmentAssessment(s,p,'industry',f.id,fraction,wage,actualPaid);}
   f.weekly=forward?[forward.worker,...paid]:paid;f.weeklyEffort=effort+(forward?1:0);return effort;
 }
 function move(s,c,from,to,item,wanted,kind,details=null){
@@ -505,7 +506,7 @@ export function settleWardElectiveStaples(s,ward){
 export function settleStapleServing(s,ward,payer,consumer=payer,purpose='core',item=null){
  if(!alive(payer)||!alive(consumer)||payer.cash<STAPLE_PRICE||!['core','extra','stocked'].includes(purpose))return null;
  if(purpose==='stocked'){if(payer!==consumer||(payer.locationWard??homeWard(s,payer))!==ward)return null;}
- else if(homeWard(s,payer)!==ward||homeWard(s,consumer)!==ward)return null;
+ else if(homeWard(s,consumer)!==ward||homeWard(s,payer)!==ward&&(purpose!=='core'||!remoteCoreSponsor(s,payer,consumer)))return null;
  if(purpose==='core'&&consumer.wardProvision?.week===s.week)return null;
  if(purpose==='extra'&&(payer!==consumer||payer.age<18||payer.rep||!coreFed(s,payer)||payer.stapleExtraWeek===s.week))return null;
  const offers=localStapleOffers(s,ward,item);if(!offers.length)return null;const {c,f,item:good}=offers[(consumer.id+s.week)%offers.length];

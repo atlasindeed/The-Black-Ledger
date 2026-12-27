@@ -1,4 +1,5 @@
 import {recordDurableActivity} from './durable-use.mjs';
+import {directProvisionKin,directProvisionSponsor} from './provision-sponsorship.mjs';
 import {extendedProvisionSponsor} from './kin-provision.mjs';
 import {payNamedWage} from './named-income.mjs';
 import {clearEmploymentPointer,unappointed} from './employment.mjs';
@@ -153,9 +154,8 @@ export function wardFood(s,i,demand) {
   }
   for(const p of residents){
     if(own.has(p.id)){const draw=own.get(p.id);localNamed++;localOwnProvision++;ownProvisions.push({person:p.id,facility:draw.facility,item:draw.item});continue;}
-    const related=p.age<18?(p.parents||[]):[p.partner,...(p.age>=65?p.children||[]:[])].filter(id=>id!=null);
-    const kin=related.map(id=>s.people[id]);
-    const sponsor=kin.find(q=>q&&alive(q)&&q.id!==s.playerId&&q.cash>=8)||
+    const kin=directProvisionKin(s,p);
+    const sponsor=directProvisionSponsor(s,p)||
       (p.age<18?kin.find(q=>{
         // A parent who has already secured their own current provision may
         // voluntarily spend the last small reserve on their local child.
