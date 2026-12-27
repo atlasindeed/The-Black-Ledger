@@ -56,6 +56,9 @@ func exercise():
  root.add_child(host)
  browse=host.ledger.browser
  await settled()
+ if args.has("--check-route"):
+  await check_route()
+  return
  if args.has("--opening"):
   await opening()
   return
@@ -147,4 +150,42 @@ func opening():
   if verb in ["step","idle"]:await click("Time")
   await click(cmd)
  assert(host.frame.player.clock.unit==216 and host.frame.player.cash==20)
+ quit()
+
+func check_route():
+ var route=JSON.parse_string(FileAccess.get_file_as_string(root_dir.path_join("route.json")))
+ var path=host.active_save_path()
+ var before=FileAccess.get_sha256(path)
+ if before!=route.original:
+  push_error("Reopening changed the saved world")
+  quit(1)
+  return
+ var count=0
+ for row in route.rows:
+  for i in row.clicks.size():
+   var key=row.clicks[i]
+   if not browse.controls.has(key):
+    push_error(str(["Missing contextual control",key,browse.controls.keys(),host.frame.player.clock.unit]))
+    quit(1)
+    return
+   if i==row.clicks.size()-1 and not row.before.is_empty() and DisplayServer.get_name()!="headless":
+    await capture(row.before)
+   await click(key)
+   if i+1<row.clicks.size() and FileAccess.get_sha256(path)!=before:
+    push_error("Free inspection changed the save")
+    quit(1)
+    return
+  before=FileAccess.get_sha256(path)
+  if before!=row.hash or row.unit!=host.frame.player.clock.unit or row.cash!=host.frame.player.cash:
+   push_error(str(["State mismatch",count,row.clicks,row.unit,host.frame.player.clock.unit,row.cash,host.frame.player.cash,host.feedback,before,row.hash]))
+   quit(1)
+   return
+  if not row.receipt.is_empty() and row.receipt not in host.feedback:
+   push_error(str(["Receipt missing",row.receipt,host.feedback]))
+   quit(1)
+   return
+  if not row.capture.is_empty() and DisplayServer.get_name()!="headless":
+   await capture(row.capture)
+  count+=1
+ print("ROUTE PASS ",count," states")
  quit()

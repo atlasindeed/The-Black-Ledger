@@ -1,3 +1,4 @@
+import {streetBookView,resolveCard,withConsequences} from './street-book-view.mjs';
 import {venueWorkView,venueWorkAction} from './venue-work.mjs';
 import {wardrobeAppearance} from '../../reboot/wardrobe.mjs';
 import {wardAdjacency} from '../../reboot/mobility.mjs';
@@ -33,7 +34,7 @@ export function street(s,hud){
  function add(line,label){options.push({line,label});}
  for(const x of people){
    if(!known(p,s.people[x.id]))add('meet '+x.id,'Meet '+(x.name??'visitor '+(people.indexOf(x)+1)+' · '+x.appearance.dress));
-   else add('askduty '+x.id+' venue-reception','Ask '+x.name+' for reception work');
+   else add('askduty '+x.id+' venue-reception','Ask '+(/^Known contact #/.test(x.name)?'about reception work':x.name+' for reception work'));
  }
  for(const d of duties)if(d.status==='offered'&&d.ward===p.locationWard)add('dutyshift '+d.id,'Work shift · '+d.quotedWage+'d offered');
  const bakery=hud.signs.find(b=>b.type==='bakery'&&b.open&&b.nearby);
@@ -43,6 +44,7 @@ export function street(s,hud){
  for(const d of hud.districts)if(wardAdjacency[p.locationWard].includes(d.id))add('walk '+d.id,'Walk to '+d.name);
  add('go market','Visit the market');
  for(const h of [8,3,6,9])add('sleep '+h+'h','Sleep · '+h+' hours');
+ if(unified)add('idle 45m','Wait · 45 min');
  for(const h of (unified?[2,4,5,11,13,16]:[2,5,11,13,16]))add('idle '+h+'h','Wait · '+h+' hours');
  if(unified){
   for(const row of venueWork.nearby){
@@ -68,10 +70,17 @@ export function street(s,hud){
    const clerk=s.people[p.marketQuote.server];
    service={firm:counter.firm,clerk:{actorId:clerk.id,look:gender(clerk),wardrobe:wardrobeAppearance(s,clerk)}};
  }
- return {service,profile:unified?'unified':'legacy',venueWork,people,duties,options,local,market,cast,venue,bakery:bakery?.name,suggestion:options.find(x=>x.line===next)??null};
+ const streetBook=unified?streetBookView(s,hud,people):null;
+ for(const person of people)if(/^Known contact #/.test(person.name))person.name='Familiar face';
+ return {streetBook,service,profile:unified?'unified':'legacy',venueWork,people,duties,options,local,market,cast,venue,bakery:bakery?.name,suggestion:options.find(x=>x.line===next)??null};
 }
 export function streetOrder(s,hud,line,step){
- if(!street(s,hud).options.some(x=>x.line===line))throw Error('That opportunity is no longer here.');
+ return withConsequences(s,()=>dispatch(s,hud,line,step));
+}
+function dispatch(s,hud,line,step){
+ const menu=street(s,hud),card=menu.streetBook?.actions.find(row=>row.order===line);
+ if(card)return resolveCard(s,card);
+ if(!menu.options.some(x=>x.line===line))throw Error('That opportunity is no longer here.');
  if(line.startsWith('venue-')){
   const [choice,site]=line.split(' '),kind=choice.slice(6),r=venueWorkAction(s,kind,site);
   if(kind==='observe')return 'Observed '+r.observation.name+' · public tavern frontage.';

@@ -362,6 +362,7 @@ func open_city_map():
  if proof or frame.is_empty() or not frame.has("cityMap") or frame.cityMap==null:return
  city_map.show_packet(frame.cityMap,feedback)
  map_layer.show()
+ city_map.focus_ward_picker()
 
 # Every checked option uses precisely the engine's existing new-campaign flag.
 # One independent file per selection, so returning to a campaign never resets it.

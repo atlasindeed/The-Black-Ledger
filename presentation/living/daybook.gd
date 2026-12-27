@@ -228,6 +228,8 @@ func constrain_daybook_columns():
  for column in [left,right]:
   var at=column.get_index()
   var scroll=ScrollContainer.new()
+  # Make the newly focused action visible in the scrolled Daybook column.
+  scroll.follow_focus=true
   scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
   scroll.size_flags_horizontal=Control.SIZE_EXPAND_FILL
   scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -254,11 +256,21 @@ func show_view(packet:Dictionary,message:String):
  if lesson_sheet!=null and lesson_sheet.visible:lesson_receipt.text=message
  redraw()
 
+# In Godot, a disabled BaseButton may still receive keyboard focus. Keep
+# availability and its Tab stop in sync, including updates from selectors.
+# These buttons and OptionButtons use the ordinary FOCUS_ALL policy.
+func set_action_disabled(control:BaseButton,unavailable:bool):
+ control.disabled=unavailable
+ control.focus_mode=Control.FOCUS_NONE if unavailable else Control.FOCUS_ALL
+
 func redraw():
  super.redraw()
+ # The inherited standalone slice owns the initial action eligibility.
+ # Apply the same keyboard policy, without changing its controls or rules.
+ for control in actions.values():set_action_disabled(control,control.disabled)
  update_counter()
  if not actions.has("apply"):return
- actions["apply"].disabled=view.is_empty() or actions["work"].disabled or view.get("ended",false)
+ set_action_disabled(actions["apply"],view.is_empty() or actions["work"].disabled or view.get("ended",false))
  if venue_panel != null:
   var v:Dictionary=view.get("venue_work",{})
   var nearby:Array=v.get("nearby",[])
@@ -268,15 +280,15 @@ func redraw():
    venue_id=str(nearby[0].siteId)
    var o:Dictionary=observed[0] if not observed.is_empty() else {}
    venue_status.text="Public venue · observe its frontage" if o.is_empty() else "%s · %dd earned in recorded shifts"%[str(o.name),int(o.earned.paid)]
-   actions["venue-observe"].disabled=not o.is_empty()
+   set_action_disabled(actions["venue-observe"],not o.is_empty())
    for vkey in ["shift","affiliation","appointment"]:
-    actions["venue-"+vkey].disabled=o.is_empty() or not o.get("actions",{}).get(vkey,false)
+    set_action_disabled(actions["venue-"+vkey],o.is_empty() or not o.get("actions",{}).get(vkey,false))
 
- actions["market"].disabled=view.is_empty() or view.get("ended",false)
- actions["wait4h"].disabled=view.is_empty() or view.get("ended",false)
+ set_action_disabled(actions["market"],view.is_empty() or view.get("ended",false))
+ set_action_disabled(actions["wait4h"],view.is_empty() or view.get("ended",false))
 
  var food_search:Dictionary=view.get("provision_search",{})
- actions["searchprovision"].disabled=view.is_empty() or view.get("ended",false) or not food_search.get("available",false)
+ set_action_disabled(actions["searchprovision"],view.is_empty() or view.get("ended",false) or not food_search.get("available",false))
  actions["searchprovision"].text="Record local food search" if food_search.get("last")==null else "Food search · "+str(food_search.last.status)
  var bulletin=food_search.get("local_bulletin")
  food_bulletin.visible=bulletin!=null
@@ -315,7 +327,7 @@ func update_family_food():
  family_food_row.visible=not contacts.is_empty() or receipt!=null
  family_food_contacts.visible=not contacts.is_empty()
  actions["shareprovision"].visible=not contacts.is_empty()
- actions["shareprovision"].disabled=view.get("ended",false)
+ set_action_disabled(actions["shareprovision"],view.get("ended",false))
  family_food_receipt.visible=receipt!=null
  if receipt!=null:family_food_receipt.text="Shared a serving with "+str(receipt.name)+" · week "+str(receipt.week)
 
@@ -325,10 +337,10 @@ func update_banking():
  var balance=int(savings.get("balance",0))
  var service=bool(savings.get("available",false)) and not view.get("ended",false)
  banking_status.text="Savings: %dd · %s"%[balance,("Counter open: "+str(savings.get("clerk",""))) if service else "Counter currently unavailable"]
- actions["savingsdesk"].disabled=view.get("ended",false) or int(view["location"]["id"])==0
+ set_action_disabled(actions["savingsdesk"],view.get("ended",false) or int(view["location"]["id"])==0)
  banking_row.visible=service
- actions["bankdeposit"].disabled=not service or banking_amount.value>int(view["cash"])
- actions["bankwithdraw"].disabled=not service or banking_amount.value>balance
+ set_action_disabled(actions["bankdeposit"],not service or banking_amount.value>int(view["cash"]))
+ set_action_disabled(actions["bankwithdraw"],not service or banking_amount.value>balance)
 
 
 func send_possession(action:String):
@@ -353,7 +365,7 @@ func update_possessions():
  else:possession_id=""
  var offer:Dictionary=view.get("footwear",{})
  actions["buyshoes"].visible=bool(offer.get("local",false))
- actions["buyshoes"].disabled=not offer.get("available",false) or view.get("ended",false)
+ set_action_disabled(actions["buyshoes"],not offer.get("available",false) or view.get("ended",false))
  update_possession_actions()
  update_gear_shop()
 
@@ -390,7 +402,7 @@ func update_gear_actions():
  var visual:Dictionary=selected.get("visual",{})
  gear_swatch.visible=gear_shop.visible and visual.has("color")
  if gear_swatch.visible:gear_swatch.color=Color(visual.color)
- actions["buygear"].disabled=not selected.get("available",false) or view.get("ended",false)
+ set_action_disabled(actions["buygear"],not selected.get("available",false) or view.get("ended",false))
 
 func update_possession_actions():
  var selected:Dictionary={}
@@ -401,7 +413,7 @@ func update_possession_actions():
  var fit_value=selected.get("fit",null)
  if fit_value is Dictionary:possession_details.text+=" · "+str(fit_value.get("size",fit_value.get("kind","fit")))
  for spec in [["equipitem","canEquip"],["putawayitem","canPutAway"],["collectitem","canCollect"]]:
-  actions[spec[0]].disabled=not selected.get(spec[1],false) or view.get("ended",false)
+  set_action_disabled(actions[spec[0]],not selected.get(spec[1],false) or view.get("ended",false))
 
 # The counter is a view of the current life. The simulator supplies all
 # prices, availability, limits and receipts, including after a reload.
@@ -491,8 +503,8 @@ func update_counter():
  if i<0 and seller_list.item_count>0:i=0
  selected_seller=seller_list.get_item_id(i) if i>=0 else -1
  if i>=0:seller_list.select(i)
- seller_list.disabled=i<0
- actions["inspectcounter"].disabled=i<0
+ set_action_disabled(seller_list,i<0)
+ set_action_disabled(actions["inspectcounter"],i<0)
  var t:=selected_terms()
  trade_terms.text="No known counter is serving here. Visit Market Ward during a shift, or meet a local proprietor." if i<0 else "Ask for the current prices and available quantities."
  if not t.is_empty():
@@ -506,8 +518,8 @@ func update_counter():
 func update_totals():
  var t:=selected_terms()
  var n:=int(trade_quantity.value)
- actions["localbuy"].disabled=n>t.get("maxBuy",0)
- actions["localsell"].disabled=n>t.get("maxSell",0)
+ set_action_disabled(actions["localbuy"],n>t.get("maxBuy",0))
+ set_action_disabled(actions["localsell"],n>t.get("maxSell",0))
  actions["localbuy"].text="Buy · %dd"%(n*t.ask) if not t.is_empty() else "Buy"
  actions["localsell"].text="Sell · %dd"%(n*t.bid) if not t.is_empty() else "Sell"
 
@@ -539,12 +551,12 @@ func update_medical():
   else:detail="No complete staffed appointment currently available. Wait or return later."
  clinic_status.text="%s · %s · %dd\n%s"%[c.name,location,int(c.fee),detail]
  actions["clinicwalk"].visible=not here and c.get("registered",false)
- actions["clinicwalk"].disabled=view.get("ended",false)
+ set_action_disabled(actions["clinicwalk"],view.get("ended",false))
  actions["clinicwait"].visible=here and care and not available
- actions["clinicwait"].disabled=view.get("ended",false)
+ set_action_disabled(actions["clinicwait"],view.get("ended",false))
  actions["consultclinic"].text="Consult · %dd"%int(c.fee)
  actions["consultclinic"].visible=here
- actions["consultclinic"].disabled=not available
+ set_action_disabled(actions["consultclinic"],not available)
  var r=c.get("lastReceipt")
  clinic_receipt.text="Latest consultation: %s · %dd · Week %d"%[r.providerName,int(r.fee),int(r.week)] if r is Dictionary else "No consultation receipt yet."
 
@@ -652,7 +664,7 @@ func update_outlets():
  var data:Dictionary=view.get("own_outlets",{})
  var records:Array=data.get("owned",[])
  actions["outlets"].text="Provision outlets (%d)"%records.size()
- actions["outlets"].disabled=view.get("ended",false)
+ set_action_disabled(actions["outlets"],view.get("ended",false))
  outlet_list.clear()
  var picked=-1
  for x in records:
@@ -665,7 +677,7 @@ func update_outlets():
   outlet_list.select(picked)
   outlet_id=int(outlet_list.get_item_metadata(picked))
  else:outlet_id=-1
- outlet_list.disabled=records.is_empty()
+ set_action_disabled(outlet_list,records.is_empty())
  update_outlet_details()
  var remembered=data.get("notice")
  if remembered is Dictionary:
@@ -676,7 +688,7 @@ func update_outlets():
   lines.append("Availability can change. A notice is not a reserved order.")
   outlet_notice.text="\n".join(lines)
  else:outlet_notice.text="No observed notice. Visit Market Ward and read the public board."
- actions["wholesalenotices"].disabled=not data.get("canObserve",false) or view.get("ended",false)
+ set_action_disabled(actions["wholesalenotices"],not data.get("canObserve",false) or view.get("ended",false))
 
 func update_outlet_details():
  var selected:Dictionary={}
@@ -684,12 +696,12 @@ func update_outlet_details():
   if int(row.id)==outlet_id:selected=row;break
  var can=selected.get("reopening",{})
  var payroll:Dictionary=selected.get("payrollFunding",{})
- actions["fundstall"].disabled=selected.is_empty() or not payroll.get("available",false) or view.get("ended",false)
+ set_action_disabled(actions["fundstall"],selected.is_empty() or not payroll.get("available",false) or view.get("ended",false))
  actions["fundstall"].text="Fund stocked outlet payroll"
  actions["fundstall"].tooltip_text=str(payroll.get("reason",""))
  if payroll.get("available",false):
   actions["fundstall"].text="Fund payroll · %dd · %d min"%[int(payroll.cost),int(payroll.durationUnits)*15]
- actions["reopenstall"].disabled=selected.is_empty() or not can.get("available",false) or view.get("ended",false)
+ set_action_disabled(actions["reopenstall"],selected.is_empty() or not can.get("available",false) or view.get("ended",false))
  if selected.is_empty():
   outlet_details.text="No recorded provision outlet title."
   actions["reopenstall"].text="Recapitalize dormant outlet"
@@ -765,7 +777,7 @@ func update_processor_capital():
  var data:Dictionary=view.get("processor_capital",{})
  var rows:Array=data.get("opportunities",[])
  actions["processor_capital"].text="Processor capital (%d local titles)"%rows.size()
- actions["processor_capital"].disabled=view.get("ended",false)
+ set_action_disabled(actions["processor_capital"],view.get("ended",false))
  processor_list.clear()
  var picked=-1
  for x in rows:
@@ -778,7 +790,7 @@ func update_processor_capital():
   processor_list.select(picked)
   processor_id=int(processor_list.get_item_metadata(picked))
  else:processor_id=-1
- processor_list.disabled=rows.is_empty()
+ set_action_disabled(processor_list,rows.is_empty())
  update_processor_quote()
  var record=data.get("receipt")
  processor_history.text="No recorded contribution or decline."
@@ -799,7 +811,7 @@ func update_processor_quote():
  var quote:Dictionary={}
  for cmd in ["offercapital","fundwork","declinecapital"]:
   var q:Dictionary=opts.get(cmd,{})
-  actions[cmd].disabled=q.is_empty() or view.get("ended",false)
+  set_action_disabled(actions[cmd],q.is_empty() or view.get("ended",false))
   actions[cmd].text=str(labels[cmd])
   if not q.is_empty():
    actions[cmd].text+=" · %d min"%[int(q.durationUnits)*15]
@@ -905,7 +917,7 @@ func setup_transit_employment():
 
 func transit_button(cmd:String,caption:String,quote:Dictionary):
  actions[cmd].text=caption
- actions[cmd].disabled=quote.is_empty() or view.get("ended",false)
+ set_action_disabled(actions[cmd],quote.is_empty() or view.get("ended",false))
  if not quote.is_empty():actions[cmd].text+=" · %d min"%[int(quote.durationUnits)*15]
 
 func update_transit_buttons():
@@ -931,7 +943,7 @@ func update_transit_employment():
  var data:Dictionary=view.get("transit_employment",{})
  var quotes:Dictionary=data.get("actions",{})
  var appointment=data.get("appointment")
- actions["transit_employment"].disabled=view.get("ended",false)
+ set_action_disabled(actions["transit_employment"],view.get("ended",false))
  actions["transit_employment"].text="Omnibus work · current appointment" if appointment is Dictionary else "Omnibus work appointments"
  transit_current.text="No current omnibus appointment."
  if appointment is Dictionary:
@@ -965,10 +977,10 @@ func update_transit_employment():
   if id==transit_vacancy_id:vi=i
  if transit_vacancies.item_count==0:
   transit_vacancies.add_item("No current acquired vacancy")
-  transit_vacancies.disabled=true
+  set_action_disabled(transit_vacancies,true)
   transit_vacancy_id=""
  else:
-  transit_vacancies.disabled=false
+  set_action_disabled(transit_vacancies,false)
   transit_vacancies.select(maxi(vi,0))
   transit_vacancy_id=str(transit_vacancies.get_item_metadata(transit_vacancies.selected))
  transit_proposals.clear()
@@ -981,10 +993,10 @@ func update_transit_employment():
   if id==transit_proposal_id:qi=i
  if transit_proposals.item_count==0:
   transit_proposals.add_item("No current acquired owner proposal")
-  transit_proposals.disabled=true
+  set_action_disabled(transit_proposals,true)
   transit_proposal_id=""
  else:
-  transit_proposals.disabled=false
+  set_action_disabled(transit_proposals,false)
   transit_proposals.select(maxi(qi,0))
   transit_proposal_id=str(transit_proposals.get_item_metadata(transit_proposals.selected))
  var history:Array[String]=[]
@@ -1088,7 +1100,7 @@ func update_business_inputs():
  var rows:Array=data.get("rows",[])
  actions["business_inputs"].visible=not data.is_empty()
  actions["business_inputs"].text="Local business supplies (%d workplaces)"%rows.size()
- actions["business_inputs"].disabled=view.get("ended",false)
+ set_action_disabled(actions["business_inputs"],view.get("ended",false))
  if data.is_empty():
   input_shade.hide()
   input_sheet.hide()
@@ -1104,7 +1116,7 @@ func update_business_inputs():
  if picked>=0:
   input_buyer.select(picked)
   input_buyer_id=int(input_buyer.get_item_metadata(picked))
- input_buyer.disabled=rows.is_empty()
+ set_action_disabled(input_buyer,rows.is_empty())
  var r=data.get("receipt")
  input_history.text="No personal purchase receipt recorded."
  if r is Dictionary:
@@ -1113,7 +1125,7 @@ func update_business_inputs():
 
 func update_input_offer():
  var r=input_row()
- actions["inspectbusinessinput"].disabled=r.is_empty() or not r.get("canInspect",false) or view.get("ended",false)
+ set_action_disabled(actions["inspectbusinessinput"],r.is_empty() or not r.get("canInspect",false) or view.get("ended",false))
  input_supplier.clear()
  var known=r.get("observed")
  var picked=-1
@@ -1128,7 +1140,7 @@ func update_input_offer():
  if picked>=0:
   input_supplier.select(picked)
   input_supplier_id=int(input_supplier.get_item_metadata(picked))
- input_supplier.disabled=input_supplier.item_count==0
+ set_action_disabled(input_supplier,input_supplier.item_count==0)
  update_input_quantity()
 
 func update_input_quantity():
@@ -1145,7 +1157,7 @@ func update_input_quantity():
 
 func update_input_button():
  var o=input_offer()
- actions["buybusinessinput"].disabled=int(o.get("maxAttempt",0))<int(input_quantity.value) or view.get("ended",false)
+ set_action_disabled(actions["buybusinessinput"],int(o.get("maxAttempt",0))<int(input_quantity.value) or view.get("ended",false))
  actions["buybusinessinput"].text="Purchase · %dd · 60 min"%[int(o.get("price",0))*int(input_quantity.value)]
 
 # Optional staffed adult general education. Existing school system remains.
@@ -1210,19 +1222,19 @@ func update_staffed_education():
  if lesson_sheet==null:return
  var data:Dictionary=view.get("staffed_education",{})
  actions["staffed_education"].visible=not data.is_empty()
- actions["staffed_education"].disabled=view.get("ended",false)
+ set_action_disabled(actions["staffed_education"],view.get("ended",false))
  if data.is_empty():
   lesson_sheet.hide()
   lesson_shade.hide()
  var t=data.get("teacher")
- actions["offerlesson"].disabled=true
+ set_action_disabled(actions["offerlesson"],true)
  actions["offerlesson"].text="Post one lesson"
  lesson_teacher.text="No available qualified local teaching appointment."
  if t is Dictionary:
   lesson_teacher.text="%s · your teaching appointment. Posting does not enroll or charge a pupil."%str(t.school)
   if t.get("posted") is Dictionary:lesson_teacher.text+="\nOne offer recorded for week %d."%int(t.posted.week)
   actions["offerlesson"].text="Post one lesson · %d min"%[int(t.units)*15]
-  actions["offerlesson"].disabled=not t.canPost or view.get("ended",false)
+  set_action_disabled(actions["offerlesson"],not t.canPost or view.get("ended",false))
  lesson_list.clear()
  var picked=-1
  for o in data.get("offers",[]):
@@ -1235,7 +1247,7 @@ func update_staffed_education():
  if picked>=0:
   lesson_list.select(picked)
   lesson_teacher_id=int(lesson_list.get_item_metadata(picked))
- lesson_list.disabled=lesson_list.item_count==0
+ set_action_disabled(lesson_list,lesson_list.item_count==0)
  lesson_history.text="No personal staffed lesson receipt."
  var own=data.get("ownReceipt")
  var taught=data.get("teacherReceipt")
@@ -1254,12 +1266,12 @@ func update_lesson_choice():
  for offered in view.get("staffed_education",{}).get("offers",[]):
   if int(offered.teacher)==lesson_teacher_id:o=offered;break
  lesson_details.text="No current local staffed offer. This is an optional adult service."
- actions["staffedstudy"].disabled=true
+ set_action_disabled(actions["staffedstudy"],true)
  actions["staffedstudy"].text="Book and attend lesson"
  if o.is_empty():return
  lesson_details.text="%s offers a general education lesson at %s. Both adults must attend."%[str(o.instructor),str(o.school)]
  actions["staffedstudy"].text="Book and attend · %dd · %d min"%[int(o.fee),int(o.units)*15]
- actions["staffedstudy"].disabled=not o.canBook or view.get("ended",false)
+ set_action_disabled(actions["staffedstudy"],not o.canBook or view.get("ended",false))
 
 # Personal due/fulfilled/missed cue, not an automatic purchase. Ordinary
 # existing local buy, travel and eat controls remain the only actions.
@@ -1291,7 +1303,7 @@ func setup_local_employment():
   local_work_shade.show()
   local_work_sheet.show()
   update_local_employment())
- actions["local_employment"].disabled=true
+ set_action_disabled(actions["local_employment"],true)
  notice.get_parent().add_child(actions["local_employment"])
  local_work_shade=ColorRect.new()
  local_work_shade.color=outlet_shade.color
@@ -1355,7 +1367,7 @@ func setup_local_employment():
 func update_local_employment():
  if local_work_sheet==null or view.is_empty():return
  var data:Dictionary=view.get("local_employment",{})
- actions["local_employment"].disabled=view.get("ended",false)
+ set_action_disabled(actions["local_employment"],view.get("ended",false))
  var lines:Array[String]=[]
  for j in data.get("current",[]):
   var term="%s · %s"%[str(j.role),str(j.employer)]
@@ -1372,7 +1384,7 @@ func update_local_employment():
  transit_button("industryresign","End industrial appointment",quotes.get("industryresign",{}))
  transit_button("wardresign","End cooperative appointment",quotes.get("wardresign",{}))
  transit_button("wardwork","Attend cooperative shift",quotes.get("wardwork",{}))
- actions["wardjobs"].disabled=not data.get("canObserve",false) or view.get("ended",false)
+ set_action_disabled(actions["wardjobs"],not data.get("canObserve",false) or view.get("ended",false))
  var acquired=data.get("acquired")
  local_work_ward=""
  local_work_notice.text="No currently acquired local cooperative notice."

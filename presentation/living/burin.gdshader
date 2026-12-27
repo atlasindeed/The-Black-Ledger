@@ -63,6 +63,9 @@ float joinery(vec2 uv,float weight) {
 void fragment() {
  vec3 pigment=original;
  if(textured) pigment*=texture(swatch,UV).rgb;
+ // The weighted cast uses both painted COLOR_0 and a skin texture. The
+ // portraits without a texture have a white base and all colour in the mesh.
+ if(stock==9) pigment*=COLOR.rgb;
  vec3 n=normalize(world_n);
  vec3 absn=abs(normalize(local_n));
  vec3 pos=local_p;
@@ -123,21 +126,23 @@ void fragment() {
   patina=.52;
   rough=.54;
  } else if(stock==8) { // wool
-  // Tailoring marks curve with the folds and fall in opposing directions.
-  float tail=pos.y*53.+pos.x*26.+pos.z*11.+drift*3.+.35*sin(q.y*25.+q.x*12.);
-  cuts=gouge(pos.x*5.,tail,.034+.079*dark,.52)*.63;
-  cuts+=gouge(q.x*3.2,pos.y*38.-pos.x*25.+drift*2.,.057,.28)*.55*smoothstep(.31,.78,dark);
+  // Cuts run down the drape and open up only where the light falls away,
+  // so lit cloth stays quiet instead of reading as ribbed knit.
+  float shade=smoothstep(.30,.82,1.-diffuse);
+  float fold=pos.x*58.+pos.z*37.+1.7*sin(pos.y*8.5+pos.x*6.)+drift*1.6;
+  cuts=gouge(pos.y*6.,fold,.045+.125*shade,.35)*(.07+.82*shade);
+  cuts+=gouge(q.x*3.2,pos.y*36.-pos.x*24.+drift*2.,.055,.28)*.38*smoothstep(.74,1.,shade);
   physical=.26;
   incise=.0014;
   patina=.15;
   tone=.05+value*.83;
   rough=.65;
- } else if(stock==9) { // skin, keep the face legible
-  float arc=q.y*50.+1.1*sin(q.x*19.)+drift*.4;
-  cuts=gouge(q.x*6.,arc,.059,.1)*smoothstep(.32,.93,dark)*.46;
+ } else if(stock==9) { // skin, model the shadow side, leave the light clean
+  float arc=q.y*105.+q.x*58.+1.1*sin(q.x*19.)+drift*.4;
+  cuts=gouge(q.x*9.,arc,.06,.08)*smoothstep(.48,.86,1.-diffuse)*.34;
   physical=.12;
   incise=.00052;
-  tone=.40+value*.49;
+  tone=.31+value*.50;
   rough=.72;
   patina=.0;
  } else if(stock==10) { // wood grain
@@ -196,7 +201,7 @@ void fragment() {
  if(finish==2)body=steel;
  body=mix(body,steel*vec3(.85,1.01,1.03),patina*(.64+streak*.65));
  body*=1.+drift*.12+(mottled-.5)*.055+dry*grain_mask*.09;
- if(stock==8 || stock==9 || stock==13)body=mix(body,pigment,stock==9?.39:.27);
+ if(stock==8 || stock==9 || stock==13)body=mix(body,pigment,stock==9?.56:.27);
  vec3 ink=vec3(.032,.035,.042);
  float loaded=clamp(cuts*(finish==0?1.21:.94),0.,.98);
  ALBEDO=mix(body,ink,loaded);

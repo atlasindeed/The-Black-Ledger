@@ -4,6 +4,7 @@ extends RefCounted
 var page="Here"
 var focus_id=-1
 var site=""
+var pending=""
 var initial_fov=0.
 var enabled=false
 var controls={}
@@ -50,6 +51,7 @@ func turn_plate():
  anim.tween_callback(finish_slide)
 
 func reset():
+ pending=""
  initial_fov=0.
  site=""
  page="Here"
@@ -73,6 +75,7 @@ func place_frontage():
 func select(which,id=-1):
  var reframe=page in ["Person","Counter","Frontage"] or which in ["Person","Counter","Frontage"]
  finish_slide()
+ pending=""
  page=which
  focus_id=int(id)
  if reframe:
@@ -145,10 +148,13 @@ func hit(event):
    var zoom=clampf(host.camera.fov+change,initial_fov*.57,initial_fov)
    host.camera.fov=initial_fov if event.button_index==MOUSE_BUTTON_RIGHT else zoom
    return true
+ if event.is_action_pressed("ui_cancel") and not pending.is_empty():
+  review()
+  return true
  if event.is_action_pressed("ui_cancel") and page!="Here":
   select("Here")
   return true
- if not host.frame.get("away",false) or not host.frame.street.market:return false
+ if not pending.is_empty() or not host.frame.get("away",false) or not host.frame.street.market:return false
  if not (event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT):return false
  if page in ["Person","Counter"]:
   select("Here")
@@ -180,6 +186,7 @@ func choice(key,title,handler,list):
 
 func rows_for(rows):
  var scroll=ScrollContainer.new()
+ scroll.follow_focus=true
  scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
  scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
  rows.add_child(scroll)
@@ -192,10 +199,41 @@ func rows_for(rows):
 func identity(person):
  return person.get("name",person.appearance.ageBand.capitalize()+" · "+person.appearance.gender)+"   /   "+person.appearance.dress
 
+func review(order=""):
+ # Keep the selected counter or portrait in frame during deliberation.
+ pending=order
+ host.ui()
+
+func card_choices(list,actions):
+ var heading=""
+ for card in actions:
+  if page=="Counter" and int(card.get("site",-1))!=focus_id:continue
+  if page=="Person" and int(card.get("person",-1))!=focus_id:continue
+  if heading!=card.title:
+   heading=card.title
+   book.line(list,heading if page=="Street book" else "At risk of prosecution",16,book.GOLD)
+  choice("review-"+card.order,card.label+"    ·    %d min"%card.minutes,review.bind(card.order),list)
+
+func draw_review(rows,actions):
+ var list=rows_for(rows)
+ for card in actions:
+  if card.order!=pending:continue
+  book.line(list,card.label,21,book.GOLD)
+  book.line(list,card.title,18)
+  book.line(list,card.stakes,17)
+  book.line(list,"You risk prosecution, fines and lost work.",16)
+  choice(card.order,"Attempt "+card.label.to_lower()+"    ·    %d min"%card.minutes,book.submit.bind(card.order),list)
+ choice("Cancel","Leave it    ·    No time spent",review.bind(""),rows)
+
 func draw(rows):
  controls.clear()
  var p=host.frame.player
  var r=host.frame.street
+ var journal=r.get("streetBook")
+ var actions=journal.actions if journal!=null else []
+ if not pending.is_empty():
+  draw_review(rows,actions)
+  return
  var counters=p.local_market.counters
  var who=page=="Person"
  var service=counter()
@@ -205,19 +243,30 @@ func draw(rows):
    if int(person.id)==focus_id:title=identity(person)
  if service!=null:title=service.name
  book.line(rows,title,19,book.GOLD)
- if page!="Person" and not host.feedback.is_empty():book.line(rows,host.feedback,16)
  var list=rows_for(rows)
+ if not host.feedback.is_empty() and page in ["Here","Counter","Frontage"]:book.line(list,host.feedback,16)
  if page in ["Here","Frontage"]:
   if p.hungry:book.line(list,"Hungry    ·    %d portions on hand"%p.food_portions,16,book.GOLD)
   if host.frame.get("ownActivity")!=null:book.line(list,"Now    /    "+str(host.frame.ownActivity).capitalize(),16)
+  if journal!=null:
+   for notice in journal.limits:book.line(list,notice,16,book.GOLD)
   if counters.size():choice("Counters","Local counters    ·    %d"%counters.size(),select.bind("Counters"),list)
   if r.people.size():choice("People","People here    ·    %d"%r.people.size(),select.bind("People"),list)
+  if journal!=null and (actions.size() or journal.records.size() or journal.limits.size()):
+   choice("Street book","Street book    ·    "+("Incidents & records" if journal.records.size() else "Local risks"),select.bind("Street book"),list)
   for observed in r.venueWork.observed:
    if page=="Here" and host.frame.get("away",false):
     choice("view-"+observed.siteId,"View "+observed.name+"    ·    Free",frontage.bind(observed.siteId),list)
    book.line(list,observed.name+"   /   %dd earned"%observed.earned.paid,17,book.GOLD)
   for pair in [["Travel","Walk & visit"],["Rest","Food, lodging & rest"],["Time","Wait or follow the clock"]]:
    choice(pair[0],pair[1],select.bind(pair[0]),list)
+ elif page=="Street book":
+  for notice in journal.limits:book.line(list,notice,16,book.GOLD)
+  for entry in journal.records:
+   book.line(list,entry.when,16,book.GOLD)
+   book.line(list,entry.text,16)
+  if actions.size():book.line(list,"Choices that risk prosecution",17,book.GOLD)
+  card_choices(list,actions)
  elif page=="Counters":
   for row in counters:
    choice("counter-"+str(int(row.firm)),row.name,select.bind("Counter",row.firm),list)
@@ -251,6 +300,7 @@ func draw(rows):
    for observed in r.venueWork.observed:
     if observed.siteId==parts[1] and observed.minutes.has(kind):label+="    ·    %d min"%observed.minutes[kind]
   if page==group or (page=="Frontage" and verb.begins_with("venue-") and parts[1]==site):choice(x.line,label,book.submit.bind(x.line),list)
+ if page in ["Counter","Person"]:card_choices(list,actions)
  if page!="Here":
   var prev="People" if who else ("Counters" if page=="Counter" else "Here")
   choice("Back","‹    "+prev,select.bind(prev),rows)
