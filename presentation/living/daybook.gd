@@ -175,7 +175,7 @@ func _ready():
  for id in ["clinicwalk","clinicwait","consultclinic"]:clinic_row.add_child(actions[id])
  clinic_receipt=label("",15)
  clinic_panel.add_child(clinic_receipt)
- actions["payroll"]=btn("Payroll receipts",func():payroll_panel.visible=not payroll_panel.visible)
+ actions["payroll"]=btn("Accounts & payroll",func():payroll_panel.visible=not payroll_panel.visible)
  notice.get_parent().add_child(actions["payroll"])
  payroll_panel=VBoxContainer.new()
  notice.get_parent().add_child(payroll_panel)
@@ -639,7 +639,8 @@ func update_medical():
 func update_payroll():
  if payroll_panel==null or view.is_empty():return
  var records:Array=view.get("payroll",[])
- actions["payroll"].text="Payroll receipts (%d)"%records.size()
+ var facilities:Array=view.get("facility_ledgers",[])
+ actions["payroll"].text="Accounts & payroll (%d)"%(records.size()+facilities.size())
  var lines:Array[String]=[]
  var own:Array=view.get("own_wage_evidence",[])
  for w in own:
@@ -667,6 +668,28 @@ func update_payroll():
    lines.append("Wages %dd · rent %dd"%[int(r.paid),int(r.rent)])
   for x in r.employees:
    lines.append("%s · %dd paid / %dd due · %s"%[str(x.name),int(x.paid),int(x.due),("No calendar record" if x.recordedWorkUnits==null else "%d recorded work units"%int(x.recordedWorkUnits))])
+ for f in facilities:
+  if lines.size()>0:lines.append("")
+  lines.append("%s · %d%% holding · %s"%[str(f.name),int(f.share),str(f.registration)])
+  lines.append("Cash %dd · %d/%d appointed workers"%[int(f.cash),int(f.workforce.roster),int(f.workforce.capacity)])
+  if f.workforce.paid!=null:lines.append("%d actually paid this week"%int(f.workforce.paid))
+  var goods:Array[String]=[]
+  for k in f.stock:goods.append("%s: %d"%[str(k),int(f.stock[k])])
+  if goods.size()>0:lines.append("Stock · "+" · ".join(goods))
+  var st=f.get("statement")
+  if st is Dictionary:
+   lines.append("Week %d · opening %dd · receipts %dd · expenses %dd · closing %dd"%[int(st.week),int(st.opening),int(st.income),int(st.expense),int(st.closing)])
+   if not st.balanced:lines.append("Statement does not reconcile")
+   lines.append("Trade %dd · payroll %dd"%[int(f.tradeReceipts),int(f.payroll)])
+   for x in st.received:lines.append("  Received · %s · %dd"%[str(x.category),int(x.amount)])
+   for x in st.spent:lines.append("  Paid · %s · %dd"%[str(x.category),int(x.amount)])
+  else:lines.append("No dated statement")
+  if int(f.outstandingFormerWages)>0:lines.append("Former-worker wages owed · %dd"%int(f.outstandingFormerWages))
+  for row in [["Paid work",f.lastRecordedPaidWork],["Trade",f.lastRecordedTradeReceipt]]:
+   var fact=row[1]
+   if fact is Dictionary:lines.append("Last recorded %s · week %d · %dd"%[str(row[0]).to_lower(),int(fact.week),int(fact.amount)])
+  var produced=f.get("lastRecordedOutput")
+  if produced is Dictionary:lines.append("Last recorded output · week %d · %d %s"%[int(produced.week),int(produced.quantity),str(produced.item)])
  payroll_text.text="\n".join(lines) if lines.size()>0 else "No entitled receipt available."
 
 # Owned provision outlets are actual industry title/ledger records, not

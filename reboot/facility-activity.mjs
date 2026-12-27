@@ -37,5 +37,27 @@ export function ownerFacilityActivity(s,f,viewer){
 export function ownerFacilityActivityText(s,f,viewer){
  const a=ownerFacilityActivity(s,f,viewer);if(!a)return '';
  const st=a.statement,dated=x=>x?'week '+x.week+' ('+(x.amount!=null?x.amount+'d; ':x.quantity!=null?x.quantity+' '+x.item+'; ':'')+x.source+')':'unknown in retained records';
- return ' · '+a.registration+' · '+(st?'last closed week '+st.week+': '+a.activity+'; payroll '+st.payroll+'d; trade receipts '+st.tradeReceipts+'d'+(st.unclassifiedReceipts?'; unclassified '+st.unclassifiedReceipts+'d':''):a.activity)+' · latest recorded paid work '+dated(a.lastRecordedPaidWork)+' · latest recorded output '+dated(a.lastRecordedOutput)+' · latest recorded trade receipt '+dated(a.lastRecordedTradeReceipt)+(a.pending?' · unclosed entries: payroll '+a.pending.payroll+'d, trade receipts '+a.pending.tradeReceipts+'d':'');
+ const ledger=makeFacilityLedger(s,f,viewer,a),book=ledger.statement;
+ const categoryText=rows=>rows.map(x=>x.category+' '+x.amount+'d').join(', ')||'none';
+ const account=book?' · account: '+book.opening+'d opening + '+book.income+'d receipts − '+book.expense+'d expenses = '+book.closing+'d closing; received '+categoryText(book.received)+'; spent '+categoryText(book.spent)+(book.balanced?'':' (unreconciled statement)'):'';
+
+ return ' · '+a.registration+' · '+(st?'last closed week '+st.week+': '+a.activity+'; payroll '+st.payroll+'d; trade receipts '+st.tradeReceipts+'d'+(st.unclassifiedReceipts?'; unclassified '+st.unclassifiedReceipts+'d':''):a.activity)+' · latest recorded paid work '+dated(a.lastRecordedPaidWork)+' · latest recorded output '+dated(a.lastRecordedOutput)+' · latest recorded trade receipt '+dated(a.lastRecordedTradeReceipt)+(a.pending?' · unclosed entries: payroll '+a.pending.payroll+'d, trade receipts '+a.pending.tradeReceipts+'d':'')+account+(ledger.outstandingFormerWages?' · former-worker wages owed '+ledger.outstandingFormerWages+'d':'');
+}
+
+// A titleholder's dated enterprise account, shared by the terminal activity
+// witness and the client. Receipts, disbursements and closing cash are actual
+// recorded statement entries, not a projection of future profit.
+export function ownerFacilityLedger(s,f,viewer){
+ const a=ownerFacilityActivity(s,f,viewer);return a?makeFacilityLedger(s,f,viewer,a):null;
+}
+function makeFacilityLedger(s,f,viewer,a){
+ const st=f.statement;
+ const lines=value=>Object.entries(value||{}).filter(([,n])=>Number.isSafeInteger(n)&&n>0).sort(([a],[b])=>a.localeCompare(b,'en')).map(([category,amount])=>({category,amount}));
+ const received=lines(st?.received),spent=lines(st?.spent),income=received.reduce((n,x)=>n+x.amount,0),expense=spent.reduce((n,x)=>n+x.amount,0);
+ const statement=st&&Number.isSafeInteger(st.opening)&&Number.isSafeInteger(st.closing)?{week:st.week,opening:st.opening,closing:st.closing,received,spent,income,expense,balanced:st.opening+income-expense===st.closing}:null;
+ const outstandingFormerWages=(f.formerWageClaims||[]).reduce((n,x)=>n+Math.max(0,paid(x.amount)-paid(x.paid)),0);
+ return {facility:f.id,name:f.name,share:f.shares[viewer.id],controller:f.owner===viewer.id,registration:a.registration,activity:a.activity,cash:f.cash,stock:a.stock,
+  workforce:{roster:f.workers.length,capacity:f.capacityWorkers,paid:f.weeklyWeek===s.week?f.weekly.length:null,week:f.weeklyWeek??null},
+  statement,tradeReceipts:a.statement?.tradeReceipts??null,payroll:a.statement?.payroll??null,unclassifiedReceipts:a.statement?.unclassifiedReceipts??null,
+  outstandingFormerWages,lastRecordedPaidWork:a.lastRecordedPaidWork,lastRecordedOutput:a.lastRecordedOutput,lastRecordedTradeReceipt:a.lastRecordedTradeReceipt};
 }
