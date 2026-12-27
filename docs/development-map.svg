@@ -4,8 +4,8 @@
 <rect x="0" y="0" width="1600" height="1312" fill="#172029" rx="8"/>
 <text x="20" y="34" font-size="30" font-weight="700" letter-spacing=".65">THE BLACK LEDGER  /  DEVELOPMENT &amp; RELEASE READINESS</text>
 <text x="20" y="61" font-size="20" fill="#f1d4a3" font-weight="700">Playable prototype — not release-ready</text>
-<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence 3d7cc7c</text>
-<text x="20" y="85" font-size="16" fill="#dbe2e7">Two native first weeks replay exactly; current simulator scope expands through measured paid work, family, title and property. Long-term viability and desktop release remain open.</text>
+<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence b424d6e</text>
+<text x="20" y="85" font-size="16" fill="#dbe2e7">Two native first weeks replay exactly; the reviewed simulation now has a natural 62-year adult succession and paired 20-year audit. Financial viability, divergent careers and graphical release remain open.</text>
 <g id="gate-opening-week"><title>A playable first week — PASSED. The regular post route and a separate casual worker route cover wages, food, introductions and housing. Native and terminal saves agree after every order. One branch records a shop loss, a later bootleg liquor conviction, an 18d fine and loss of the room. One seed and one employer. Acceptance: Two substantially different seven-day lives through ordinary UI actions, with food, lodging, paid work, relationships, a meaningful choice and persistent consequences; save/reopen and alternatives verified.</title>
 <rect x="20" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="34" y="132" font-size="20" font-weight="700">A playable first week</text>
@@ -14,14 +14,13 @@
 <text x="34" y="157" font-size="17" fill="#dbe2e7">Regular post or casual work, four verified</text>
 <text x="34" y="178" font-size="17" fill="#dbe2e7">endings after seven days on seed 1851.</text>
 </g>
-<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. Actual annual v2 pairs: hungry-person-weeks972→865 and1,016→899, open14→13 and13→15. Later enterprise options preserve matched year-one states after removing only flags; money6,033,006d and exact continuation. Long-horizon staffing and family access require further evidence. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
+<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. Both corrected V3 campaigns conserve all money and replay every annual checkpoint. Paid work, market receipts and operating survivability need further improvement. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
 <rect x="544" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="558" y="132" font-size="20" font-weight="700">Viable everyday economy</text>
 <rect x="968" y="114" width="74" height="25" fill="#9a692e" rx="3"/>
 <text x="1005" y="132" font-size="13" text-anchor="middle" font-weight="700">OPEN</text>
-<text x="558" y="157" font-size="17" fill="#dbe2e7">Actual livelihoods, employer obligations and</text>
-<text x="558" y="178" font-size="17" fill="#dbe2e7">production are measurable; repeat long-horizon</text>
-<text x="558" y="199" font-size="17" fill="#dbe2e7">viability remains open.</text>
+<text x="558" y="157" font-size="17" fill="#dbe2e7">Twenty-year exact comparison: less hunger,</text>
+<text x="558" y="178" font-size="17" fill="#dbe2e7">fewer paid industrial weeks and more closures.</text>
 </g>
 <g id="gate-crime-loop"><title>Crime-first agency — OPEN. Shared fictional incident records, consequences and casework exist; the affiliation, leadership, staffed market and emergent campaign units remain partial. Acceptance: Several distinct fictional life choices use existing shared rules, knowledge, time, funds and consequences across crime, employment and relationships, with success and failure reflected in the same saved world and client.</title>
 <rect x="1068" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
@@ -32,14 +31,13 @@
 <text x="1082" y="178" font-size="17" fill="#dbe2e7">divergent player-facing crime stories are</text>
 <text x="1082" y="199" font-size="17" fill="#dbe2e7">incomplete.</text>
 </g>
-<g id="gate-lifetime"><title>Ownership &amp; lifetime — OPEN. Named holdings and inheritance have long-horizon evidence; a separate construction replay adds one commercial row only on paid completion. Broad player-facing progression and independent succession are not demonstrated end to end. Acceptance: An ordinary player and independent NPC can build or lose holdings, change livelihoods and pass a meaningful legacy through shared rules; the relevant saved consequences are readable in the client.</title>
+<g id="gate-lifetime"><title>Ownership &amp; lifetime — OPEN. Natural campaign reaches adult successor and preserves enterprise title, money and recorded custody; an old malformed save recovers from its actual estate evidence. Broader player career-to-legacy coverage remains open. Acceptance: An ordinary player and independent NPC can build or lose holdings, change livelihoods and pass a meaningful legacy through shared rules; the relevant saved consequences are readable in the client.</title>
 <rect x="20" y="220" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="34" y="247" font-size="20" font-weight="700">Ownership &amp; lifetime</text>
 <rect x="444" y="229" width="74" height="25" fill="#9a692e" rx="3"/>
 <text x="481" y="247" font-size="13" text-anchor="middle" font-weight="700">OPEN</text>
-<text x="34" y="272" font-size="17" fill="#dbe2e7">Property, inheritance and paid construction</text>
-<text x="34" y="293" font-size="17" fill="#dbe2e7">proven in slices; full career-to-legacy play</text>
-<text x="34" y="314" font-size="17" fill="#dbe2e7">remains open.</text>
+<text x="34" y="272" font-size="17" fill="#dbe2e7">Actual adult heir inherits estate at year62 and</text>
+<text x="34" y="293" font-size="17" fill="#dbe2e7">resumes exactly.</text>
 </g>
 <g id="gate-connected-play"><title>Connected scene experience — OPEN. Observed people, a staffed counter, registered frontage and a paid building are connected to the real world. The registered view binds 50 of 65 opening plots; fifteen remain unbound. The waterfront is illustrative and the relief view is opt-in. Acceptance: A single canonical Daybook/scene/map client exposes the representative playable actions, accessible navigation, meaningful scene transitions and reusable art without requiring a one-to-one rendered city.</title>
 <rect x="544" y="220" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
@@ -50,7 +48,7 @@
 <text x="558" y="293" font-size="17" fill="#dbe2e7">interactions, keyboard access and performance</text>
 <text x="558" y="314" font-size="17" fill="#dbe2e7">remain open.</text>
 </g>
-<g id="gate-release-gate"><title>Desktop release &amp; onboarding — OPEN. Source-based Linux native checks and standalone prototypes exist. The native flagship has not passed a fresh Windows desktop run or a release-ready installer and performance acceptance. Acceptance: Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.</title>
+<g id="gate-release-gate"><title>Desktop release &amp; onboarding — OPEN. Reviewed Linux source passes 689 engine and 41 connected-client checks. Separate exact observer and actual dynasty passed. Windows packaging and user-facing release remain open. Acceptance: Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.</title>
 <rect x="1068" y="220" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="1082" y="247" font-size="20" font-weight="700">Desktop release &amp; onboarding</text>
 <rect x="1492" y="229" width="74" height="25" fill="#9a692e" rx="3"/>
@@ -80,7 +78,7 @@
 <text x="34" y="545.988" font-size="22" font-weight="700">clock</text>
 <text x="34" y="583.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-persistence"><title>Save &amp; replay — Demonstrated slice. Terminal commands save, recover and replay the same deterministic world. Evidence: All four campaign profiles support source fingerprint, annual save hash and next-week exact replay. An actual uninterrupted experimental two-year campaign matches the direct resumed equivalent, including annual/event records and final save.</title>
+<g id="unit-persistence"><title>Save &amp; replay — Demonstrated slice. Terminal commands save, recover and replay the same deterministic world. Evidence: 689 native engine checks; separate exact observer replay; natural year62 adult succession and original malformed save recovered using corroborated estate custody.</title>
 <rect x="25" y="597.976" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="650.964" font-size="22" font-weight="700">Save &amp;</text>
 <text x="34" y="675.964" font-size="22" font-weight="700">replay</text>
@@ -98,7 +96,7 @@
 <text x="159.125" y="672.964" font-size="19" font-weight="700">&amp; choice</text>
 <text x="159.125" y="713.952" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-succession"><title>Heirs — Demonstrated slice. Death, inherited holdings and generational continuity exist in the playable model. Evidence: Actual ongoing estates retain purchased property and legal titles; paired disinheritance cases separate the playable adult descendant from the legal recipient. Voluntary departure must settle ordinary firm, industrial and route title. Exact save/replay.</title>
+<g id="unit-succession"><title>Heirs — Demonstrated slice. Death, inherited holdings and generational continuity exist in the playable model. Evidence: Actual adult successor inherits recorded enterprise title and estate in year62, then resumes with identical save and next action. Successive inheritance custody correction verified against actual malformed save.</title>
 <rect x="275.25" y="468" width="121.125" height="125.976" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="284.25" y="533.488" font-size="22" font-weight="700">Heirs</text>
 <text x="284.25" y="583.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
@@ -138,7 +136,7 @@
 <text x="34" y="982.47" font-size="15" font-weight="700">chains</text>
 <text x="34" y="1020.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately. Evidence: Measured annual v2 matched hunger972→865/1,016→899; current source enterprise add-ons leave year-one outcomes exactly equal after removing policy flags, money6,033,006d. Current mature-run capacity decline reflects real labor scarcity and owner decisions; wider viability remains partial.</title>
+<g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately. Evidence: Exact seed1851 paired V3 20-year audit: cumulative hunger exposure 53,966→44,543, paid industrial work 72,224→50,348, closures 90→154. Money conserved, economic balance remains open.</title>
 <rect x="25" y="1034.976" width="150" height="113.012" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="1051.976" font-size="11" font-weight="700" fill="#e5ded0">P1</text>
 <text x="34" y="1089.482" font-size="20" font-weight="700">Sustainable</text>
@@ -152,7 +150,7 @@
 <text x="34" y="1231.494" font-size="22" font-weight="700">diversity</text>
 <text x="34" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
-<g id="unit-livelihoods"><title>Opening livelihoods — Partial. Explain opening support or actual hardship for every one of the 340 named residents: jobs, family, ownership, savings, retirement or need. Evidence: All 340 opening residents have a recorded category; two-seed first 13-week audit found 44 surviving adults each without observed incoming cash, sponsored serving or owned draw. Nominal employment is not proof of paid work; finite retirement savings and household hardship remain. Actual named dividend and in-kind evidence now records earned receipts.</title>
+<g id="unit-livelihoods"><title>Opening livelihoods — Partial. Explain opening support or actual hardship for every one of the 340 named residents: jobs, family, ownership, savings, retirement or need. Evidence: Actual 20-year matched V3 provision improvement with substantially lower industrial paid work and smaller municipal treasury. Household and firm viability remain measured separately.</title>
 <rect x="179" y="800.952" width="111.5" height="152.016" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="188" y="817.952" font-size="11" font-weight="700" fill="#e5ded0">P3</text>
 <text x="188" y="874.96" font-size="14" font-weight="700">Opening</text>

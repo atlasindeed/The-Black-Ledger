@@ -2,6 +2,20 @@
 
 [Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development map](development-map.md) · [Bounties](../BOUNTIES.md)
 
+## Reviewed simulator checkpoint · 27 December 2026
+
+The reviewed source at [b424d6e](https://github.com/atlasindeed/The-Black-Ledger/tree/b424d6ec32b019c1dbedc3182112c8e26c4dcf8a) passed 689 native engine checks (1 deliberate long-observer gate skipped in the ordinary suite and run separately), 41 connected-client checks, and six development-map checks on Linux. The dedicated resumable observer passed both cases, including exact direct-versus-resumed annual events and state. Four matched 104-week repaired-runtime campaigns reproduced their complete prior hashes and conserved 6,033,006d.
+
+The corrected client also opened the existing adult successor save in actual Godot 4.8 headless mode; its player projection identifies Irvan Finch, age68, and the complete save SHA-256 remained unchanged. Node 24.24.0 and Godot 4.8 were used. [Structured verification data](simulator-verification-2026-12-27.json).
+
+A natural 62-year campaign progressed from the sixpence opening to an adult successor, retaining actual estate and enterprise title and exact next-action continuation. The original runtime reproduced a successive-inheritance save failure at week2757; the corrected runtime recovered the identical malformed save by repairing only two corroborated estate-holder fields. New and recovered saves then replayed exactly.
+
+The paired 20-year V3 comparison (seed1851) measured 53,966→44,543 hungry named resident-weeks, 53,079→41,769 unfulfilled named resident-weeks, and 72,224→50,348 paid industrial resident-weeks. Closure events increased 90→154, reopenings 57→113, and the municipal treasury fell 59,693→28,805d. The separate town purchasing account rose 1,544,831→1,747,119d. Both arms conserved 6,033,006d at all 1,040 weekly settlements and exact annual continuations.
+
+[![Corrected V3 matched 20-year economy audit](economy-v3-20y.png)](economy-v3-20y.png)
+
+The integrated V3 policy remains an explicit experimental campaign. The ordinary default is unchanged. Real household benefit and sustained business viability are separate acceptance gates; subsequent isolated simulator work addresses measured input, employment, ownership and accounting gaps.
+
 ## Simulator development · 27 December 2026
 
 The integrated experimental v3 campaign uses the shared clock and accounting. Existing v2 employment and maker history are combined with actual enterprise wage liabilities, corporate custody, and funded proprietor expansion.
@@ -19,7 +33,7 @@ Two matched annual v2 comparisons improved measured household access (hungry-per
 
 [Detailed simulator evidence](../reboot/simulation-integrations-report.md) · [Campaign profiles and optional selections](../reboot/README.md) · [Family-based industry authoring](../reboot/industry-opening-family-authoring.md).
 
-The reviewed release results below retain their own source pins. Broader household viability and the complete current native release gate remain active development work.
+Earlier reviewed release results below retain their own source pins. Broader household viability and graphical release remain active development work.
 
 ## Opt-in native view
 

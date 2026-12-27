@@ -1,0 +1,1660 @@
+{
+  "runtimeFingerprint": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+  "native": {
+    "node": "24.24.0",
+    "godot": "4.8.stable.official.6b1d9928d",
+    "mapPassed": 6,
+    "enginePassed": 689,
+    "engineDeliberateLongSkip": 1,
+    "connectedClientPassed": 41,
+    "longObserverPassed": 2,
+    "fullExit": 0
+  },
+  "matchedEconomy": {
+    "experimental": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "f864dfc71c3800411da314936d67ddc997e2f12ecd14f284f54a793995ab96b6",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27312,
+          "town": 1877784,
+          "local": 119775,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5572,
+          "savings": 0
+        },
+        "reasons": {},
+        "closureScreen": {}
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "aee7c76b8b685c3c1cbed09b9f79c5089a6402271da05465b01ed6987c0d0eb0",
+        "nextHash": "67b5f91b95ac1e21bd5f428ac70e8724fd4279571afd47a54a886878970fee5a",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 821,
+          "unfulfilledNamedPersonWeeks": 782,
+          "namedIndustrialPaidPersonWeeks": 4667
+        },
+        "money": 6033006,
+        "hungry": 16,
+        "open": 13,
+        "closures": 7,
+        "reopens": 1,
+        "cash": {
+          "people": 44535,
+          "town": 1861689,
+          "local": 117665,
+          "region": 1748721,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6165,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 5,
+          "no receipts": 2
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 2
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "092842ebbea4c7ede05db9ef8fe726f51289671d82a72c8655ce5382eb54abce",
+        "nextHash": "180d6889dd72d04790a65d27bb6e65cc6f154f7d46bca68f992d0246a943579a",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2510,
+          "unfulfilledNamedPersonWeeks": 2438,
+          "namedIndustrialPaidPersonWeeks": 7641
+        },
+        "money": 6033006,
+        "hungry": 22,
+        "open": 17,
+        "closures": 15,
+        "reopens": 6,
+        "cash": {
+          "people": 79740,
+          "town": 1839193,
+          "local": 113442,
+          "region": 1739618,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6750,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 7,
+          "no receipts": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 4,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 3
+        }
+      },
+      {
+        "year": 3,
+        "week": 157,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "cf5c31410b21ffdeebcb7ae743f73f5faa7188da15c5a277393aef5e7b7af5ed",
+        "nextHash": "894913182062f6f2fab9c6bfe6fb3bd5ca23c1be5277209e9c3ba45b1e10f0db",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 4873,
+          "unfulfilledNamedPersonWeeks": 4745,
+          "namedIndustrialPaidPersonWeeks": 10305
+        },
+        "money": 6033006,
+        "hungry": 33,
+        "open": 18,
+        "closures": 23,
+        "reopens": 9,
+        "cash": {
+          "people": 110394,
+          "town": 1811509,
+          "local": 108529,
+          "region": 1741200,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6324,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 9,
+          "no receipts": 14
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 5,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 4,
+          "empty / unpaid / no/unknown demand": 4
+        }
+      },
+      {
+        "year": 4,
+        "week": 209,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "e7aee9d60a36ddb4463680aed796b5685ae748ea992679f0566a07d88cc5ff08",
+        "nextHash": "68b01768941595ffd18795b9014def8b9b3df05c0da073d4dca0fb36c10ca141",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 7792,
+          "unfulfilledNamedPersonWeeks": 7585,
+          "namedIndustrialPaidPersonWeeks": 12907
+        },
+        "money": 6033006,
+        "hungry": 26,
+        "open": 17,
+        "closures": 34,
+        "reopens": 14,
+        "cash": {
+          "people": 132657,
+          "town": 1796590,
+          "local": 102674,
+          "region": 1738896,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6832,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 9,
+          "no receipts": 25
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 9,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 6,
+          "empty / unpaid / no/unknown demand": 9
+        }
+      },
+      {
+        "year": 5,
+        "week": 261,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "48d75822144efec5ec8627501e3dc6d2ada39981960283fe1b8ebd1d4e572d37",
+        "nextHash": "af1791604cc7bdd674befbc57141ce1a73ce2fd8f926d26e281d9a255131944f",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 10726,
+          "unfulfilledNamedPersonWeeks": 10406,
+          "namedIndustrialPaidPersonWeeks": 15343
+        },
+        "money": 6033006,
+        "hungry": 26,
+        "open": 17,
+        "closures": 43,
+        "reopens": 19,
+        "cash": {
+          "people": 153954,
+          "town": 1785988,
+          "local": 97382,
+          "region": 1733300,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7029,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 9,
+          "no receipts": 34
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 13,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 7,
+          "empty / unpaid / no/unknown demand": 13
+        }
+      },
+      {
+        "year": 6,
+        "week": 313,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "444900401b9aa8c8d54e54784db776467ec19615302464fd2dbdc198f48c59d9",
+        "nextHash": "fd43803479b52403da337ba76a85470503106432c0374aca71aea4833cb371d1",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 13663,
+          "unfulfilledNamedPersonWeeks": 13230,
+          "namedIndustrialPaidPersonWeeks": 17739
+        },
+        "money": 6033006,
+        "hungry": 26,
+        "open": 17,
+        "closures": 49,
+        "reopens": 25,
+        "cash": {
+          "people": 166637,
+          "town": 1783508,
+          "local": 91648,
+          "region": 1728350,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7060,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 9,
+          "no receipts": 40
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 15,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 7,
+          "empty / unpaid / no/unknown demand": 17
+        }
+      },
+      {
+        "year": 7,
+        "week": 365,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "badc8502a71d03b44dda911639096ea095a500dd99cedf3cabe0de0040e4abe8",
+        "nextHash": "53e941c4347b1305fd7f4ee4e454678d68b4e1204ee5d14ae1e6510903729715",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 16390,
+          "unfulfilledNamedPersonWeeks": 15841,
+          "namedIndustrialPaidPersonWeeks": 20169
+        },
+        "money": 6033006,
+        "hungry": 25,
+        "open": 18,
+        "closures": 60,
+        "reopens": 34,
+        "cash": {
+          "people": 172386,
+          "town": 1786815,
+          "local": 87087,
+          "region": 1722802,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7327,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 9,
+          "no receipts": 51
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 21,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 8,
+          "empty / unpaid / no/unknown demand": 21
+        }
+      },
+      {
+        "year": 8,
+        "week": 417,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "1c58f2612bbde3053cfb51a115ed079aafb954627af630bf0f07645cf50f3800",
+        "nextHash": "2dfe2a6169a19c3e39a16ac94999131eda15ba30dd989b182e5d8bb9c99504e2",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 19049,
+          "unfulfilledNamedPersonWeeks": 18388,
+          "namedIndustrialPaidPersonWeeks": 22610
+        },
+        "money": 6033006,
+        "hungry": 27,
+        "open": 17,
+        "closures": 71,
+        "reopens": 42,
+        "cash": {
+          "people": 179537,
+          "town": 1787229,
+          "local": 82113,
+          "region": 1718682,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7630,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 10,
+          "no receipts": 61
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 22,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 8,
+          "empty / unpaid / no/unknown demand": 30
+        }
+      },
+      {
+        "year": 9,
+        "week": 469,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "93d46904076ea6673184819e8c6ce47a0612925aa0b9289e28d54caefbb1f867",
+        "nextHash": "11d307a4684b229a3ef411cb6cca51c65fe3f4e49fd65022664ca5e3228e40b3",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 21637,
+          "unfulfilledNamedPersonWeeks": 20855,
+          "namedIndustrialPaidPersonWeeks": 25006
+        },
+        "money": 6033006,
+        "hungry": 41,
+        "open": 18,
+        "closures": 75,
+        "reopens": 46,
+        "cash": {
+          "people": 183205,
+          "town": 1790999,
+          "local": 76761,
+          "region": 1714908,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7751,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 10,
+          "no receipts": 65
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 22,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 8,
+          "empty / unpaid / no/unknown demand": 34
+        }
+      },
+      {
+        "year": 10,
+        "week": 521,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "c4b3a78f65f3e72efdf252192787e145f02fdd8b80c7ad7e0d52c20275f774ee",
+        "nextHash": "73e219b6406dc35d4643ff645b16c8baa93a743d8e459792a4f5d2ff9dfb7e0f",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 24152,
+          "unfulfilledNamedPersonWeeks": 23243,
+          "namedIndustrialPaidPersonWeeks": 27377
+        },
+        "money": 6033006,
+        "hungry": 26,
+        "open": 19,
+        "closures": 81,
+        "reopens": 51,
+        "cash": {
+          "people": 180591,
+          "town": 1794685,
+          "local": 71534,
+          "region": 1718712,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6313,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 10,
+          "no receipts": 71
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 23,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 11,
+          "empty / unpaid / no/unknown demand": 36
+        }
+      },
+      {
+        "year": 11,
+        "week": 573,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "d68978351e8e77ecee18dfddfd5a632116d077e2fa7a8ca28f99371f5bf756e8",
+        "nextHash": "aff8006d001f3b129502917da78527918c02525b41a306df43bd579fc08bba42",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 26554,
+          "unfulfilledNamedPersonWeeks": 25505,
+          "namedIndustrialPaidPersonWeeks": 29744
+        },
+        "money": 6033006,
+        "hungry": 30,
+        "open": 19,
+        "closures": 91,
+        "reopens": 58,
+        "cash": {
+          "people": 168601,
+          "town": 1796380,
+          "local": 66342,
+          "region": 1733129,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6076,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 11,
+          "no receipts": 80
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 23,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 14,
+          "empty / unpaid / no/unknown demand": 41,
+          "empty / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 12,
+        "week": 625,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "bb1c43de26e40fc3423f2777bbe19905d6d63d56ac144e42a480efdaa0a2ebfe",
+        "nextHash": "ab128a547f236f3c8c6f9c9184684fcc9f8f429fe33691db97e46e39a6f4752f",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 28804,
+          "unfulfilledNamedPersonWeeks": 27643,
+          "namedIndustrialPaidPersonWeeks": 32116
+        },
+        "money": 6033006,
+        "hungry": 24,
+        "open": 18,
+        "closures": 102,
+        "reopens": 66,
+        "cash": {
+          "people": 154312,
+          "town": 1791132,
+          "local": 62878,
+          "region": 1754219,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6338,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 11,
+          "no receipts": 91
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 23,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 20,
+          "empty / unpaid / no/unknown demand": 46,
+          "empty / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 13,
+        "week": 677,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "71676e1bf97b881d43db2fcff7e392a73167390f2a4b236dbb52c97e7b921de6",
+        "nextHash": "f9e25cc53109b0929ecac0f3373aca896e89659f70be4a89091501bf4f7169b0",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 30964,
+          "unfulfilledNamedPersonWeeks": 29652,
+          "namedIndustrialPaidPersonWeeks": 34470
+        },
+        "money": 6033006,
+        "hungry": 25,
+        "open": 19,
+        "closures": 107,
+        "reopens": 72,
+        "cash": {
+          "people": 144790,
+          "town": 1781555,
+          "local": 58741,
+          "region": 1775457,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6645,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 11,
+          "no receipts": 96
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 23,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 23,
+          "empty / unpaid / no/unknown demand": 48,
+          "empty / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 14,
+        "week": 729,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "c4ad3c9dd989003eb0397dc1f31785903431d828dd07ccb377cf2519e5749e91",
+        "nextHash": "9c8c2bea743897692d314da68ca83399b187ce8cf58133fc6ef21d10dc578379",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 32991,
+          "unfulfilledNamedPersonWeeks": 31490,
+          "namedIndustrialPaidPersonWeeks": 36826
+        },
+        "money": 6033006,
+        "hungry": 23,
+        "open": 19,
+        "closures": 116,
+        "reopens": 79,
+        "cash": {
+          "people": 152217,
+          "town": 1770807,
+          "local": 53750,
+          "region": 1780863,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7726,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 11,
+          "no receipts": 105
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 24,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 26,
+          "empty / unpaid / no/unknown demand": 53,
+          "empty / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 15,
+        "week": 781,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "3a4aa1af0a16ab907a8276252732fde72b0dd33bbeb8a5442e4d3c9baafdf1bd",
+        "nextHash": "9fd61d1a5a3fd3e738573a3c32eba60ccac7ba52867692abfad3f0c31b85e6b2",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 34898,
+          "unfulfilledNamedPersonWeeks": 33237,
+          "namedIndustrialPaidPersonWeeks": 39173
+        },
+        "money": 6033006,
+        "hungry": 25,
+        "open": 18,
+        "closures": 123,
+        "reopens": 85,
+        "cash": {
+          "people": 164681,
+          "town": 1761265,
+          "local": 50434,
+          "region": 1778733,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 8196,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 11,
+          "no receipts": 112
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 24,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 29,
+          "empty / unpaid / no/unknown demand": 57,
+          "empty / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 16,
+        "week": 833,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "e2d79a9b5cc2acd11bbf2f4b44af5fef402b8348e6dfbef8f41ecb086b177c09",
+        "nextHash": "8d84aa4af75986030527c3fac601c73bf16bbe1963aecca0e1364d3d8a0a6bde",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 36942,
+          "unfulfilledNamedPersonWeeks": 35079,
+          "namedIndustrialPaidPersonWeeks": 41455
+        },
+        "money": 6033006,
+        "hungry": 26,
+        "open": 19,
+        "closures": 131,
+        "reopens": 94,
+        "cash": {
+          "people": 174306,
+          "town": 1756445,
+          "local": 45387,
+          "region": 1776957,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 8416,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 11,
+          "no receipts": 120
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 24,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 33,
+          "empty / unpaid / no/unknown demand": 61,
+          "empty / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 17,
+        "week": 885,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "ce366dfe91cf3ecc1236e1205cec227ef6219577a861fd3bd568723baa2aec9b",
+        "nextHash": "bdd7d647cd9edef9e34618e8477b277635b6a6bc13dc085d533d9292d1f40272",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 38825,
+          "unfulfilledNamedPersonWeeks": 36750,
+          "namedIndustrialPaidPersonWeeks": 43705
+        },
+        "money": 6033006,
+        "hungry": 21,
+        "open": 19,
+        "closures": 137,
+        "reopens": 99,
+        "cash": {
+          "people": 184013,
+          "town": 1751624,
+          "local": 41204,
+          "region": 1774853,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 8441,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 11,
+          "no receipts": 126
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 24,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 37,
+          "empty / unpaid / no/unknown demand": 63,
+          "empty / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 18,
+        "week": 937,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "23121d55969c3b69b3f163f0159e7fbeca9b3f9821bef81db1474a0163bb9088",
+        "nextHash": "56fb3a0a8c102305a75c13f7b0f664488fb44e90a69350daf7c6b1c44e3090cf",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 40834,
+          "unfulfilledNamedPersonWeeks": 38510,
+          "namedIndustrialPaidPersonWeeks": 45909
+        },
+        "money": 6033006,
+        "hungry": 26,
+        "open": 19,
+        "closures": 144,
+        "reopens": 106,
+        "cash": {
+          "people": 188417,
+          "town": 1749946,
+          "local": 37814,
+          "region": 1773969,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 8397,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 11,
+          "no receipts": 133
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 24,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 44,
+          "empty / unpaid / no/unknown demand": 63,
+          "empty / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 19,
+        "week": 989,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "55b8c09817a8416f2a834861e5f8424eaf5cd93d7f0e1a42708fc6485412a345",
+        "nextHash": "1ae53ac2ce08337c0d4f4a2acaaf866444fac860dc9d5606fc73469ae7b524fa",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 42983,
+          "unfulfilledNamedPersonWeeks": 40421,
+          "namedIndustrialPaidPersonWeeks": 48068
+        },
+        "money": 6033006,
+        "hungry": 37,
+        "open": 17,
+        "closures": 149,
+        "reopens": 109,
+        "cash": {
+          "people": 195689,
+          "town": 1745624,
+          "local": 33641,
+          "region": 1773123,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 8280,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 11,
+          "no receipts": 138
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 25,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 48,
+          "empty / unpaid / no/unknown demand": 63,
+          "empty / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 20,
+        "week": 1041,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "aecf0e1c458a3a7aef1117578fbed72a318a8e6214f57052c8ce36588419fb15",
+        "nextHash": "b6c763b10a2137a983067a2379907c6a9755de97ac9221d4f50394c2ea743d07",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 44543,
+          "unfulfilledNamedPersonWeeks": 41769,
+          "namedIndustrialPaidPersonWeeks": 50348
+        },
+        "money": 6033006,
+        "hungry": 38,
+        "open": 16,
+        "closures": 154,
+        "reopens": 113,
+        "cash": {
+          "people": 199982,
+          "town": 1747119,
+          "local": 28805,
+          "region": 1769856,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7964,
+          "savings": 0
+        },
+        "reasons": {
+          "penalty loss": 11,
+          "no receipts": 143
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 25,
+          "stock / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 53,
+          "empty / unpaid / no/unknown demand": 63,
+          "empty / unpaid / remaining demand": 1
+        }
+      }
+    ],
+    "prototype": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "aa67faabf9105de64dc1efbf92b948ad6feac12e5e6c55ff83faa13953fe5bc5",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27312,
+          "town": 1877784,
+          "local": 119775,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5572,
+          "savings": 0
+        },
+        "reasons": {},
+        "closureScreen": {}
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "92e96d0b709c6ff5457013f009b8087683aec683794389d36666c2b6b54a72bb",
+        "nextHash": "054c2087333d5546ff98a4d2126c4cae5d4073f5c9336afca3984aeae7552cf1",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 1052,
+          "unfulfilledNamedPersonWeeks": 1005,
+          "namedIndustrialPaidPersonWeeks": 4689
+        },
+        "money": 6033006,
+        "hungry": 17,
+        "open": 14,
+        "closures": 5,
+        "reopens": 0,
+        "cash": {
+          "people": 41212,
+          "town": 1864109,
+          "local": 120292,
+          "region": 1749039,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 4717,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 4,
+          "penalty loss": 1
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 1,
+          "empty / unpaid / no/unknown demand": 1,
+          "empty / paid / remaining demand": 1,
+          "stock / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "82707629cc061d0244fd500f7eeb08cc89881886c326209742ec2e626e6855ef",
+        "nextHash": "9e722af8cc000213467734f6c30d705d771afaf8892929bd82dfb86c06e1a681",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 3528,
+          "unfulfilledNamedPersonWeeks": 3468,
+          "namedIndustrialPaidPersonWeeks": 8698
+        },
+        "money": 6033006,
+        "hungry": 29,
+        "open": 12,
+        "closures": 16,
+        "reopens": 2,
+        "cash": {
+          "people": 66608,
+          "town": 1846324,
+          "local": 116973,
+          "region": 1745397,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 4815,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 12,
+          "penalty loss": 4
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 7,
+          "empty / unpaid / no/unknown demand": 2,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 3,
+        "week": 157,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "fefc6b3dd98b493df3547804a9c03e020bb4b0395d88e2549fe1cb387fff6c15",
+        "nextHash": "b5759f55f3b363a4fba57f904fe396eeffe88660cc19892b2c4609b1a0729ecc",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 6501,
+          "unfulfilledNamedPersonWeeks": 6426,
+          "namedIndustrialPaidPersonWeeks": 12239
+        },
+        "money": 6033006,
+        "hungry": 42,
+        "open": 18,
+        "closures": 17,
+        "reopens": 3,
+        "cash": {
+          "people": 107204,
+          "town": 1811153,
+          "local": 112322,
+          "region": 1741531,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7129,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 12,
+          "penalty loss": 5
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 7,
+          "empty / unpaid / no/unknown demand": 2,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 4,
+        "week": 209,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "7bbdd1e5e3d6273c7c01716f709205447cb86f3cb18200907f89558740b0bc36",
+        "nextHash": "7f0e755ad7820919a3d1977d648787d295eb777d3c9a9ddb4712e76a6905f64d",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 10184,
+          "unfulfilledNamedPersonWeeks": 10089,
+          "namedIndustrialPaidPersonWeeks": 15794
+        },
+        "money": 6033006,
+        "hungry": 30,
+        "open": 20,
+        "closures": 27,
+        "reopens": 9,
+        "cash": {
+          "people": 139809,
+          "town": 1778899,
+          "local": 108783,
+          "region": 1744209,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5818,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 20,
+          "penalty loss": 7
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 7,
+          "empty / unpaid / no/unknown demand": 4,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 4,
+          "stock / paid / remaining demand": 3
+        }
+      },
+      {
+        "year": 5,
+        "week": 261,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "c967652f2359a134ffae6e10b2e4ed58216cde6a66def0ec59e9132fdc379550",
+        "nextHash": "1da4f90939fafc9543488ce92e8acba806023c34a53eebd1c799dc133d516500",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 13800,
+          "unfulfilledNamedPersonWeeks": 13687,
+          "namedIndustrialPaidPersonWeeks": 19282
+        },
+        "money": 6033006,
+        "hungry": 36,
+        "open": 20,
+        "closures": 39,
+        "reopens": 17,
+        "cash": {
+          "people": 165472,
+          "town": 1749270,
+          "local": 106632,
+          "region": 1747507,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6856,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 31,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 10,
+          "empty / unpaid / no/unknown demand": 9,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 7,
+          "stock / paid / remaining demand": 3
+        }
+      },
+      {
+        "year": 6,
+        "week": 313,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "30eb0955f09132a29ce2289455bdbb8adae92ff62aad46ee3024e7976299b1d1",
+        "nextHash": "f91d3b5af78dd92038509601a17b98225df287f6d50fd78307ed147c7611d34b",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 17304,
+          "unfulfilledNamedPersonWeeks": 17172,
+          "namedIndustrialPaidPersonWeeks": 22780
+        },
+        "money": 6033006,
+        "hungry": 34,
+        "open": 21,
+        "closures": 48,
+        "reopens": 24,
+        "cash": {
+          "people": 195569,
+          "town": 1720752,
+          "local": 103737,
+          "region": 1745232,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7984,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 40,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 10,
+          "empty / unpaid / no/unknown demand": 13,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 12,
+          "stock / paid / remaining demand": 3
+        }
+      },
+      {
+        "year": 7,
+        "week": 365,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "2546298f6b611a408f4634263cc5ca7429b1f2db8887cb0daa66322be504f98d",
+        "nextHash": "2e24560841869a26fcdeb4f32991c7feba2089dad0191a85c221d2a234439411",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 20645,
+          "unfulfilledNamedPersonWeeks": 20477,
+          "namedIndustrialPaidPersonWeeks": 26268
+        },
+        "money": 6033006,
+        "hungry": 36,
+        "open": 21,
+        "closures": 55,
+        "reopens": 30,
+        "cash": {
+          "people": 219585,
+          "town": 1701319,
+          "local": 100763,
+          "region": 1741696,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7978,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 47,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 10,
+          "empty / unpaid / no/unknown demand": 17,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 15,
+          "stock / paid / remaining demand": 3
+        }
+      },
+      {
+        "year": 8,
+        "week": 417,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "42b80a1fa05799519818539a4a6e2dd2c8666d5ce89538fce2c9278f941c5d3c",
+        "nextHash": "10b562bea0e43ba85d5e290fc98c60e46d96c96c316e327b6466816709dee2a0",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 23915,
+          "unfulfilledNamedPersonWeeks": 23691,
+          "namedIndustrialPaidPersonWeeks": 29756
+        },
+        "money": 6033006,
+        "hungry": 50,
+        "open": 21,
+        "closures": 62,
+        "reopens": 36,
+        "cash": {
+          "people": 237550,
+          "town": 1684048,
+          "local": 97979,
+          "region": 1741951,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7871,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 54,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 10,
+          "empty / unpaid / no/unknown demand": 21,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 18,
+          "stock / paid / remaining demand": 3
+        }
+      },
+      {
+        "year": 9,
+        "week": 469,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "cbc14b58647a4453335c41ee4108ffac644edd0bbfd4f86dcc34b1552be7432d",
+        "nextHash": "b70af9ec8553894bd402ac4a3bb2e70f1b9288d3a8c23d25a256eafc25c93d8f",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 27050,
+          "unfulfilledNamedPersonWeeks": 26738,
+          "namedIndustrialPaidPersonWeeks": 33296
+        },
+        "money": 6033006,
+        "hungry": 41,
+        "open": 21,
+        "closures": 69,
+        "reopens": 42,
+        "cash": {
+          "people": 252243,
+          "town": 1670182,
+          "local": 95111,
+          "region": 1742792,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7752,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 61,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 11,
+          "empty / unpaid / no/unknown demand": 23,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 21,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 1
+        }
+      },
+      {
+        "year": 10,
+        "week": 521,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "27d9d9da37b58e24f4b1e250e56b77a65787095955cd6d76c5b9dd4583094bc9",
+        "nextHash": "1cf71228b803a09ca29a31b1bdf12a1a145fca9f4b76a872ece657de368dda0e",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 30016,
+          "unfulfilledNamedPersonWeeks": 29651,
+          "namedIndustrialPaidPersonWeeks": 36836
+        },
+        "money": 6033006,
+        "hungry": 38,
+        "open": 18,
+        "closures": 78,
+        "reopens": 48,
+        "cash": {
+          "people": 265763,
+          "town": 1660806,
+          "local": 92164,
+          "region": 1740822,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7529,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 70,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 11,
+          "empty / unpaid / no/unknown demand": 25,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      },
+      {
+        "year": 11,
+        "week": 573,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "6d13140ace14c4c75f424eac4dfe5c7bf7a6eaab5aa3e3e8eecafbfa8f416f81",
+        "nextHash": "69cc2e4511eb82d6b96cd803e157aab3a7a9b74233ee61933edbdcdf546d20ac",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 32815,
+          "unfulfilledNamedPersonWeeks": 32413,
+          "namedIndustrialPaidPersonWeeks": 40437
+        },
+        "money": 6033006,
+        "hungry": 32,
+        "open": 18,
+        "closures": 79,
+        "reopens": 49,
+        "cash": {
+          "people": 282017,
+          "town": 1646471,
+          "local": 89621,
+          "region": 1740461,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7481,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 71,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 11,
+          "empty / unpaid / no/unknown demand": 26,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      },
+      {
+        "year": 12,
+        "week": 625,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "a338e08cc3a936005753cb4e866b9dd7556bf81b84cd6014f4da529d625d9970",
+        "nextHash": "894751f86b98d3b2a1691fb68aa3293c59a214e91fb5804ecc6adcf47ce63609",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 35437,
+          "unfulfilledNamedPersonWeeks": 34984,
+          "namedIndustrialPaidPersonWeeks": 44064
+        },
+        "money": 6033006,
+        "hungry": 41,
+        "open": 18,
+        "closures": 79,
+        "reopens": 49,
+        "cash": {
+          "people": 293477,
+          "town": 1635697,
+          "local": 86242,
+          "region": 1741076,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7671,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 71,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 11,
+          "empty / unpaid / no/unknown demand": 26,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      },
+      {
+        "year": 13,
+        "week": 677,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "66b36d1589e6d63a23b102b93ce0b63bafd29a29bce7234942c891434da1d7d3",
+        "nextHash": "0b846e29494ac071bdef5414c79413c19ac558ccc18ed2d11b0dc2a3c75140be",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 37893,
+          "unfulfilledNamedPersonWeeks": 37386,
+          "namedIndustrialPaidPersonWeeks": 47724
+        },
+        "money": 6033006,
+        "hungry": 37,
+        "open": 17,
+        "closures": 80,
+        "reopens": 49,
+        "cash": {
+          "people": 308634,
+          "town": 1623639,
+          "local": 82544,
+          "region": 1740645,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7797,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 72,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 11,
+          "empty / unpaid / no/unknown demand": 27,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      },
+      {
+        "year": 14,
+        "week": 729,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "94515b7c400997fda5dbf4a41094c32ac31440e3ff4cf903a11386e0d8e8df38",
+        "nextHash": "b35efe8fd72bdb36a6900ef34a3f92edeff660a3fda12db693626a9af03cb376",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 40213,
+          "unfulfilledNamedPersonWeeks": 39648,
+          "namedIndustrialPaidPersonWeeks": 51349
+        },
+        "money": 6033006,
+        "hungry": 40,
+        "open": 18,
+        "closures": 80,
+        "reopens": 49,
+        "cash": {
+          "people": 318331,
+          "town": 1615451,
+          "local": 79006,
+          "region": 1740783,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7874,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 72,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 11,
+          "empty / unpaid / no/unknown demand": 27,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      },
+      {
+        "year": 15,
+        "week": 781,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "8ddb6d4c5208c19c28ee5c44f9aa580b8d87a7f1d3f604d4a31aee6d953d4e0c",
+        "nextHash": "f3a22988d87207c12e0291fe311337763ab2b5dd2aae1974212a84f23e7efa0e",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 42451,
+          "unfulfilledNamedPersonWeeks": 41849,
+          "namedIndustrialPaidPersonWeeks": 54942
+        },
+        "money": 6033006,
+        "hungry": 34,
+        "open": 19,
+        "closures": 80,
+        "reopens": 49,
+        "cash": {
+          "people": 334097,
+          "town": 1601813,
+          "local": 76059,
+          "region": 1739851,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 8572,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 72,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 11,
+          "empty / unpaid / no/unknown demand": 27,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      },
+      {
+        "year": 16,
+        "week": 833,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "f9470dd2da80cb618dd18273a828afa2b8767dbdfbdbda4f5d29b8fb3a0f6fbc",
+        "nextHash": "b9f19382009c8fa4e6917dfc7b1788da275e3d8e87a71760a5c968ecfebd1ec7",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 44809,
+          "unfulfilledNamedPersonWeeks": 44163,
+          "namedIndustrialPaidPersonWeeks": 58427
+        },
+        "money": 6033006,
+        "hungry": 38,
+        "open": 19,
+        "closures": 81,
+        "reopens": 50,
+        "cash": {
+          "people": 338468,
+          "town": 1592476,
+          "local": 72603,
+          "region": 1747845,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6925,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 73,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 12,
+          "empty / unpaid / no/unknown demand": 27,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      },
+      {
+        "year": 17,
+        "week": 885,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "976d95c00f8d3d6488771dcf72dc1f2a943782ea370fa6cbd369369cb22e2af9",
+        "nextHash": "2ed22b08d09787fb652a6a29c10a7518eb60585fed0f18086c623e3e3310ff88",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 47115,
+          "unfulfilledNamedPersonWeeks": 46428,
+          "namedIndustrialPaidPersonWeeks": 61896
+        },
+        "money": 6033006,
+        "hungry": 44,
+        "open": 18,
+        "closures": 83,
+        "reopens": 51,
+        "cash": {
+          "people": 340635,
+          "town": 1582728,
+          "local": 69346,
+          "region": 1756818,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7658,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 75,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 14,
+          "empty / unpaid / no/unknown demand": 27,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      },
+      {
+        "year": 18,
+        "week": 937,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "5bf0af3191d64a52a02f4d5d7e1228a99d013bb0b86ee144d7c61b8708538b0a",
+        "nextHash": "b65ea4b3322f369a2895056456c835c706407bd84499cea92a531188a3bfa565",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 49451,
+          "unfulfilledNamedPersonWeeks": 48704,
+          "namedIndustrialPaidPersonWeeks": 65317
+        },
+        "money": 6033006,
+        "hungry": 38,
+        "open": 18,
+        "closures": 84,
+        "reopens": 51,
+        "cash": {
+          "people": 348344,
+          "town": 1572139,
+          "local": 66523,
+          "region": 1761919,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7074,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 76,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 14,
+          "empty / unpaid / no/unknown demand": 28,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      },
+      {
+        "year": 19,
+        "week": 989,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "85e021b06e553ec5d6b1e418ddf56a996bd5a030ddbbdfebaa56a5ca5ecdeebf",
+        "nextHash": "a1452eb07392b9d3168fad866b4d43f0a250cb267ac28fd7559d43a7b6f8ae10",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 51905,
+          "unfulfilledNamedPersonWeeks": 51100,
+          "namedIndustrialPaidPersonWeeks": 68727
+        },
+        "money": 6033006,
+        "hungry": 40,
+        "open": 18,
+        "closures": 86,
+        "reopens": 53,
+        "cash": {
+          "people": 341132,
+          "town": 1561135,
+          "local": 62834,
+          "region": 1782102,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6595,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 78,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 15,
+          "empty / unpaid / no/unknown demand": 29,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      },
+      {
+        "year": 20,
+        "week": 1041,
+        "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+        "stateHash": "1147a6b1d614e4048a03e7a52ef6b95910a59d2d34ed840903f38128adc3707f",
+        "nextHash": "6e92d65354cf7f59ed824dc011c22c4f538361e262820778b866a946ef35199b",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 53966,
+          "unfulfilledNamedPersonWeeks": 53079,
+          "namedIndustrialPaidPersonWeeks": 72224
+        },
+        "money": 6033006,
+        "hungry": 42,
+        "open": 18,
+        "closures": 90,
+        "reopens": 57,
+        "cash": {
+          "people": 344433,
+          "town": 1544831,
+          "local": 59693,
+          "region": 1797081,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 7066,
+          "savings": 0
+        },
+        "reasons": {
+          "no receipts": 82,
+          "penalty loss": 8
+        },
+        "closureScreen": {
+          "empty / paid / no/unknown demand": 18,
+          "empty / unpaid / no/unknown demand": 30,
+          "empty / paid / remaining demand": 2,
+          "stock / unpaid / remaining demand": 24,
+          "stock / paid / remaining demand": 3,
+          "empty / unpaid / remaining demand": 5
+        }
+      }
+    ]
+  },
+  "dynasty": {
+    "oldFirstFailureWeek": 2757,
+    "legacyTwoHolderCorrections": [
+      {
+        "path": "estateRegistry.261.settlement.unclaimedPossessions.1.holder",
+        "old": 155,
+        "new": 156
+      },
+      {
+        "path": "estateRegistry.261.settlement.unclaimedPossessions.2.holder",
+        "old": 154,
+        "new": 156
+      }
+    ],
+    "naturalAdultSuccessionWeek": 3202,
+    "actualContinued": {
+      "player": 330,
+      "name": "Irvan Finch",
+      "week": 3203,
+      "firmOwner": 330,
+      "money": 6033006,
+      "continuedHash": "23ec1099b0ea2a3b026e0fff97c57e54a132584ec92342827e5d60d926eb7225"
+    },
+    "nativeExistingSaveOpened": true,
+    "nativeSaveUnchangedSha256": "23ec1099b0ea2a3b026e0fff97c57e54a132584ec92342827e5d60d926eb7225"
+  }
+}

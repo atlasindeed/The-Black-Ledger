@@ -58,6 +58,8 @@ The registered view draws 50 of the opening city's 65 records. The remaining foo
 
 ## Development
 
+The reviewed simulator build at [b424d6e](https://github.com/atlasindeed/The-Black-Ledger/tree/b424d6ec32b019c1dbedc3182112c8e26c4dcf8a) includes actual inherited-enterprise continuity and exact 20-year paired economy verification. The [development status](docs/development-status.md) records both the household-access gains and the unresolved business and employment results.
+
 [![Development map](docs/development-map.svg)](docs/development-map.md)
 
 The development map separates open flagship release gates from demonstrated implementation slices and links each to evidence. The tile counts are not a completion percentage: this is still a playable prototype.

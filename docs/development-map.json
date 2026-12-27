@@ -17,7 +17,7 @@
           "name": "Save & replay",
           "status": "verified",
           "scope": "Terminal commands save, recover and replay the same deterministic world.",
-          "evidence": "All four campaign profiles support source fingerprint, annual save hash and next-week exact replay. An actual uninterrupted experimental two-year campaign matches the direct resumed equivalent, including annual/event records and final save.",
+          "evidence": "689 native engine checks; separate exact observer replay; natural year62 adult succession and original malformed save recovered using corroborated estate custody.",
           "source": "../reboot/simulation-integrations-report.md"
         },
         {
@@ -41,7 +41,7 @@
           "name": "Heirs",
           "status": "verified",
           "scope": "Death, inherited holdings and generational continuity exist in the playable model.",
-          "evidence": "Actual ongoing estates retain purchased property and legal titles; paired disinheritance cases separate the playable adult descendant from the legal recipient. Voluntary departure must settle ordinary firm, industrial and route title. Exact save/replay.",
+          "evidence": "Actual adult successor inherits recorded enterprise title and estate in year62, then resumes with identical save and next action. Successive inheritance custody correction verified against actual malformed save.",
           "source": "../reboot/simulation-integrations-report.md"
         },
         {
@@ -95,8 +95,8 @@
           "status": "partial",
           "priority": 1,
           "scope": "Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately.",
-          "evidence": "Measured annual v2 matched hunger972→865/1,016→899; current source enterprise add-ons leave year-one outcomes exactly equal after removing policy flags, money6,033,006d. Current mature-run capacity decline reflects real labor scarcity and owner decisions; wider viability remains partial.",
-          "source": "../reboot/simulation-integrations-report.md"
+          "evidence": "Exact seed1851 paired V3 20-year audit: cumulative hunger exposure 53,966→44,543, paid industrial work 72,224→50,348, closures 90→154. Money conserved, economic balance remains open.",
+          "source": "../docs/development-status.md"
         },
         {
           "id": "diversity",
@@ -113,8 +113,8 @@
           "status": "partial",
           "priority": 3,
           "scope": "Explain opening support or actual hardship for every one of the 340 named residents: jobs, family, ownership, savings, retirement or need.",
-          "evidence": "All 340 opening residents have a recorded category; two-seed first 13-week audit found 44 surviving adults each without observed incoming cash, sponsored serving or owned draw. Nominal employment is not proof of paid work; finite retirement savings and household hardship remain. Actual named dividend and in-kind evidence now records earned receipts.",
-          "source": "../reboot/evidence/named-livelihood-provenance/opening-audit.md"
+          "evidence": "Actual 20-year matched V3 provision improvement with substantially lower industrial paid work and smaller municipal treasury. Household and firm viability remain measured separately.",
+          "source": "../docs/development-status.md"
         },
         {
           "id": "funded-recovery",
@@ -557,8 +557,8 @@
   ],
   "readiness": {
     "stage": "Playable prototype — not release-ready",
-    "basis": "3d7cc7c69edb343479aff12dfa3f28584d66fc62",
-    "summary": "Two native first weeks replay exactly; current simulator scope expands through measured paid work, family, title and property. Long-term viability and desktop release remain open.",
+    "basis": "b424d6ec32b019c1dbedc3182112c8e26c4dcf8a",
+    "summary": "Two native first weeks replay exactly; the reviewed simulation now has a natural 62-year adult succession and paired 20-year audit. Financial viability, divergent careers and graphical release remain open.",
     "gates": [
       {
         "id": "opening-week",
@@ -573,8 +573,8 @@
         "id": "economic-viability",
         "name": "Viable everyday economy",
         "status": "open",
-        "short": "Actual livelihoods, employer obligations and production are measurable; repeat long-horizon viability remains open.",
-        "evidence": "Actual annual v2 pairs: hungry-person-weeks972→865 and1,016→899, open14→13 and13→15. Later enterprise options preserve matched year-one states after removing only flags; money6,033,006d and exact continuation. Long-horizon staffing and family access require further evidence.",
+        "short": "Twenty-year exact comparison: less hunger, fewer paid industrial weeks and more closures.",
+        "evidence": "Both corrected V3 campaigns conserve all money and replay every annual checkpoint. Paid work, market receipts and operating survivability need further improvement.",
         "acceptance": "Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.",
         "source": "../reboot/simulation-integrations-report.md"
       },
@@ -591,8 +591,8 @@
         "id": "lifetime",
         "name": "Ownership & lifetime",
         "status": "open",
-        "short": "Property, inheritance and paid construction proven in slices; full career-to-legacy play remains open.",
-        "evidence": "Named holdings and inheritance have long-horizon evidence; a separate construction replay adds one commercial row only on paid completion. Broad player-facing progression and independent succession are not demonstrated end to end.",
+        "short": "Actual adult heir inherits estate at year62 and resumes exactly.",
+        "evidence": "Natural campaign reaches adult successor and preserves enterprise title, money and recorded custody; an old malformed save recovers from its actual estate evidence. Broader player career-to-legacy coverage remains open.",
         "acceptance": "An ordinary player and independent NPC can build or lose holdings, change livelihoods and pass a meaningful legacy through shared rules; the relevant saved consequences are readable in the client.",
         "source": "../ROADMAP.md"
       },
@@ -610,7 +610,7 @@
         "name": "Desktop release & onboarding",
         "status": "open",
         "short": "Linux native checks pass; Windows launch, packaged play and user experience remain unverified.",
-        "evidence": "Source-based Linux native checks and standalone prototypes exist. The native flagship has not passed a fresh Windows desktop run or a release-ready installer and performance acceptance.",
+        "evidence": "Reviewed Linux source passes 689 engine and 41 connected-client checks. Separate exact observer and actual dynasty passed. Windows packaging and user-facing release remain open.",
         "acceptance": "Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.",
         "source": "../ROADMAP.md"
       }
