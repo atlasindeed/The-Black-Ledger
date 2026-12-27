@@ -27,6 +27,18 @@ export function validateIndustryDefinitions(definitions){
    if(n.preferredWorkers&&(!Array.isArray(n.preferredWorkers)||!n.preferredWorkers.every(i=>Number.isSafeInteger(i)&&i>=0)))throw Error('Invalid initial workforce preferences: '+d.id);
    seen.add(n.id);
   }
+  if(d.openingFamilies!=null){
+   const q=d.openingFamilies,groups=q?.ownerGroups,slots=q?.workforceSlots;
+   if(d.outside||d.directSource||d.employment!=='ordinary-local'||!q||Array.isArray(q)||Object.keys(q).some(k=>!['ownerGroups','workforceSlots'].includes(k))||!Array.isArray(groups)||groups.length<2||!slots||typeof slots!=='object'||Array.isArray(slots)||nodes.some(n=>n.preferredWorkers?.length))throw Error('Invalid opening family roles: '+d.id);
+   const keys=new Set(),assigned=new Set();
+   for(const g of groups){
+    if(!g||Object.keys(g).some(k=>!['key','nodes'].includes(k))||!label(g.key)||keys.has(g.key)||!Array.isArray(g.nodes)||!g.nodes.length||g.nodes.some(n=>!seen.has(n)||assigned.has(n))||new Set(g.nodes).size!==g.nodes.length)throw Error('Invalid opening family proprietor groups: '+d.id);
+    keys.add(g.key);for(const n of g.nodes)assigned.add(n);
+   }
+   if(assigned.size!==nodes.length||Object.entries(slots).some(([n,count])=>!seen.has(n)||!Number.isSafeInteger(count)||count<0||count>nodes.find(x=>x.id===n).workers))throw Error('Invalid opening family workforce slots: '+d.id);
+   const requested=Object.values(slots).reduce((a,b)=>a+b,0);
+   if(requested<1||requested>=nodes.reduce((a,n)=>a+n.workers,0))throw Error('Opening family workforce must leave independent positions: '+d.id);
+  }
   if(d.transportPolicy){const q=d.transportPolicy;if(d.outside||d.directSource||d.employment!=='ordinary-local'||!positive(q.loadLots)||!positive(q.handlingUnitsPerLot)||!positive(q.landOutputLimit)||q.requiresPaidCarrier!==true||typeof q.openingExchange!=='boolean'||q.standingOrdinaryFreight!=null&&!positive(q.standingOrdinaryFreight.fee))throw Error('Invalid ordinary staffed transport definition '+d.id);}
   if(d.directSource){const q=d.directSource;if(d.outside||d.employment!=='ordinary-local'||!d.businessInput||d.localRetail||d.sourceProvision||d.householdDemand||d.seasonal||!positive(q.lotsPerPaidWorker)||!positive(q.mappedAreaPerLot)||!positive(q.openingCapital)||typeof q.replacesLegacyRefill!=='boolean')throw Error('Invalid ordinary direct source definition '+d.id);}
   if(d.sourceProvision){const h=d.sourceProvision;if(!d.localRetail||d.outside||h.kind!=='household-ready food'||!d.goods.includes(h.product)||h.rawLots!==1)throw Error('Invalid source household provision output: '+d.id);}

@@ -1,3 +1,4 @@
+import {finishVentureExpansion} from './venture-expansion.mjs';
 import {identifyWorkJourney,recordWorkJourneyBoard,recordWorkJourneyArrival} from './work-journey.mjs';
 import {chooseTransitExpansion} from './autonomous-transit-expansion.mjs';
 import {affordableCommutePlan} from './commute-choice.mjs';
@@ -166,6 +167,7 @@ function complete(s,p){
  if(FREIGHT_ACTIONS.has(cur.action))finishFreight(s,p,cur);
  if(SOURCE_COMMANDS.has(cur.action))finishSource(s,p,cur);
  if(DEVELOPMENT_COMMANDS.has(cur.action))finishDevelopment(s,p,cur);
+ if(cur.action==='ventureexpand')finishVentureExpansion(s,p,cur);
  if(cur.action==='industryresign')finishIndustrialExit(s,p,cur);
  if(cur.action==='wardapply'||cur.action==='wardresign')finishWardJob(s,p,cur);
  if(cur.action==='consultclinic')finishMedical(s,p,cur);

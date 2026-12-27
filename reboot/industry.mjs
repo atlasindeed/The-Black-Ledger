@@ -1,3 +1,4 @@
+import {openingFamilyComponents,chooseOpeningFamilyOwners,chooseOpeningWorkerFamily,familyOpeningCandidates} from './opening-family-roles.mjs';
 import {qualityByBase,chooseWorkmanship,recordWorkmanshipChoice} from './maker-quality.mjs';
 import {inventoryReserveQuote,recordInventoryReserve} from './ordinary-inventory-reserve.mjs';
 import {industryPayrollRate,industrialWageForUnits,closedIndustrialWork,settleIndustrialFormerClaims} from './industrial-wage-claims.mjs';
@@ -47,13 +48,16 @@ const capable=p=>alive(p)&&p.age>=18&&p.age<65&&!p.sick&&p.job==null;
 const workerOk=(s,p,id)=>!!p&&(capable(p)||(s.industry.facilities[id].outside&&p.departed===-1&&p.age<65))&&p.industryJob===id;
 const lawfulLocal=f=>!!f&&!f.outside&&industryPolicy(f).local;
 const lawfulRate=f=>industryPolicy(f).rate;
-function staffing(s,f,preferred=[],workAccess=false){
+function industryWorkerPool(s,f,workAccess=false){
+  const owned=new Set(s.firms.map(b=>b.owner));
+  return s.people.filter(p=>!(s.industrialEarnedExit===true&&f.formerWageClaims?.some(x=>x.person===p.id&&x.earnedWeek>=s.week-1))).filter(p=>workAccess&&lawfulLocal(f)&&ordinaryOpportunityEnabled(s)?ordinaryCoarseCandidate(s,p,{owner:f.owner,funded:f.cash>=lawfulRate(f)}):(f.outside?p.departed===-1&&p.age<65:capable(p))&&p.id!==s.playerId&&p.id!==f.owner&&p.industryJob==null&&!p.civicJob&&p.transitJob==null&&!p.rep&&p.id>=66&&!owned.has(p.id)&&implicitRecruitmentAllowed(s,p));
+}
+function staffing(s,f,preferred=[],workAccess=false,openingPreference=null){
   f.workers=f.workers.filter(id=>workerOk(s,s.people[id],f.id));
   if(f.workers.length>=f.capacityWorkers)return;
-  const owned=new Set(s.firms.map(b=>b.owner));
-  const selected=new Set(f.workers);const pool=s.people.filter(p=>!(s.industrialEarnedExit===true&&f.formerWageClaims?.some(x=>x.person===p.id&&x.earnedWeek>=s.week-1))).filter(p=>workAccess&&lawfulLocal(f)&&ordinaryOpportunityEnabled(s)?ordinaryCoarseCandidate(s,p,{owner:f.owner,funded:f.cash>=lawfulRate(f)}):(f.outside?p.departed===-1&&p.age<65:capable(p))&&p.id!==s.playerId&&p.id!==f.owner&&p.industryJob==null&&!p.civicJob&&p.transitJob==null&&!p.rep&&p.id>=66&&!owned.has(p.id)&&implicitRecruitmentAllowed(s,p));
+  const selected=new Set(f.workers),pool=industryWorkerPool(s,f,workAccess);
   const rng=new Rng((s.seed^Math.imul(f.id+1,0x9e3779b1))>>>0);
-  let candidates=[...pool.filter(p=>preferred.includes(p.id)),...rng.shuffle(pool.filter(p=>!preferred.includes(p.id)))];
+  let candidates=openingPreference?familyOpeningCandidates(pool,openingPreference,rng):[...pool.filter(p=>preferred.includes(p.id)),...rng.shuffle(pool.filter(p=>!preferred.includes(p.id)))];
   if(workAccess){
     const ward=facilityWard(f);
     candidates=candidates.map(p=>({p,days:coarseCommutePlan(s,p,ward)?.record.days||0})).filter(x=>x.days>0)
@@ -159,13 +163,15 @@ export function initIndustry(s,extraIndustries=[]){
   s.industry={facilities:[],chains:[],journal:[],totals:{}};
   if(catalog.revision)s.industry.catalogRevision=catalog.revision;
   const ownerPool=s.people.filter(p=>alive(p)&&p.id>=66&&p.age>=35&&p.age<65&&!p.rep);
-  let oi=0;
+  const usedOpeningOwners=new Set(),familyComponents=catalog.definitions.some(t=>t.openingFamilies)?openingFamilyComponents(s):null,familyAssignments=new Map();
   for(const t of catalog.definitions){
     const chain={id:t.id,raw:t.raw,goods:t.goods,main:t.main,limit:t.limit,sourceOutside:t.outside,localRetail:!!t.localRetail,seasonal:!!t.seasonal,perishable:!!t.perishable,facilities:[],created:0,converted:0,delivered:0,byGood:{},wages:0,consumed:{},transfers:0};
     if(catalog.customIds.has(t.id)){chain.wageRate=t.wageRate;if(t.transportPolicy)chain.transportPolicy=structuredClone(t.transportPolicy);if(t.householdDemand)chain.householdDemand=structuredClone(t.householdDemand);if(t.sourceProvision)chain.sourceProvision=structuredClone(t.sourceProvision);if(t.businessInput)chain.businessInput=structuredClone(t.businessInput);if(t.durableRetail)chain.durableRetail=structuredClone(t.durableRetail);}
     s.industry.chains.push(chain);
+    const family=t.openingFamilies?chooseOpeningFamilyOwners(s,t,ownerPool,usedOpeningOwners,familyComponents):null;
+    if(family){familyAssignments.set(t.id,{family,chain,definition:t});chain.openingFamilyAssignment={ownerGroups:family.groups};}
     for(const [stage,node] of t.nodes.entries()){
-      const outside=t.outside&&stage===0;const p=outside?s.people.find(p=>p.departed===-1):ownerPool[oi++];if(!p)throw Error('Insufficient opening owners for industry '+t.id);const f={id:s.industry.facilities.length,chain:t.id,stage,name:node.name,role:node.role,outside,owner:p.id,shares:{[p.id]:100},workers:[],capacityWorkers:node.workers,offered:25,capacity:t.seasonal&&stage===0?1200:120,cash:0,stock:{},weekly:[],closed:false};
+      const outside=t.outside&&stage===0;const p=outside?s.people.find(p=>p.departed===-1):family?family.owners.get(node.id):ownerPool.find(p=>!usedOpeningOwners.has(p.id));if(!p)throw Error('Insufficient opening owners for industry '+t.id);if(!outside)usedOpeningOwners.add(p.id);const f={id:s.industry.facilities.length,chain:t.id,stage,name:node.name,role:node.role,outside,owner:p.id,shares:{[p.id]:100},workers:[],capacityWorkers:node.workers,offered:25,capacity:t.seasonal&&stage===0?1200:120,cash:0,stock:{},weekly:[],closed:false};
       if(catalog.customIds.has(t.id)){f.nodeId=node.id;f.stageKind=node.kind;f.visualPreset=node.visual;f.ward=node.ward;f.lawfulEmployment=t.employment==='ordinary-local';f.wageRate=t.wageRate;}
       s.industry.facilities.push(f);chain.facilities.push(f.id);
       // Finite capitalization comes from existing accounts, not new money.
@@ -175,8 +181,16 @@ export function initIndustry(s,extraIndustries=[]){
     }
   }
   // A stable opening family may all take one trade; other positions cross household lines.
+  const openingOwners=familyComponents?new Set(s.industry.facilities.map(f=>f.owner)):null,allOpeningOwnerFamilies=familyComponents?new Set([...openingOwners].map(id=>familyComponents.byActor.get(id))):null;
   for(const f of s.industry.facilities){
-    const t=catalog.definitions.find(t=>t.id===f.chain);staffing(s,f,t.nodes[f.stage].preferredWorkers??[]);
+    const t=catalog.definitions.find(t=>t.id===f.chain),assignment=familyAssignments.get(t.id);
+    if(!assignment){staffing(s,f,t.nodes[f.stage].preferredWorkers??[]);continue;}
+    const {family,chain}=assignment,record=chain.openingFamilyAssignment;
+    record.workforce??={...chooseOpeningWorkerFamily(t,industryWorkerPool(s,f).filter(p=>!openingOwners.has(p.id)),family,familyComponents,allOpeningOwnerFamilies),nodes:[]};
+    const worker=record.workforce,preferredSlots=t.openingFamilies.workforceSlots[f.nodeId]??0;
+    staffing(s,f,[],false,{components:familyComponents,ownerFamilies:family.reserved,workerFamily:worker.family,preferredSlots,openingOwners});
+    const preferred=f.workers.filter(id=>familyComponents.byActor.get(id)===worker.family),independent=f.workers.filter(id=>familyComponents.byActor.get(id)!==worker.family);
+    worker.nodes.push({node:f.nodeId,facility:f.id,preferredSlots,preferred,independent,unmetPreferred:Math.max(0,preferredSlots-preferred.length),unfilled:Math.max(0,f.capacityWorkers-f.workers.length)});
   }
   // Opening imported/harvested lots are existing inventory from pregame history.
   for(const c of s.industry.chains){const transport=s.industry.facilities[c.facilities.at(-2)];transport.stock[c.raw]=c.limit;c.opening=c.limit;if(c.seasonal){const source=s.industry.facilities[c.facilities[0]];source.stock[c.raw]=600;c.opening+=600;}}

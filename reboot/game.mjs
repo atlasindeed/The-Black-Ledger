@@ -1,3 +1,4 @@
+import {prepareVentureExpansion} from './venture-expansion.mjs';
 import {beneficialTitleAccount} from './title-holder.mjs';
 import {aggregateEmploymentEvidence} from './aggregate-employment-evidence.mjs';
 import {closeAggregateRegionalFood} from './aggregate-regional-food.mjs';
@@ -872,6 +873,7 @@ export function actAssociation(s,actor,line){
  advanceActor(s,actor,activity);
  return activity.action===INCIDENT_COMMAND?actor.incidentChoices?.at(-1):actor.associationNotice;
 }
+export function actVentureExpansion(s,p,line){requireActiveActor(s,p);const a=prepareVentureExpansion(s,p,line),before=p.lastVentureExpansion;advanceActor(s,p,a);return p.lastVentureExpansion&&p.lastVentureExpansion!==before?p.lastVentureExpansion:{status:'interrupted'};}
 export function actDevelopment(s,p,line){requireActiveActor(s,p);const a=prepareDevelopment(s,p,line),before=a.action==='readdevelopment'?p.knownDevelopment?.[a.parcel]:p.lastDevelopment;advanceActor(s,p,a);const after=a.action==='readdevelopment'?p.knownDevelopment?.[a.parcel]:p.lastDevelopment;return after&&after!==before?after:{status:'interrupted'};}
 function completeFreightAction(s,p,activity,readAction,readKey,orderKey){
  const reading=activity.action===readAction,key=reading?readKey:orderKey,before=p[key];
@@ -1047,6 +1049,7 @@ function actCore(s, line) {
  if(FREIGHT_ACTIONS.has(cmd))return actOrdinaryFreight(s,p,line);
  if(SOURCE_COMMANDS.has(cmd))return actSource(s,p,line);
   if(DEVELOPMENT_COMMANDS.has(cmd))return actDevelopment(s,p,line);
+  if(s.ordinaryVentureExpansion&&cmd==='expand')return actVentureExpansion(s,p,line);
   if(STAFFED_EDUCATION_COMMANDS.has(cmd))return actStaffedEducation(s,p,line);
   if(cmd==='fundstall')return actOutletPayroll(s,p,line);
   if(processorCapitalCommands.has(cmd))return actProcessorCapital(s,p,line);

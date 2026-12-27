@@ -14,9 +14,9 @@ const plans = {
   central: { cost: 1200, materials: 12, weeks: 12, upkeep: 12, capacity: 24, crew: 6, dayRate: 3 },
   harbour: { cost: 2400, materials: 20, weeks: 20, upkeep: 20, capacity: 48, crew: 11, dayRate: 2 },
 };
-export function commission(s, b, kind) {
+export function constructionQuote(s,b,kind,p=s.people[s.playerId]) {
   const plan = plans[kind];
-  if (!plan || !b || b.closed || b.owner !== s.playerId || b.asset.project)
+  if (!plan || !b || b.closed || !p || b.owner !== p.id || s.people[p.id]!==p || b.asset.project)
     throw Error("Need operating control and a free building crew");
   const crossing = kind !== "expand";
   if (
@@ -35,7 +35,7 @@ export function commission(s, b, kind) {
   const equity = plan.cost - treasury;
   if (
     b.cash < treasury ||
-    s.people[s.playerId].cash < equity ||
+    p.cash < equity ||
     (s.region.stock.timber || 0) < plan.materials
   )
     throw Error(
@@ -47,7 +47,11 @@ export function commission(s, b, kind) {
         plan.materials +
         " timber",
     );
-  pay(s.people[s.playerId], b, equity);
+  return {plan:{...plan},treasury,equity};
+}
+export function commission(s,b,kind,p=s.people[s.playerId]){
+  const {plan,equity}=constructionQuote(s,b,kind,p);
+  pay(p,b,equity);
   const contract=fundConstruction(s,b,b.owner,s.wards.findIndex(w=>w.name===b.ward),b.name+" "+kind+" works",{firm:b.id},kind,plan);
   b.asset.project = { kind, weeks: plan.weeks, contract:contract.id };
   event(
@@ -57,6 +61,7 @@ export function commission(s, b, kind) {
     [b.owner],
     { firm: b.id, equity, kindOfWork: kind },
   );
+  return contract;
 }
 // Both old firm works and a new approved parcel use the very same material
 // payment, finite funded facility account and named worker-day escrow.
