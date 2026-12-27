@@ -165,3 +165,11 @@ The four-stage paper example uses two proprietor families and a third supplying 
 An optional actor-neutral venture expansion reserves the existing 16-quarter-hour commission action for a locally present controlling proprietor, validates the same mapped premise and available real firm funds and materials at completion, and hands the contract to existing named paid construction workers. It does not automatically commission projects. In both actual two-year seeded cities, Flora North invested 120d from her operating bakery (40d material, 80d crew escrow). Existing crews worked 40 paid days over weeks 105→109; the registered site retained its title, footprint and address while level increased 1→2 and rent 14→18. In 13 subsequent compared operating weeks, receipts 1,779→2,256d and 1,968→2,472d; net returns 986→1,327d and 1,118→1,495d, with higher paid rent. This is evidence for this specific voluntary investment, not a universal profitability rule. Currency and every mirrored save replay reconcile. The existing municipal procurement and unbuilt reserved crossing contracts remain separate from actual newly registered roads.
 
 Family authoring and venture expansion pass 12 combined focused regressions in the current source.
+
+## Reproducible long campaigns
+
+The existing resumable annual observer now supports all four campaign profiles, accepts a persistent annual checkpoint directory and records a deterministic runtime source fingerprint, full-state hash, and exact next-week continuation hash. Requested checkpoint or event output paths cannot overwrite existing artifacts. Previously observed annual metrics are retained when the exact matching saved profile and source resume; legacy logs label the starting year of newly collected household metrics.
+
+An actual experimental seed1851 two-year campaign completed both uninterrupted and as year one plus resumed year two. The complete yearly reports, event records and final save bytes match; a deliberately mismatched saved state hash is rejected before writing outputs. Both observer tests pass with the extended gate enabled.
+
+On the current integrated family-authoring and venture-expansion source, the seed1853 experimental annual smoke also passes exact persistent save/reload/next-week verification, with a recorded source fingerprint and unchanged 6,033,006d.

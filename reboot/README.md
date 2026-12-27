@@ -36,6 +36,22 @@ The [simulation integration report](simulation-integrations-report.md) records m
 
 The [Godot source preview](../presentation/release-preview/README.md) uses the same runtime. Start fresh or use the documented supported save workflow; the historical browser prototypes are not interchangeable with this campaign.
 
+### Resumable annual audit
+
+Run any of `ordinary`, `full`, `prototype` or `experimental` with a fresh event output path and optional persistent checkpoint directory:
+
+```sh
+node reboot/resumable-century-observer.mjs experimental 20 1851 events-20.jsonl --checkpoint-dir checkpoints > years-20.jsonl
+```
+
+Continue with the exact same runtime, the final saved annual checkpoint, previous annual report and previous event log. Output names must be new.
+
+```sh
+node reboot/resumable-century-observer.mjs experimental 50 1851 events-50.jsonl checkpoints/experimental-1851-year-020.save years-20.jsonl events-20.jsonl --checkpoint-dir checkpoints > years-50.jsonl
+```
+
+Reports retain a runtime fingerprint, actual state and next-week replay hashes, closure/reopening evidence, named hungry-person-weeks, paid industry attendance, account reconciliation and checkpoint history.
+
 ### Author a new test city
 
 Copy a three-stage or four-stage example (`industry-paper-example.json`) and edit node definitions and visual references, then run `node reboot/author-world.mjs DEFINITIONS.json NEW-SAVE.json 1851`. The builder creates a normal standalone save and prints its audit. Choose an unused save filename. Open with `npm start -- NEW-SAVE.json`. The [family-owned paper example](industry-paper-family-example.json) adds declarative ownership families and workforce-family preferences without naming individual people. [Opening-family authoring instructions](industry-opening-family-authoring.md) describe the definition fields and generated audit; see also the [authoring contract](../docs/architecture.md#first-definition-only-industry-proof).
