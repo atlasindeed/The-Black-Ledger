@@ -25,3 +25,10 @@ export function planPooledFoodProcurement(requests,availableFunds,availablePorti
  const fundedRows=apportion(requests,fundable,rotation),allocatedRows=apportion(fundedRows,allocated,rotation);
  return {requested,fundable,allocated,orders:requests.map((wanted,ward)=>({ward,wanted,fundable:fundedRows[ward],allocated:allocatedRows[ward]}))};
 }
+
+// Multiple independent paid order limits, no pooled grant or cross-ward draw.
+export function planCohortFoodProcurement(requests,budgets,availablePortions,price,rotation){
+ if(!Array.isArray(requests)||!Array.isArray(budgets)||requests.length!==budgets.length||!requests.every(whole)||!budgets.every(whole)||![availablePortions,price,rotation].every(whole)||!price)throw Error('Invalid cohort food orders');
+ const fundedRows=requests.map((q,i)=>Math.min(q,Math.floor(budgets[i]/price))),requested=requests.reduce((n,x)=>n+x,0),fundable=fundedRows.reduce((n,x)=>n+x,0),allocated=Math.min(fundable,availablePortions),allocatedRows=apportion(fundedRows,allocated,rotation);
+ return {requested,fundable,allocated,orders:requests.map((wanted,ward)=>({ward,wanted,fundable:fundedRows[ward],allocated:allocatedRows[ward]}))};
+}

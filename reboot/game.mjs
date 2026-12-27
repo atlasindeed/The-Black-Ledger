@@ -1,3 +1,7 @@
+import {recordedEnterpriseMarkets,recordedEnterpriseParty} from './enterprise-obligation.mjs';
+import {initWardHouseholdWallets,aggregateHouseholdPayer,verifyWardHouseholdWallets} from './ward-household-wallet.mjs';
+import {verifyOpeningOccupancy} from './opening-occupancy.mjs';
+import {prepareMunicipalTenancy} from './municipal-tenure.mjs';
 import {prepareCentralApproach} from './central-approach-action.mjs';
 import {POSTED_WORK_COMMANDS,preparePostedWorkOffer} from './posted-work-offers.mjs';
 import {settleCorporateCustody} from './corporate-custody.mjs';
@@ -135,6 +139,8 @@ const account = (cash, capacity = 100, stock = {}) => ({
 });
 export { staff };
 export function upgrade(s) {
+  verifyOpeningOccupancy(s);
+  verifyWardHouseholdWallets(s);
   verifySavings(s);
   migrateLegacyPossessions(s);
   verifyPossessions(s);
@@ -157,7 +163,7 @@ export function upgrade(s) {
   initWardFood(s);
   const result=ensureGenealogy(initSocial(initClock(initPopulationHealth(s))));syncPropertySites(result);syncPremises(result);return result;
 }
-export function start(seed = 1851, {extraIndustries=[],medicalServices=false,sourceOpeningItems=[]} = {}) {
+export function start(seed = 1851, {extraIndustries=[],medicalServices=false,sourceOpeningItems=[],openingLandReservations=[],wardHouseholdWallets=false} = {}) {
   const names =
     "Kit Nell Ada Percy Rose Will Tom Esther Jane Eli Arthur Mary Edwin Flora Caleb May Olive John Ruth Archie".split(
       " ",
@@ -216,6 +222,7 @@ export function start(seed = 1851, {extraIndustries=[],medicalServices=false,sou
       ...account(250000),
     })),
   };
+  if(wardHouseholdWallets===true)initWardHouseholdWallets(s);
   if(sourceOpeningItems.length)s.sourceOpeningItems=[...sourceOpeningItems];
   foundFamilies(s);
   seedGenealogy(s);
@@ -231,7 +238,7 @@ export function start(seed = 1851, {extraIndustries=[],medicalServices=false,sou
   seedWardJobs(s);
   for(const p of s.people.filter(p=>!p.dead&&!p.departed))observeOffers(s,p);
   initializeOpeningHousing(s);
-  initOpeningInfrastructure(s);
+  initOpeningInfrastructure(s,openingLandReservations);
   return s;
 }
 export function census(s) {
@@ -285,14 +292,15 @@ function commerce(s) {
     if(!aggregateRegionalTextiles)region.stock.textiles = 0; // legacy aggregate external consumption
     const budget=Math.min(w.cash, raw * 200);
     const labor=s.clock?wardWorkers(s,i,raw,budget):{workers:[],wage:0};
-    const aggregateWages=pay(w,town,Math.min(w.cash,budget-labor.wage-(labor.earnedDutyBudgetApplied??0)),"aggregate cooperative payroll");
+    const household=aggregateHouseholdPayer(s,i);
+    const aggregateWages=pay(w,household,Math.min(w.cash,budget-labor.wage-(labor.earnedDutyBudgetApplied??0)),"aggregate cooperative payroll");
     // Preserve the original pre-play opening settlement; playable weeks use
     // exact funded portions rather than buying anonymous whole lots first.
     let meals;
     if(s.clock)meals=wardFood(s,i,50*lots);
     else {
-      const food=trade(region,town,"food",200,lots,"aggregate food imports");
-      town.stock.food-=food;s.imports+=food;s.importedFoodPortions+=food*50;region.foodPortions-=food*50;
+      const food=trade(region,household,"food",200,lots,"aggregate food imports");
+      household.stock.food-=food;s.imports+=food;s.importedFoodPortions+=food*50;region.foodPortions-=food*50;
       meals={portions:food*50,namedConsumed:0,paid:0,customers:[],aggregateConsumed:food*50};
     }
     productionRecord(s,i,{raw,produced:raw,exported,...(s.clock?{domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})}:{}),aggregateWages,...labor,...meals});
@@ -426,6 +434,7 @@ function operate(s, b, rng) {
     b.loaves = units * (crew.length ? 8 : 4);
     settleNewBreadProvision(s,b);
   }
+  const strictObligation=s.strictEnterpriseObligations===true&&recordedEnterpriseMarkets.has(b.market)?recordedEnterpriseParty(s,b):null;
   let customer = town,
     amount = units * price;
   switch (b.market) {
@@ -433,33 +442,35 @@ function operate(s, b, rng) {
       if(!serviced)amount -= rng.int(0, units) * 12;
       break;
     case "fraud":
-      customer = s.firms[b.client] || town;
-      amount = rng.next() < 0.3 ? 0 : amount;
+      customer = strictObligation?strictObligation.party:s.firms[b.client] || town;
+      amount = rng.next() < 0.3 || strictObligation&&!customer ? 0 : amount;
       break;
     case "extortion":
-      customer = s.firms[b.client ?? 10];
-      amount = Math.min(amount, Math.floor(customer.cash / 12));
+      customer = strictObligation?strictObligation.party:s.firms[b.client ?? 10];
+      amount = strictObligation&&!customer?0:Math.min(amount, Math.floor(customer.cash / 12));
       break;
     case "protection racket":
-      customer = s.firms[b.client ?? 11];
-      amount = protection(customer);
+      customer = strictObligation?strictObligation.party:s.firms[b.client ?? 11];
+      amount = strictObligation&&!customer?0:protection(customer);
       break;
   }
   if (
-    customer.closed ||
+    strictObligation&&!customer || customer.closed ||
     (b.client != null &&
       (customer.owner === b.owner || (b.org && b.org === customer.org)))
   )
     amount = 0;
-  const accountLoss=customer!==town&&["fraud","extortion","protection racket"].includes(b.market);
+  const accountLoss=(!strictObligation||!!customer)&&customer!==town&&["fraud","extortion","protection racket"].includes(b.market);
   const impactBefore=accountLoss?snapshotImpact(customer):null;
   // No additional pooled buyer charge for an unrecorded wholesale bakery use.
   // Physical household bread sales (and any already settled real receipt)
   // remain earned income; output, work, input and ownership stay unchanged.
-  if(observedBreadOnly)b.sales=Object.entries(b.pending?.received||{}).filter(([k])=>earnedReceipts.has(k)).reduce((n,[,v])=>n+v,0);
+  if(strictObligation&&!customer)b.sales=0;
+  else if(observedBreadOnly)b.sales=Object.entries(b.pending?.received||{}).filter(([k])=>earnedReceipts.has(k)).reduce((n,[,v])=>n+v,0);
   else if(serviced)b.sales=serviceAccounts(b).sales;
   else if(fundedFinal)b.sales=fundedLawfulOrder(b,customer,item,units,price,s.week,amount>0);
   else b.sales = (b.market==="opium"||s.criminalMarkets&&controlled.has(b.market))&&customer===town?settleNamedRetail(s,b.market,b,units,price):pay(customer,b,Math.min(customer.cash,Math.max(0,amount)),"sales");
+  if(strictObligation)b.lastObligationSettlement={week:s.week,status:strictObligation.status,...(customer?{party:customer.id}:{}),paid:b.sales};
   if (b.client != null && b.sales){
     log(
       s,
@@ -875,6 +886,10 @@ function requireActiveActor(s,p){
  if(s.gameOver||!p||s.people[p.id]!==p||p.dead||p.departed)throw Error('This actor is unavailable');
 }
 
+export function actMunicipalTenancy(s,p,line){
+ requireActiveActor(s,p);const a=prepareMunicipalTenancy(s,p,line);
+ advanceActor(s,p,a);return s.social.rooms[p.id]?.roomId===a.roomId?s.social.rooms[p.id]:{status:'interrupted'};
+}
 export function actAssociation(s,actor,line){
  if(s.gameOver)throw Error('Campaign ended');
  const activity=line.trim().startsWith(INCIDENT_COMMAND+" ")?prepareIncident(s,actor,line):prepareAssociation(s,actor,line);
@@ -1054,6 +1069,7 @@ function actCore(s, line) {
   const p = s.people[s.playerId];
   if (s.gameOver || p.dead) throw Error("The dynasty has ended; start a new campaign");
   if(p.restrictedUntil>clockUnits(s)&&!['wait','idle','sleep','next'].includes(cmd)&&line.trim()!=='privatework no')throw Error('Currently in '+p.restriction+'. Use idle or wait to advance time.');
+  if(cmd==='rentroom'&&s.municipalTenure)return actMunicipalTenancy(s,p,line);
   if(CHILD_SCHOOL_COMMANDS.has(cmd))return actChildSchool(s,p,line);
  if(EXTERNAL_ACTIONS.has(cmd))return actExternalTrade(s,p,line);
  if(FREIGHT_ACTIONS.has(cmd))return actOrdinaryFreight(s,p,line);

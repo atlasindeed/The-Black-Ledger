@@ -40,6 +40,13 @@ node reboot/play.mjs blackwater-enterprise.json --integrated-experimental --expe
 | joint-family-provision | Voluntary joint contributions by two actual eligible guardians |
 | posted-work-offers | Physically posted and acquired written ordinary work offers |
 | central-approach-works | Council-approved funded Central crossing approaches; built geometry only |
+| coproduct-allocation | Allocate real paid processor output capacity to funded workshop input demand |
+| exterior-bid-review | Accept an observed exterior ask within a profitable funded order |
+| municipal-tenure | Authored North and Market single-room inventory, actual rent and occupancy |
+| route-restart | Finite proprietor-authorized payroll trial for a dormant route; ordinary continuation still needs receipts |
+| ward-household-wallets | Fresh ward cohort cash backed by actual wages, funding food and clothing without drawing from employer capital |
+| reopening-evidence | Ordinary proprietor inspects current local inputs before repeating unsuccessful capital investment |
+| recorded-enterprise-obligations | Require a valid recorded counterparty and current authority for fictional enterprise ledger transfers |
 
 Resume the saved game without selectors. Annual observers and fresh prototype launchers accept the same repeated experiment names. The native client opens an existing selected campaign with `node presentation/living/launch.mjs --life-save /absolute/path/to/save.json`.
 
@@ -79,4 +86,4 @@ Reports retain a runtime fingerprint, actual state and next-week replay hashes, 
 
 ### Author a new test city
 
-Copy a three-stage or four-stage example (`industry-paper-example.json`) and edit node definitions and visual references, then run `node reboot/author-world.mjs DEFINITIONS.json NEW-SAVE.json 1851`. The builder creates a normal standalone save and prints its audit. Choose an unused save filename. Open with `npm start -- NEW-SAVE.json`. The [family-owned paper example](industry-paper-family-example.json) adds declarative ownership families and workforce-family preferences without naming individual people. [Opening-family authoring instructions](industry-opening-family-authoring.md) describe the definition fields and generated audit; see also the [authoring contract](../docs/architecture.md#first-definition-only-industry-proof).
+Copy a three-stage or four-stage example (`industry-paper-example.json`) and edit node definitions and visual references, then run `node reboot/author-world.mjs DEFINITIONS.json NEW-SAVE.json 1851`. The builder creates a normal standalone save and prints its audit. Choose an unused save filename. Open with `npm start -- NEW-SAVE.json`. The [family-owned paper example](industry-paper-family-example.json) adds declarative ownership families and workforce-family preferences without naming individual people. The [bound-ledger recipe](industry-ledger-example.json) uses paid supplemental inputs, finite capacity and real wholesale receipts. Its `processorRecipe.supplemental` list supports multiple distinct ordinary materials. The same author-world command accepts each example. Use [authored-world-housing-example.json](authored-world-housing-example.json) for the same CLI with a rule-based opening household roster; its authored-world-v1 envelope accepts both industry definitions and optional housing units. The unit selector resolves actual eligible family members from each seeded city, without requiring person IDs. [Opening-family authoring instructions](industry-opening-family-authoring.md) describe the definition fields and generated audit; see also the [authoring contract](../docs/architecture.md#first-definition-only-industry-proof).

@@ -1,3 +1,5 @@
+import {currentOpeningOccupancy} from './opening-occupancy.mjs';
+import { recordMunicipalPayment, releaseMunicipalRoom } from './municipal-tenure.mjs';
 import { related, genderOf } from './genealogy.mjs';
 import {outfitView,wardrobeAppearance} from './wardrobe.mjs';
 // General social encounters and household decisions. Fictional game values, not real-world advice.
@@ -183,13 +185,14 @@ export function socialAction(s,p,cmd,arg,extra){
   if(cmd==='researchfamily'){check(q&&(known(p,q)||s.firms.some(b=>b.owner===q.id||b.shares?.[q.id]>0))&&s.social.location==='reading-room','Identify a contact or registered proprietor and consult records at the reading room');p.familyKnowledge??=[];if(!p.familyKnowledge.includes(q.id))p.familyKnowledge.push(q.id);event(s,p.name+' researched '+q.name+'\'s family records','family research',[p.id,q.id]);return true;}
   if(cmd==='rentroom'){
     check(!arg&&p.residence?.kind!=="rented"&&Object.keys(s.social.rooms).length<12,"No new lodging available");
+    check(!s.municipalTenure,'Registered room admission requires the shared timed actor action');
     const q=s.people[p.partner], own=Math.min(p.cash,8), contribution=8-own;
     if(contribution)check(alive(q)&&q.cash>=contribution&&(relation(s,p,q)?.attachment||0)>=65,"Need 8d or a willing spouse to share the cost");
     pay(p,s.town,own);if(contribution)pay(q,s.town,contribution);const members=[p,...(alive(q)?[q]:[])];
     s.social.rooms[p.id]={members:members.map(x=>x.id),paidUntil:s.week+1,ward:p.locationWard};for(const x of members){x.residence={kind:"rented",tenant:p.id};x.homeWard=p.locationWard;}event(s,p.name+" secured a modest municipal room for 8d","lodging",members.map(x=>x.id),{cost:8,contribution});return true;
   }
   if(cmd==='familyhome'){
-    const q=s.people[p.partner],r=q&&relation(s,p,q);check(!arg&&alive(q)&&r,"No eligible family household");const host=familyMembers(s,q).find(k=>r.opinions[k.id]?.approved&&!q.estrangedFrom?.includes(k.id));check(host,"No family offer of accommodation");if(p.residence?.kind==="rented")delete s.social.rooms[p.residence.tenant];for(const x of [p,q]){x.residence={kind:"family",host:host.id};x.homeWard=host.homeWard;}event(s,p.name+" and "+q.name+" accepted accommodation in "+host.name+"'s household","lodging",[p.id,q.id,host.id]);return true;
+    const q=s.people[p.partner],r=q&&relation(s,p,q);check(!arg&&alive(q)&&r,"No eligible family household");const host=familyMembers(s,q).find(k=>r.opinions[k.id]?.approved&&!q.estrangedFrom?.includes(k.id));check(host,"No family offer of accommodation");check(!currentOpeningOccupancy(s,host),"An authored household requires explicit new admission");if(p.residence?.kind==="rented")releaseMunicipalRoom(s,p.residence.tenant,'family accommodation');if(q.residence?.kind==="rented"&&s.social.rooms[q.residence.tenant]?.roomId)releaseMunicipalRoom(s,q.residence.tenant,'family accommodation');for(const x of [p,q]){x.residence={kind:"family",host:host.id};x.homeWard=host.homeWard;}event(s,p.name+" and "+q.name+" accepted accommodation in "+host.name+"'s household","lodging",[p.id,q.id,host.id]);return true;
   }
   if(cmd==='go'){check(venues.includes(arg)&&!extra,'Choose market, garden or reading-room');s.social.location=arg;event(s,p.name+' walked to the '+arg,'travel',[p.id],{venue:arg});return true;}
   if(cmd==='meet'){check(!extra&&alive(q)&&q.id!==p.id&&q.age>=18&&q.rep&&!known(p,q)&&venueFor(s,q)===s.social.location&&q.locationWard===p.locationWard,'Choose an unintroduced adult present here');bond(p,q,1);event(s,p.name+' met '+q.name+' at the '+s.social.location,'introduction',[p.id,q.id],{venue:s.social.location});return true;}
@@ -219,7 +222,7 @@ export function socialMarriage(s,p,q,elope=false,choice){
   const threshold=opposed.length?70:40;
   if(r.attachment<threshold||r.attachment+20*affinity(s,q,p)<threshold+8){event(s,q.name+' is not ready to marry under these circumstances','proposal',[p.id,q.id],{accepted:false});return;}
   marry(s,p,q,choice);r.status='married';
-  if(opposed.length||elope){p.residence??={kind:"street"};q.residence={...p.residence};q.homeWard=p.homeWard??p.locationWard;}
+  if(opposed.length||elope){p.residence??={kind:"street"};if(!currentOpeningOccupancy(s,p)&&!currentOpeningOccupancy(s,q)&&!s.social.rooms[p.residence.tenant]?.roomId&&!s.social.rooms[q.residence?.tenant]?.roomId){q.residence={...p.residence};q.homeWard=p.homeWard??p.locationWard;}}
 
   if(opposed.length){q.estrangedFrom??=[];for(const k of opposed){if(!q.estrangedFrom.includes(k.id))q.estrangedFrom.push(k.id);bond(q,k,-3);if((k.traits?.pride??0)>.4||(r.opinions[k.id]?.score??-50)<-35){k.excludedChildren??=[];if(!k.excludedChildren.includes(q.id))k.excludedChildren.push(q.id);event(s,k.name+' excluded '+q.name+' from their estate after the marriage','disinheritance',[k.id,q.id,p.id]);}}event(s,p.name+' and '+q.name+' married despite family opposition','independent marriage',[p.id,q.id],{opposed:opposed.map(k=>k.id)});}
   else event(s,p.name+' and '+q.name+' married with no recorded family opposition','supported marriage',[p.id,q.id]);
@@ -228,8 +231,8 @@ export function socialMarriage(s,p,q,elope=false,choice){
 export function socialWeek(s){
   for(const [id,room] of Object.entries(s.social.rooms)){
     if(room.paidUntil>s.week)continue;const tenant=s.people[id];
-    const spouse=alive(tenant)?s.people[tenant.partner]:null, contribution=alive(tenant)?Math.max(0,4-tenant.cash):4;
-    if(alive(tenant)&&(contribution===0||(alive(spouse)&&spouse.cash>=contribution&&(relation(s,tenant,spouse)?.attachment||0)>=65))){pay(tenant,s.town,4-contribution);if(contribution)pay(spouse,s.town,contribution);room.paidUntil=s.week+1;event(s,tenant.name+"’s household paid 4d room rent","lodging rent",room.members,{cost:4,contribution});}else {for(const member of room.members.map(id=>s.people[id]).filter(alive))member.residence={kind:"street"};delete s.social.rooms[id];event(s,"A household lost its municipal room when the rent came due","lodging lost",room.members);}
+    const spouse=!room.roomId&&alive(tenant)?s.people[tenant.partner]:null, contribution=alive(tenant)?Math.max(0,4-tenant.cash):4;
+    if(alive(tenant)&&(contribution===0||(alive(spouse)&&spouse.cash>=contribution&&(relation(s,tenant,spouse)?.attachment||0)>=65))){const before={cash:tenant.cash,town:s.town.cash};pay(tenant,s.town,4-contribution);if(contribution)pay(spouse,s.town,contribution);if(room.roomId)recordMunicipalPayment(s,room,tenant,4,'renewal',before);room.paidUntil=s.week+1;event(s,tenant.name+"’s household paid 4d room rent","lodging rent",room.members,{cost:4,contribution});}else {for(const member of room.members.map(id=>s.people[id]).filter(alive))member.residence={kind:"street"};releaseMunicipalRoom(s,id,alive(tenant)?'rent unpaid':'tenant deceased or departed');event(s,"A household lost its municipal room when the rent came due","lodging lost",room.members);}
   }
   if(s.gameOver||s.week%4!==0)return;
   const p=s.people[s.playerId];if(!alive(p)||p.partner!=null)return;
@@ -247,7 +250,7 @@ export function leaveCity(s,p){
   check(!hasRegisteredBusinessInterest(s,p)&&!hasRegisteredBusinessInterest(s,q)&&!s.orgs.some(g=>g?.active&&[p.id,q.id].includes(g.leader))&&!p.debt&&!q.debt,'Settle debts, business ownership and positions before departure');
   check(!savingsBalance(s,p)&&!savingsBalance(s,q),'Withdraw personal savings before leaving the city');
   if(r.attachment+20*personality(s,q).independence<90){event(s,q.name+' did not agree to leave Blackwater','departure declined',[p.id,q.id]);return;}
-  if(p.residence?.kind==="rented")delete s.social.rooms[p.residence.tenant];
+  if(p.residence?.kind==="rented")releaseMunicipalRoom(s,p.residence.tenant,'departure');if(q.residence?.kind==="rented"&&s.social.rooms[q.residence.tenant]?.roomId)releaseMunicipalRoom(s,q.residence.tenant,'departure');
   for(const person of [p,q]){if(person.job!=null)resign(s,person,'left Blackwater');const funds=person.cash,durables=departPossessions(s,person);pay(person,s.region,funds);s.people[person.id]={id:person.id,name:person.name,age:person.age,cash:0,departed:s.week,departureBlock:s.clock.elapsed,parents:person.parents,children:person.children,health:person.health,trust:person.trust,gender:gender(person),givenName:person.givenName,surname:person.surname,birthSurname:person.birthSurname,marriages:person.marriages||[],partner:person.partner,biologicalParents:person.biologicalParents||[],adopted:person.adopted||false,departureFunds:funds,debt:person.debt,...(durables?{durables}:{})};}
   event(s,p.name+' and '+q.name+' left Blackwater together; their future lies beyond the tracked city','departure from city',[p.id,q.id],{funds:s.people[p.id].departureFunds+s.people[q.id].departureFunds});s.gameOver={week:s.week,player:p.id,type:'departure'};
 }

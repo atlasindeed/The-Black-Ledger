@@ -5,6 +5,7 @@ export function ledgerAccounts(s){
  const add=(kind,accounts,outside=()=>false)=>{for(const a of accounts.filter(Boolean))rows.push({kind,account:a,territory:outside(a)?'external':'local'});};
  add('person',s.people??[],a=>!!a.departed);
  add('ward',s.wards??[]);
+ add('aggregate household cohort',s.wardHouseholds??[]);
  add('firm',s.firms??[]);
  add('facility',s.industry?.facilities??[],a=>!!a.outside);
  add('forward escrow',s.industry?.forwardOrders??[],a=>a.ownerTerritory==='external');

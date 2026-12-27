@@ -1,5 +1,6 @@
 // New opening housing assignment proposal, never retroactively guessed for old saves.
 // No economy, rents, property ownership, social residence table or actual movement is changed.
+import {openingOccupancyView} from './opening-occupancy.mjs';
 import {livelihood} from './livelihoods.mjs';
 const alive=p=>p&&!p.dead&&!p.departed;
 const cmp=(a,b)=>a-b;
@@ -14,7 +15,8 @@ function intersects(a,b,q,pad=0){
 export function recordedLodgingAudit(s){
  const people=s.people.filter(alive),groups=new Map(),unknown=[],street=[],conflicts=[];
  for(const p of people){
-  const r=p.residence;
+  const r=p.residence,authored=openingOccupancyView(s,p);
+  if(authored){const k=authored.unitId;groups.set(k,{id:k,kind:'authored opening occupancy',ward:authored.ward,members:authored.members});continue;}
   if(r?.kind==='street'){street.push(p.id);continue;}
   if(r?.kind==='family'){
    const h=s.people[r.host];

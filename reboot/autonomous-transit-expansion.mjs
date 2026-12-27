@@ -1,3 +1,4 @@
+import {restartNotice} from './transit-restart.mjs';
 import {homeWard,wardRoundTripUnits} from './mobility.mjs';
 import {actionUnits,clockUnits,timeOf,isOccupied,forced,budget,UNITS_PER_DAY,WORK_DAYS_PER_WEEK} from './action-time.mjs';
 import {disposition} from './disposition.mjs';
@@ -16,7 +17,7 @@ export function chooseTransitExpansion(s,p,coarse=false){
  else if(d.traits.sloth<.8){const available=s.transport.routes.find(r=>{
    const replacement=s.transitReplacementAutonomy===true&&r.voluntaryHiring&&r.workers.length<TRANSIT_BASE_STAFF;
    const expansion=s.transitExpansion===true&&r.capacityExpansion?.status==='approved'&&r.workers.length>=TRANSIT_BASE_STAFF&&r.workers.length<transitStaffLimit(r);
-   if(!replacement&&!expansion||!transitVacancy(s,p,r)||!routeExpansionBudget(s,r).affordable)return false;
+   if(!replacement&&!expansion||!transitVacancy(s,p,r)||!restartNotice(s,r)&&!routeExpansionBudget(s,r).affordable)return false;
    // A replacement applicant can independently prefer an existing paid job
    // when the actual home-work walk fits the ordinary day without spending
    // their speculative wage on uncertain future service. Explicit applicants

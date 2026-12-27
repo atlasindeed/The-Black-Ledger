@@ -1,3 +1,4 @@
+import {finishMunicipalTenancy} from './municipal-tenure.mjs';
 import {finishCentralApproach} from './central-approach-action.mjs';
 import {POSTED_WORK_COMMANDS,finishPostedWorkOffer,choosePostedWorkOffer} from './posted-work-offers.mjs';
 import {finishVentureExpansion} from './venture-expansion.mjs';
@@ -182,6 +183,7 @@ function complete(s,p){
  if(FREIGHT_ACTIONS.has(cur.action))finishFreight(s,p,cur);
  if(SOURCE_COMMANDS.has(cur.action))finishSource(s,p,cur);
  if(DEVELOPMENT_COMMANDS.has(cur.action))finishDevelopment(s,p,cur);
+ if(cur.action==='rentroom'&&cur.municipalTenancy)finishMunicipalTenancy(s,p,cur);
  if(cur.action==='buildapproach')finishCentralApproach(s,p,cur);
  if(cur.action==='ventureexpand')finishVentureExpansion(s,p,cur);
  if(cur.action==='industryresign')finishIndustrialExit(s,p,cur);

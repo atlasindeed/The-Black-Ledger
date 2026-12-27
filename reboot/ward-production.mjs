@@ -1,3 +1,4 @@
+import {aggregateHouseholdPayer,isAggregateHouseholdPayer} from './ward-household-wallet.mjs';
 import {WARD_DUTY_RATE as WAGE,WARD_DUTY_FULL_UNITS as FULL_WORK_UNITS,recordWardDutyClaim,outstandingWardDutyClaims,prepareWardDutyClaims,creditWardDutyOrdinaryPayment,settleWardDutyClaims} from './ward-duty-claims.mjs';
 import {beginAggregateRegionalFood,quoteAggregateRegionalFood,namedRegionalPortionOffered,recordAggregateRegionalFoodSale,deferAggregateRegionalFood,beginPooledRegionalFoodOrders,closePooledRegionalFoodOrders} from './aggregate-regional-food.mjs';
 import {recordDurableActivity} from './durable-use.mjs';
@@ -137,8 +138,9 @@ function regionalPurchase(s,payer,wanted,ward){
   const quantity=quote?quote.quantity:Math.min(wanted,s.region.foodPortions,Math.floor(payer.cash/REGIONAL_PORTION_PRICE));
   if(!quantity){if(quote)recordAggregateRegionalFoodSale(s,quote);return 0;}
   const cost=quantity*REGIONAL_PORTION_PRICE;
-  if(payer!==s.town)pay(payer,s.town,cost,'household provision');
-  pay(s.town,s.region,cost,payer===s.town?'aggregate food imports':'named food imports');
+  const aggregate=isAggregateHouseholdPayer(s,payer,ward);
+  if(!aggregate)pay(payer,s.town,cost,'household provision');
+  pay(aggregate?payer:s.town,s.region,cost,aggregate?'aggregate food imports':'named food imports');
   if(quote)recordAggregateRegionalFoodSale(s,quote);
   s.region.foodPortions-=quantity;
   s.region.stock.food=Math.ceil(s.region.foodPortions/PORTIONS_PER_LOT);
@@ -202,11 +204,11 @@ export function wardFood(s,i,demand) {
   }
   const aggregateDemand=demand-residents.length;
   if(s.clock&&s.industry)settleWardElectiveStaples(s,i);
-  const localBreadAggregate=localPurchase(s,i,s.town,aggregateDemand);
+  const localBreadAggregate=localPurchase(s,i,aggregateHouseholdPayer(s,i),aggregateDemand);
   const localStapleAggregate=s.clock&&s.industry?settleExpiringStaples(s,i,aggregateDemand-localBreadAggregate):0;
   const localAggregate=localBreadAggregate+localStapleAggregate;
   const residual=aggregateDemand-localAggregate;
-  const regionalAggregate=deferAggregateRegionalFood(s,i,residual)?0:regionalPurchase(s,s.town,residual,i);
+  const regionalAggregate=deferAggregateRegionalFood(s,i,residual)?0:regionalPurchase(s,aggregateHouseholdPayer(s,i),residual,i);
   const unmetAggregate=aggregateDemand-localAggregate-regionalAggregate;
   return {demand,localNamed,localStaple,paidStaple,localOwnProvision,ownProvisions,regionalNamed,localAggregate,localStapleAggregate,paidStapleAggregate:localStapleAggregate*REGIONAL_PORTION_PRICE,regionalAggregate,unmetNamed,unmetAggregate,
     portions:localNamed+regionalNamed+localAggregate+regionalAggregate,namedConsumed:localNamed+regionalNamed,
@@ -220,7 +222,7 @@ export function settlePooledRegionalFood(s){
  for(const order of p.orders){
   const district=s.wards[order.ward].production,flow=district?.last;
   if(flow?.week!==s.week||flow.regionalAggregate!==0||flow.unmetAggregate!==order.wanted)throw Error('Pooled regional food lacks an unsettled ward demand');
-  const sold=regionalPurchase(s,s.town,order.wanted,order.ward);
+  const sold=regionalPurchase(s,aggregateHouseholdPayer(s,order.ward),order.wanted,order.ward);
   flow.regionalAggregate+=sold;flow.unmetAggregate-=sold;flow.portions+=sold;flow.aggregateConsumed+=sold;
   district.provision.regionalAggregate+=sold;district.provision.unmetAggregate-=sold;district.food+=sold;
  }

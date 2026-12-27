@@ -1,0 +1,9 @@
+{
+  "schema":"authored-world-v1",
+  "industries":[],
+  "openingOccupancy":[
+    {"id":"opening-unit:borough-family","ward":0,"capacity":3,"anchorRule":{"minimumMembers":3},"include":["partner","minor-children"]},
+    {"id":"opening-unit:market-family","ward":3,"capacity":3,"anchorRule":{"minimumMembers":2},"include":["partner","minor-children","recorded-family-lodgers"]},
+    {"id":"opening-unit:market-second","ward":3,"capacity":3,"anchorRule":{"minimumMembers":2},"include":["partner","minor-children","recorded-family-lodgers"]}
+  ]
+}

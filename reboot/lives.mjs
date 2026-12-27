@@ -1,3 +1,4 @@
+import {releaseOpeningOccupancyForAdoption} from './opening-occupancy.mjs';
 import {reconcileCorporateOfficeDeath} from './organizations.mjs';
 import {dueMonthlyProvision} from './monthly-provision.mjs';
 import {clearEmploymentPointer} from './employment.mjs';
@@ -101,7 +102,8 @@ export function child(s, p, q, adopt = false) {
         cash: 0,
       };
   if (!kid) throw Error("No ward available");
-  if (adopt) {pay(p, s.town, 30);adoptName(s,kid,p,q);}
+  let departedOpeningUnit=null;
+  if (adopt) {pay(p, s.town, 30);departedOpeningUnit=releaseOpeningOccupancyForAdoption(s,kid);adoptName(s,kid,p,q);}
   else s.people.push(kid);
   familyFields(kid);identity(kid);
   kid.homeWard=p.homeWard??p.locationWard??2;kid.locationWard=kid.homeWard;
@@ -122,6 +124,7 @@ export function child(s, p, q, adopt = false) {
       (q ? " and " + q.name : ""),
     adopt ? "adoption" : "birth",
     [kid.id, ...kid.parents],
+    ...(departedOpeningUnit?[{openingOccupancyEnded:departedOpeningUnit,newHomeWard:kid.homeWard,currentRoom:null}]:[]),
   );
 }
 export function eligibleHeirs(s,p) {

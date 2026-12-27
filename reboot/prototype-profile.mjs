@@ -10,16 +10,17 @@ import {enableAutonomousDurableRepair} from './autonomous-repair.mjs';
 import {enableOrdinaryMakerProvenance} from './maker-provenance.mjs';
 import {enableMakerQuality} from './maker-quality.mjs';
 import {enableCorporateTitleCustody} from './corporate-custody.mjs';
+import {enableMunicipalTenure} from './municipal-tenure.mjs';
 import {campaignExperiments,selectCampaignExperiments} from './campaign-experiments.mjs';
 const authored=JSON.parse(readFileSync(new URL('./industry-source-catalog.json',import.meta.url),'utf8'));
 const prototypeField=JSON.parse(readFileSync(new URL('./prototype-source-field.json',import.meta.url),'utf8'));
 export const prototypeProfileName='blackwater-unified-prototype-1';
 export function prototypeProfile(){return {fullWorld:true,competitiveWorkshops:true,medicalServices:true,transitWageAutonomy:true,monthlyProvisionPolicy:true,appointmentExitAutonomy:true,teacherDevelopment:true,ordinaryProprietorChoice:true,ordinaryOpportunityPolicy:true,ordinaryDurableLifecycle:true,ordinaryDurableUse:true,ordinaryDurableRepair:true,ordinaryTools:true,extraIndustries:potteryScenario()};}
-export function startPrototype(seed=1851){
+export function startPrototype(seed=1851,{wardHouseholdWallets=false}={}){
  seed=campaignSeed(seed);
  const sourceCatalog=structuredClone(authored);
  sourceCatalog.land=sourceCatalog.land.map(p=>p.ward===prototypeField.ward?structuredClone(prototypeField):p);
- const s=startHistoricalSources(seed,{...prototypeProfile(),sourceCatalog});
+ const s=startHistoricalSources(seed,{...prototypeProfile(),sourceCatalog,wardHouseholdWallets});
  enableOrdinaryExternal(s);
  // Charter is an opt-in authority, not a passed law or automatic tax change.
  s.civicPolicyCharter=true;
@@ -27,9 +28,9 @@ export function startPrototype(seed=1851){
 }
 
 export const integratedExperimentalProfileName='blackwater-integrated-experimental-3';
-export function startIntegratedExperimental(seed=1851,experiments=[]){
+export function startIntegratedExperimental(seed=1851,experiments=[],{wardHouseholdWallets=false}={}){
  const selected=selectCampaignExperiments(experiments);
- const s=startPrototype(seed);
+ const s=startPrototype(seed,{wardHouseholdWallets:wardHouseholdWallets||selected.includes('ward-household-wallets')});
  // Keep policy activation and interdependent switches in one constructor.
  s.chronologicalCommutes=true;
  s.transitExpansion=true;
@@ -55,6 +56,8 @@ export function startIntegratedExperimental(seed=1851,experiments=[]){
  for(const name of selected){
   if(name==='maker-workmanship')enableMakerQuality(s);
   else if(name==='corporate-custody')enableCorporateTitleCustody(s);
+  else if(name==='ward-household-wallets')continue;
+  else if(name==='municipal-tenure')enableMunicipalTenure(s,JSON.parse(readFileSync(new URL('./municipal-tenure-example.json',import.meta.url),'utf8')));
   else s[campaignExperiments[name].flag]=true;
  }
  if(selected.length)s.experimentalAddons=selected;

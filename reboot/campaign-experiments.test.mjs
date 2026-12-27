@@ -26,13 +26,13 @@ test('named experiment selection validates distinct selections, dependencies and
 });
 test('actual terminal and fresh prototype launcher select same persistent add-ons, resume retains actual state',()=>{
  const d=mkdtempSync(join(tmpdir(),'ledger-experiments-'));try{
-  const add=['standing-firm-wages','corporate-custody','venture-expansion','daytime-provision','posted-work-offers','central-approach-works'];
+  const add=['standing-firm-wages','corporate-custody','venture-expansion','daytime-provision','posted-work-offers','central-approach-works','coproduct-allocation','exterior-bid-review','municipal-tenure','route-restart','ward-household-wallets','reopening-evidence','recorded-enterprise-obligations'];
   const switches=add.flatMap(id=>['--experiment',id]);
   const p=join(d,'a.save'),q=join(d,'b.save');
   const a=run(cli,['--integrated-experimental','--seed','1853',p,...switches]);assert.equal(a.status,0,a.stderr);
   const b=run(launch,[q,'1853','--integrated-experimental',...switches]);assert.equal(b.status,0,b.stderr);assert.deepEqual(JSON.parse(b.stdout).experiments,add);
   const created=load(p),manual=startIntegratedExperimental(1853,add);assert.deepEqual(created,manual);assert.deepEqual(load(q),manual);
-  for(const id of add)assert.equal(created[campaignExperiments[id].flag],true);
+  for(const id of add)if(id==='municipal-tenure')assert.equal(created.municipalTenure.units.length,2);else if(id==='ward-household-wallets')assert.equal(created.wardHouseholds.length,8);else assert.equal(created[campaignExperiments[id].flag],true);
   const initial=startIntegratedExperimental(1853);for(const id of add)assert.equal(initial[campaignExperiments[id].flag],campaignExperiments[id].included?true:undefined);assert.equal(initial.experimentalAddons,undefined);
   assert.equal(startPrototype(1853).experimentalAddons,undefined);
   const saved=readFileSync(p);for(const args of [[p,...switches],[p,'--integrated-experimental',...switches],['--experiment','inventory-reserve','--integrated-experimental',join(d,'new.save')]]){

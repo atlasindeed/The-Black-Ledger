@@ -11,7 +11,14 @@ export const campaignExperiments=Object.freeze({
  'daytime-provision':Object.freeze({flag:'daytimeProvisionAutonomy',description:'Allow an affordable actual daytime meal journey during free time'}),
  'joint-family-provision':Object.freeze({flag:'jointFamilyProvision',description:'Two willing actual guardians may contribute to one missed child provision'}),
  'posted-work-offers':Object.freeze({flag:'ordinaryPostedWorkOffers',description:'Actual locally posted and acquired written ordinary work offers'}),
- 'central-approach-works':Object.freeze({flag:'centralApproachWorks',description:'Verified private funded council-approved Central crossing approaches'})
+ 'central-approach-works':Object.freeze({flag:'centralApproachWorks',description:'Verified private funded council-approved Central crossing approaches'}),
+ 'coproduct-allocation':Object.freeze({flag:'ordinaryCoproductAllocation',description:'Allocate actual paid processor capacity to funded ordinary workshop input demand'}),
+ 'exterior-bid-review':Object.freeze({flag:'ordinaryExteriorBidReview',description:'Consider actual observed exterior supplier asks within profitable funded orders'}),
+ 'municipal-tenure':Object.freeze({flag:'municipalTenure',description:'Use the authored North and Market single-room tenancy inventory'}),
+ 'route-restart':Object.freeze({flag:'ordinaryRouteRestart',description:'Allow a local proprietor to authorize a finite route payroll restart trial'}),
+ 'ward-household-wallets':Object.freeze({flag:'wardHouseholds',description:'Use actual earned aggregate wage accounts for each ward household cohort before opening settlement'}),
+ 'reopening-evidence':Object.freeze({flag:'ordinaryReopeningEvidence',description:'Let ordinary proprietors inspect actual local inputs before repeating a failed reopening'}),
+ 'recorded-enterprise-obligations':Object.freeze({flag:'strictEnterpriseObligations',description:'Require an actual current recorded counterparty and authority for fictional enterprise transfers'})
 });
 export function selectCampaignExperiments(names=[]){
  if(!Array.isArray(names)||names.some(n=>typeof n!=='string'||!Object.hasOwn(campaignExperiments,n)))throw Error('Unknown experiment; choose '+Object.keys(campaignExperiments).join(', '));

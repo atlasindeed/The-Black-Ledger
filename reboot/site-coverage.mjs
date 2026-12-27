@@ -38,7 +38,7 @@ function proposals(s){
  }
  return list;
 }
-function findPlot(s,r,used){
+function findPlot(s,r,used,reserved){
  const g=s.spatialLayout,old=[...Object.values(g.plots).map(p=>p.bounds),...s.openingHousing.buildings.map(p=>p.bounds)],edges=Object.values(g.edges).flatMap(e=>e.polyline.slice(1).map((b,i)=>[e.polyline[i],b]));
  const c=g.wards[r.ward].center,local=[];
  // Search actual dry land within the ward's authored neighboring area; large assets first.
@@ -54,17 +54,21 @@ function findPlot(s,r,used){
  local.sort((a,b)=>a.score-b.score||a.y-b.y||a.x-b.x);
  for(const p of local){
   if(old.some(q=>overlap(p.bounds,q,.3))||used.some(q=>overlap(p.bounds,q,.5)))continue;
+  // Authoring reservations protect the exact land and access corridor before
+  // new facility projections are selected. They confer no title until approved.
+  if(reserved.some(q=>overlap(q.bounds,p.bounds,.5)||intersects(q.frontage,g.nodes[q.streetNodeId],p.bounds,.3)))continue;
   if(edges.some(([a,b])=>intersects(a,b,p.bounds,3.6)))continue;
   return p;
  }return null;
 }
-export function initOpeningInfrastructure(s){
+export function initOpeningInfrastructure(s,reserved=[]){
  if(s.openingInfrastructure)return s.openingInfrastructure;
  if(s.week!==1||!s.openingHousing||!s.spatialLayout)throw Error('Infrastructure candidate is new opening only');
+ if(!Array.isArray(reserved)||reserved.some(q=>!q?.bounds||![q.bounds.minX,q.bounds.maxX,q.bounds.minY,q.bounds.maxY,q.frontage?.x,q.frontage?.y].every(Number.isFinite)||!s.spatialLayout.nodes[q.streetNodeId]))throw Error('Invalid opening land reservation geometry');
  const used=[],sites=[],unplaced=[];
  const refs=proposals(s).sort((a,b)=>b.width*b.depth-a.width*a.depth||(a.sourceKey<b.sourceKey?-1:1));
  for(const r of refs){
-  const p=findPlot(s,r,used);
+  const p=findPlot(s,r,used,reserved);
   if(!p){unplaced.push({...r,status:'unplaced physical premises candidate; no adequate land'});continue;}
   used.push(p.bounds);
   const actualClinic=r.source.type==='medicalClinic';

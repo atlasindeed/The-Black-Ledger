@@ -13,6 +13,8 @@ import {verifyOrdinaryExternal} from './ordinary-external.mjs';
 import {advanceWorld,census} from './game.mjs';
 import {verifyPossessions,ownedPossessions} from './possessions.mjs';
 import {verifySavings} from './savings.mjs';
+import {verifyMunicipalTenure} from './municipal-tenure.mjs';
+import {verifyWardHouseholdWallets} from './ward-household-wallet.mjs';
 import {save,load} from './save.mjs';
 import {ownWorth} from './social.mjs';
 import {keyOf} from './commerce.mjs';
@@ -70,6 +72,8 @@ function verifyState(){
  assert.deepEqual(employmentConflicts(s),[]);
  assert.ok(verifyPossessions(s)&&verifySavings(s)&&verifyMakerProvenance(s));
  if(s.ordinaryExternal)assert.ok(verifyOrdinaryExternal(s));
+ if(s.municipalTenure)assert.ok(verifyMunicipalTenure(s));
+ if(s.wardHouseholds)assert.ok(verifyWardHouseholdWallets(s));
 }
 const count=(o,k,n=1)=>o[k]=(o[k]||0)+n;
 let totals={closures:0,reopens:0,voluntary:0,automatic:0,reopenedWithin52:0,closedWithin52:0,foundings:0,reasons:{},wages:0,receipts:0};

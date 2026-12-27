@@ -2,8 +2,9 @@ import {outstandingFirmWages} from './standing-firm-claims.mjs';
 import {retainedCommercialSite,availableCommercialSite,claimCommercialSite,releasableCommercialSite,releaseCommercialSite,syncPropertySites,occupiesCommercialSite} from "./property-sites.mjs";
 // Isolated opt-in candidate: generic closed property titles. A trade type is
 // never used to decide purchase, listing, or finance. No operational recipe.
-import {pay} from './market.mjs';
-import {found,lines,label} from './commerce.mjs';
+import {pay,lawfulStandaloneFirm} from './market.mjs';
+import {prepareBusinessInput} from './local-business-input.mjs';
+import {found,lines,label,inputs} from './commerce.mjs';
 import {appraise,budget,FOUND_CAPITAL,REOPEN_CAPITAL} from './business-judgment.mjs';
 import {event} from "./actor-records.mjs";
 import {resign,crew} from './careers.mjs';
@@ -183,6 +184,24 @@ export function choosePremise(s,p){
     if((owned.premise.sequence||0)>=2&&!currentListing(s,owned)&&a.cash<a.reserve+FOUND_CAPITAL)
      try{return preparePremise(s,p,'retirepremise '+owned.id);}catch{}
    }
+  }
+  // For an ordinary physical-input title which never produced an offered
+  // order, repeated closure under this same owner warrants a real visit to
+  // the known local counter before voluntarily spending capital yet again.
+  // Absence of a current offer is not proof no supply exists anywhere.
+  const previousFailures=owned.premise.history.filter(h=>h.previous?.open&&!h.open&&h.reason==='no receipts'&&h.owner===p.id&&h.previous.owner===p.id).length;
+  if(s.ordinaryReopeningEvidence===true&&lawfulStandaloneFirm(owned)&&inputs[owned.market]&&owned.lawfulFulfillment?.offered===0&&previousFailures>=2&&p.cash>=REOPEN_CAPITAL+24&&(p.traits?.pride||0)>.45){
+   const known=p.knownBusinessInputs?.[owned.id];
+   if(known?.week!==s.week||known.ward!==p.locationWard||known.closedOwner!==p.id){
+    try{return prepareBusinessInput(s,p,'inspectbusinessinput '+owned.id);}catch{return null;}
+   }
+   const liabilities=outstandingFirmWages(owned),payroll=(owned.payrollReceipt?.employees||[]).reduce((n,x)=>n+x.due,0);
+   const usableCapital=Math.max(0,owned.cash+REOPEN_CAPITAL-owned.rent-payroll-liabilities);
+   const held=owned.stock[inputs[owned.market]]||0;
+   const affordable=known.offers.filter(q=>q.quantity>0&&q.price<=usableCapital);
+   const reopening=held>0||affordable.length>0;
+   const judgment={reason:reopening?'observed accessible input or retained stock; uncertain trade prospect':'no accessible affordable local input observed after repeated zero-output failure',previousFailures,observedWeek:known.week,observedUnit:known.unit,offers:known.offers.map(q=>({supplier:q.supplier,quantity:q.quantity,price:q.price})),held,usableCapital,rent:owned.rent,payroll,liabilities};
+   try{return {...preparePremise(s,p,(reopening?'reopenpremise':'holdpremise')+' '+owned.id),judgment};}catch{return null;}
   }
   const act=p.cash>=REOPEN_CAPITAL+24&&(p.traits?.pride||0)>.45?'reopenpremise':p.cash<REOPEN_CAPITAL?'listpremise':'holdpremise';
   try{return preparePremise(s,p,act+' '+owned.id+(act==='listpremise'?' '+Math.max(20,owned.land):''));}catch{return null;}

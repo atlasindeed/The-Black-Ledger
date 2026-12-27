@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {validateIndustryDefinitions} from './industry-definitions.mjs';
 import {validDevelopmentGeometry} from './development-parcels.mjs';
 const catalog=JSON.parse(readFileSync(new URL('./industry-source-catalog.json',import.meta.url),'utf8'));
+export const ordinarySourceCatalog=()=>structuredClone(catalog);
 const overlaps=(a,b,pad=.5)=>Math.min(a.maxX+pad,b.maxX)>Math.max(a.minX-pad,b.minX)&&Math.min(a.maxY+pad,b.maxY)>Math.max(a.minY-pad,b.minY);
 export const sourceParcel=(s,id)=>s.ordinarySources?.land.find(p=>p.id===id)??null;
 export const sourceDefinition=(s,id)=>s.ordinarySources?.definitions.find(p=>p.id===id)??null;

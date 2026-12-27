@@ -1,0 +1,4 @@
+[
+ {"id":"opening-unit:market-family","ward":3,"capacity":3,"anchor":13,"include":["partner","recorded-family-lodgers"]},
+ {"id":"opening-unit:borough-family","ward":0,"capacity":3,"anchor":68,"include":["partner","minor-children"]}
+]

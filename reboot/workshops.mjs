@@ -1,11 +1,12 @@
 // Opt-in workshop contracts. Demand comes only from actual shopping attempts.
 // A notice contains aggregate public orders, never a buyer's wallet or traits.
 import { industryTransferPrice } from './industry-production-terms.mjs';
+import {facilityWard} from './information.mjs';
 import { pay, trade } from './market.mjs';
 import { budget as finances } from './business-judgment.mjs';
 import { ordinaryCoarseCandidate } from './ordinary-opportunity.mjs';
 import { disposition } from './disposition.mjs';
-import { budget, UNITS_PER_DAY, clockUnits, isOccupied, forced, actionUnits } from './action-time.mjs';
+import { budget, UNITS_PER_DAY, WORK_DAYS_PER_WEEK, clockUnits, isOccupied, forced, actionUnits } from './action-time.mjs';
 import { coarseAttendance } from './mobility.mjs';
 import { releaseIndustryJob, attachRosterEmployment } from './employment.mjs';
 import { event } from './actor-records.mjs';
@@ -283,6 +284,38 @@ function close(s, f, why) {
   f.workshop.closures++;
   f.workshop.closedWeek = s.week;
   record(s, 'closed', f, why);
+}
+// Same existing workshop purchase plan and terms; an upstream seller may
+// allocate output to actual funded standing orders, not speculative founders.
+// A dated failed household purchase is not a paid firm order on its own.
+export function workshopInputDemand(s, source, input) {
+  if (!s.workshops || !source || source.closed || source.outside || source.owner === s.playerId ||
+    !(source.shares?.[source.owner] > 50) || !live(s.people[source.owner])) return [];
+  const orders = [];
+  for (const [item,d] of Object.entries(patterns)) {
+    if (d.input !== input || d.cost !== industryTransferPrice('processor')) continue;
+    const notice = s.workshops.board[item];
+    if (notice?.week !== s.week-1 || !(notice.missed > 0)) continue;
+    for (const f of shops(s,item)) {
+      if (f.closed || !address(s,f) || f.ward!==facilityWard(source) || f.owner===s.playerId ||
+        !(f.shares?.[f.owner]>50) || !live(s.people[f.owner]) || !(f.workshop.sold>0)) continue;
+      const workers=f.workers.filter(id=>{
+        const p=s.people[id];return live(p)&&p.industryJob===f.id&&(
+          p.rep ? (p.schedule?.work?.['industry:'+f.id]||0)>=WORK_DAYS_PER_WEEK*2 :
+          p.lastCommute?.week===s.week&&p.lastCommute.work===f.ward&&coarseAttendance(s,p,f.ward)>=1);
+      });
+      if(!workers.length||!(f.workshop.ask>0)||Math.min(notice.missed,d.yield)*f.workshop.ask<=d.cost+d.rate+d.rent)continue;
+      // A conservative subset of the standing purchase engine's ordinary
+      // batches: keep rent and one full wage affordable before input expense.
+      const stock=f.stock[input]||0,finished=Object.entries(f.stock).filter(([k])=>k!==input).reduce((n,[,q])=>n+q,0);
+      const batches=Math.min(d.effort,Math.ceil(Math.max(0,notice.missed-finished)/d.yield),
+        Math.floor((f.capacity-total(f)+stock)/d.yield),Math.floor((f.cash-d.rent-d.rate)/d.cost)+stock);
+      const quantity=Math.max(0,batches-stock);
+      if(quantity>0)orders.push({buyer:f.id,owner:f.owner,product:item,quantity,price:d.cost,observedWeek:notice.week,
+        unmet:notice.missed,priorSold:f.workshop.sold,cash:f.cash,workers});
+    }
+  }
+  return orders;
 }
 export function operate(s, item, source, { wage, markIdleLawfulPay, chain, receipt }) {
   const d = patterns[item],

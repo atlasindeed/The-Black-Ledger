@@ -1,0 +1,26 @@
+{
+  "id":"bookbinding",
+  "raw":"paper stock lots",
+  "goods":["bound ledgers","writing sheets"],
+  "main":"bound ledgers",
+  "limit":12,
+  "outside":false,
+  "employment":"ordinary-local",
+  "wageRate":2,
+  "processorRecipe":{
+    "supplemental":[{"item":"timber","units":1}],
+    "primaryWholesale":9
+  },
+  "householdDemand":{
+    "product":"bound ledgers",
+    "price":11,
+    "cadence":23,
+    "kind":"household goods purchase",
+    "possession":{"label":"Bound household ledger","slot":null,"serviceWeeks":52}
+  },
+  "nodes":[
+    {"id":"source","kind":"source","name":"North Bank Paper Yard","role":"paper stock worker","workers":2,"ward":6,"visual":"farmstead"},
+    {"id":"transport","kind":"carrier","name":"Paper Cartage","role":"cartage worker","workers":2,"ward":3,"visual":"cartage-office"},
+    {"id":"processor","kind":"processor","name":"Blackwater Stationery Works","role":"stationery worker","workers":3,"ward":3,"visual":"industrial-works"}
+  ]
+}

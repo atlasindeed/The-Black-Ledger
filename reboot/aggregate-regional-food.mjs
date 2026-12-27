@@ -1,4 +1,5 @@
-import {planPooledFoodProcurement} from './pooled-food-procurement.mjs';
+import {aggregateHouseholdPayer,isAggregateHouseholdPayer,cohortHouseholdsEnabled} from './ward-household-wallet.mjs';
+import {planPooledFoodProcurement,planCohortFoodProcurement} from './pooled-food-procurement.mjs';
 // Optional representative regional food delivery. Existing physical portions
 // carry between settlements subject to expiry; fresh outside supply is made
 // available only when a real funded purchase clears, within a finite weekly
@@ -41,7 +42,7 @@ export function beginAggregateRegionalFood(s){
  if(s.aggregateRegionalFoodProcurement===true){
   const gross=s.wards.reduce((n,w)=>n+w.workers,0),offered=stock(s)+Math.min(m.productionCapacityPortions,remainingPortionStorage(s));
   if(!whole(gross)||!whole(offered))throw Error('Invalid municipal provision planning notice');
-  if(offered<gross||s.town.cash<gross*PRICE)current.procurement={status:'collecting',gross,offered,openingTownCash:s.town.cash,reason:offered<gross?'regional capacity below planned gross need':'opening town budget below planned gross need',requests:s.wards.map(()=>null)};
+  if(cohortHouseholdsEnabled(s)||offered<gross||s.town.cash<gross*PRICE)current.procurement={status:'collecting',gross,offered,openingTownCash:s.town.cash,reason:cohortHouseholdsEnabled(s)?'independent household funded orders':offered<gross?'regional capacity below planned gross need':'opening town budget below planned gross need',requests:s.wards.map(()=>null)};
  }
  m.current=current;return current;
 }
@@ -67,20 +68,21 @@ export function beginPooledRegionalFoodOrders(s){
  if(!p)return null;
  if(p.status!=='collecting'||p.requests.some(q=>!whole(q)))throw Error('Pooled regional food orders incomplete');
  const available=stock(s)+Math.min(m.productionCapacityPortions-c.freshProduced,remainingPortionStorage(s));
- const plan=planPooledFoodProcurement(p.requests,s.town.cash,available,PRICE,s.week);
- Object.assign(p,plan,{status:'settling',available,settlementTownCash:s.town.cash,settlementRegionCash:s.region.cash});
+ const budgets=cohortHouseholdsEnabled(s)?s.wards.map((_,i)=>aggregateHouseholdPayer(s,i).cash):null;
+ const plan=budgets?planCohortFoodProcurement(p.requests,budgets,available,PRICE,s.week):planPooledFoodProcurement(p.requests,s.town.cash,available,PRICE,s.week);
+ Object.assign(p,plan,{status:'settling',available,settlementTownCash:s.town.cash,settlementRegionCash:s.region.cash,...(budgets?{cohortBudgets:budgets}:{})});
  return p;
 }
 export function closePooledRegionalFoodOrders(s){
  const p=s.aggregateRegionalFoodMarket?.current?.procurement;
  if(!p||p.status!=='settling'||p.orders.some(r=>!r.settled||r.sold!==r.allocated||r.paid!==r.sold*PRICE))throw Error('Incomplete pooled regional food purchase');
  const sold=sum(p.orders,'sold'),paid=sum(p.orders,'paid');
- if(sold!==p.allocated||s.town.cash!==p.settlementTownCash-paid||s.region.cash!==p.settlementRegionCash+paid)throw Error('Pooled regional food receipts do not reconcile');
+ if(sold!==p.allocated||(p.cohortBudgets?s.town.cash!==p.settlementTownCash||p.orders.some(o=>aggregateHouseholdPayer(s,o.ward).cash!==p.cohortBudgets[o.ward]-o.paid):s.town.cash!==p.settlementTownCash-paid)||s.region.cash!==p.settlementRegionCash+paid)throw Error('Pooled regional food receipts do not reconcile');
  Object.assign(p,{status:'complete',sold,paid,closingTownCash:s.town.cash,closingRegionCash:s.region.cash});
  return p;
 }
 function foodQuoteTerms(s,payer,wanted,ward,cash){
- const m=s.aggregateRegionalFoodMarket,c=m.current,p=payer===s.town?c.procurement:null;
+ const m=s.aggregateRegionalFoodMarket,c=m.current,p=isAggregateHouseholdPayer(s,payer,ward)?c.procurement:null;
  const order=p?.orders?.[ward];
  if(p&&(p.status!=='settling'||!order||order.settled||order.wanted!==wanted))throw Error('Actual pooled food order allocation required');
  const payable=Math.min(wanted,Math.floor(cash/PRICE)),fundable=order?order.fundable:payable;
@@ -107,16 +109,16 @@ export function namedRegionalPortionOffered(s,p,ward){
 export function quoteAggregateRegionalFood(s,payer,wanted,ward){
  if(!s.aggregateRegionalFood)return null;
  const m=s.aggregateRegionalFoodMarket,c=m?.current;
- if(!c||c.week!==s.week||!c.byWard[ward]||!whole(wanted)||!whole(payer?.cash)||!whole(stock(s))||payer!==s.town&&s.people[payer.id]!==payer)throw Error('Invalid regional food purchase request');
+ if(!c||c.week!==s.week||!c.byWard[ward]||!whole(wanted)||!whole(payer?.cash)||!whole(stock(s))||!isAggregateHouseholdPayer(s,payer,ward)&&s.people[payer.id]!==payer)throw Error('Invalid regional food purchase request');
  const {fundable,fromCarry,freshProduced,quantity}=foodQuoteTerms(s,payer,wanted,ward,payer.cash);
- return {payer,payerCash:payer.cash,regionCash:s.region.cash,stockBefore:stock(s),previousProduction:c.freshProduced,ward,side:payer===s.town?'aggregate':'named',requested:wanted,fundable,fromCarry,freshProduced,quantity,paid:quantity*PRICE};
+ return {payer,payerCash:payer.cash,regionCash:s.region.cash,stockBefore:stock(s),previousProduction:c.freshProduced,ward,side:isAggregateHouseholdPayer(s,payer,ward)?'aggregate':'named',requested:wanted,fundable,fromCarry,freshProduced,quantity,paid:quantity*PRICE};
 }
 // Commit the exact paid delivery. Current stock is incremented only for the
 // newly paid portions; the existing ward boundary immediately consumes them
 // and advances the established import counters.
 export function recordAggregateRegionalFoodSale(s,q){
  const m=s.aggregateRegionalFoodMarket,c=m?.current;
- if(!c||!q||!q.payer||!c.byWard[q.ward]||!whole(q.requested)||!whole(q.payerCash)||!whole(q.paid)||stock(s)!==q.stockBefore||c.freshProduced!==q.previousProduction||q.payer.cash!==q.payerCash-q.paid||s.region.cash!==q.regionCash+q.paid||q.payer!==s.town&&s.people[q.payer.id]!==q.payer||q.side!==(q.payer===s.town?'aggregate':'named'))throw Error('Regional food delivery requires the exact paid transfer');
+ if(!c||!q||!q.payer||!c.byWard[q.ward]||!whole(q.requested)||!whole(q.payerCash)||!whole(q.paid)||stock(s)!==q.stockBefore||c.freshProduced!==q.previousProduction||q.payer.cash!==q.payerCash-q.paid||s.region.cash!==q.regionCash+q.paid||!isAggregateHouseholdPayer(s,q.payer,q.ward)&&s.people[q.payer.id]!==q.payer||q.side!==(isAggregateHouseholdPayer(s,q.payer,q.ward)?'aggregate':'named'))throw Error('Regional food delivery requires the exact paid transfer');
  const {fundable,fromCarry,freshProduced,quantity,order}=foodQuoteTerms(s,q.payer,q.requested,q.ward,q.payerCash);
  if(q.fundable!==fundable||q.fromCarry!==fromCarry||q.freshProduced!==freshProduced||q.quantity!==quantity||q.paid!==q.quantity*PRICE)throw Error('Regional food delivery quote mismatch');
  const values={requested:q.requested,fundable:q.fundable,sold:q.quantity,fromCarry:q.fromCarry,freshProduced:q.freshProduced,paid:q.paid,unfunded:q.requested-q.fundable,fundedUnfilled:q.fundable-q.quantity,attempts:q.requested?1:0};

@@ -2,7 +2,7 @@
 // the existing pay primitive. Keep cumulative categories and latest statement,
 // not an unbounded copy of individual transactions. No extra wallet is created.
 export function enablePoolLedger(s){
- for(const [role,a] of Object.entries({town:s.town,region:s.region,court:s.court,bank:s.bank,municipal:s.government,federal:s.federal})){
+ for(const [role,a] of Object.entries({town:s.town,region:s.region,court:s.court,bank:s.bank,municipal:s.government,federal:s.federal,...Object.fromEntries((s.wardHouseholds??[]).map(a=>['ward household:'+a.ward,a]))})){
   if(!a||a.poolLedger)continue;
   a.poolLedger={role,firstWeek:s.week,firstCash:a.cash,periods:0,received:{},spent:{},pending:{opening:a.cash,received:{},spent:{}}};
  }
@@ -15,7 +15,7 @@ export function recordPoolTransfer(a,delta,category){
 }
 const sum=xs=>Object.values(xs).reduce((n,x)=>n+x,0);
 export function closePoolLedgers(s){
- for(const a of [s.town,s.region,s.court,s.bank,s.government,s.federal]){
+ for(const a of [s.town,s.region,s.court,s.bank,s.government,s.federal,...(s.wardHouseholds??[])]){
   const l=a?.poolLedger;if(!l)continue;
   const p=l.pending??{opening:a.cash,received:{},spent:{}};
   const reconciled=p.opening+sum(p.received)-sum(p.spent);

@@ -82,10 +82,24 @@ function chooseOutsideOrders(s){
  const list=s.industry.forwardOrders??=[];
  for(const m of accounts(s).filter(a=>a.kind==='processor')){
   let want=buyerWant(s,m);if(!want)continue;
-  const candidates=accounts(s).filter(a=>a.kind==='producer'&&a.produce===m.input&&actualFree(s,a,m.input)>0&&a.ask<=m.bid).sort((a,b)=>a.ask-b.ask||a.id.localeCompare(b.id));
+  const observedAsk=a=>s.ordinaryExteriorBidReview===true&&externalTradeAllowed(s,a.produce,'import')&&whole(m.shifts)&&m.shifts>0&&whole(m.unitsPerShift)&&m.unitsPerShift>0&&whole(m.wage)&&m.wage>0&&s.ordinaryExternal.offers?.find(q=>q.direction==='import'&&q.external===a.id&&q.item===m.input&&q.price===a.ask&&q.week===s.week-1&&q.quantity>0);
+  const candidates=accounts(s).filter(a=>a.kind==='producer'&&a.produce===m.input&&actualFree(s,a,m.input)>0&&(a.ask<=m.bid||observedAsk(a))).sort((a,b)=>a.ask-b.ask||a.id.localeCompare(b.id));
   for(const supplier of candidates){const cargo=externalCarrier(s).sort((a,b)=>a.fee-b.fee||a.id.localeCompare(b.id))[0];if(!cargo)break;
-   const n=Math.min(want,actualFree(s,supplier,m.input),cargo.loadLots,Math.floor((m.cash-m.wage*m.shifts-cargo.fee)/supplier.ask));if(n<=0||n*supplier.ask+cargo.fee+Math.ceil(n/m.unitsPerShift)*m.wage>n*m.ask)continue;
-   const o={kind:'ordinary external freight',direction:'outside',ownerTerritory:'external',id:list.length,outsideBuyer:m.id,supplier:supplier.id,externalCarrier:cargo.id,item:m.input,quantity:n,price:supplier.ask,outsideFee:cargo.fee,cash:0,status:'reserved',orderedWeek:s.week,dueWeek:s.week+1};
+   let n=Math.min(want,actualFree(s,supplier,m.input),cargo.loadLots,Math.floor((m.cash-m.wage*m.shifts-cargo.fee)/supplier.ask));
+   // A processor may voluntarily accept a dated public supplier ask above
+   // its standing bid. The standing bid is unchanged; purchase, freight and
+   // complete expected labour must be affordable and margin strictly positive.
+   const review=supplier.ask>m.bid?observedAsk(supplier):null;
+   let reviewedTerms;
+   if(review){
+    n=Math.min(n,review.quantity);
+    while(n>0){const wages=Math.ceil(n/m.unitsPerShift)*m.wage,revenue=n*m.ask,total=n*supplier.ask+cargo.fee+wages;
+     if(total<=m.cash&&total<revenue){reviewedTerms={standingBid:m.bid,supplierAsk:supplier.ask,observedWeek:review.week,observedOffered:review.quantity,fundedHouseholdLots:want,household:m.household,expectedRevenue:revenue,expectedWages:wages,expectedCost:total,buyerCash:m.cash};break;}
+     n--;
+    }
+   }
+   if(n<=0||n*supplier.ask+cargo.fee+Math.ceil(n/m.unitsPerShift)*m.wage>n*m.ask||supplier.ask>m.bid&&!reviewedTerms)continue;
+   const o={kind:'ordinary external freight',direction:'outside',ownerTerritory:'external',id:list.length,outsideBuyer:m.id,supplier:supplier.id,externalCarrier:cargo.id,item:m.input,quantity:n,price:supplier.ask,outsideFee:cargo.fee,cash:0,status:'reserved',orderedWeek:s.week,dueWeek:s.week+1,...(reviewedTerms?{acceptedSupplierAsk:reviewedTerms}:{})};
    pay(m,o,n*o.price+o.outsideFee,'outside domestic goods escrow');list.push(o);want-=n;if(!want)break;
   }
  }

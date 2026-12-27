@@ -5,9 +5,9 @@ import {enableWorkshops} from './workshops.mjs';
 import {start} from "./game.mjs";
 import {enableAssociationWorld} from "./association-world.mjs";
 import {enablePremiseWorld} from "./premise-world.mjs";
-export function startCampaign(seed=1851,{fullWorld=true,extraIndustries=[],competitiveWorkshops=false,medicalServices=fullWorld,transitWageAutonomy=fullWorld,monthlyProvisionPolicy=false,appointmentExitAutonomy=false,teacherDevelopment=false,ordinaryProprietorChoice=false,ordinaryDurableLifecycle=false,ordinaryDurableUse=false,ordinaryDurableRepair=false,ordinaryTools=false,ordinaryOpportunityPolicy=false,sourceOpeningItems=[]}={}){
+export function startCampaign(seed=1851,{fullWorld=true,extraIndustries=[],competitiveWorkshops=false,medicalServices=fullWorld,transitWageAutonomy=fullWorld,monthlyProvisionPolicy=false,appointmentExitAutonomy=false,teacherDevelopment=false,ordinaryProprietorChoice=false,ordinaryDurableLifecycle=false,ordinaryDurableUse=false,ordinaryDurableRepair=false,ordinaryTools=false,ordinaryOpportunityPolicy=false,sourceOpeningItems=[],openingLandReservations=[],wardHouseholdWallets=false}={}){
  const toolIndustry=ordinaryTools===true&&fullWorld?JSON.parse(readFileSync(new URL('./industry-farm-tool-example.json',import.meta.url),'utf8')):null;
- const s=start(seed,{extraIndustries:toolIndustry?[...extraIndustries,toolIndustry]:extraIndustries,medicalServices,sourceOpeningItems});
+ const s=start(seed,{extraIndustries:toolIndustry?[...extraIndustries,toolIndustry]:extraIndustries,medicalServices,sourceOpeningItems,openingLandReservations,wardHouseholdWallets});
  if(transitWageAutonomy)s.transitWageAutonomy=true;
  if(fullWorld){
   s.criminalMarkets=true;
