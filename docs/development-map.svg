@@ -4,8 +4,8 @@
 <rect x="0" y="0" width="1600" height="1312" fill="#172029" rx="8"/>
 <text x="20" y="34" font-size="30" font-weight="700" letter-spacing=".65">THE BLACK LEDGER  /  DEVELOPMENT &amp; RELEASE READINESS</text>
 <text x="20" y="61" font-size="20" fill="#f1d4a3" font-weight="700">Playable prototype — not release-ready</text>
-<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence a536992</text>
-<text x="20" y="85" font-size="16" fill="#dbe2e7">Two native first weeks replay exactly; measured economic autonomy expands, with long-horizon viability and desktop release open.</text>
+<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence 3d7cc7c</text>
+<text x="20" y="85" font-size="16" fill="#dbe2e7">Two native first weeks replay exactly; current simulator scope expands through measured paid work, family, title and property. Long-term viability and desktop release remain open.</text>
 <g id="gate-opening-week"><title>A playable first week — PASSED. The regular post route and a separate casual worker route cover wages, food, introductions and housing. Native and terminal saves agree after every order. One branch records a shop loss, a later bootleg liquor conviction, an 18d fine and loss of the room. One seed and one employer. Acceptance: Two substantially different seven-day lives through ordinary UI actions, with food, lodging, paid work, relationships, a meaningful choice and persistent consequences; save/reopen and alternatives verified.</title>
 <rect x="20" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="34" y="132" font-size="20" font-weight="700">A playable first week</text>
@@ -14,13 +14,14 @@
 <text x="34" y="157" font-size="17" fill="#dbe2e7">Regular post or casual work, four verified</text>
 <text x="34" y="178" font-size="17" fill="#dbe2e7">endings after seven days on seed 1851.</text>
 </g>
-<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. Two actual year-one integrated pairs: hungry-person-weeks 972→865 and 1,016→899; open firms 14→13 and 13→15. Total money6,033,006d, exact quarterly continuation. Earlier two-year evidence and remaining workforce/market risks are tracked in the report. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
+<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. Actual annual v2 pairs: hungry-person-weeks972→865 and1,016→899, open14→13 and13→15. Later enterprise options preserve matched year-one states after removing only flags; money6,033,006d and exact continuation. Long-horizon staffing and family access require further evidence. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
 <rect x="544" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="558" y="132" font-size="20" font-weight="700">Viable everyday economy</text>
 <rect x="968" y="114" width="74" height="25" fill="#9a692e" rx="3"/>
 <text x="1005" y="132" font-size="13" text-anchor="middle" font-weight="700">OPEN</text>
-<text x="558" y="157" font-size="17" fill="#dbe2e7">Conserved currency; actual livelihoods and firm</text>
-<text x="558" y="178" font-size="17" fill="#dbe2e7">viability vary across matched policies.</text>
+<text x="558" y="157" font-size="17" fill="#dbe2e7">Actual livelihoods, employer obligations and</text>
+<text x="558" y="178" font-size="17" fill="#dbe2e7">production are measurable; repeat long-horizon</text>
+<text x="558" y="199" font-size="17" fill="#dbe2e7">viability remains open.</text>
 </g>
 <g id="gate-crime-loop"><title>Crime-first agency — OPEN. Shared fictional incident records, consequences and casework exist; the affiliation, leadership, staffed market and emergent campaign units remain partial. Acceptance: Several distinct fictional life choices use existing shared rules, knowledge, time, funds and consequences across crime, employment and relationships, with success and failure reflected in the same saved world and client.</title>
 <rect x="1068" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
@@ -125,7 +126,7 @@
 <text x="32" y="761.952" font-size="23" font-weight="700">Economy &amp; work</text>
 <text x="32" y="781.952" font-size="15" fill="#c5cfd5">10 demonstrated · 3 other records</text>
 <rect x="32" y="788.952" width="482.5" height="1" fill="#60707c"/>
-<g id="unit-jobs"><title>Funded named jobs — Demonstrated slice. Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events. Evidence: Actual funded local appointments and paid named work. Earned former-worker wages persist as actual dated liability and settle only from employer receipts. Annual matched industrial claims366d, paid340d/owed26d. Optional physical early departure preserves actual home sleep, fare and attendance.</title>
+<g id="unit-jobs"><title>Funded named jobs — Demonstrated slice. Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events. Evidence: Written local job posts use actual owner, vacancy, acquired notice, expiry and shared time. Two 8-week trials record 15 actual hires; a new worker pays no fee to obtain a job and receives actual later wage for recorded attendance. Earlier voluntary claims preserve unpaid real work.</title>
 <rect x="25" y="800.952" width="150" height="113.012" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="847.458" font-size="22" font-weight="700">Funded</text>
 <text x="34" y="872.458" font-size="22" font-weight="700">named jobs</text>
@@ -137,7 +138,7 @@
 <text x="34" y="982.47" font-size="15" font-weight="700">chains</text>
 <text x="34" y="1020.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately. Evidence: Two annual integrated matched pairs: hunger 972→865 and1,016→899; open14→13 and13→15; actual earned industrial claims366d, paid340d/owed26d. 6,033,006d conserved; broader long-term viability remains partial.</title>
+<g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately. Evidence: Measured annual v2 matched hunger972→865/1,016→899; current source enterprise add-ons leave year-one outcomes exactly equal after removing policy flags, money6,033,006d. Current mature-run capacity decline reflects real labor scarcity and owner decisions; wider viability remains partial.</title>
 <rect x="25" y="1034.976" width="150" height="113.012" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="1051.976" font-size="11" font-weight="700" fill="#e5ded0">P1</text>
 <text x="34" y="1089.482" font-size="20" font-weight="700">Sustainable</text>
@@ -315,7 +316,7 @@
 <text x="671.636" y="1210.344" font-size="18" font-weight="700">provenance</text>
 <text x="671.636" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-staffed-vice-markets"><title>Staffed vice markets — Partial. Named market actors, ordinary capital and funded consumption in fictional illicit sectors. Evidence: Shared named retail and actual finite stock: four26-week pairs corrected 1,101 wrong product labels;2,104 candidate purchases reconcile actual buyer, seller, item, price and stock. Recurring and wider independent venue agency still partial.</title>
+<g id="unit-staffed-vice-markets"><title>Staffed vice markets — Partial. Named market actors, ordinary capital and funded consumption in fictional illicit sectors. Evidence: Four26-week pairs corrected 1,101 product-label errors; 2,104 real venue purchases match actual buyer, seller, commodity, stock and paid amount. Wider continuous fictional careers remain partial.</title>
 <rect x="793.982" y="998.375" width="94.509" height="176.417" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="802.982" y="1066.083" font-size="18" font-weight="700">Staffed</text>
 <text x="802.982" y="1087.083" font-size="18" font-weight="700">vice</text>
@@ -346,7 +347,7 @@
 <text x="1014" y="547.806" font-size="16" font-weight="700">&amp; titles</text>
 <text x="1014" y="599.611" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-creation"><title>Independent businesses — Partial. Enterprises can enter and exit based on opportunity rather than a lifetime branch cap. Evidence: Uncapped entry persists. Paid casual labor enables branch retail. Independently matched five-year runs still show repeated closures and mixed wage and hunger outcomes. Current lawful cloth matched scarcity: cash/room-fundable1,312 vs500 fixed input lots; actual dynamic source and generic actor eligibility remain open. Optional actual low-ID lawful employment receipts across two104w pairs; broader founder and timed eligibility pending.</title>
+<g id="unit-creation"><title>Independent businesses — Partial. Enterprises can enter and exit based on opportunity rather than a lifetime branch cap. Evidence: Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial.</title>
 <rect x="1124" y="468" width="115" height="141.611" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="1133" y="528.806" font-size="14" font-weight="700">Independent</text>
 <text x="1133" y="545.806" font-size="14" font-weight="700">businesses</text>
@@ -365,14 +366,14 @@
 <text x="1133" y="702.417" font-size="17" font-weight="700">empire</text>
 <text x="1133" y="745.222" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
-<g id="unit-mandates-titles"><title>Mandates &amp; title transfers — Demonstrated slice. Real named employee mandates with weekly funded bounds and voluntary industry/transit title transfers requiring attendance, money, authority and consent. Evidence: Actual 16-unit shared founding and local title validation; six natural minority stakes traded voluntarily. Paid sole title reuse retains old enterprise history; automatic reuse and new construction remain open.</title>
+<g id="unit-mandates-titles"><title>Mandates &amp; title transfers — Demonstrated slice. Real named employee mandates with weekly funded bounds and voluntary industry/transit title transfers requiring attendance, money, authority and consent. Evidence: Actual corporate office vacancy expires the previous owner’s personal mandate once; representative corporate assets do not enter personal estates. Real wage claims persist through controlling and minority title sales and later employer repayment.</title>
 <rect x="1005" y="759.222" width="115" height="141.611" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="1014" y="810.028" font-size="17" font-weight="700">Mandates</text>
 <text x="1014" y="830.028" font-size="17" font-weight="700">&amp; title</text>
 <text x="1014" y="850.028" font-size="17" font-weight="700">transfers</text>
 <text x="1014" y="890.833" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-construction-crews"><title>Build crews — Demonstrated slice. New commissioned works require real timber, funded escrow, named workers and paid attended worker-days. Evidence: Two actual named NPC bakery expansions commission an existing mapped local property through shared timed action. Actual 120d company funds,4 timber and40 paid worker-days; level1→2, rent14→18, same title and footprint.</title>
+<g id="unit-construction-crews"><title>Build crews — Demonstrated slice. New commissioned works require real timber, funded escrow, named workers and paid attended worker-days. Evidence: Two actual 120d shared-actor bakery expansions use 40 paid worker-days each. Separate named council-approved Central approach costs160d including right, actual4 timber and40 paid days; paid approach+bridge registers built-unopened geometry only. Actual title, footprint and reserve costs preserved.</title>
 <rect x="1124" y="759.222" width="115" height="141.611" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="1133" y="820.028" font-size="22" font-weight="700">Build</text>
 <text x="1133" y="845.028" font-size="22" font-weight="700">crews</text>

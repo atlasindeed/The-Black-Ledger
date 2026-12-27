@@ -1,3 +1,5 @@
+import {finishCentralApproach} from './central-approach-action.mjs';
+import {POSTED_WORK_COMMANDS,finishPostedWorkOffer,choosePostedWorkOffer} from './posted-work-offers.mjs';
 import {finishVentureExpansion} from './venture-expansion.mjs';
 import {identifyWorkJourney,recordWorkJourneyBoard,recordWorkJourneyArrival} from './work-journey.mjs';
 import {chooseTransitExpansion} from './autonomous-transit-expansion.mjs';
@@ -113,6 +115,7 @@ function choose(p,owned,s){
   return {action:'work',firm,units:Math.min(publicDesk||clinicProvider?4:actionUnits('work'),32-a.workDayUnits,68-day),...(publicDesk?{publicDesk:true}:{}),...(clinicProvider?{medicalClinic:true}:{})};
  }
  if(day<=76&&p.house){const duty=chooseDuty(s,p);if(duty)return duty;}
+ if(s.ordinaryPostedWorkOffers===true){const offer=choosePostedWorkOffer(s,p);if(offer)return offer;}
  const evening=earlyWorkEvening(s,p,t);if(evening){if(evening.sleep)return evening.sleep;const trip=go(house,'home');if(trip)return trip;}
  if(p.id!==s.playerId&&(s.criminalMarkets||s.incidentResponsePolicy)&&day<=76){const trade=chooseTrade(s,p);if(trade)return trade;}
  const incident=chooseIncident(s,p);if(incident)return incident;
@@ -179,6 +182,7 @@ function complete(s,p){
  if(FREIGHT_ACTIONS.has(cur.action))finishFreight(s,p,cur);
  if(SOURCE_COMMANDS.has(cur.action))finishSource(s,p,cur);
  if(DEVELOPMENT_COMMANDS.has(cur.action))finishDevelopment(s,p,cur);
+ if(cur.action==='buildapproach')finishCentralApproach(s,p,cur);
  if(cur.action==='ventureexpand')finishVentureExpansion(s,p,cur);
  if(cur.action==='industryresign')finishIndustrialExit(s,p,cur);
  if(cur.action==='wardapply'||cur.action==='wardresign')finishWardJob(s,p,cur);
@@ -199,6 +203,7 @@ function complete(s,p){
  if(processorCapitalCommands.has(cur.action))finishProcessorCapital(s,p,cur);
  if(businessInputCommands.has(cur.action))finishBusinessInput(s,p,cur);
  if(SELLER_ASK_COMMANDS.has(cur.action))finishSellerAsk(s,p,cur);
+ if(POSTED_WORK_COMMANDS.has(cur.action))finishPostedWorkOffer(s,p,cur);
  if(TRANSIT_EXIT_COMMANDS.has(cur.action))finishTransitExit(s,p,cur);
  if(TRANSIT_WAGE_COMMANDS.has(cur.action))finishTransitWage(s,p,cur);
  if(cur.action==='searchprovision')finishProvisionSearch(s,p,cur);

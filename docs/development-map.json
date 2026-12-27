@@ -78,7 +78,7 @@
           "name": "Funded named jobs",
           "status": "verified",
           "scope": "Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events.",
-          "evidence": "Actual funded local appointments and paid named work. Earned former-worker wages persist as actual dated liability and settle only from employer receipts. Annual matched industrial claims366d, paid340d/owed26d. Optional physical early departure preserves actual home sleep, fare and attendance.",
+          "evidence": "Written local job posts use actual owner, vacancy, acquired notice, expiry and shared time. Two 8-week trials record 15 actual hires; a new worker pays no fee to obtain a job and receives actual later wage for recorded attendance. Earlier voluntary claims preserve unpaid real work.",
           "source": "../reboot/simulation-integrations-report.md"
         },
         {
@@ -95,7 +95,7 @@
           "status": "partial",
           "priority": 1,
           "scope": "Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately.",
-          "evidence": "Two annual integrated matched pairs: hunger 972→865 and1,016→899; open14→13 and13→15; actual earned industrial claims366d, paid340d/owed26d. 6,033,006d conserved; broader long-term viability remains partial.",
+          "evidence": "Measured annual v2 matched hunger972→865/1,016→899; current source enterprise add-ons leave year-one outcomes exactly equal after removing policy flags, money6,033,006d. Current mature-run capacity decline reflects real labor scarcity and owner decisions; wider viability remains partial.",
           "source": "../reboot/simulation-integrations-report.md"
         },
         {
@@ -324,7 +324,7 @@
           "name": "Staffed vice markets",
           "status": "partial",
           "scope": "Named market actors, ordinary capital and funded consumption in fictional illicit sectors.",
-          "evidence": "Shared named retail and actual finite stock: four26-week pairs corrected 1,101 wrong product labels;2,104 candidate purchases reconcile actual buyer, seller, item, price and stock. Recurring and wider independent venue agency still partial.",
+          "evidence": "Four26-week pairs corrected 1,101 product-label errors; 2,104 real venue purchases match actual buyer, seller, commodity, stock and paid amount. Wider continuous fictional careers remain partial.",
           "source": "../reboot/simulation-integrations-report.md"
         },
         {
@@ -361,8 +361,8 @@
           "name": "Independent businesses",
           "status": "partial",
           "scope": "Enterprises can enter and exit based on opportunity rather than a lifetime branch cap.",
-          "evidence": "Uncapped entry persists. Paid casual labor enables branch retail. Independently matched five-year runs still show repeated closures and mixed wage and hunger outcomes. Current lawful cloth matched scarcity: cash/room-fundable1,312 vs500 fixed input lots; actual dynamic source and generic actor eligibility remain open. Optional actual low-ID lawful employment receipts across two104w pairs; broader founder and timed eligibility pending.",
-          "source": "../reboot/viability-report.md"
+          "evidence": "Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "managers",
@@ -386,15 +386,15 @@
           "name": "Mandates & title transfers",
           "status": "verified",
           "scope": "Real named employee mandates with weekly funded bounds and voluntary industry/transit title transfers requiring attendance, money, authority and consent.",
-          "evidence": "Actual 16-unit shared founding and local title validation; six natural minority stakes traded voluntarily. Paid sole title reuse retains old enterprise history; automatic reuse and new construction remain open.",
-          "source": "../reboot/second-foundation-report.md"
+          "evidence": "Actual corporate office vacancy expires the previous owner’s personal mandate once; representative corporate assets do not enter personal estates. Real wage claims persist through controlling and minority title sales and later employer repayment.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "construction-crews",
           "name": "Build crews",
           "status": "verified",
           "scope": "New commissioned works require real timber, funded escrow, named workers and paid attended worker-days.",
-          "evidence": "Two actual named NPC bakery expansions commission an existing mapped local property through shared timed action. Actual 120d company funds,4 timber and40 paid worker-days; level1→2, rent14→18, same title and footprint.",
+          "evidence": "Two actual 120d shared-actor bakery expansions use 40 paid worker-days each. Separate named council-approved Central approach costs160d including right, actual4 timber and40 paid days; paid approach+bridge registers built-unopened geometry only. Actual title, footprint and reserve costs preserved.",
           "source": "../reboot/simulation-integrations-report.md"
         }
       ]
@@ -557,8 +557,8 @@
   ],
   "readiness": {
     "stage": "Playable prototype — not release-ready",
-    "basis": "a5369924493dd943af88d53e9695ffe15a0c23ce",
-    "summary": "Two native first weeks replay exactly; measured economic autonomy expands, with long-horizon viability and desktop release open.",
+    "basis": "3d7cc7c69edb343479aff12dfa3f28584d66fc62",
+    "summary": "Two native first weeks replay exactly; current simulator scope expands through measured paid work, family, title and property. Long-term viability and desktop release remain open.",
     "gates": [
       {
         "id": "opening-week",
@@ -573,8 +573,8 @@
         "id": "economic-viability",
         "name": "Viable everyday economy",
         "status": "open",
-        "short": "Conserved currency; actual livelihoods and firm viability vary across matched policies.",
-        "evidence": "Two actual year-one integrated pairs: hungry-person-weeks 972→865 and 1,016→899; open firms 14→13 and 13→15. Total money6,033,006d, exact quarterly continuation. Earlier two-year evidence and remaining workforce/market risks are tracked in the report.",
+        "short": "Actual livelihoods, employer obligations and production are measurable; repeat long-horizon viability remains open.",
+        "evidence": "Actual annual v2 pairs: hungry-person-weeks972→865 and1,016→899, open14→13 and13→15. Later enterprise options preserve matched year-one states after removing only flags; money6,033,006d and exact continuation. Long-horizon staffing and family access require further evidence.",
         "acceptance": "Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.",
         "source": "../reboot/simulation-integrations-report.md"
       },

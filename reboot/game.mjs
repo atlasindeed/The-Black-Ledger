@@ -1,3 +1,5 @@
+import {prepareCentralApproach} from './central-approach-action.mjs';
+import {POSTED_WORK_COMMANDS,preparePostedWorkOffer} from './posted-work-offers.mjs';
 import {settleCorporateCustody} from './corporate-custody.mjs';
 import {prepareVentureExpansion} from './venture-expansion.mjs';
 import {beneficialTitleAccount,heldRepresentative,personalFirmTitle} from './title-holder.mjs';
@@ -880,6 +882,7 @@ export function actAssociation(s,actor,line){
  return activity.action===INCIDENT_COMMAND?actor.incidentChoices?.at(-1):actor.associationNotice;
 }
 export function actVentureExpansion(s,p,line){requireActiveActor(s,p);const a=prepareVentureExpansion(s,p,line),before=p.lastVentureExpansion;advanceActor(s,p,a);return p.lastVentureExpansion&&p.lastVentureExpansion!==before?p.lastVentureExpansion:{status:'interrupted'};}
+export function actCentralApproach(s,p,line){requireActiveActor(s,p);const a=prepareCentralApproach(s,p,line),before=p.lastCentralApproach;advanceActor(s,p,a);return p.lastCentralApproach&&p.lastCentralApproach!==before?p.lastCentralApproach:{status:'interrupted'};}
 export function actDevelopment(s,p,line){requireActiveActor(s,p);const a=prepareDevelopment(s,p,line),before=a.action==='readdevelopment'?p.knownDevelopment?.[a.parcel]:p.lastDevelopment;advanceActor(s,p,a);const after=a.action==='readdevelopment'?p.knownDevelopment?.[a.parcel]:p.lastDevelopment;return after&&after!==before?after:{status:'interrupted'};}
 function completeFreightAction(s,p,activity,readAction,readKey,orderKey){
  const reading=activity.action===readAction,key=reading?readKey:orderKey,before=p[key];
@@ -1038,6 +1041,7 @@ export function actTravelForActor(s,p,destination){requireActiveActor(s,p);const
 export function actSellerAsk(s,p,line){requireActiveActor(s,p);const a=prepareSellerAsk(s,p,line),before=a.action==='readcommodityask'?p.knownCommodityAsk?.[a.facility]:p.lastCommodityAsk;advanceActor(s,p,a);const after=a.action==='readcommodityask'?p.knownCommodityAsk?.[a.facility]:p.lastCommodityAsk;return after&&after!==before?after:{status:'interrupted'};}
 export function actBusinessInput(s,p,line){requireActiveActor(s,p);const a=prepareBusinessInput(s,p,line),before=a.action==='inspectbusinessinput'?p.knownBusinessInputs?.[a.buyer]:p.lastBusinessInput;advanceActor(s,p,a);const result=a.action==='inspectbusinessinput'?p.knownBusinessInputs?.[a.buyer]:p.lastBusinessInput;return result&&result!==before?result:{status:'interrupted'};}
 export function actProcessorCapital(s,p,line){requireActiveActor(s,p);const a=prepareProcessorCapital(s,p,line),f=s.industry.facilities[a.facility],before=p.lastProcessorCapital,priorOffer=f.processorCapital?.offer;advanceActor(s,p,a);const result=a.action==='offercapital'?f.processorCapital?.offer:p.lastProcessorCapital;return result&&result!==(a.action==='offercapital'?priorOffer:before)?result:{status:'interrupted'};}
+export function actPostedWorkOffer(s,p,line){requireActiveActor(s,p);const a=preparePostedWorkOffer(s,p,line),before=p.lastPostedWorkOffer;advanceActor(s,p,a);return p.lastPostedWorkOffer&&p.lastPostedWorkOffer!==before?p.lastPostedWorkOffer:{status:'interrupted'};}
 export function actTransitWage(s,p,line){requireActiveActor(s,p);const a=prepareTransitWage(s,p,line),before=p.lastTransitWageDecision;advanceActor(s,p,a);return p.lastTransitWageDecision&&p.lastTransitWageDecision!==before?p.lastTransitWageDecision:{status:'interrupted'};}
 export function actTransitExit(s,p,line){requireActiveActor(s,p);const a=prepareTransitExit(s,p,line),key=a.action==='transitapply'?'transitApplication':a.action==='transitjobs'?'lastTransitObservation':'transitExit',before=p[key];advanceActor(s,p,a);return p[key]&&p[key]!==before?p[key]:{status:'interrupted'};}
 export function actOutletPayroll(s,p,line){
@@ -1055,12 +1059,14 @@ function actCore(s, line) {
  if(FREIGHT_ACTIONS.has(cmd))return actOrdinaryFreight(s,p,line);
  if(SOURCE_COMMANDS.has(cmd))return actSource(s,p,line);
   if(DEVELOPMENT_COMMANDS.has(cmd))return actDevelopment(s,p,line);
+  if(cmd==='buildapproach')return actCentralApproach(s,p,line);
   if(s.ordinaryVentureExpansion&&cmd==='expand')return actVentureExpansion(s,p,line);
   if(STAFFED_EDUCATION_COMMANDS.has(cmd))return actStaffedEducation(s,p,line);
   if(cmd==='fundstall')return actOutletPayroll(s,p,line);
   if(processorCapitalCommands.has(cmd))return actProcessorCapital(s,p,line);
   if(businessInputCommands.has(cmd))return actBusinessInput(s,p,line);
   if(SELLER_ASK_COMMANDS.has(cmd))return actSellerAsk(s,p,line);
+  if(POSTED_WORK_COMMANDS.has(cmd))return actPostedWorkOffer(s,p,line);
   if(TRANSIT_EXIT_COMMANDS.has(cmd))return actTransitExit(s,p,line);
   if(TRANSIT_WAGE_COMMANDS.has(cmd))return actTransitWage(s,p,line);
   if(cmd==='searchprovision')return actProvisionSearch(s,p,line);

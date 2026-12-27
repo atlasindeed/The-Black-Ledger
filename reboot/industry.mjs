@@ -71,6 +71,7 @@ function staffing(s,f,preferred=[],workAccess=false,openingPreference=null){
 // Public wage notices disclose only a funded opening and advertised weekly rate.
 // A transfer is atomic: the old role is retained if the advertised post is gone.
 const lawfulOpening=f=>lawfulLocal(f)&&!f.closed&&f.workers.length<f.capacityWorkers&&f.cash>=lawfulRate(f)*(f.workers.length+1);
+export function lawfulJobNotice(s,f){return lawfulOpening(f)?{facility:f.id,name:f.name,ward:facilityWard(f),rate:lawfulRate(f),week:s.week}:null;}
 export function observeLawfulJobs(s,p){
  const here=p.locationWard??p.homeWard;
  const known=p.knownLawfulJobs??={};
@@ -86,6 +87,7 @@ export function lawfulJobsView(s,p){
 }
 const freeForLawful=(s,p,f)=>capable(p)&&!p.civicJob&&p.transitJob==null&&p.id!==f.owner&&
  (p.industryJob==null||lawfulLocal(s.industry.facilities[p.industryJob]))&&(ordinaryOpportunityEnabled(s)?ordinaryTitleAvailable(s,p):!s.firms.some(b=>heldRepresentative(b,p)));
+export function lawfulJobEligible(s,p,f){return !!f&&freeForLawful(s,p,f)&&p.industryJob!==f.id&&lawfulOpening(f)&&(p.locationWard??p.homeWard)===facilityWard(f);}
 export function applyLawfulJob(s,p,f){
  const notice=p.knownLawfulJobs?.[f?.id],here=p.locationWard??p.homeWard;
  if(!f||!notice||notice.ward!==here||notice.week!==s.week||notice.rate!==lawfulRate(f)||

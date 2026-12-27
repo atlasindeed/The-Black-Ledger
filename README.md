@@ -28,7 +28,7 @@ Requires Python 3, Node.js 22 or later and Godot 4.8 for the native source clien
 
 The native launcher restores the asset pack and creates or resumes your local save. Open the Daybook or city map to choose your next activity. The source release requires the installed tools above. See [native source instructions](presentation/living/README.md).
 
-**Economic simulation preview:** `node reboot/play.mjs blackwater-experimental.json --seed 1851 --integrated-experimental` starts a separate fresh campaign with the integrated economic options. The [simulation integration report](reboot/simulation-integrations-report.md) follows actual wages, purchases, property and annual comparisons.
+**Economic simulation preview:** Create the current integrated v3 campaign with `node reboot/prototype-launch.mjs blackwater-experimental.json 1851 --integrated-experimental`. Open that same save in the native client with `node presentation/living/launch.mjs --life-save /absolute/path/blackwater-experimental.json`. See the [campaign experiments](reboot/README.md#select-additional-experiments) and [simulation evidence](reboot/simulation-integrations-report.md).
 
 For the experimental etched view, run `node presentation/living/launch.mjs --relief`. Browse people, inspect local counters and visit an observed frontage from the same save. Add `--reduced-motion` to skip plate turns. [Native relief gallery and replay](presentation/living/evidence/relief-pass/README.md).
 

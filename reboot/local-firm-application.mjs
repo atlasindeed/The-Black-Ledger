@@ -12,12 +12,12 @@ const available=(s,p)=>adult(s,p)&&!forced(p)&&!isOccupied(p,clockUnits(s));
 const firm=s=>{const b=s.firms[13];return b&&b.market==='tuition'&&!b.house&&!b.illicit?b:null;};
 const ward=(s,b)=>s.wards.findIndex(w=>w.name===b?.ward);
 const local=(s,p,b)=>b&&ward(s,b)>=0&&p.locationWard===ward(s,b);
-function funded(s,b){
+export function fundedLocalFirmSlots(s,b){
  if(!b||b.closed)return 0;
  const crew=s.people.filter(p=>alive(p)&&p.job===b.id);
  return Math.min(vacancies(s,b), Math.max(0,Math.floor((b.cash-b.rent-crew.reduce((n,p)=>n+b.rate+4*p.rank,0))/Math.max(1,b.rate))));
 }
-const suitable=(s,p,b)=>adult(s,p)&&p.qualifications?.teaching&&unappointed(s,p)&&p.id!==b.owner&&eligible(p,b)&&funded(s,b)>0&&(p.rep[b.house]||0)>=2&&(!b.house||p.house===b.house)&&p.trust[b.owner]>=1;
+const suitable=(s,p,b)=>adult(s,p)&&p.qualifications?.teaching&&unappointed(s,p)&&p.id!==b.owner&&eligible(p,b)&&fundedLocalFirmSlots(s,b)>0&&(p.rep[b.house]||0)>=2&&(!b.house||p.house===b.house)&&p.trust[b.owner]>=1;
 const window=(s,action,unit=clockUnits(s))=>{const t=timeOf(unit);return t.weekday<=5&&t.dayUnit>=32&&t.dayUnit+actionUnits(action)<=64;};
 const known=(s,p,b)=>p.knownLocalJobOffer?.firm===b.id&&p.knownLocalJobOffer.week===s.week&&p.knownLocalJobOffer.vacancies>0&&(!s.appointmentExitAutonomy||currentAppointmentNotice(s,p.knownLocalJobOffer,{ward:ward(s,b),rate:b.rate,rateField:'weeklyRate'}));
 export function usesLocalApplication(s,p,cmd,arg){return enabled(s)&&(cmd==='readjob'||cmd==='apply'&&arg==='13'&&p.qualifications?.teaching);}
@@ -32,7 +32,7 @@ export function finishLocalApplication(s,p,a){
  const b=firm(s);
  if(!b||b.id!==a.firm||p.locationWard!==a.ward||!local(s,p,b))return null;
  if(a.action==='readjob'){
-  p.knownLocalJobOffer={firm:b.id,ward:a.ward,week:s.week,unit:clockUnits(s),vacancies:funded(s,b),weeklyRate:b.rate};
+  p.knownLocalJobOffer={firm:b.id,ward:a.ward,week:s.week,unit:clockUnits(s),vacancies:fundedLocalFirmSlots(s,b),weeklyRate:b.rate};
   event(s,p.name+' read the local public job notice','local job observation',[p.id],p.knownLocalJobOffer);return p.knownLocalJobOffer;
  }
  let accepted=false;

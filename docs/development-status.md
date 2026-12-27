@@ -4,30 +4,22 @@
 
 ## Simulator development · 27 December 2026
 
-The integrated experimental profile builds on the shared clock and accounting. The second selected profile includes actual earned cooperative and industrial wages, durable owed balances and workshop production histories.
+The integrated experimental v3 campaign uses the shared clock and accounting. Existing v2 employment and maker history are combined with actual enterprise wage liabilities, corporate custody, and funded proprietor expansion.
 
-| Same-engine annual comparison | Previous integrated profile | Current experimental profile |
-|---|---:|---:|
-| Seed 1851 hungry-person-weeks | 972 | 865 |
-| Seed 1853 hungry-person-weeks | 1,016 | 899 |
-| Seed 1851 open firms | 14 | 13 |
-| Seed 1853 open firms | 13 | 15 |
-| Currency | 6,033,006d | 6,033,006d |
+Two matched annual v2 comparisons improved measured household access (hungry-person-weeks 972→865 and 1,016→899); the three subsequently tested enterprise options left matched year-one states exactly unchanged apart from policy fields, with 821/775 hungry-person-weeks in the current-source comparison. Currency remains 6,033,006d and every annual save reopens with the same next-week continuation.
 
-Both 52-week pairs reopen quarterly with exact next-week continuation. Actual industrial former-work obligations total 366d, of which 340d were paid and 26d remain outstanding. Earlier two-year matched prototype comparisons record 3,602→3,503 and 3,502→3,199 hungry-person-weeks.
+### Shared structures now demonstrated
 
-Recent system work:
+- **Industry authoring:** genuine existing family groups supply two proprietor families, a third supplying four workers, plus six independent workers across a definition-only paper chain. Two seeded 13-week runs record 283 and 278 paid purchases.
+- **Work and enterprise:** earned unpaid wages survive exit, closure and genuine title sale. Actual company debts do not become personal debts, and representative corporate property does not enter a director's personal estate.
+- **Household and maker goods:** 344 expired household items and 35 maker-traced fitted items retire through actual paid replacements. Optional workmanship records 31 real premium purchases with defined resource/labour cost and service life. Actual family and daytime food support options spend real existing funds.
+- **Written job offers:** a proprietor's actual funded local post is acquired later by independent NPCs; one real available slot is filled and later payroll follows actual attendance.
+- **Construction:** two actual funded bakery expansions increase the existing mapped level without replacing title or site; the new Central approach contract registers paid physical geometry only after recorded approvals, funding, materials and crew work. The new crossing is not yet integrated into named trips or fares.
+- **Records and accounting:** actual great- and great-great-family paths, independent corporate office transitions, buyer/commodity provenance for 2,104 real venue purchases, and source-hashed resumable annual campaigns.
 
-- The definition-only four-stage paper chain assigns two actual proprietor families, a third supplying four workers, and six unrelated eligible staff. The actual two 13-week seeded chains paid wages and recorded 283 and 278 purchases.
-- Mature year-11 family records now show actual great- and great-great-relatives; the sampled family tree contains 25 recorded people rather than nine.
-- Existing local proprietors can choose funded venture expansion through the shared timed commission. Two seeded bakery expansions use 40 paid worker-days, 120d company funds and existing mapped premises; level1→2 with real rent.
-- Optional workmanship has a genuine paid manufacturing-capacity tradeoff; 31 premium household purchases were observed. Paid replacements preserve actual maker history.
-- 2,104 actual venue purchases now reconcile sold item, buyer, seller, price, stock and consumption history. Office changes expire stale personal spending authority without rewinding prior genuine receipts.
-- The annual observer supports all four campaign profiles with source/state hashes, persistent checkpoints and exact continuation. An uninterrupted two-year run and resumed equivalent have identical logs and save.
+[Detailed simulator evidence](../reboot/simulation-integrations-report.md) · [Campaign profiles and optional selections](../reboot/README.md) · [Family-based industry authoring](../reboot/industry-opening-family-authoring.md).
 
-[Detailed integration report](../reboot/simulation-integrations-report.md) · [Terminal profiles and annual audit](../reboot/README.md) · [Family industry authoring](../reboot/industry-opening-family-authoring.md).
-
-Broader household viability and complete native release checks remain active development gates. The earlier reviewed release results below retain their original source pins.
+The reviewed release results below retain their own source pins. Broader household viability and the complete current native release gate remain active development work.
 
 ## Opt-in native view
 

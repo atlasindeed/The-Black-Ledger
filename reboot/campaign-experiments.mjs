@@ -9,7 +9,9 @@ export const campaignExperiments=Object.freeze({
  'late-family-support':Object.freeze({flag:'lateEstablishedKinSupport',description:'Retry a missed senior meal with an established newly paid supporter'}),
  'early-shift-planning':Object.freeze({flag:'ordinaryShiftPlanning',description:'Plan earlier feasible departures after completed home sleep'}),
  'daytime-provision':Object.freeze({flag:'daytimeProvisionAutonomy',description:'Allow an affordable actual daytime meal journey during free time'}),
- 'joint-family-provision':Object.freeze({flag:'jointFamilyProvision',description:'Two willing actual guardians may contribute to one missed child provision'})
+ 'joint-family-provision':Object.freeze({flag:'jointFamilyProvision',description:'Two willing actual guardians may contribute to one missed child provision'}),
+ 'posted-work-offers':Object.freeze({flag:'ordinaryPostedWorkOffers',description:'Actual locally posted and acquired written ordinary work offers'}),
+ 'central-approach-works':Object.freeze({flag:'centralApproachWorks',description:'Verified private funded council-approved Central crossing approaches'})
 });
 export function selectCampaignExperiments(names=[]){
  if(!Array.isArray(names)||names.some(n=>typeof n!=='string'||!Object.hasOwn(campaignExperiments,n)))throw Error('Unknown experiment; choose '+Object.keys(campaignExperiments).join(', '));

@@ -38,8 +38,10 @@ node reboot/play.mjs blackwater-enterprise.json --integrated-experimental --expe
 | early-shift-planning | Feasible earlier departure after completed home sleep |
 | daytime-provision | Actual funded food journey during free daytime |
 | joint-family-provision | Voluntary joint contributions by two actual eligible guardians |
+| posted-work-offers | Physically posted and acquired written ordinary work offers |
+| central-approach-works | Council-approved funded Central crossing approaches; built geometry only |
 
-Resume the saved game without selectors. Annual observers and fresh prototype launchers accept the same repeated experiment names.
+Resume the saved game without selectors. Annual observers and fresh prototype launchers accept the same repeated experiment names. The native client opens an existing selected campaign with `node presentation/living/launch.mjs --life-save /absolute/path/to/save.json`.
 
 For unattended save creation: `node reboot/prototype-launch.mjs NEW_SAVE 1851 --integrated-experimental`. Add the same optional `--experiment NAME` switches when required.
 
