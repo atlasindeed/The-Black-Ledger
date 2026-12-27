@@ -1,0 +1,244 @@
+{
+  "opening": {
+    "name": "Kit Finch",
+    "initial": 6,
+    "actualEarned": 7,
+    "price": 93,
+    "facility": 7,
+    "firm": "Hargreaves Cartage",
+    "share": 25,
+    "prior": 111,
+    "after": 18,
+    "unit": 272,
+    "actions": [
+      {
+        "line": "work 10",
+        "start": 0,
+        "end": 24,
+        "cash": 18
+      },
+      {
+        "line": "walk 3",
+        "start": 24,
+        "end": 28,
+        "cash": 18
+      },
+      {
+        "line": "work 10",
+        "start": 28,
+        "end": 48,
+        "cash": 31
+      },
+      {
+        "line": "sleep 8h",
+        "start": 48,
+        "end": 80,
+        "cash": 31
+      },
+      {
+        "line": "walk 3",
+        "start": 80,
+        "end": 84,
+        "cash": 31
+      },
+      {
+        "line": "work 10",
+        "start": 84,
+        "end": 104,
+        "cash": 45
+      },
+      {
+        "line": "walk 3",
+        "start": 104,
+        "end": 108,
+        "cash": 45
+      },
+      {
+        "line": "work 10",
+        "start": 108,
+        "end": 128,
+        "cash": 60
+      },
+      {
+        "line": "sleep 8h",
+        "start": 128,
+        "end": 160,
+        "cash": 60
+      },
+      {
+        "line": "walk 3",
+        "start": 160,
+        "end": 164,
+        "cash": 60
+      },
+      {
+        "line": "work 10",
+        "start": 164,
+        "end": 184,
+        "cash": 76
+      },
+      {
+        "line": "walk 3",
+        "start": 184,
+        "end": 188,
+        "cash": 76
+      },
+      {
+        "line": "work 10",
+        "start": 188,
+        "end": 208,
+        "cash": 93
+      },
+      {
+        "line": "sleep 8h",
+        "start": 208,
+        "end": 240,
+        "cash": 93
+      },
+      {
+        "line": "walk 3",
+        "start": 240,
+        "end": 244,
+        "cash": 93
+      },
+      {
+        "line": "work 10",
+        "start": 244,
+        "end": 264,
+        "cash": 111
+      },
+      {
+        "line": "walk 3",
+        "start": 264,
+        "end": 268,
+        "cash": 111
+      },
+      {
+        "line": "industryinvest 7",
+        "start": 268,
+        "end": 272,
+        "cash": 18
+      }
+    ]
+  },
+  "statement": {
+    "facility": 7,
+    "name": "Hargreaves Cartage",
+    "share": 25,
+    "controller": false,
+    "registration": "registered open",
+    "activity": "paid work and trade receipts",
+    "cash": 349,
+    "stock": {
+      "harvest lots": 40
+    },
+    "workforce": {
+      "roster": 3,
+      "capacity": 3,
+      "paid": 3,
+      "week": 2
+    },
+    "statement": {
+      "week": 2,
+      "opening": 250,
+      "closing": 349,
+      "received": [
+        {
+          "category": "goods",
+          "amount": 64
+        },
+        {
+          "category": "share capital",
+          "amount": 93
+        }
+      ],
+      "spent": [
+        {
+          "category": "dividend",
+          "amount": 4
+        },
+        {
+          "category": "goods",
+          "amount": 36
+        },
+        {
+          "category": "industrial payroll",
+          "amount": 18
+        }
+      ],
+      "income": 157,
+      "expense": 58,
+      "balanced": true
+    },
+    "tradeReceipts": 64,
+    "payroll": 18,
+    "unclassifiedReceipts": 0,
+    "outstandingFormerWages": 0,
+    "lastRecordedPaidWork": {
+      "week": 2,
+      "amount": 18,
+      "source": "closed statement"
+    },
+    "lastRecordedOutput": null,
+    "lastRecordedTradeReceipt": {
+      "week": 2,
+      "amount": 64,
+      "source": "closed statement"
+    }
+  },
+  "nativeSaveSha256": "fc90addcc5e911f781e5e638e09f990be4bd1eb8103702e4ffb2db324d87068a",
+  "matchedCampaigns": {
+    "1851": {
+      "checkpointHashes": [
+        {
+          "week": 1,
+          "stateHash": "169a7b8b406cadacae9bfdac401b2d1ba78c43cb7fe5a677bb8769e6ddd673c3",
+          "nextHash": null,
+          "sourceHash": "88d23e992834c8bb9eb71692487552bfb8f2c92514b049b7f1ec29ec95aa9d99",
+          "money": 6033006
+        },
+        {
+          "week": 53,
+          "stateHash": "4e1e0b4f28a232db0a100510ce5e564bb360857328443157e763614478744d3f",
+          "nextHash": "16505348f92610aec1b3aa81dc13facbdc4c1dd12a52ea2f59010fb816664077",
+          "sourceHash": "88d23e992834c8bb9eb71692487552bfb8f2c92514b049b7f1ec29ec95aa9d99",
+          "money": 6033006
+        },
+        {
+          "week": 105,
+          "stateHash": "59534abf74bd31bc9c58f9bfc18531d95d04e8f898351dcadc729c3de6fdaa05",
+          "nextHash": "133ee933f6f263e64f56a7d68af324a9290b08f6dc1ae6a0bbda90778904d12e",
+          "sourceHash": "88d23e992834c8bb9eb71692487552bfb8f2c92514b049b7f1ec29ec95aa9d99",
+          "money": 6033006
+        }
+      ],
+      "finalSaveSha256": "59534abf74bd31bc9c58f9bfc18531d95d04e8f898351dcadc729c3de6fdaa05"
+    },
+    "1853": {
+      "checkpointHashes": [
+        {
+          "week": 1,
+          "stateHash": "d941cdeb546f66fb0faa7a47344992e51ee1841ac66ffff3ff32eaf2f3878e1a",
+          "nextHash": null,
+          "sourceHash": "88d23e992834c8bb9eb71692487552bfb8f2c92514b049b7f1ec29ec95aa9d99",
+          "money": 6033006
+        },
+        {
+          "week": 53,
+          "stateHash": "c12212002fffc0c778cbae2c526b483954f17fe2d5fdd48bb12b4c9ede5adc6e",
+          "nextHash": "7090ebfada058c67b3d4aa69b421e7194919d96ffe4f9a2a4f3cdd9f426488d5",
+          "sourceHash": "88d23e992834c8bb9eb71692487552bfb8f2c92514b049b7f1ec29ec95aa9d99",
+          "money": 6033006
+        },
+        {
+          "week": 105,
+          "stateHash": "4b0d967f3b883c198d50601c99cab7c9b386aa2279363f96ae87e621b2cb4bc4",
+          "nextHash": "7700479633dd908580279a0f29c489b542e8976d626814c10f1f07ae5eb40676",
+          "sourceHash": "88d23e992834c8bb9eb71692487552bfb8f2c92514b049b7f1ec29ec95aa9d99",
+          "money": 6033006
+        }
+      ],
+      "finalSaveSha256": "4b0d967f3b883c198d50601c99cab7c9b386aa2279363f96ae87e621b2cb4bc4"
+    }
+  }
+}

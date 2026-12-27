@@ -8,7 +8,7 @@ Voluntary engineering challenges. The linked issues track the current scope, cla
 
 | Build | Verified baseline and scope |
 |---|---|
-| Public source / external claims | Start from the reviewed [public baseline `7faabe0`](https://github.com/atlasindeed/The-Black-Ledger/tree/7faabe021609baaf35b7424758107f02d7c1fe00) unless your issue or existing claim specifies a benchmark. Record the full revision. Preserve the original comparison when repeating a historical audit. |
+| Public source / external claims | Start from the reviewed [public baseline `86a9ee9`](https://github.com/atlasindeed/The-Black-Ledger/tree/86a9ee9d897e1c2c16ded7e5d6155ce44d380c04) unless your issue or existing claim specifies a benchmark. Record the full revision. Preserve the original comparison when repeating a historical audit. |
 | Native evidence | [34-state opening, 25-action reception replay and paid construction](presentation/living/evidence/december-opening/README.md) |
 
 Include the source revision, seed, horizon, Node/Godot version and commands in every report. Compare like-for-like runs and report conservation alongside other economic measurements. The [development status](docs/development-status.md) records the relevant measured outcomes for this branch.

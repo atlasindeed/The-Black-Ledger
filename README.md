@@ -40,7 +40,7 @@ For the experimental etched view, run `node presentation/living/launch.mjs --rel
 - Explore the city, discover businesses and travel between districts.
 - Build relationships, raise a family and pursue wealth through property, business or a new career.
 - Enter the underworld and work with its venues and organizations.
-- Trade goods, use services, buy and select carried tools, and respond to a changing economy.
+- Trade goods, use services, buy and select carried tools, inspect titled industrial accounts, and respond to a changing economy.
 
 Start with sixpence. Earn wages at a venue, rent a room, attend a scheduled shift and buy food on your way home. The Godot client and terminal use the same simulation and saves.
 
@@ -58,7 +58,7 @@ The registered view draws 50 of the opening city's 65 records. The remaining foo
 
 ## Development
 
-The reviewed simulator source at [7faabe0](https://github.com/atlasindeed/The-Black-Ledger/tree/7faabe021609baaf35b7424758107f02d7c1fe00) passes 732 native engine and 46 connected-client checks. Shortage-responsive source hiring, funded wage offers, voluntary employment transitions, investment and municipal reviews have [actual matched evidence](docs/development-status.md). The [completed 50-year core audit](docs/economy-50-year-verification.md) identifies repeated closures and lost paid industrial work. A separate [five-year mature investment trial](docs/mature-portfolio-five-year.md) reduces redundant outlet openings. The [stocked-outlet recovery trial](docs/development-status.md#stocked-outlet-payroll-review--27-december-2026) restores a year of paid work and real sales.
+The reviewed simulator source at [86a9ee9](https://github.com/atlasindeed/The-Black-Ledger/tree/86a9ee9d897e1c2c16ded7e5d6155ce44d380c04) passes 732 native engine and 47 connected-client checks. Shortage-responsive source hiring, funded wage offers, voluntary employment transitions, investment and municipal reviews have [actual matched evidence](docs/development-status.md). The [completed 50-year core audit](docs/economy-50-year-verification.md) identifies repeated closures and lost paid industrial work. A separate [five-year mature investment trial](docs/mature-portfolio-five-year.md) reduces redundant outlet openings. The [stocked-outlet recovery trial](docs/development-status.md#stocked-outlet-payroll-review--27-december-2026) restores a year of paid work and real sales.
 
 [![Development map](docs/development-map.svg)](docs/development-map.md)
 

@@ -12,6 +12,8 @@ Run `node presentation/living/launch.mjs --relief`. Choose People here or Local 
 
 ## Verify a replay
 
+Open Accounts & payroll in the Daybook to review your actual industrial holdings, stock, workforce and dated receipts and disbursements. The terminal offers the same account statement through `industries ID`.
+
 Run `npm run test:ledger-unified` or `npm run test:ledger-legacy` from the source root. Add `-- --smoke` for a headless Godot run after import.
 
 See [current verification](evidence/consolidated-ledger/README.md) and [capture instructions](PROTOTYPE.md).

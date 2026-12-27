@@ -399,4 +399,16 @@ The twelve-option comparison saves match their previous exact bytes; the additio
 
 ![Actual outlet payroll recovery, paid sales and cash over the matched year](../docs/outlet-payroll-recovery.png)
 
+## Industrial company accounts · 27 December 2026
+
+Reviewed source [86a9ee9](https://github.com/atlasindeed/The-Black-Ledger/tree/86a9ee9d897e1c2c16ded7e5d6155ce44d380c04): 47 connected-client checks; the preceding 732-engine baseline is unchanged by this read-only projection.
+
+The Accounts & payroll section now shows an ordinary titled industry's actual stock, registered status, roster and paid worker count, unsettled former-worker wages and dated business statement. The same account details appear in the terminal's `industries ID` view.
+
+Kit Finch starts with 6d and earns 105d through seven real paid railway shifts. After travelling to the published offer, he subscribes 93d at Hargreaves Cartage for a recorded 25% holding; 18d remains in his personal wallet. The following closed week reconciles 250d opening, 157d received (64d goods and 93d share capital), 58d spent (36d goods, 18d payroll and 4d dividend), and 349d closing cash. Three employees actually received pay; 40 raw lots remain in stock.
+
+The native Godot Daybook displays the same company accounts; unrelated residents have no access to this titleholder statement. Inspecting the account leaves the saved game unchanged. Both fresh thirteen-option 104-week histories match their previous exact checkpoint and next-week state hashes and final save bytes.
+
+[Recorded opening and dated statement](../docs/facility-ledger-opening-2026-12-27.json).
+
 
