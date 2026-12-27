@@ -24,9 +24,11 @@ export function supportEvidence(p){
  const v=p.wardProvision;
  const provision=v?.fulfilled&&v.payer!==p.id&&v.paid>0?{week:v.week,payer:v.payer,paid:v.paid,source:v.source}:null;
  const aid=(p.familyAid??[]).map(r=>({direction:r.direction,person:r.person,name:r.name,requestWeek:r.requestWeek,week:r.week,unit:r.unit,ward:r.ward,status:r.status,paid:r.paid}));
+ const jointReceived=v?.fulfilled&&v.jointFamilySupport?.recipient===p.id?{...v.jointFamilySupport}:null;
+ const jointGiven=p.lastJointProvisionGiven?.amount>0?{...p.lastJointProvisionGiven}:null;
  const kinReceived=p.lastKinProvision?.recipient===p.id&&p.lastKinProvision.quantity>0?{...p.lastKinProvision}:null;
  const kinGiven=p.lastKinProvisionGiven?.donor===p.id&&p.lastKinProvisionGiven.quantity>0?{...p.lastKinProvisionGiven}:null;
- return {provision,aid,wages:wageEvidence(p),dividends:dividendEvidence(p),...(kinReceived?{kinReceived}:{}),...(kinGiven?{kinGiven}:{}),...(p.lastOwnProvision?{ownProvision:{...p.lastOwnProvision}}:{})};
+ return {provision,aid,wages:wageEvidence(p),dividends:dividendEvidence(p),...(jointReceived?{jointReceived}:{}),...(jointGiven?{jointGiven}:{}),...(kinReceived?{kinReceived}:{}),...(kinGiven?{kinGiven}:{}),...(p.lastOwnProvision?{ownProvision:{...p.lastOwnProvision}}:{})};
 }
 export function livelihoodAudit(s){
  const people=s.people.filter(alive).map(p=>({id:p.id,name:p.name,age:p.age,...livelihood(s,p),supportEvidence:supportEvidence(p)}));
@@ -45,6 +47,8 @@ export function livelihoodView(s,p){
  for(const x of evidence.aid)lines.push('Family assistance '+(x.direction==='received'?'from ':'to ')+x.name+' · '+(x.status==='given'?x.paid+'d actually transferred':'declined, no payment')+' · unit '+x.unit);
  for(const w of evidence.wages)lines.push('Recorded payroll week '+w.week+': '+w.paid+'d ('+w.sources.map(q=>q.channel+' '+q.paid+'d').join(', ')+')');
  for(const d of evidence.dividends)lines.push('Recorded dividends week '+d.week+': '+d.paid+'d ('+d.sources.map(q=>q.name+' '+q.paid+'d').join(', ')+')');
+ if(evidence.jointReceived)lines.push('Recorded jointly funded meal: '+evidence.jointReceived.paid+'d · from '+evidence.jointReceived.contributions.map(c=>'#'+c.person+' '+c.amount+'d').join(', ')+' · week '+evidence.jointReceived.week);
+ if(evidence.jointGiven)lines.push('Recorded meal contribution: '+evidence.jointGiven.amount+'d · recipient #'+evidence.jointGiven.recipient+' · week '+evidence.jointGiven.week);
  if(evidence.kinReceived)lines.push('Recorded family provision received: '+evidence.kinReceived.quantity+' '+evidence.kinReceived.item+' · from #'+evidence.kinReceived.donor+' · week '+evidence.kinReceived.week+' · in-kind, no cash sale');
  if(evidence.kinGiven)lines.push('Recorded family provision given: '+evidence.kinGiven.quantity+' '+evidence.kinGiven.item+' · to #'+evidence.kinGiven.recipient+' · week '+evidence.kinGiven.week+' · in-kind, no cash sale');
  if(record.cash!=null)lines.push('Savings: '+record.cash+'d');

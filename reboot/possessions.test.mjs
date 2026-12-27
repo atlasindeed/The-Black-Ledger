@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {start,act,actFootwear,actPossession,census} from './game.mjs';
+import {start,act,actFootwear,actWardrobe,actPossession,census} from './game.mjs';
 import {startCampaign} from './campaign-start.mjs';
-import {footwearOffer} from './industry.mjs';
+import {footwearOffer,wardrobeOffers} from './industry.mjs';
 import {footwearState,ownedPossessions,verifyPossessions,possessionView} from './possessions.mjs';
-import {death} from './lives.mjs';
+import {death,heirs} from './lives.mjs';
 import {isOccupied,forced} from './action-time.mjs';
 import {carryingView} from './carrying.mjs';
 import {save,load} from './save.mjs';
@@ -34,24 +34,33 @@ test('actual detailed NPC uses the same purchase and timed equipment boundary; r
  const buyer=present();assert.ok(buyer,'real present detailed buyer');const unit=s.clock.units,before=buyer.cash;
  actFootwear(s,buyer,'buyshoes');const item=ownedPossessions(buyer)[0];assert.ok(item);assert.equal(buyer.cash,before-7);assert.equal(s.clock.units,unit+2);
  actPossession(s,buyer,'putawayitem '+item.id);assert.equal(s.clock.units,unit+3);assert.equal(item.equipped,false);assert.throws(()=>actPossession(s,{...buyer},'equipitem '+item.id));assert.throws(()=>act(s,'equipitem '+item.id));assert.equal(s.clock.units,unit+3);assert.equal(s.playerId,p.id);assert.equal(census(s).money,money);
- // Exercise the actual existing estate transition without granting an item
- // or moving the new owner. Wait for their ordinary scheduled arrival.
+ assert.equal(verifyPossessions(s),true);
+});
+test('an actual detailed buyer with a living legal heir transfers the existing object; heir collects only upon arrival',()=>{
+ const s=arrive(start()),p=s.people[0],money=census(s).money;
+ const legalHeir=x=>heirs(s,x).find(q=>q.age>=18&&!x.excludedChildren?.includes(q.id));
+ const present=()=>s.people.find(x=>x!==p&&x.rep&&legalHeir(x)&&wardrobeOffers(s,x).offers.some(d=>d.product==='footwear'&&d.available));
+ for(let i=0;i<192&&!present();i++)act(s,'idle 15m');
+ const buyer=present();assert.ok(buyer);const heir=legalHeir(buyer);assert.ok(heir&&heir!==buyer);
+ // Use the existing ordinary local gear purchase for a genuine payable shelf
+ // item even if this buy is earlier than the replacement schedule.
+ const cash=buyer.cash,unit=s.clock.units;
+ actWardrobe(s,buyer,'buygear footwear');const item=ownedPossessions(buyer).at(-1);
+ assert.equal(buyer.cash,cash-7);assert.equal(s.clock.units,unit+2);assert.ok(item.equipped);
  const ward=buyer.locationWard;death(s,buyer,'test estate');
- const heir=s.people.find(q=>ownedPossessions(q).some(x=>x.id===item.id));assert.ok(heir&&heir!==buyer);
+ assert.equal(s.estateRegistry.at(-1).settlement.recipient,heir.id);
  assert.equal(item.owner,heir.id);assert.equal(item.type,'estate');assert.equal(item.ward,ward);
  const eligible=()=>possessionView(s,heir).find(x=>x.id===item.id)?.canCollect;
- // The inherited cooperative appointment now survives detail promotion.
- // The actual heir arrives on the second day, not an invented relocation.
  for(let i=0;i<192&&!eligible();i++)act(s,'idle 15m');
  assert.ok(eligible());assert.equal(heir.locationWard,ward);
  const collection=s.clock.units;actPossession(s,heir,'collectitem '+item.id);
  assert.equal(s.clock.units,collection+1);assert.equal(item.type,'person');assert.equal(item.holder,heir.id);
  assert.equal(census(s).money,money);assert.equal(verifyPossessions(s),true);
 });
-test('estate ownership changes without moving the item into heir hands; legacy records migrate exactly once',()=>{
+test('heirless owned items remain in recorded estate custody; legacy records migrate exactly once',()=>{
  const s=arrive(),p=s.people[0],money=census(s).money;act(s,'buyshoes');
  const item=ownedPossessions(p)[0],ward=p.locationWard,id=item.id;death(s,p,'test estate');
- const heir=s.people.find(q=>ownedPossessions(q).some(x=>x.id===id));assert.ok(heir);assert.equal(item.owner,heir.id);assert.equal(item.type,'estate');assert.equal(item.ward,ward);assert.equal(item.equipped,false);assert.equal(census(s).money,money);assert.equal(verifyPossessions(s),true);
+ const estate=s.estateRegistry.at(-1);assert.equal(estate.settlement.recipient,null);assert.equal(estate.settlement.custody,'town');assert.equal(estate.settlement.unclaimedPossessions[0].id,id);assert.equal(item.owner,p.id);assert.equal(item.type,'estate');assert.equal(item.ward,ward);assert.equal(item.equipped,false);assert.equal(census(s).money,money);assert.equal(verifyPossessions(s),true);
  const t=start();const person=t.people[0];person.footwear={boughtWeek:1,replaceWeek:27,source:70};
  const d=mkdtempSync(tmpdir()+'/legacy-item-');try{save(t,d+'/old');const migrated=load(d+'/old');assert.equal(migrated.people[0].footwear,undefined);assert.equal(ownedPossessions(migrated.people[0]).length,1);assert.deepEqual(footwearState(migrated.people[0]),{boughtWeek:1,replaceWeek:27,source:70});save(migrated,d+'/new');assert.deepEqual(load(d+'/new'),migrated);}finally{rmSync(d,{recursive:true,force:true})}
 });

@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {startPrototype} from './prototype-profile.mjs';import {advanceWorld,act,census} from './game.mjs';import {routeDailyQuota,routeWindowQuota,routeSeatsRemaining,travelPlan} from './mobility.mjs';import {save,load}from './save.mjs';import{mkdtempSync,rmSync}from'node:fs';import{tmpdir}from'node:os';import{join}from'node:path';
+function world(){const s=startPrototype(1851);s.chronologicalCommutes=true;s.transitServicePolicy='daily';return s;}
+test('existing weekly 90 capacity is redistributed, not augmented, across actual seven service days',()=>{
+ const s=world(),money=census(s).money;advanceWorld(s,1);for(const r of s.transport.routes){const quotas=Array.from({length:7},(_,i)=>routeDailyQuota(r,i));assert.deepEqual(quotas,[15,15,15,15,15,7,8]);assert.equal(quotas.reduce((n,x)=>n+x,0),r.capacity);for(let day=0;day<7;day++){const boarded=r.lastRiders.filter(x=>x.day===day);assert.equal(boarded.length,quotas[day]);assert.ok(boarded.every(x=>x.source==='timed boarding'));}assert.equal(r.lastWeekRides,90);assert.equal(r.lastRevenue,r.lastRiders.reduce((n,x)=>n+x.paid,0));assert.ok(r.lastDisplacedJourneys.some(x=>x.day===6&&x.dayQuota===8));}assert.equal(census(s).money,money);
+});
+test('actual day-local exhaustion rejects explicit service but not next day; walk fallback and reload are honest',()=>{
+ const s=world(),money=census(s).money,r=s.transport.routes[1];act(s,'idle 12h');assert.equal(r.weekly,15);assert.equal(routeSeatsRemaining(s,r),0);assert.ok(r.weekly<r.capacity);
+ const p=s.people.find(p=>r.wards.includes(p.locationWard)&&p.cash>=r.fare&&!p.dead&&!p.departed&&p.locationWard!==7);assert.ok(p);assert.throws(()=>travelPlan(s,p,7,1),/No available/);
+ const before=structuredClone(s);const walk=travelPlan(s,p,7);assert.equal(walk.route,null);assert.deepEqual(s,before);const labels=structuredClone(s);labels.playerId=p.id;if(labels.people[p.id].rep)delete labels.people[p.id].rep;else labels.people[p.id].rep=structuredClone(s.people[1].rep);assert.throws(()=>travelPlan(labels,labels.people[p.id],7,1),/No available/);assert.deepEqual(travelPlan(labels,labels.people[p.id],7),walk);
+ const d=mkdtempSync(join(tmpdir(),'daily-quota-'));try{let f=join(d,'save');save(s,f);const q=load(f);assert.deepEqual(q,s);act(s,'idle 12h');act(q,'idle 12h');assert.deepEqual(q,s);assert.equal(routeSeatsRemaining(s,r),15);assert.equal(census(s).money,money);const paidBefore=p.cash;const trip=travelPlan(s,p,7,1);assert.equal(trip.route,1);assert.equal(p.cash,paidBefore);}finally{rmSync(d,{recursive:true,force:true});}
+});
+
+test('scheduled departure windows preserve the same total while allowing actual evening riders',()=>{
+ const s=world(),money=census(s).money;s.transitServicePolicy='windows';advanceWorld(s,1);
+ for(const r of s.transport.routes){assert.ok(r.lastRiders.some(x=>x.boardedUnit%96>=64));assert.ok(r.lastRiders.some(x=>x.paid===0),'actual daily-ticket return or further same-route ride');let total=0;for(let day=0;day<7;day++){const cap=routeDailyQuota(r,day);let windows=0;for(let window=0;window<3;window++){const limit=routeWindowQuota(r,day,window),boarded=r.lastRiders.filter(x=>x.day===day&&Math.floor((x.boardedUnit%96)/32)===window).length;assert.ok(boarded<=limit);windows+=limit;total+=boarded;}assert.equal(windows,cap);}assert.equal(total,r.lastWeekRides);assert.ok(total<=90);}
+ assert.equal(census(s).money,money);
+});

@@ -1,4 +1,6 @@
+import {freezeCorporateHoldings} from './corporate-custody.mjs';
 import { pay } from "./market.mjs";
+import {settleCombinedDebt} from "./liability-settlement.mjs";
 import {event, bond} from "./actor-records.mjs";
 import { resign } from "./careers.mjs";
 import { check } from "./encounters.mjs";
@@ -77,35 +79,71 @@ export function setup(s) {
   s.demand = { liquor: 31, opium: 21, hashish: 16 };
   s.region.stock.hashish = 20;
 }
-function successor(s, g) {
+function successor(s, g, reason) {
+  const previousLeader = g.leader;
   const next = members(s, g)
     .filter((p) => p.age >= 18)
     .sort((a, b) => b.rank - a.rank || b.skill - a.skill)[0];
   g.leader = next?.id ?? null;
-  transfer(s, g);
+  const representativeChanges = transfer(s, g);
   if (next)
     event(s, next.name + " succeeded to " + g.name, "succession", [next.id], {
-      org: g.id,
+      org: g.id, previousLeader, newLeader: g.leader, reason, representativeChanges,
+    });
+  else if(previousLeader!=null)
+    event(s, g.name + " had no eligible office successor", "office vacancy", [], {
+      org: g.id, previousLeader, newLeader: null, reason, representativeChanges,
     });
 }
 function transfer(s, g) {
-  for (const b of holdings(s, g).filter(
-    (b) => b.corporate && g.leader != null && b.owner !== g.leader,
-  )) {
-    b.owner = g.leader;
-    b.shares = { [g.leader]: 100 };
+  const changes=[];
+  for (const b of holdings(s, g).filter(b=>b.corporate)) {
+    const ownerBefore=b.owner;
+    const titleChanged=g.leader!=null&&b.owner!==g.leader;
+    const sharesBefore=titleChanged?{...b.shares}:null;
+    if(titleChanged){
+      b.owner = g.leader;
+      b.shares = { [g.leader]: 100 };
+    }
+    // Existing mandates draw the named authorizing person's funds, not
+    // the organization's. Their personal consent cannot pass to a new
+    // office holder, even if a separate estate transfer changed owner
+    // before this governance boundary.
+    let expiredAuthority=null;
+    if(b.authority&&b.authority.owner!==g.leader){
+      expiredAuthority={...b.authority,last:b.authority.last?{...b.authority.last}:null};
+      delete b.authority;
+    }
+    if(titleChanged||expiredAuthority)changes.push({firm:b.id,ownerBefore,ownerAfter:b.owner,...(titleChanged?{sharesBefore,sharesAfter:{...b.shares}}:{}),...(expiredAuthority?{expiredAuthority}:{})});
   }
+  return changes;
+}
+// Shared office reconciliation performs only the existing representative
+// transition. Periodic dues, organizational support and trade remain in
+// organizations(), not in the immediate mortality boundary.
+export function reconcileOrganizationOffice(s,g,reason,{dissolveIfVacant=false}={}){
+  if(!g?.active||s.people[g.leader]?.house===g.id)return false;
+  successor(s,g,reason);
+  if(dissolveIfVacant&&g.leader==null)dissolve(s,g);
+  return true;
+}
+export function reconcileCorporateOfficeDeath(s,personId){
+  if(s.corporateTitleCustodyPolicy!==true)return;
+  for(const g of s.orgs.filter(g=>g?.active&&g.leader===personId&&holdings(s,g).some(b=>b.corporate)))
+    reconcileOrganizationOffice(s,g,'death',{dissolveIfVacant:true});
 }
 export function depart(s, p) {
   const g = s.orgs[p.house];
   check(g, "Already independent");
-  if (p.job != null && s.firms[p.job].org === g.id)
+  const workplace=s.firms[p.job];
+  // A lawful post without an affiliation requirement is not the same
+  // relationship as voluntary membership in its proprietor's organization.
+  if (workplace?.org === g.id && (workplace.house || workplace.illicit))
     resign(s, p, "left organization");
   p.rep[g.id] = (p.rep[g.id] || 0) - 2;
   p.house = 0;
   if (g.leader === p.id) {
-    successor(s, g);
-    if (g.leader == null) dissolve(s, g);
+    reconcileOrganizationOffice(s,g,'membership withdrawal',{dissolveIfVacant:true});
   }
   event(s, p.name + " left " + g.name, "membership", [p.id], { org: g.id });
 }
@@ -148,10 +186,10 @@ export function claim(s, p) {
   pay(p, g, 40);
   const old = g.leader;
   g.leader = p.id;
-  transfer(s, g);
+  const representativeChanges=transfer(s, g);
   if (old != null) bond(p, s.people[old], -3);
   event(s, p.name + " took command of " + g.name, "leadership", [p.id, old], {
-    org: g.id,
+    org: g.id, previousLeader:old, newLeader:g.leader, reason:"recorded leadership claim", representativeChanges,
   });
 }
 export function split(s, p, name) {
@@ -183,22 +221,23 @@ export function split(s, p, name) {
   });
 }
 function dissolve(s, g) {
-  const chief = s.people[g.leader];
-  pay(g, chief?.rep ? chief : s.town, g.cash);
+  const chief = s.people[g.leader],sites=holdings(s,g),custody=freezeCorporateHoldings(s,g,sites);
+  if(!custody)pay(g, chief?.rep ? chief : s.town, g.cash);
   for (const p of members(s, g)) p.house = 0;
-  for (const b of holdings(s, g)) {
+  for (const b of sites) {
+    if(custody&&b.corporate)continue;
     b.org = null;
     b.house = 0;
     b.corporate = false;
   }
   g.active = false;
   g.leader = null;
-  event(s, g.name + " dissolved", "dissolution", [], { org: g.id });
+  event(s, g.name + " dissolved", "dissolution", [], { org: g.id,...(custody?{corporateCustody:custody}:{}) });
 }
 export function organizations(s) {
   for (const g of s.orgs.slice(1)) {
     if (!g.active) continue;
-    if (s.people[g.leader]?.house !== g.id) successor(s, g);
+    if (s.people[g.leader]?.house !== g.id) {const old=s.people[g.leader];reconcileOrganizationOffice(s,g,old?.dead?"death":old?.departed?"departure":"office holder unavailable");}
     const roster = members(s, g);
     if (!roster.length) {
       dissolve(s, g);
@@ -233,7 +272,7 @@ export function organizations(s) {
           q.debt > 0 &&
           roster.some((r) => q.partner === r.id || q.parents.includes(r.id)),
       );
-      if (kin) kin.debt -= pay(g, s.court, Math.min(kin.debt, 5));
+      if (kin) settleCombinedDebt(s,kin,g,5,{payerType:"organization"});
     }
     const due =
       (g.type === "company" ? 4 : g.type === "gang" ? 1 : 2) + roster.length;

@@ -24,6 +24,7 @@
       "volume": 3,
       "serviceWeeks": 156,
       "purpose": "ordinary farming",
+      "replacementReserve": 8,
       "wearProfile": {
         "work": 1,
         "travel": 0,
@@ -37,6 +38,10 @@
         },
         {
           "chain": "roots",
+          "stage": "source"
+        },
+        {
+          "chain": "ordinary-flax-source",
           "stage": "source"
         }
       ]

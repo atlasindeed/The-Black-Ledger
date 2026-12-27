@@ -200,7 +200,7 @@ export function socialAction(s,p,cmd,arg,extra){
     r.status='courting';r.attachment=15;r.lastDay=calendar(s).day;bond(p,q,1);event(s,p.name+' and '+q.name+' agreed to court one another','courtship',[p.id,q.id],{stage:'accepted'});for(const invite of s.social.invitations)if(invite.from===q.id&&invite.to===p.id)invite.closed=true;return true;
   }
   if(cmd==='decline'){const invite=s.social.invitations.find(i=>i.from===q?.id&&i.to===p.id&&!i.closed);check(invite,'No open invitation');invite.closed=true;ensureRelation(s,p,q).status='declined';event(s,p.name+' declined '+q.name+"'s invitation",'courtship',[p.id,q.id],{stage:'declined'});return true;}
-  if(cmd==='gift'){couple(s,p,q);const amount=Number(extra);check(Number.isSafeInteger(amount)&&amount>0&&p.cash>=amount,'Choose an affordable positive gift');check(available(s,q),'Contact unavailable');if((q.trust[p.id]||0)<0||amount>Math.max(10,ownWorth(s,q)*.2)){event(s,q.name+' declined a gift from '+p.name,'gift',[p.id,q.id],{amount:0,declined:true});return true;}pay(p,q,amount);bond(p,q,1);event(s,p.name+' gave '+q.name+' a gift of '+amount+'d','gift',[p.id,q.id],{amount});return true;}
+  if(cmd==='gift'){couple(s,p,q);const amount=Number(extra);check(Number.isSafeInteger(amount)&&amount>0&&p.cash>=amount,'Choose an affordable positive gift');check(available(s,q),'Contact unavailable');if((q.trust[p.id]||0)<0||amount>Math.max(10,ownWorth(s,q)*.2)){event(s,q.name+' declined a gift from '+p.name,'gift',[p.id,q.id],{amount:0,declined:true,category:'gift',payer:p.id,payee:q.id,offered:amount});return true;}pay(p,q,amount,'gift');bond(p,q,1);event(s,p.name+' gave '+q.name+' a gift of '+amount+'d','gift',[p.id,q.id],{amount,category:'gift',payer:p.id,payee:q.id,offered:amount});return true;}
   if(cmd==='meal'){couple(s,p,q);const bakery=s.firms[12];check(!extra&&available(s,q)&&!bakery.closed&&bakery.loaves>=2&&p.cash>=6,'Need an available companion, two bakery portions and 6d');pay(p,bakery,6,'meal');bakery.loaves-=2;bond(p,q,1);onVisit(s,p,q);event(s,p.name+' bought a meal for them and '+q.name,'outing',[p.id,q.id],{amount:6,firm:12});return true;}
   if(['familyvisit','askfamily','reconcile'].includes(cmd)){
     couple(s,p,q);check(reached(s,p,q)||p.partner===q.id,'Establish a mutually accepted courtship first');const family=familyMembers(s,q);check(family.length&&family.every(x=>available(s,x))&&available(s,q),'Arrange the family visit in a free social block');
@@ -239,11 +239,12 @@ export function socialWeek(s){
   }
 }
 import {savingsBalance} from './savings.mjs';
+import {hasRegisteredBusinessInterest} from './title-holder.mjs';
 import {departPossessions} from './possessions.mjs';
 export function leaveCity(s,p){
   const q=s.people[p.partner];check(alive(q)&&q.age>=18&&q.locationWard===p.locationWard,'Both spouses must meet and choose to depart together');
   const r=relation(s,p,q);check(r?.status==='married','Choose a mutually established household first');
-  check(!s.firms.some(b=>b.shares[p.id]||b.shares[q.id])&&!s.orgs.some(g=>g?.active&&[p.id,q.id].includes(g.leader))&&!p.debt&&!q.debt,'Settle debts, business ownership and positions before departure');
+  check(!hasRegisteredBusinessInterest(s,p)&&!hasRegisteredBusinessInterest(s,q)&&!s.orgs.some(g=>g?.active&&[p.id,q.id].includes(g.leader))&&!p.debt&&!q.debt,'Settle debts, business ownership and positions before departure');
   check(!savingsBalance(s,p)&&!savingsBalance(s,q),'Withdraw personal savings before leaving the city');
   if(r.attachment+20*personality(s,q).independence<90){event(s,q.name+' did not agree to leave Blackwater','departure declined',[p.id,q.id]);return;}
   if(p.residence?.kind==="rented")delete s.social.rooms[p.residence.tenant];

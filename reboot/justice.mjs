@@ -13,14 +13,14 @@ export function recordJudgment(s,p,{offence,venue,firm=null,fine,paid,payer=p,su
   fine,paidAtEntry:paid,balance:fine-paid,suspensionWeeksAtEntry:suspension,jobLoss,visibility:'subject-only',payments:[],reviews:[]};
  p.justiceCases??=[];p.justiceCases.push(entry);return entry;
 }
-// All preexisting payments remain unchanged. Attribute only court-account
+// Attribute actual court-account
 // transfers, after unitemized/legacy nonbank debt is accounted for.
-export function recordCourtPayment(s,p,payer,amount,nonBankBefore){
+export function recordCourtPayment(s,p,payer,amount,nonBankBefore,payerType="person"){
  if(amount<=0||!p.justiceCases?.length)return;
  let left=Math.max(0,Math.min(amount,nonBankBefore)-Math.max(0,nonBankBefore-records(p).reduce((n,c)=>n+c.balance,0)));
  for(const c of records(p)){
   const paid=Math.min(left,c.balance);if(!paid)continue;
-  c.balance-=paid;left-=paid;c.payments.push({week:s.week,unit:s.clock?clockUnits(s):null,by:payer.id,name:payer.name,amount:paid});
+  c.balance-=paid;left-=paid;c.payments.push({week:s.week,unit:s.clock?clockUnits(s):null,by:payer.id,name:payer.name,amount:paid,...(payerType==="person"?{}:{payerType})});
  }
 }
 function subject(s,p){if(!alive(p)||s.people[p.id]!==p||p.age<18||!p.rep)throw Error('This subject is unavailable');}

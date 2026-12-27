@@ -1,3 +1,4 @@
+import {outstandingFirmWages} from './standing-firm-claims.mjs';
 import {retainedCommercialSite,availableCommercialSite,claimCommercialSite,releasableCommercialSite,releaseCommercialSite,syncPropertySites,occupiesCommercialSite} from "./property-sites.mjs";
 // Isolated opt-in candidate: generic closed property titles. A trade type is
 // never used to decide purchase, listing, or finance. No operational recipe.
@@ -47,6 +48,8 @@ function premises(s,p,id,open=false){
  reject(b?.premise&&local(s,p,b)&&(open?!b.closed&&occupiesCommercialSite(s,b):b.closed&&retainedCommercialSite(s,b)),open?'Visit an existing operating premise in person':'Visit an existing closed premise in person');
  return b;
 }
+const wageNotice=b=>b.firmWageClaims?.length?{wageLiability:outstandingFirmWages(b)}:{};
+const wageNoticeCurrent=(b,n)=>!b.firmWageClaims?.length||n?.wageLiability===outstandingFirmWages(b);
 function currentListing(s,b){const l=b.premise.listing;return l&&l.expires>s.week&&!b.corporate&&b.shares?.[l.owner]===l.share&&l.share>0&&!s.people[l.owner]?.dead&&!s.people[l.owner]?.departed?l:null;}
 export function preparePremise(s,p,line){
  const [cmd,idText,value,...extra]=line.trim().split(/\s+/),id=Number(idText);
@@ -57,7 +60,7 @@ export function preparePremise(s,p,line){
   reject(value==null&&l&&l.owner!==p.id,'No public title offer at this premise');
  }else if(cmd==='buypremise'){
   const n=p.knownPremises?.[id];
-  reject(value==null&&l&&n?.nonce===l.nonce&&n.price===l.price&&n.owner===l.owner&&l.owner!==p.id&&p.cash>=l.price,'Need an acquired current title notice and sufficient funds');
+  reject(value==null&&l&&n?.nonce===l.nonce&&n.price===l.price&&n.owner===l.owner&&wageNoticeCurrent(b,n)&&l.owner!==p.id&&p.cash>=l.price,'Need an acquired current title notice and sufficient funds');
  }else{
   reject(['listpremise','holdpremise'].includes(cmd)?shareholder(b,p):sole(b,p),'Only an entitled individual shareholder can make this title decision');
   reject(!b.asset?.project,'An active funded construction contract must settle first');
@@ -82,11 +85,11 @@ export function finishPremise(s,p,act){
   switch(act.action){
    case 'readpremise':
     reject(l&&l.nonce===act.nonce,'Public title offer changed');
-    (p.knownPremises??={})[b.id]={premise:a.id,firm:b.id,ward:b.ward,owner:l.owner,share:l.share,price:l.price,nonce:l.nonce,observedUnit:now(s),name:"Closed commercial premise"};
+    (p.knownPremises??={})[b.id]={premise:a.id,firm:b.id,ward:b.ward,owner:l.owner,share:l.share,price:l.price,nonce:l.nonce,observedUnit:now(s),name:"Closed commercial premise",...wageNotice(b)};
     break;
    case 'buypremise':{
     const n=p.knownPremises?.[b.id],seller=s.people[l?.owner];
-    reject(l&&n?.nonce===l.nonce&&l.nonce===act.nonce&&seller&&!seller.dead&&!seller.departed&&p.cash>=l.price&&!b.asset?.project,'Title offer no longer valid');
+    reject(l&&n?.nonce===l.nonce&&l.nonce===act.nonce&&wageNoticeCurrent(b,n)&&seller&&!seller.dead&&!seller.departed&&p.cash>=l.price&&!b.asset?.project,'Title offer no longer valid');
     pay(p,seller,l.price,'voluntary closed title sale');out.amount=l.price;
     out.previousOwner=b.owner;out.seller=seller.id;out.buyer=p.id;
     out.share=l.share;delete b.shares[seller.id];b.shares[p.id]=(b.shares[p.id]||0)+l.share;
@@ -156,7 +159,7 @@ export function choosePremise(s,p){
   const other=currentListing(s,owned);
   if(other&&other.owner!==p.id){
    const n=p.knownPremises?.[owned.id];
-   if(n?.nonce!==other.nonce)try{return preparePremise(s,p,'readpremise '+owned.id);}catch{return null;}
+   if(n?.nonce!==other.nonce||!wageNoticeCurrent(owned,n))try{return preparePremise(s,p,'readpremise '+owned.id);}catch{return null;}
    const a=budget(s,p);
    // A consented buyout only from actual quoted funds, not a privileged
    // estimate. The controlling owner can consolidate existing title.
@@ -203,7 +206,7 @@ export function choosePremise(s,p){
  if(!posted)return null;
  const l=currentListing(s,posted),n=p.knownPremises?.[posted.id];
  // Observation is a separate time reservation and never buys a property.
- if(n?.nonce!==l.nonce){try{return preparePremise(s,p,'readpremise '+posted.id);}catch{return null;}}
+ if(n?.nonce!==l.nonce||!wageNoticeCurrent(posted,n)){try{return preparePremise(s,p,'readpremise '+posted.id);}catch{return null;}}
  const a=budget(s,p),incumbent=shareholder(posted,p)&&p.id===posted.owner;
  if(p.cash>=n.price+(incumbent&&n.share<=50?a.reserve:24)&&((p.traits?.greed||0)>.55||incumbent&&n.share<=50&&a.risk>=.3)){
   try{return {...preparePremise(s,p,'buypremise '+posted.id),...(incumbent&&n.share<=50?{judgment:{reason:'consented title consolidation',ownShare:posted.shares[p.id],noticeShare:n.share,price:n.price,reserve:a.reserve,cash:a.cash}}:{})};}catch{return null;}
@@ -213,6 +216,6 @@ export function choosePremise(s,p){
 export function premiseView(s,p){
  const owned=s.firms.filter(b=>b.premise&&shareholder(b,p)&&retainedCommercialSite(s,b)).map(b=>b.premise.id+' '+b.name+' · '+(b.closed?'closed':'open')+' · '+(currentListing(s,b)?'listed':'retained title'));
  const unmapped=s.firms.filter(b=>b.premise&&b.owner===p.id&&!retainedCommercialSite(s,b)).map(b=>b.name+' · historical account, no physical premise');
- const learned=Object.values(p.knownPremises||{}).map(n=>n.premise+' '+n.name+' · '+n.share+'% quoted '+n.price+'d · observed '+n.observedUnit);
+ const learned=Object.values(p.knownPremises||{}).map(n=>n.premise+' '+n.name+' · '+n.share+'% quoted '+n.price+'d · observed '+n.observedUnit+(n.wageLiability===undefined?'':' · firm wage claims '+n.wageLiability+'d'));
  return ['OWNED PREMISES',...owned,'UNMAPPED HISTORICAL ACCOUNTS',...unmapped,'ACQUIRED TITLE NOTICES',...learned,'OWN DECISIONS',...(p.premiseDecisions||[]).slice(-8).map(d=>d.unit+' '+d.kind+' '+d.outcome+' '+d.amount+'d')].join('\n');
 }

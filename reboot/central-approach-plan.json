@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "planned-central-approach:market-iron:01",
+  "status": "proposed-not-approved-not-traversable",
+  "description": "Fictional explicit central crossing approach plan. No runtime state, title, permit, route or funded work is created by this specification.",
+  "sourceSpatialSchema": 2,
+  "sourceGeometrySha256": "4638d659143f1d21d3771eb8c020182ce942ee4867a41e6d781d11c29ae36313",
+  "crossing": {
+    "kind": "central",
+    "reservedSpan": [{"x":0,"y":9},{"x":0,"y":-9}],
+    "requiredCompletedBridgeContractKind": "central",
+    "requiredHistoricalTitleMatch": "actual bridge owning firm and completed construction contract reference",
+    "namedService": "proposed deliberate walking passage over completed connected crossing",
+    "existingRepresentativeCapacity": 24,
+    "existingOpeningTollPence": 2
+  },
+  "north": {
+    "ward": 3,
+    "gateNodeId": "ward:3:gateway:2",
+    "gatePoint": {"x":-11.6,"y":24},
+    "existingRoadEdgeId": "ward:2:gateway:3|ward:3:gateway:2",
+    "existingRoadSegmentIndex": 3,
+    "bankAttachment": {"x":0,"y":17},
+    "reusedRoadFromGate": [{"x":-11.6,"y":24},{"x":-11.6,"y":17},{"x":0,"y":17}],
+    "proposedApproachFromBank": [{"x":0,"y":17},{"x":0,"y":9}],
+    "futureBankNodeId": "crossing:central:north-bank",
+    "futureSpanNodeId": "crossing:central:north-span"
+  },
+  "south": {
+    "ward": 4,
+    "gateNodeId": "ward:4:gateway:3",
+    "gatePoint": {"x":80.4,"y":-26},
+    "existingRoadEdgeId": "ward:3:gateway:4|ward:4:gateway:3",
+    "existingRoadSegmentIndex": 5,
+    "bankAttachment": {"x":0,"y":-17},
+    "reusedRoadFromGate": [{"x":80.4,"y":-26},{"x":80.4,"y":-17},{"x":0,"y":-17}],
+    "proposedApproachFromBank": [{"x":0,"y":-17},{"x":0,"y":-9}],
+    "futureBankNodeId": "crossing:central:south-bank",
+    "futureSpanNodeId": "crossing:central:south-span"
+  },
+  "proposedClearanceHalfWidthAuthoredMetres": 3.6,
+  "proposedAuthority": {
+    "status": "requires-explicit-new-plan-approval",
+    "proposedGrantor": "municipality",
+    "rightOfWayId": "proposed-central-approach-right:01",
+    "proposedRightPricePence": 40,
+    "actualGrantee": "registered bridge-owning firm at voluntary commission",
+    "approvalEvidenceRequired": "separately authorized right-of-way and actual title/owner consent; no existing municipal title inferred from spatial artwork"
+  },
+  "proposedConstruction": {
+    "id": "proposed-central-approach-pair",
+    "targetKind": "crossing-approach",
+    "material": "timber",
+    "materialLots": 4,
+    "materialPricePencePerLot": 10,
+    "materialCostPence": 40,
+    "crew": 2,
+    "weeks": 4,
+    "workDaysPerWeek": 5,
+    "plannedWorkerDays": 40,
+    "dayRatePence": 2,
+    "labourEscrowPence": 80,
+    "contractTotalPence": 120,
+    "estimateBasis": "deliberate fictional initial budget using existing small construction template, not a historical engineering cost estimate",
+    "activation": "actual new funded and paid approach contract plus actual completed matching bridge contract, valid rights and geometry"
+  },
+  "proposedRoute": {
+    "edgeId": "ward:3:gateway:2|ward:4:gateway:3",
+    "kind": "new-explicit-parallel-bridge-route",
+    "fromWard": 3,
+    "toWard": 4,
+    "timeBasis": "proposal: calibrate new centre-to-centre route against current same-ward-pair Crown four-unit walk; no current metre calibration claimed",
+    "proposedDurationQuarterHours": 3,
+    "capacitySemantics": "requires deliberate new convention: actual named passages and a distinct representative traffic stream share existing physical capacity, not two full capacity allocations",
+    "feeAuthority": "existing active bridge firm title and actual published toll; actual named passage charged once on real reservation/departure to entitled firm",
+    "routeChoice": "Crown remains available; paid alternative appears only after complete approval/payment/topology validation; no automatic project or route preference",
+    "legacyHarbour": "unchanged, unconnected; no separate approach authorized"
+  }
+}

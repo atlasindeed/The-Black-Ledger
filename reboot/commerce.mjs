@@ -1,3 +1,4 @@
+import {controllingOwnerId} from './title-holder.mjs';
 import {FOUND_CAPITAL} from './business-judgment.mjs';
 import {availableCommercialSite,claimCommercialSite,releasableCommercialSite,releaseCommercialSite} from "./property-sites.mjs";
 import {stockCapacity} from './carrying.mjs';
@@ -126,7 +127,7 @@ export function controls(s, p, b) {
   return (
     b &&
     !b.closed &&
-    (b.corporate ? s.orgs[b.org]?.leader === p.id : b.owner === p.id)
+    controllingOwnerId(s,"firm",b) === p.id
   );
 }
 export function order(s, p, b, qty) {
@@ -178,8 +179,8 @@ export function personal(s, p, cmd, k, qty) {
     check(
       bag.stock[item] >= qty &&
         s.demand[k] >= qty &&
-        s.town.cash >= price * qty,
-      "Insufficient inventory or remaining demand",
+        (s.criminalMarkets?customersFor(s,item,price,p).length>=qty:s.town.cash>=price*qty),
+      "Insufficient inventory or remaining funded demand",
     );
   if (buying) {trade(s.region,bag,item,price,qty);exchangeShipment(s,item,p,qty,price*qty,"individual purchase");}
   else {

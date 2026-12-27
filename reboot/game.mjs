@@ -1,4 +1,12 @@
-import {ordinaryToolAction} from './ordinary-tool.mjs';
+import {prepareCentralApproach} from './central-approach-action.mjs';
+import {POSTED_WORK_COMMANDS,preparePostedWorkOffer} from './posted-work-offers.mjs';
+import {settleCorporateCustody} from './corporate-custody.mjs';
+import {prepareVentureExpansion} from './venture-expansion.mjs';
+import {beneficialTitleAccount,heldRepresentative,personalFirmTitle} from './title-holder.mjs';
+import {aggregateEmploymentEvidence} from './aggregate-employment-evidence.mjs';
+import {closeAggregateRegionalFood} from './aggregate-regional-food.mjs';
+import {settleAutonomousRepairDemand} from './autonomous-repair.mjs';
+import {ordinaryToolAction,settleOrdinaryToolDemand} from './ordinary-tool.mjs';
 import {requestDurableRepair,expireRepairRequests} from './durable-repair.mjs';
 import {visitWorkshop} from './workshops.mjs';
 import {SELLER_ASK_COMMANDS,prepareSellerAsk} from './seller-commodity-ask.mjs';
@@ -25,6 +33,8 @@ import {publishProvisionSearches} from './provision-demand.mjs';
 import {prepareKinProvision} from './kin-provision.mjs';
 import {payNamedWage,payNamedDividend} from './named-income.mjs';
 import {settleLocalTextile,prepareLocalTextileOrders,closeLocalTextileBudget} from './local-textile.mjs';
+import {beginAggregateRegionalTextiles,acquireAggregateFibre,exportAggregateTextiles,closeAggregateRegionalTextiles} from './aggregate-regional-textiles.mjs';
+import {settleStandingFirmClaims,outstandingFirmWages} from './standing-firm-claims.mjs';
 import {settleStandingPayroll} from './standing-payroll.mjs';
 import {requestHouseholdRelief} from './household-relief.mjs';
 import {FORMATION_COMMANDS,prepareFormation,formationEnabled} from "./formation.mjs";
@@ -52,7 +62,7 @@ import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, invest
 import {settleWardFinance} from './ward-finance.mjs';
 import {capitalBalances} from './ledger-accounts.mjs';
 import {enablePoolLedger} from './pool-ledger.mjs';
-import { seedWardJobs, wardWorkers, prepareWardJob, WARD_JOB_COMMANDS, wardFood, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
+import { seedWardJobs, wardWorkers, prepareWardJob, WARD_JOB_COMMANDS, wardFood, settlePooledRegionalFood, settleNewBreadProvision, settleLateTransitProvision, settleLateEstablishedKinProvision, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
 import { seedGenealogy, ensureGenealogy } from './genealogy.mjs';
 import { initSocial, foundFamilies, socialAction, socialParticipants, socialMarriage, socialWeek, leaveCity, known, available, onVisit, prepareProfileEncounter, completeProfileEncounter } from "./social.mjs";
 import { initPopulationHealth } from "./health.mjs";
@@ -237,6 +247,7 @@ export function census(s) {
     aggregate,
     named,
     employed: aggregate + named,
+    ...(s.aggregateEmploymentReporting===true?{employment:aggregateEmploymentEvidence(s,{aggregate,named,employed:aggregate+named})}:{}),
     open: s.firms.filter((b) => !b.closed).length,
     money: capitalBalances(s).total,
   };
@@ -256,24 +267,25 @@ function commerce(s) {
   s.publicPayroll=0; // actual public receipts and salaries settle through civicWeek
   s.portWages = 0;
   resetWardFood(s);
-  region.stock.fibre = 400;
+  const aggregateRegionalTextiles=beginAggregateRegionalTextiles(s);
+  if(!aggregateRegionalTextiles)region.stock.fibre = 400;
   const localTextileOrders=s.clock?prepareLocalTextileOrders(s):null;
   for (const [i,w] of s.wards.entries()) {
     const opening=w.cash,openingTextiles=w.stock.textiles||0;
     const lots = w.workers / 50;
-    const raw = trade(region, w, "fibre", 100, lots,"cooperative fibre inputs");
+    const raw = aggregateRegionalTextiles?acquireAggregateFibre(s,i,aggregateRegionalTextiles):trade(region, w, "fibre", 100, lots,"cooperative fibre inputs");
     const inputCosts=opening-w.cash,afterInputs=w.cash;
     w.stock.fibre -= raw;
     w.stock.textiles = (w.stock.textiles||0)+raw;
     const domestic=s.clock?settleLocalTextile(s,i,localTextileOrders[i]):{lots:0,paid:0};
     const beforeExport=w.cash;
-    const exported=trade(w, region, "textiles", 300, w.stock.textiles,"cooperative textile exports");
+    const exported=aggregateRegionalTextiles?exportAggregateTextiles(s,i,aggregateRegionalTextiles):trade(w, region, "textiles", 300, w.stock.textiles,"cooperative textile exports");
     const exportReceipts=w.cash-beforeExport;
     s.exports += exported;
-    region.stock.textiles = 0; // external consumption; tracked as exported lots
+    if(!aggregateRegionalTextiles)region.stock.textiles = 0; // legacy aggregate external consumption
     const budget=Math.min(w.cash, raw * 200);
     const labor=s.clock?wardWorkers(s,i,raw,budget):{workers:[],wage:0};
-    const aggregateWages=pay(w,town,budget-labor.wage,"aggregate cooperative payroll");
+    const aggregateWages=pay(w,town,Math.min(w.cash,budget-labor.wage-(labor.earnedDutyBudgetApplied??0)),"aggregate cooperative payroll");
     // Preserve the original pre-play opening settlement; playable weeks use
     // exact funded portions rather than buying anonymous whole lots first.
     let meals;
@@ -284,9 +296,11 @@ function commerce(s) {
       meals={portions:food*50,namedConsumed:0,paid:0,customers:[],aggregateConsumed:food*50};
     }
     productionRecord(s,i,{raw,produced:raw,exported,...(s.clock?{domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})}:{}),aggregateWages,...labor,...meals});
-    settleWardFinance(w,s.week,{opening,inputCosts,exportReceipts,namedPayroll:labor.wage,aggregatePayroll:aggregateWages,rawLots:raw,exportedLots:exported,openingTextiles,domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})});
+    settleWardFinance(w,s.week,{opening,inputCosts,exportReceipts,namedPayroll:labor.wage,aggregatePayroll:aggregateWages,...(labor.earnedDutyPayroll?{earnedDutyPayroll:labor.earnedDutyPayroll,earnedDutyBudgetApplied:labor.earnedDutyBudgetApplied}:{}),rawLots:raw,exportedLots:exported,openingTextiles,domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})});
   }
-  if(s.clock){closeLocalTextileBudget(s,localTextileOrders);finishStapleRetail(s);settleCityFootwear(s);expireRepairRequests(s);forwardOrderWeek(s);}
+  settlePooledRegionalFood(s);
+  if(aggregateRegionalTextiles)closeAggregateRegionalTextiles(s,aggregateRegionalTextiles);
+  if(s.clock){closeLocalTextileBudget(s,localTextileOrders);finishStapleRetail(s);settleCityFootwear(s);settleOrdinaryToolDemand(s);expireRepairRequests(s);settleAutonomousRepairDemand(s);forwardOrderWeek(s);}
 }
 const shiftWage=(p,b)=>b.rate + Math.min(6, p.skill) + 2 * p.school + (p.house && b.house ? 4 : 0);
 function work(s, b, p) {
@@ -310,11 +324,13 @@ function work(s, b, p) {
   );
 }
 function operate(s, b, rng) {
+  if(settleCorporateCustody(s,b))return;
   const { town, region, people } = s;
   // Preserve legacy campaign accounting; full-world ordinary physical bread has explicit end-buyer records.
   const observedBreadOnly=!!s.clock&&s.incidentResponsePolicy&&s.premiseWorld?.enabled&&b.market==='bread'&&lawfulStandaloneFirm(b);
   if (b.closed) {
     b.sales = 0;
+    settleStandingFirmClaims(s,b);
     if(s.premiseWorld?.enabled)return; // no involuntary title transfer
     if (--b.closed === 0) {
       const investor = people.find(
@@ -408,6 +424,7 @@ function operate(s, b, rng) {
     // Grain lots yield a physical household stock under the campaign clock; legacy
     // bootstrap accounting also uses a generic bundle. Trained labour raises yield.
     b.loaves = units * (crew.length ? 8 : 4);
+    settleNewBreadProvision(s,b);
   }
   let customer = town,
     amount = units * price;
@@ -442,7 +459,7 @@ function operate(s, b, rng) {
   if(observedBreadOnly)b.sales=Object.entries(b.pending?.received||{}).filter(([k])=>earnedReceipts.has(k)).reduce((n,[,v])=>n+v,0);
   else if(serviced)b.sales=serviceAccounts(b).sales;
   else if(fundedFinal)b.sales=fundedLawfulOrder(b,customer,item,units,price,s.week,amount>0);
-  else b.sales = (b.market==="opium"||s.criminalMarkets&&controlled.has(b.market))&&customer===town?settleNamedRetail(s,"opium",b,units,price):pay(customer,b,Math.min(customer.cash,Math.max(0,amount)),"sales");
+  else b.sales = (b.market==="opium"||s.criminalMarkets&&controlled.has(b.market))&&customer===town?settleNamedRetail(s,b.market,b,units,price):pay(customer,b,Math.min(customer.cash,Math.max(0,amount)),"sales");
   if (b.client != null && b.sales){
     log(
       s,
@@ -486,6 +503,7 @@ function operate(s, b, rng) {
       fine,
     });
   }
+  settleStandingFirmClaims(s,b);
   b.net = observedBreadOnly?b.sales-Object.entries(b.pending?.spent||{}).filter(([k])=>k!=='dividend').reduce((n,[,v])=>n+v,0):(serviced?serviceAccounts(b).net:0)+b.cash - before - (b.shiftCost || 0);
   b.shiftCost = 0;
   // Distributions are earned from current operating surplus, not working
@@ -495,12 +513,12 @@ function operate(s, b, rng) {
   b.retainedEarnings=Math.max(0,(b.retainedEarnings||0)+b.net);
   const ordinary=Math.max(0,b.net);
   const special=s.week%13===0?Math.max(0,b.retainedEarnings-ordinary)*.5:0;
-  const pool=Math.floor(Math.min(b.retainedEarnings,ordinary+special,Math.max(0,b.cash-(b.branch?120:420)))*.8);
+  const pool=Math.floor(Math.min(b.retainedEarnings,ordinary+special,Math.max(0,b.cash-(b.branch?120:420)-outstandingFirmWages(b)))*.8);
   let distributed=0;
   for (const [id, share] of Object.entries(b.shares)) {
     const d = payNamedDividend(
       s,b,
-      b.corporate ? s.orgs[b.org] : people[id],
+      beneficialTitleAccount(s,"firm",b,id),
       Math.floor((pool * share) / 100),
       "firm",
     );
@@ -602,7 +620,7 @@ function tick(s) {
           !p.sick &&
           p.job === null &&
           !constructionOccupied(s,p) && !lawfulIndustryPaid(s,p) && implicitRecruitmentAllowed(s,p) &&
-          !s.firms.some((b) => b.owner === p.id),
+          !s.firms.some((b) => heldRepresentative(b,p)),
       ),
   );
   for (const b of rng.shuffle([...s.firms])) {
@@ -648,7 +666,11 @@ function tick(s) {
   informationWeek(s);
   civicWeek(s);
   transitWeek(s);
+  settleLateTransitProvision(s);
+  settleLateEstablishedKinProvision(s);
+  closeAggregateRegionalFood(s);
   if(s.clock)finishConstruction(s);
+  for(const b of s.firms)if(b.firmWageClaims?.length)settleStandingFirmClaims(s,b);
   closeBooks(s);
   syncPropertySites(s);
   syncPremises(s);
@@ -828,7 +850,7 @@ function perform(s, line) {
     case "loan":
       check(!p.debt, "Clear the old balance first");
       const credit =
-        p.cash >= 100 || s.firms.some((f) => f.shares[s.playerId]) ? 60 : 40;
+        p.cash >= 100 || s.firms.some((f) => personalFirmTitle(s,f,p)&&f.shares[s.playerId]) ? 60 : 40;
       pay(s.bank, p, credit);
       p.bankDebt = credit + 8;
       p.debt = credit + 8;
@@ -859,6 +881,8 @@ export function actAssociation(s,actor,line){
  advanceActor(s,actor,activity);
  return activity.action===INCIDENT_COMMAND?actor.incidentChoices?.at(-1):actor.associationNotice;
 }
+export function actVentureExpansion(s,p,line){requireActiveActor(s,p);const a=prepareVentureExpansion(s,p,line),before=p.lastVentureExpansion;advanceActor(s,p,a);return p.lastVentureExpansion&&p.lastVentureExpansion!==before?p.lastVentureExpansion:{status:'interrupted'};}
+export function actCentralApproach(s,p,line){requireActiveActor(s,p);const a=prepareCentralApproach(s,p,line),before=p.lastCentralApproach;advanceActor(s,p,a);return p.lastCentralApproach&&p.lastCentralApproach!==before?p.lastCentralApproach:{status:'interrupted'};}
 export function actDevelopment(s,p,line){requireActiveActor(s,p);const a=prepareDevelopment(s,p,line),before=a.action==='readdevelopment'?p.knownDevelopment?.[a.parcel]:p.lastDevelopment;advanceActor(s,p,a);const after=a.action==='readdevelopment'?p.knownDevelopment?.[a.parcel]:p.lastDevelopment;return after&&after!==before?after:{status:'interrupted'};}
 function completeFreightAction(s,p,activity,readAction,readKey,orderKey){
  const reading=activity.action===readAction,key=reading?readKey:orderKey,before=p[key];
@@ -934,7 +958,7 @@ export function actWardrobe(s,p,line){
 }
 export function actOrdinaryTool(s,actor,line){requireActiveActor(s,actor);return ordinaryToolAction(s,actor,line,actorAdvance(s));}
 export function actDurableRepair(s,actor,line){
- requireActiveActor(s,actor);const [cmd,id,...rest]=line.trim().split(/\s+/);if(cmd!=="requestrepair"||!id||rest.length)throw Error("requestrepair ITEM");return requestDurableRepair(s,actor,id,actorAdvance(s));
+ requireActiveActor(s,actor);const [cmd,id,facility,...rest]=line.trim().split(/\s+/);if(cmd!=="requestrepair"||!id||rest.length||facility!=null&&!/^\d+$/.test(facility))throw Error("requestrepair ITEM [FACILITY]");return requestDurableRepair(s,actor,id,actorAdvance(s),facility==null?null:Number(facility));
 }
 export function actPossession(s,actor,line){
  requireActiveActor(s,actor);
@@ -1017,6 +1041,7 @@ export function actTravelForActor(s,p,destination){requireActiveActor(s,p);const
 export function actSellerAsk(s,p,line){requireActiveActor(s,p);const a=prepareSellerAsk(s,p,line),before=a.action==='readcommodityask'?p.knownCommodityAsk?.[a.facility]:p.lastCommodityAsk;advanceActor(s,p,a);const after=a.action==='readcommodityask'?p.knownCommodityAsk?.[a.facility]:p.lastCommodityAsk;return after&&after!==before?after:{status:'interrupted'};}
 export function actBusinessInput(s,p,line){requireActiveActor(s,p);const a=prepareBusinessInput(s,p,line),before=a.action==='inspectbusinessinput'?p.knownBusinessInputs?.[a.buyer]:p.lastBusinessInput;advanceActor(s,p,a);const result=a.action==='inspectbusinessinput'?p.knownBusinessInputs?.[a.buyer]:p.lastBusinessInput;return result&&result!==before?result:{status:'interrupted'};}
 export function actProcessorCapital(s,p,line){requireActiveActor(s,p);const a=prepareProcessorCapital(s,p,line),f=s.industry.facilities[a.facility],before=p.lastProcessorCapital,priorOffer=f.processorCapital?.offer;advanceActor(s,p,a);const result=a.action==='offercapital'?f.processorCapital?.offer:p.lastProcessorCapital;return result&&result!==(a.action==='offercapital'?priorOffer:before)?result:{status:'interrupted'};}
+export function actPostedWorkOffer(s,p,line){requireActiveActor(s,p);const a=preparePostedWorkOffer(s,p,line),before=p.lastPostedWorkOffer;advanceActor(s,p,a);return p.lastPostedWorkOffer&&p.lastPostedWorkOffer!==before?p.lastPostedWorkOffer:{status:'interrupted'};}
 export function actTransitWage(s,p,line){requireActiveActor(s,p);const a=prepareTransitWage(s,p,line),before=p.lastTransitWageDecision;advanceActor(s,p,a);return p.lastTransitWageDecision&&p.lastTransitWageDecision!==before?p.lastTransitWageDecision:{status:'interrupted'};}
 export function actTransitExit(s,p,line){requireActiveActor(s,p);const a=prepareTransitExit(s,p,line),key=a.action==='transitapply'?'transitApplication':a.action==='transitjobs'?'lastTransitObservation':'transitExit',before=p[key];advanceActor(s,p,a);return p[key]&&p[key]!==before?p[key]:{status:'interrupted'};}
 export function actOutletPayroll(s,p,line){
@@ -1034,11 +1059,14 @@ function actCore(s, line) {
  if(FREIGHT_ACTIONS.has(cmd))return actOrdinaryFreight(s,p,line);
  if(SOURCE_COMMANDS.has(cmd))return actSource(s,p,line);
   if(DEVELOPMENT_COMMANDS.has(cmd))return actDevelopment(s,p,line);
+  if(cmd==='buildapproach')return actCentralApproach(s,p,line);
+  if(s.ordinaryVentureExpansion&&cmd==='expand')return actVentureExpansion(s,p,line);
   if(STAFFED_EDUCATION_COMMANDS.has(cmd))return actStaffedEducation(s,p,line);
   if(cmd==='fundstall')return actOutletPayroll(s,p,line);
   if(processorCapitalCommands.has(cmd))return actProcessorCapital(s,p,line);
   if(businessInputCommands.has(cmd))return actBusinessInput(s,p,line);
   if(SELLER_ASK_COMMANDS.has(cmd))return actSellerAsk(s,p,line);
+  if(POSTED_WORK_COMMANDS.has(cmd))return actPostedWorkOffer(s,p,line);
   if(TRANSIT_EXIT_COMMANDS.has(cmd))return actTransitExit(s,p,line);
   if(TRANSIT_WAGE_COMMANDS.has(cmd))return actTransitWage(s,p,line);
   if(cmd==='searchprovision')return actProvisionSearch(s,p,line);

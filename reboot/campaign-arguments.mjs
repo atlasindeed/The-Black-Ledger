@@ -1,3 +1,4 @@
+import {campaignExperiments,selectCampaignExperiments} from './campaign-experiments.mjs';
 const flags = Object.freeze({
   '--association-world': 'assoc',
   '--premise-world': 'pw',
@@ -10,6 +11,7 @@ const flags = Object.freeze({
   '--workshop-pilot': 'competitiveWorkshops',
   '--ordinary-tools': 'ordinaryTools',
   '--prototype': 'prototype',
+  '--integrated-experimental': 'integratedExperimental',
   '--help': 'help',
 });
 
@@ -24,6 +26,7 @@ export function campaignSeed(value) {
 export function parseCampaignArguments(args) {
   const options = Object.fromEntries(Object.values(flags).map(name => [name, false]));
   let seed = 1851, path, seenSeed = false, positionalOnly = false;
+  const experiments=[];
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (!positionalOnly && arg === '--') {
@@ -32,6 +35,8 @@ export function parseCampaignArguments(args) {
       if (seenSeed) throw Error('Duplicate option --seed');
       seed = campaignSeed(args[++i]);
       seenSeed = true;
+    } else if (!positionalOnly && arg === '--experiment') {
+      experiments.push(args[++i]);
     } else if (!positionalOnly && Object.hasOwn(flags, arg)) {
       const flag = flags[arg];
       if (options[flag]) throw Error('Duplicate option ' + arg);
@@ -44,7 +49,9 @@ export function parseCampaignArguments(args) {
       path = arg;
     }
   }
-  return { seed, path: path ?? 'blackwater.save.json', ...options };
+  const selected=selectCampaignExperiments(experiments);
+  if(selected.length&&!options.integratedExperimental)throw Error('--experiment requires a fresh --integrated-experimental profile');
+  return { seed, path: path ?? 'blackwater.save.json', ...options, ...(selected.length?{experiments:selected}:{}) };
 }
 
-export const campaignUsage = 'Usage: node reboot/play.mjs [SAVE] [--seed INTEGER] [--full-world | --prototype] [options]\nUse -- before a save path beginning with a dash. Options: ' + Object.keys(flags).join(', ');
+export const campaignUsage = 'Usage: node reboot/play.mjs [SAVE] [--seed INTEGER] [--full-world | --prototype | --integrated-experimental] [options]\nUse -- before a save path beginning with a dash. Options: ' + Object.keys(flags).join(', ') + '\nOptional experiments (fresh integrated profile only): repeat --experiment NAME; '+Object.keys(campaignExperiments).join(', ');

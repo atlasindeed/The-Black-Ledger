@@ -8,6 +8,7 @@ var packet={}
 var selected_ward=-1
 var selected_site=""
 var feedback=""
+var ward_picker:OptionButton
 var walk_button:Button
 var back_button:Button
 const MAP_BOX=Rect2(26,92,910,650)
@@ -16,6 +17,16 @@ const GOLD=Color("c5a877")
 const PAPER=Color("e9ddc4")
 func _ready():
  mouse_filter=Control.MOUSE_FILTER_STOP
+ # A public ward selector uses exactly the same selection as clicking the
+ # diagram. Inspection remains free and only adjacent wards can be walked to.
+ ward_picker=OptionButton.new()
+ ward_picker.position=Vector2(957,623)
+ ward_picker.size=Vector2(300,29)
+ ward_picker.fit_to_longest_item=false
+ ward_picker.allow_reselect=true
+ ward_picker.tooltip_text="Inspect a ward; only adjacent wards are walkable."
+ ward_picker.item_selected.connect(choose_ward)
+ add_child(ward_picker)
  walk_button=Button.new()
  walk_button.position=Vector2(957,656)
  walk_button.size=Vector2(300,39)
@@ -27,6 +38,7 @@ func _ready():
  back_button.text="Return to the scene"
  back_button.pressed.connect(return_requested.emit)
  add_child(back_button)
+ sync_ward_picker()
 func show_packet(p,message):
  packet=p if p is Dictionary else {}
  feedback=message
@@ -36,6 +48,7 @@ func show_packet(p,message):
  for row in packet.get("plots",[]):
   if row.get("development",{}).get("parcelId","capture-none")==selected_site:selected_site=row.siteId;break
  update_buttons()
+ sync_ward_picker()
  queue_redraw()
 func project(p):
  var b=packet.bounds
@@ -69,6 +82,8 @@ func update_buttons():
  if not is_instance_valid(walk_button):return
  walk_button.text="Walk to "+selected_ward_name() if can_walk() else "Choose an adjacent ward"
  walk_button.disabled=not can_walk()
+ # A disabled Walk button must not be a keyboard stop.
+ walk_button.focus_mode=Control.FOCUS_NONE if walk_button.disabled else Control.FOCUS_ALL
 func request_walk():
  if can_walk():walk_requested.emit(str(selected_ward))
 func select_plot_at(at):
@@ -78,6 +93,7 @@ func select_plot_at(at):
    selected_site=record_key(p)
    selected_ward=int(p.ward)
    update_buttons()
+   sync_ward_picker()
    queue_redraw()
    return
  var closest=INF
@@ -88,6 +104,7 @@ func select_plot_at(at):
    selected_ward=int(w.id)
  selected_site=""
  update_buttons()
+ sync_ward_picker()
  queue_redraw()
 func _gui_input(event):
  if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
@@ -96,6 +113,39 @@ func _gui_input(event):
  if event.is_action_pressed("ui_cancel"):
   return_requested.emit()
   accept_event()
+func sync_ward_picker():
+ if not is_instance_valid(ward_picker):return
+ ward_picker.clear()
+ for row in packet.get("wards",[]):
+  var id=int(row.id)
+  var suffix=" · here" if id==int(packet.ward) else (" · adjacent" if packet.adjacent.any(func(w):return int(w)==id) else " · inspect only")
+  ward_picker.add_item(str(row.name)+suffix,id)
+ var at=ward_picker.get_item_index(selected_ward)
+ ward_picker.select(at)
+ ward_picker.disabled=ward_picker.item_count==0
+ ward_picker.focus_mode=Control.FOCUS_NONE if ward_picker.disabled else Control.FOCUS_ALL
+ map_focus_links()
+ # A completed walk makes the selected ward current. Return the keyboard
+ # to selection if the previously focused Walk button is now unavailable.
+ if walk_button.disabled and not ward_picker.disabled and (walk_button.has_focus() or get_viewport().gui_get_focus_owner()==null):
+  ward_picker.grab_focus()
+func map_focus_links():
+ # Cycle within the map instead of tabbing through actions on the covered scene.
+ ward_picker.focus_next=ward_picker.get_path_to(walk_button if can_walk() else back_button)
+ ward_picker.focus_previous=ward_picker.get_path_to(back_button)
+ walk_button.focus_next=walk_button.get_path_to(back_button)
+ walk_button.focus_previous=walk_button.get_path_to(ward_picker)
+ back_button.focus_next=back_button.get_path_to(ward_picker)
+ back_button.focus_previous=back_button.get_path_to(walk_button if can_walk() else ward_picker)
+func focus_ward_picker():
+ if is_instance_valid(ward_picker) and not ward_picker.disabled:ward_picker.grab_focus()
+func choose_ward(index:int):
+ if index<0 or index>=ward_picker.item_count:return
+ selected_ward=ward_picker.get_item_id(index)
+ selected_site=""
+ update_buttons()
+ map_focus_links()
+ queue_redraw()
 func line_text(at,value,color=INK,fontsize=16):
  draw_string(ThemeDB.fallback_font,at,str(value),HORIZONTAL_ALIGNMENT_LEFT,-1,fontsize,color)
 func _draw():

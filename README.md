@@ -28,6 +28,12 @@ Requires Python 3, Node.js 22 or later and Godot 4.8 for the native source clien
 
 The native launcher restores the asset pack and creates or resumes your local save. Open the Daybook or city map to choose your next activity. The source release requires the installed tools above. See [native source instructions](presentation/living/README.md).
 
+**Economic simulation preview:** Create the current integrated v3 campaign with `node reboot/prototype-launch.mjs blackwater-experimental.json 1851 --integrated-experimental`. Open that same save in the native client with `node presentation/living/launch.mjs --life-save /absolute/path/blackwater-experimental.json`. See the [campaign experiments](reboot/README.md#select-additional-experiments) and [simulation evidence](reboot/simulation-integrations-report.md).
+
+For the experimental etched view, run `node presentation/living/launch.mjs --relief`. Browse people, inspect local counters and visit an observed frontage from the same save. Add `--reduced-motion` to skip plate turns. [Native relief gallery and replay](presentation/living/evidence/relief-pass/README.md).
+
+[Follow two lives for seven days](presentation/living/evidence/first-week/README.md). Kit can take a regular post or make ends meet on casual shifts. Review a Street Book choice for free and see how a single decision can put next week’s rent at risk.
+
 ## What you can do
 
 - Find work, earn wages, rent a room and make a living.
@@ -44,10 +50,11 @@ Seven standalone games draw on Blackwater’s simulated history: [The Missing He
 
 ## A city drawn in ink
 
-Modular Victorian buildings, characters and interiors bring Blackwater to life in a printed-ink style. The city view follows registered properties as businesses change and construction is completed. Explore contextual scenes at workplaces and the market.
-[![The opening life: street, Night Jar, market and home](docs/gallery/living-prototype.jpg)](docs/gallery/living-prototype.jpg)
+[![Kit on shift at the Night Jar and buying bread in Market Ward](presentation/living/evidence/december-opening/opening.jpg)](presentation/living/evidence/december-opening/README.md)
 
-*Godot desktop screenshots from the opening life: street scenes, the Night Jar, work, shopping and a place to sleep.*
+*Two native Godot captures from the same sixpence life. Kit works at the Night Jar, then buys bread with earned wages.*
+
+The registered view draws 50 of the opening city's 65 records. The remaining footprints need models. A separate paid construction replay adds one building after the workers finish it. The dense waterfront study is illustrative artwork.
 
 ## Development
 

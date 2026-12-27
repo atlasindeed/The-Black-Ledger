@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "stocks": [
+    ["plaster", []],
+    ["water", ["water"]],
+    ["paving", ["road","curb","paving","granite","granite_dark"]],
+    ["grass", ["land"]],
+    ["ink", ["ink","inksoft","shadow","waterline","pupil","dark"]],
+    ["foliage", ["tree","leaflight"]],
+    ["masonry", ["brick","brick1","brick2","brick3","bricklight","mortar"]],
+    ["roof", ["slate","slate2","tile","roof","roof2"]],
+    ["cloth", ["canvas","sack","stripe","linen"]],
+    ["skin", []],
+    ["timber", ["wood","woodlight","pier","darkwood","oak","weathered_board","board"]],
+    ["glass", ["glass","lit"]],
+    ["metal", ["metal","iron","brass","coal"]],
+    ["hair", []],
+    ["bread", ["bread"]],
+    ["stone", ["stone"]]
+  ],
+  "tints": {"627b79":"water","a9a18a":"land","8f8675":"paving","77756d":"road","665e52":"pier","524b43":"iron","b0a38b":"stone","887963":"paving"},
+  "lanterns": {
+    "market": [[-4.55,0.065,-2.8],[1.96,0.065,-3.43]],
+    "street": [[1.57,0.0,4.83]],
+    "waterfront": [[-22,0.12,-3.68],[-5,0.12,-3.68],[12,0.12,-3.68],[29,0.12,-3.68]]
+  },
+  "gas": {
+    "market": [5.45,1.86],
+    "waterfront": [6.4,3.15],
+    "street": [5.2,1.18],
+    "interior": [4.7,1.45]
+  },
+  "rooms": ["bakery","tavern","gaming","warehouse","lodging"],
+  "fixtures": {
+    "anchor_lamp": [0,0.47,0],
+    "anchor_lamp_a": [0,0.47,0],
+    "anchor_lamp_b": [0,0.47,0],
+    "anchor_sconce": [0.30,0.12,0],
+    "anchor_warm_sconce": [0.30,0.12,0]
+  },
+  "tones": {
+    "day": ["f3e5c9","778895","9d9a8e","f6ebdc","d4dded"],
+    "dusk": ["d5ad87","45586f","686371","ffcf9f","a8b9d0"],
+    "night": ["6c7884","182536","393d4c","b4c8e2","a6b9cf"]
+  }
+}

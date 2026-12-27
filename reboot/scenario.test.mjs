@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {start,act,census,advanceWorld} from './game.mjs';import {streetCourtship} from './scenario-courtship.mjs';import {socialView,socialClass,known,visiblePeople,shortProfile} from './social.mjs';import {load} from './save.mjs';import {calendar} from './clock.mjs';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';
+import {start,act,census,advanceWorld} from './game.mjs';import {streetCourtship} from './scenario-courtship.mjs';import {socialView,socialClass,known,visiblePeople,shortProfile} from './social.mjs';import {load,save} from './save.mjs';import {calendar} from './clock.mjs';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';
 function seekPublic(s,predicate){
  const p=s.people[s.playerId],places=['market','garden','reading-room'];
  for(let i=0;i<300;i++){if(predicate())return;
@@ -20,3 +20,30 @@ test('a rented household pays subsequent rent from willing spouses without ficti
 // Reuse the pre-existing fictional merchant regression, not a new simulation or a new route.
 import { replay } from "./replay-timing.mjs";
 test("meeting an NPC does not lock the player into a romance or isolate another career",()=>{const s=start(1851),p=s.people[0],money=census(s).money,path=streetCourtship(1851).commands;for(const command of path.slice(0,path.indexOf("meet 18")+1))act(s,command);assert.equal(p.cash,6);assert.ok(known(p,s.people[18]));act(s,"sleep 2");for(const command of "loan,purchase hashish 6,sell hashish 6,purchase opium 8,sell opium 8,found hashish 2,hire 14,order 14 8,price 14 19,supply 14 on,found opium 3,hire 15,order 15 5,price 15 24,supply 15 on,wait 2".split(","))replay(s,command);assert.equal(s.playerId,0);assert.ok(known(p,s.people[18]));assert.equal(p.partner,undefined);assert.ok(s.firms.some(f=>f.market==="opium"&&f.owner===p.id));assert.equal(census(s).money,money);});
+
+test('cash gifts record payer, payee and category exactly once; refused offers move no money',()=>{
+ const path=streetCourtship(1851).commands,index=path.findIndex(c=>c.startsWith('gift '));
+ assert.ok(index>=0);
+ const cmd=path[index],[,target,value]=cmd.split(' '),qId=Number(target),amount=Number(value);
+ const opening=start(1851);
+ for(const c of path.slice(0,index))act(opening,c);
+ const dir=mkdtempSync(tmpdir()+'/gift-ledger-');
+ try{
+  for(const declined of [false,true]){
+   const s=structuredClone(opening),p=s.people[s.playerId],q=s.people[qId];
+   // Controlled second case: same real encounter, a recipient who dislikes the donor.
+   if(declined)q.trust[p.id]=-1;
+   const balances=[p.cash,q.cash],money=census(s).money,count=s.events.length;
+   act(s,cmd);
+   const gifts=s.events.slice(count).filter(e=>e[2].kind==='gift');
+   assert.equal(gifts.length,1);
+   const facts=gifts[0][2],paid=declined?0:amount;
+   assert.deepEqual(facts.actors,[p.id,q.id]);
+   assert.equal(facts.category,'gift');assert.equal(facts.payer,p.id);assert.equal(facts.payee,q.id);
+   assert.equal(facts.offered,amount);assert.equal(facts.amount,paid);assert.equal(!!facts.declined,declined);
+   assert.deepEqual([p.cash,q.cash],[balances[0]-paid,balances[1]+paid]);
+   assert.equal(census(s).money,money);
+   const file=dir+'/'+declined+'.json';save(s,file);assert.deepEqual(load(file),s);
+  }
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

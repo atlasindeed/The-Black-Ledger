@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {startPrototype} from './prototype-profile.mjs';
+import {purchaseDurable,verifyPossessions} from './possessions.mjs';
+import {durableReplacementDue} from './durable-lifecycle.mjs';
+import {census} from './game.mjs';
+const vessel={product:'earthenware',label:'Household vessel',slot:null,serviceWeeks:156};
+for(const seed of [1851,1853])test('paid ordinary household replacement retains retirement provenance, not duplicate stock '+seed,()=>{
+ const s=startPrototype(seed),p=s.people.find(p=>!p.dead&&!p.departed&&!p.rep&&p.age>=18&&p.cash>=12&&!p.durables?.some(x=>x.item===vessel.product));
+ assert.ok(p);
+ // Finite controlled stock fixture; natural campaign evidence is separate.
+ s.region.stock.earthenware=3;
+ const money=census(s).money;
+ const buy=(replaceExpiredHousehold=false)=>purchaseDurable(s,{payer:p,seller:s.region,definition:vessel,price:3,household:true,replaceExpiredHousehold});
+ const old=buy(),before=p.cash;const remaining=s.region.stock.earthenware;
+ s.week=old.replaceWeek-1;
+ const young=structuredClone(s);const y=young.people[p.id];
+ purchaseDurable(young,{payer:y,seller:young.region,definition:vessel,price:3,household:true,replaceExpiredHousehold:true});
+ assert.equal(y.durables.filter(x=>x.item===vessel.product).length,2);assert.equal(young.retiredPossessions,undefined);
+ s.week=old.replaceWeek;
+ assert.equal(durableReplacementDue(s,p,vessel),true);
+ const manual=structuredClone(s),m=manual.people[p.id];
+ purchaseDurable(manual,{payer:m,seller:manual.region,definition:vessel,price:3,household:true});
+ assert.equal(m.durables.filter(x=>x.item===vessel.product).length,2);assert.equal(manual.retiredPossessions,undefined);
+ const inaccessible=structuredClone(s),i=inaccessible.people[p.id];const moved=i.durables.find(x=>x.item===vessel.product);moved.ward=(moved.ward+1)%s.wards.length;
+ purchaseDurable(inaccessible,{payer:i,seller:inaccessible.region,definition:vessel,price:3,household:true,replaceExpiredHousehold:true});
+ assert.equal(i.durables.filter(x=>x.item===vessel.product).length,2);assert.equal(inaccessible.retiredPossessions,undefined);
+ const bought=buy(true);
+ assert.equal(p.cash,before-3);assert.equal(s.region.stock.earthenware,remaining-1);assert.equal(p.durables.filter(x=>x.item===vessel.product).length,1);assert.equal(bought.replaced,old.id);
+ const r=s.retiredPossessions.household[old.id];
+ assert.equal(r.replacedBy,bought.id);assert.equal(r.owner,p.id);assert.equal(r.paid,3);assert.equal(r.history.at(-1).type,'retired');assert.equal(r.item,vessel.product);assert.equal(verifyPossessions(s),true);assert.equal(census(s).money,money);
+});

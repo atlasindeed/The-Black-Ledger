@@ -72,10 +72,10 @@ function summary(s, b) {
     "\n[" + b.id + "] " + business(s, b) + (b.closed ? " · CLOSED" : ""),
   );
   const manager =
-    b.plan && p?.job !== b.id ? "vacant" : p.name + (p.sick ? " (ill)" : "");
+    b.corporateCustody||b.plan && p?.job !== b.id ? "vacant" : p.name + (p.sick ? " (ill)" : "");
   console.log(
     (b.corporate
-      ? "Held by " + group(s, b.org) + " through " + person(s, b.owner)
+      ? "Held by " + group(s, b.org) + (b.corporateCustody?" in dormant custody":" through " + person(s, b.owner))
       : "Owner " + person(s, b.owner)) +
       " · manager " +
       manager +
@@ -170,6 +170,7 @@ export function portfolio(s, line) {
     console.log('Standing payroll · week '+v.week+' · '+v.access);
     if(v.access==='business ledger')console.log('Actual wages '+v.paid+'d · rent '+v.rent+'d');
     for(const x of v.employees)console.log(x.name+' · '+x.paid+'d paid / '+x.due+'d due · '+(x.recordedWorkUnits===null?'no calendar record':x.recordedWorkUnits+' recorded work units'));
+    for(const c of v.claims??[])console.log((s.people[c.person]?.name??'Recorded resident')+' · week '+c.earnedWeek+' earned wage claim · '+c.paid+'d paid / '+c.amount+'d claimed · '+c.outstanding+'d outstanding');
     return true;
   }
   if (!["books", "inspect"].includes(cmd)) return false;

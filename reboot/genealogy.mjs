@@ -116,12 +116,38 @@ export function kinship(s,p,q){
   if(p.marriages?.includes(q.id))return 'former spouse';
   return null;
 }
+// Recorded direct legal lineage can extend past the close-kin horizon used by
+// social rules. Traverse each direction separately; keep shortest distances
+// and never revisit an identity, even with repeated branches or a corrupt cycle.
+export function legalLineage(s,subject){
+  const walk=field=>{
+    const distances=new Map(),seen=new Set([subject.id]),queue=[{id:subject.id,depth:0}];
+    for(let i=0;i<queue.length;i++){
+      const {id,depth}=queue[i],p=s.people[id];
+      for(const next of p?.[field]||[]){
+        if(seen.has(next)||!s.people[next])continue;
+        // Only reciprocal legal parentage belongs in a descendant projection.
+        if(field==='children'&&!s.people[next].parents?.includes(id))continue;
+        seen.add(next);distances.set(next,depth+1);queue.push({id:next,depth:depth+1});
+      }
+    }
+    return distances;
+  };
+  return {ancestors:walk('parents'),descendants:walk('children')};
+}
+function directLineageLabel(lineage,id){
+  const up=lineage.ancestors.get(id),down=lineage.descendants.get(id);
+  // The nearest direct legal relationship is the least ambiguous label.
+  if(up!=null&&(down==null||up<=down))return 'great-'.repeat(Math.max(0,up-2))+(up===1?'parent':'grandparent');
+  if(down!=null)return 'great-'.repeat(Math.max(0,down-2))+(down===1?'child':'grandchild');
+  return null;
+}
 export const related=(s,p,q)=>{const rel=kinship(s,p,q);return !!rel&&!['former spouse','wife','husband'].includes(rel);};
 export function canViewTree(s,viewer,subject){return !!subject&&(viewer.id===subject.id||!!kinship(s,viewer,subject)||(viewer.trust?.[subject.id]??0)>=3||viewer.familyKnowledge?.includes(subject.id));}
 export function treeView(s,viewer,subject=viewer){
   if(!canViewTree(s,viewer,subject))throw Error('Learn more about this person or research their family at the reading room');
-  const lines=['FAMILY TREE · '+subject.name];
-  for(const q of s.people){const relation=kinship(s,subject,q);if(!relation)continue;
+  const lines=['FAMILY TREE · '+subject.name],lineage=legalLineage(s,subject);
+  for(const q of s.people){const relation=kinship(s,subject,q)||directLineageLabel(lineage,q.id);if(!relation)continue;
     lines.push('['+q.id+'] '+relation+' · '+q.name+(q.birthSurname&&q.birthSurname!==surnameOf(q)?' (born '+q.birthSurname+')':'')+(q.dead?' · deceased':q.departed?' · outside Blackwater':'')+(q.adopted?' · adopted':'')+' · parents '+(q.parents||[]).map(i=>s.people[i]?.name).filter(Boolean).join(' & ')+(q.adopted?' · birth parents '+(q.biologicalParents||[]).map(i=>s.people[i]?.name).filter(Boolean).join(' & '):''));}
   return lines.join('\n');
 }

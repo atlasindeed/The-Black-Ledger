@@ -1,3 +1,5 @@
+import {industrialEarnedExitPreview} from './industrial-wage-claims.mjs';
+import {observedAppointmentNet} from './work-journey.mjs';
 // Opt-in ordinary employment decisions. A named worker reacts only to their
 // own actual dated work/pay assessment and visible local funded notice.
 import {actionUnits,budget,clockUnits,timeOf,isOccupied} from './action-time.mjs';
@@ -16,7 +18,7 @@ export function recordAppointmentAssessment(s,p,kind,employer,attendance,due,pai
  r.attendance+=attendance;r.due+=due;r.paid+=paid;
  while(rows.length>4)rows.shift();
 }
-const ready=(s,p)=>alive(p)&&p.age>=18&&p.age<65&&!p.rep&&p.id!==s.playerId&&!p.sick&&!(p.restrictedUntil>clockUnits(s))&&!(p.schedule?.fatigue>=8||p.schedule?.awake>=6)&&!isOccupied(p,clockUnits(s));
+const ready=(s,p)=>alive(p)&&s.people[p.id]===p&&p.age>=18&&p.age<65&&(!p.rep||s.ordinaryNetAppointmentChoice===true)&&p.id!==s.playerId&&!p.sick&&!(p.restrictedUntil>clockUnits(s))&&!(p.schedule?.fatigue>=8||p.schedule?.awake>=6)&&!isOccupied(p,clockUnits(s));
 const same=(s,p,j)=>employmentRecords(s,p).some(x=>x.active&&x.kind===j.kind&&x.id===j.employer);
 function destination(s,p,j){
  if(j.kind==='industry'){const f=s.industry.facilities[j.id];return f&&!f.outside&&!f.construction?j.ward:null;}
@@ -27,14 +29,19 @@ export function beginAppointmentJourney(s,p){
  if(!s.appointmentExitAutonomy||!ready(s,p)||p.locationWard!==homeWard(s,p)||p.appointmentJourney||p.lastAppointmentDecision?.week===s.week||p.schedule?.current)return false;
  const t=timeOf(clockUnits(s));if(t.weekday!==6||t.dayUnit!==32)return false;
  const jobs=employmentRecords(s,p),j=jobs[0];if(jobs.length!==1||!j.active||!['transit','industry'].includes(j.kind))return false;
+ // Industrial departure cannot yet settle accrued unpaid current-week work.
+ // Respect that existing shared validator before starting a wasted journey.
+ if(s.ordinaryNetAppointmentChoice===true&&j.kind==='industry'&&(p.schedule?.work?.[j.scheduleKey]||0)>0&&!industrialEarnedExitPreview(s,p,s.industry.facilities[j.id]))return false;
  const rows=[s.week-1,s.week].map(week=>p.appointmentAssessments?.find(x=>x.week===week&&x.kind===j.kind&&x.employer===j.id));
- if(!rows.every(r=>r&&r.paid===0&&(r.due>0||r.attendance===0))||!(p.hungry||p.cash<16))return false;
+ const existingZeroPay=rows.every(r=>r&&r.paid===0&&(r.due>0||r.attendance===0));
+ if((!existingZeroPay&&!(s.ordinaryNetAppointmentChoice===true&&rows.every(r=>r&&r.paid>=0&&(r.paid>0||r.due>0||r.attendance===0))))||!(p.hungry||p.cash<16))return false;
+ const net=s.ordinaryNetAppointmentChoice===true?rows.map(r=>observedAppointmentNet(p,r)):null;
  const d=disposition(p);if(!(d.traits.sloth<.8||d.virtue==='diligence'))return false;
  const dest=destination(s,p,j),travel=dest==null?Infinity:wardRoundTripUnits(p.locationWard,dest),units=travel+actionUnits(j.kind==='transit'?'transitresign':'industryresign')+actionUnits('wardapply');
  if(!Number.isFinite(travel)||t.dayUnit+units>64||budget(['sleep','prepare','eat','shop',units])>96)return false;
  // Same visible current notice available at the participant's own location.
- const notice=observeWardJob(s,p);if(!notice||notice.ward!==p.locationWard||notice.rate<=Math.max(...rows.map(x=>x.paid)))return false;
- p.appointmentJourney={week:s.week,started:clockUnits(s),home:p.locationWard,destination:dest,kind:j.kind,employer:j.id,phase:'outbound',notice:{...notice},assessments:rows.map(x=>({...x})),temporarySchedule:!p.schedule};
+ const notice=observeWardJob(s,p);if(!notice||notice.ward!==p.locationWard||notice.rate<=Math.max(...(net?net.map(x=>x.conservativeNet):rows.map(x=>x.paid))))return false;
+ p.appointmentJourney={week:s.week,started:clockUnits(s),home:p.locationWard,destination:dest,kind:j.kind,employer:j.id,phase:'outbound',notice:{...notice},assessments:rows.map(x=>({...x})),...(net?{observedNet:net,alternative:{rate:notice.rate,residentWard:p.locationWard,regularCommuteUnits:0,journeyUnits:units}}:{}),temporarySchedule:!p.schedule};
  return true;
 }
 function finish(s,p,status){

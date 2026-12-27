@@ -1,5 +1,9 @@
 # Development log
 
+## Contextual browsing in the etched view
+
+[Native relief gallery and replay](presentation/living/evidence/relief-pass/README.md). A live quote can stage the clerk, customer and supported goods. Looking at the registered tavern and selecting a market visitor preserve the full save. The optional plate turn uses the previous native viewport. No simulation rule or save migration changed.
+
 ## December 25 — Consolidated living-world source
 
 - The active runtime and its full-world startup are synchronized with the source Godot client. 285 native ordinary checks, 22 combined focused checks, five map checks, actual Linux headless Godot replays, and a verified prepared public art archive.
@@ -201,4 +205,16 @@ Reconciled the open issues against the verified terminal baseline, retired the h
 ## 2026-12-24 — Integrated quarter-hour and playable visual baseline
 
 The verified baseline includes the universal quarter-hour clock, lawful earnings and funded provision/order corrections, and the shared civic course eligibility guard. 107/107 ordinary and full 200-year engine checks passed; all eleven canonical checkpoint hashes match the earlier accepted city after the civic fix. Five development-map checks pass. The coherent Godot source preview uses the accepted runtime and real player-facing saved-state replays. Windows standalone and graphical validation remain open. Regional employment/working-capital trials and the new footwear chain exposed further late-century liquidity and settlement problems; they remain separate experiments. Next: actual funded construction labor, industrial demand and household livelihoods, followed by movement/knowledge and enterprise management.
-\n\n## Unified prototype checkpoint (release gate)\n\nCurrent source supports an explicit unified fresh profile, preserving existing saves and legacy policy. Prior M31 gates: 508 ordinary, 35 connected, 34 standalone, five map. Native headless actual player replay and deterministic ledger/save checks pass. Public current source pin and final integrated validation must be recorded before promotion. No current graphical footage claim.\n
+
+
+## Unified prototype checkpoint (release gate)
+
+Current source supports an explicit unified fresh profile, preserving existing saves and legacy policy. Prior M31 gates: 508 ordinary, 35 connected, 34 standalone, five map. Native headless actual player replay and deterministic ledger/save checks pass. Public current source pin and final integrated validation must be recorded before promotion. No current graphical footage claim.
+
+## Self-contained opening replays · 26 December 2026
+
+Both npm replay commands now create disposable references. The graphical opening matched all 34 independent states and 24 terminal comparisons, ending at 06:00 on day three with 20d. The separate reception replay matched 25 actions, five annual registers and 17 quarterly samples. Tested on Linux with Node 24.22.3 and Godot 4.7.2 using software OpenGL. Windows remains unverified. [Commands and evidence handling](presentation/living/PROTOTYPE.md#reproduce-an-opening).
+
+## Checked source and construction sequence · 26 December 2026
+
+Local regression passed 513 engine, 36 connected-client, 44 anthology and five map checks. A development proof uses the existing earning and investment route in a disposable unified campaign. Marion Cordova and Adam Toth completed 40 paid days. The shell entered the registered map before Kit invested another 100d in a cloth firm there. [Measurements and commands](presentation/living/evidence/december-opening/README.md). The textile denomination test now cleans up its own disposable save.

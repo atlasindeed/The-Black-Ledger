@@ -13,6 +13,8 @@ import { wardrobeDesign, wardrobeProducts, batchProducts } from './wardrobe.mjs'
 import { purchaseDurable } from './possessions.mjs';
 import { demandDefinition } from './industry-definitions.mjs';
 import {eligibleRepairOrders,performDurableRepair} from './durable-repair.mjs';
+import {qualityByBase,qualityDefinition} from './maker-quality.mjs';
+import {beginMakerWork,recordMakerInput,recordMakerLabour,recordMakerOutput,visibleMakerOrigin,transferMakerOrigin} from './maker-provenance.mjs';
 
 const patterns = {
   footwear: {
@@ -87,6 +89,25 @@ const fits = (s, p, units) => regular + used(s, p) + units <= UNITS_PER_DAY;
 function spend(s, p, units) {
   if (!fits(s, p, units)) throw Error('No time left for workshop business');
   p.workshopTime = { week: s.week, units: used(s, p) + units };
+}
+// Existing settlement-day workshop visit allowance, additionally respecting
+// actual current commute units for an intermittent repair visit.
+export function repairVisitFits(s,p,units){
+ const commute=p.lastCommute?.week===s.week&&p.lastCommute.days>0?Math.ceil(p.lastCommute.units/p.lastCommute.days):0;
+ return !p.rep&&p.id!==s.playerId&&p.locationWard===p.homeWard&&fits(s,p,units+commute);
+}
+export function spendRepairVisit(s,p,units){
+ if(!repairVisitFits(s,p,units))throw Error('No time left for repair visit');
+ spend(s,p,units);
+}
+export function fundedRepairWorkshop(s,f){
+ const d=patterns.footwear;
+ if(!s.workshops||!f?.footwear||!f.workshop||f.closed||!address(s,f)||f.weeklyWeek!==s.week||!f.weekly.some(id=>s.people[id]?.industryJob===f.id&&s.people[id]?.lastLawfulPay?.week===s.week&&s.people[id]?.lastLawfulPay?.facility===f.id&&s.people[id]?.lastLawfulPay?.amount>0))return false;
+ const local=s.industry.chains.find(c=>c.id==='livestock'),supplier=local&&s.industry.facilities[local.facilities.at(-1)];
+ const raw=f.stock[d.input]||0,buyable=!supplier?.closed&&(supplier?.stock?.[d.input]||0)>0||(s.region.stock[d.input]||0)>0;
+ if(!raw&&!buyable||f.cash<d.rate+d.rent+(raw?0:d.cost))return false;
+ const queued=s.people.filter(p=>p.repairRequest?.facility===f.id&&p.repairRequest.requestedWeek===s.week).length;
+ return queued<d.yield&&Math.floor((f.capacity-total(f)+raw+queued+1)/d.yield)>=1;
 }
 const visit = 1 + actionUnits('buyshoes');
 function record(s, type, f, reason) {
@@ -270,6 +291,7 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
   for (const f of shops(s, item)) {
     if (f.closed) continue;
     const b = f.workshop;
+    beginMakerWork(s,f,d.input);
     f.weekly = [];
     f.weeklyEffort = 0;
     f.weeklyWeek = s.week;
@@ -296,7 +318,9 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
       if (worker) attachRosterEmployment(worker, 'industry', f);
     }
     const repairs = f.footwear ? eligibleRepairOrders(s,f).slice(0,d.yield) : [];
-    const target = Math.max(Math.ceil(repairs.length / d.yield),Math.ceil((sales + (notice?.missed || 0) - (f.stock[item] || 0)) / d.yield));
+    const quality=qualityByBase(s,item)?.variant;
+    const carefulWanted=!!quality&&notice?.week===s.week-1&&notice.qualityMissed>0&&!f.stock[quality.product]&&quality.workUnits<=d.effort&&quality.price>=d.cost+Math.ceil((d.rate+d.rent)*quality.workUnits/d.effort);
+    const target = Math.max(carefulWanted?1:0,Math.ceil(repairs.length / d.yield),Math.ceil((sales + (notice?.missed || 0) - (f.stock[item] || 0)) / d.yield));
     const lots = Math.max(
       0,
       Math.min(
@@ -314,6 +338,7 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
     if (item === 'footwear' && !source.stock.leather) source = s.region;
     if (source && !source.closed && source.stock[d.input] > 0 && lots > f.stock[d.input]) {
       const bought = trade(source, f, d.input, d.cost, lots - f.stock[d.input]);
+      recordMakerInput(s,f,d.input,source,bought,d.cost);
       receipt(
         s,
         chain,
@@ -344,19 +369,27 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
     b.wages += ledger.wages;
     for (const id of f.weekly) b.paid[id] = (b.paid[id] || 0) + s.people[id].lastLawfulPay.amount;
     if (f.footwear) f.footwear.wages += ledger.wages;
+    const priorCredit=b.credit||0,workers=recordMakerLabour(s,f);
     b.credit = (b.credit || 0) + ledger.wages * d.effort;
     const paidRepairs = ledger.wages >= d.rate && f.weekly.length ? repairs : [];
     const capacity = Math.floor((f.capacity-total(f)+f.stock[d.input]+paidRepairs.length)/d.yield);
-    const made = Math.min(lots, f.stock[d.input], Math.floor(b.credit / d.rate),Math.max(0,capacity));
+    const availableWork=Math.floor(b.credit/d.rate);
+    let made = Math.min(lots, f.stock[d.input], availableWork,Math.max(0,capacity));
+    const careful=carefulWanted&&made>0&&availableWork>=quality.workUnits;
+    if(careful)made=Math.min(made,availableWork-quality.workUnits+1);
+    if(quality&&made){const used=made+Number(careful)*(quality.workUnits-1);if(used>availableWork)throw Error('Workmanship exceeds paid productive capacity');const a=b.qualityWork??={ordinary:0,careful:0,workUnits:0,availableUnits:0,materialLots:0,sold:0,receipts:0};a.ordinary+=made-Number(careful);a.careful+=Number(careful);a.workUnits+=used;a.availableUnits+=availableWork;a.materialLots+=made;a.last={week:s.week,availableWork,used,ordinary:made-Number(careful),careful:Number(careful),materialLots:made,paidWages:ledger.wages};}
     b.credit %= d.rate;
     f.stock[d.input] -= made;
     if (made && !f.footwear) {
       chain.converted += made;
-      chain.byGood[item] = (chain.byGood[item] || 0) + made;
-      receipt(s, chain, 'abstract conversion', f.name, f.name, item, made, 0, f.weekly);
+      const ordinaryMade=made-Number(careful);
+      if(ordinaryMade){chain.byGood[item] = (chain.byGood[item] || 0) + ordinaryMade;
+      receipt(s, chain, 'abstract conversion', f.name, f.name, item, ordinaryMade, 0, f.weekly);}
+      if(careful){chain.byGood[quality.product]=(chain.byGood[quality.product]||0)+1;receipt(s,chain,'abstract conversion',f.name,f.name,quality.product,1,0,f.weekly);}
     }
     for (let n = 0; n < made; n++) {
-      let goods = f.footwear ? batchProducts(f) : [item];
+      const isCareful=careful&&n===0;
+      let goods = f.footwear ? batchProducts(f) : [isCareful?quality.product:item];
       if (f.footwear) {
         f.footwear.converted++;
         if (paidRepairs.length) {
@@ -365,6 +398,7 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
           for(const repair of paidRepairs)performDurableRepair(s,f,repair,f.weekly,d.input);
         }
       }
+      recordMakerOutput(s,f,d.input,goods,{workers,priorCredit,weeklyWages:ledger.wages,effort:d.effort,plannedBatches:made,batchOrdinal:n+1,repairs:paidRepairs.length,...(quality?{workmanship:{workUnits:isCareful?quality.workUnits:1,serviceWeeks:isCareful?quality.serviceWeeks:qualityByBase(s,item).baseServiceWeeks}}:{})});
       for (const k of goods) {
         f.stock[k] = (f.stock[k] || 0) + 1;
         b.made++;
@@ -381,12 +415,13 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
 export function failedVisit(s, p) {
   if (fits(s, p, visit)) spend(s, p, visit);
 }
-export function publishOrders(s, item, funded, missed) {
-  const notice = { week: s.week, ward: market, price: patterns[item].base, funded, missed };
+export function publishOrders(s, item, funded, missed, workmanship=null) {
+  const notice = { week: s.week, ward: market, price: patterns[item].base, funded, missed,...(workmanship?{qualityFunded:workmanship.funded,qualityMissed:workmanship.missed}:{}) };
   s.workshops.board[item] = notice;
   decide(s, item, notice);
 }
 const definition = (s, k) => {
+  const q=qualityDefinition(s,k);if(q)return q;
   const d = wardrobeDesign(k);
   if (d) return d;
   const h = demandDefinition(s.industry.chains.find((c) => c.id === patterns[k]?.chain) || {});
@@ -405,12 +440,15 @@ export function offers(s, p, coarse = false) {
   return s.industry.facilities.flatMap((f) => {
     if (!f.workshop || f.closed || !address(s, f) || f.owner === p.id) return [];
     const b = f.workshop;
-    return (f.footwear ? wardrobeProducts().map((d) => d.product) : [b.item]).map((product) => ({
+    const quality=qualityByBase(s,b.item)?.variant;
+    return (f.footwear ? wardrobeProducts().map((d) => d.product) : [b.item,...(quality?[quality.product]:[])]).map((product) => ({
       facility: f.id,
       seller: f.name,
       product,
-      price: definition(s, product).price + b.ask - patterns[b.item].base,
+      price: quality?.product===product?quality.price:definition(s, product).price + b.ask - patterns[b.item].base,
+      ...(quality?{serviceWeeks:quality.product===product?quality.serviceWeeks:qualityByBase(s,b.item).baseServiceWeeks,...(quality.product===product?{workmanship:quality.labelledBenefit}:{})}:{}),
       stock: f.stock[product] || 0,
+      ...(visibleMakerOrigin(s,f,product)?{makerOrigin:visibleMakerOrigin(s,f,product)}:{}),
     }));
   });
 }
@@ -435,6 +473,7 @@ export function order(s, p, q, wearer = p, coarse = false) {
     b = f.workshop,
     d = definition(s, q.product);
   const shoe = d.category === 'footwear';
+  beginMakerWork(s,f,patterns[b.item].input);
   const x = purchaseDurable(s, {
     payer: p,
     recipient: wearer,
@@ -443,14 +482,17 @@ export function order(s, p, q, wearer = p, coarse = false) {
     price: q.price,
     wearNow: !!f.footwear,
     household: !f.footwear,
+    replaceExpiredHousehold: coarse && !f.footwear,
     fittedFor: shoe ? wearer.id : null,
     replaceWeek: shoe
       ? s.week + (wearer.age < 18 ? Math.ceil(d.serviceWeeks / 2) : d.serviceWeeks)
       : null,
   });
+  transferMakerOrigin(s,f,patterns[b.item].input,q.product,x);
   if (coarse) spend(s, p, visit);
   b.sold++;
   b.receipts += q.price;
+  if(qualityDefinition(s,q.product)){const a=b.qualityWork;if(!a)throw Error('Missing actual workmanship production');a.sold++;a.receipts+=q.price;}
   if (f.footwear) {
     const a = f.footwear,
       row = a.byProduct[q.product];
@@ -476,6 +518,7 @@ export function order(s, p, q, wearer = p, coarse = false) {
     item: x.id,
     product: q.product,
     price: q.price,
+    ...(x.makerOrigin?{makerOrigin:{maker:x.makerOrigin.maker,madeWeek:x.makerOrigin.week,batch:x.makerOrigin.batch,unit:x.makerOrigin.unit}}:{}),
   };
   b.lastSale = receipt;
   if (!f.footwear) {
@@ -507,7 +550,7 @@ export function visitWorkshop(s, p, line, advance) {
     return {
       text:
         list
-          .map((q) => q.facility + ' ' + q.seller + ' · ' + q.product + ' ' + q.price + 'd × ' + q.stock)
+          .map((q) => q.facility + ' ' + q.seller + ' · ' + q.product + ' ' + q.price + 'd × ' + q.stock+(q.serviceWeeks?' · service '+q.serviceWeeks+' weeks':'')+(q.makerOrigin?' · next article made week '+q.makerOrigin.madeWeek:''))
           .join('\n') || 'No open workshops',
     };
   }

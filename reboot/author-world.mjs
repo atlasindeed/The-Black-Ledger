@@ -12,6 +12,7 @@ export function buildAuthoredWorld(seed,extraIndustries=[]){
  const facilities=s.industry.facilities.filter(f=>extraIndustries.some(d=>d.id===f.chain));
  const audit={seed,catalogRevision:s.industry.catalogRevision??'default',money:census(s).money,
   employmentConflicts:employmentConflicts(s),
+  ...(s.industry.chains.some(c=>c.openingFamilyAssignment)?{openingFamilyAssignments:s.industry.chains.filter(c=>c.openingFamilyAssignment).map(c=>({chain:c.id,...structuredClone(c.openingFamilyAssignment)}))}:{}),
   facilities:facilities.map(f=>({id:f.id,name:f.name,ward:facilityWard(f),owner:{id:f.owner,name:s.people[f.owner]?.name},capacity:f.capacityWorkers,
    staff:f.workers.map(id=>({id,name:s.people[id]?.name,employment:employmentRecords(s,s.people[id])})),
    unfilled:Math.max(0,f.capacityWorkers-f.workers.length),cash:f.cash,stock:f.stock,

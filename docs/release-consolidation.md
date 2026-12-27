@@ -1,6 +1,10 @@
 # Release verification
 
-**Current shared engine fingerprint:** `bc9617ab782bf973cd6da31632ff19d08b9181e0f84f562834490260fa3a6d0c`. Report the exact public Git checkout with any evidence. The unified native source passes 508 engine, 36 connected-client, 34 standalone-game and 5 map checks.
+## Local verification · 26 December 2026
+
+For the [public baseline `2ddfeff`](https://github.com/atlasindeed/The-Black-Ledger/tree/2ddfeff8b4e3a544c55a5784690362398ce60145), the matching simulation and client passed 513 engine and 36 connected-client checks locally on Linux. The standalone games passed 44 checks and the development map passed five. The public launch scripts passed three tests and the art package passed two. All 41 restored model, binding and data files matched the source used in the desktop replay. Node 24.22.3 and Godot 4.7.2 with software OpenGL reproduced the opening and the separate reception career. [Native opening and construction replay](../presentation/living/evidence/december-opening/README.md).
+
+Kit finished the opening with 20d at 06:00 on day three. The registered view drew 50 buildings across 65 records, then 51 across 66 after paid construction in a separate optional parcel scenario. Fifteen footprints still need models. Windows verification, independent annual audits and broader economic viability remain open. Earlier measurements below belong to their named revisions and policies.
 
 ## Prior verified M31 checkpoint
 

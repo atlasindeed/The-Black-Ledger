@@ -1,10 +1,11 @@
+import {reconcileCorporateOfficeDeath} from './organizations.mjs';
 import {dueMonthlyProvision} from './monthly-provision.mjs';
 import {clearEmploymentPointer} from './employment.mjs';
 import {seededDisposition} from './disposition.mjs';
 import {event,chance,bond} from './actor-records.mjs';
 export {event,chance,bond} from './actor-records.mjs'; // compatibility only; implementation lives in one shared module.
-import {recordCourtPayment} from './justice.mjs';
-import { transitSuccession } from './mobility.mjs';
+import {reconcileBankDebt,settleCombinedDebt} from './liability-settlement.mjs';
+import { transitSuccession,preservePromotedTransitAttendance } from './mobility.mjs';
 import { industrySuccession } from './industry.mjs';
 import { schedule } from './action-time.mjs';
 import { identity, related, marriageNames, newbornName, adoptName, immigration } from './genealogy.mjs';
@@ -129,34 +130,57 @@ export function eligibleHeirs(s,p) {
 function newResident(s) {
   const p=immigration(s);if(p)initHealth(s,p);return p;
 }
+import {personalFirmTitle} from './title-holder.mjs';
 import {settleNotes,inheritNotes} from './private-credit.mjs';
-import {captureEstate,archiveEstate} from './estate-evidence.mjs';
-import {inheritSavings} from './savings.mjs';
+import {captureEstate,archiveEstate,playerSuccessionText} from './estate-evidence.mjs';
+import {inheritSavings,custodyUnclaimedSavings} from './savings.mjs';
 import {inheritPossessions} from './possessions.mjs';
 import {held,transfer} from "./custody.mjs";
-export function death(s,p,cause) {
-  if(p.dead)return;
+// Corporate/industrial title still requires a living person; outstanding
+// third-party claims and stock also lack an unclaimed-estate settlement.
+export function cleanPersonalEstate(s,p){
+  const titled=a=>a.owner===p.id||a.shares?.[p.id]!=null;
+  return !(s.firms??[]).some(b=>personalFirmTitle(s,b,p))&&!(s.industry?.facilities??[]).some(titled)
+    &&!(p.debt||p.bankDebt)&&!Object.values(p.tableDebt??{}).some(n=>n>0)
+    &&!(s.privateNotes??[]).some(n=>n.balance>0&&(n.lender===p.id||n.borrower===p.id))
+    &&!p.repairRequest&&!(s.industry?.forwardOrders??[]).some(o=>o.cash>0&&[o.buyerOwner,o.sellerOwner,o.carrierOwner].includes(p.id))
+    &&!Object.values(p.stock??{}).some(n=>n>0)&&!held(s,'person',p.id).length;
+}
+export function death(s,p,cause,{weeklySettlement=false}={}) {
+  if(p.dead||s.people[p.id]!==p)return;
   const wasPlayer=p.id===s.playerId && !s.gameOver;
   const successor=wasPlayer?eligibleHeirs(s,p)[0]:null;
   const relatives=heirs(s,p).filter(q=>!p.excludedChildren?.includes(q.id));
-  const heir=(successor&&!p.excludedChildren?.includes(successor.id)?successor:null)||relatives.find(q=>q.age>=18)||relatives[0]||s.people.find(q=>q!==p&&!q.dead&&!q.departed&&!q.rep&&q.age>=18)||s.people.find(q=>q!==p&&!q.dead&&!q.departed&&q.age>=18)||newResident(s);
-  if(!heir)throw Error("No estate custodian available");
+  const legalHeir=(successor&&!p.excludedChildren?.includes(successor.id)?successor:null)||relatives.find(q=>q.age>=18)||relatives[0]||null;
+  reconcileBankDebt(s,p);
+  const unclaimed=!legalHeir&&cleanPersonalEstate(s,p);
+  const heir=legalHeir||(unclaimed?null:s.people.find(q=>q!==p&&!q.dead&&!q.departed&&!q.rep&&q.age>=18)||s.people.find(q=>q!==p&&!q.dead&&!q.departed&&q.age>=18)||newResident(s));
+  if(!heir&&!unclaimed)throw Error("No estate custodian available");
+  if(heir)reconcileBankDebt(s,heir);
   const probate=captureEstate(s,p,{mode:"detailed",heir,successor});
-  if(!heir.rep)detail(heir);
-  industrySuccession(s,p,heir);transitSuccession(s,p,heir);
+  if(heir&&!heir.rep){if(weeklySettlement)preservePromotedTransitAttendance(s,heir);detail(heir);}
+  const industryTransfers=industrySuccession(s,p,heir,{recipientBasis:legalHeir?'legal-heir':'legacy-fallback'});transitSuccession(s,p,heir);
   const estate=p.cash;
-  pay(p,heir,estate);
-  for(const [firm,n] of Object.entries(p.tableDebt||{})){heir.tableDebt??={};heir.tableDebt[firm]=(heir.tableDebt[firm]||0)+n;}
-  inheritNotes(s,p,heir);
-  inheritSavings(s,p,heir);
-  inheritPossessions(s,p,heir);
-  heir.debt+=(p.debt||0);
-  if(p.bankDebt)heir.bankDebt=(heir.bankDebt||0)+p.bankDebt;
-  for(const lot of held(s,"person",p.id))transfer(s,lot,"person",heir.id);
-  if(p.stock)for(const [k,v] of Object.entries(p.stock)){heir.stock??={};heir.stock[k]=(heir.stock[k]||0)+v;}
+  let unclaimedSavings=0,unclaimedPossessions=[];
+  if(heir){
+    pay(p,heir,estate);
+    for(const [firm,n] of Object.entries(p.tableDebt||{})){heir.tableDebt??={};heir.tableDebt[firm]=(heir.tableDebt[firm]||0)+n;}
+    inheritNotes(s,p,heir);
+    inheritSavings(s,p,heir);
+    inheritPossessions(s,p,heir);
+    heir.debt+=(p.debt||0);
+    if(p.bankDebt)heir.bankDebt=(heir.bankDebt||0)+p.bankDebt;
+    for(const lot of held(s,"person",p.id))transfer(s,lot,"person",heir.id);
+    if(p.stock)for(const [k,v] of Object.entries(p.stock)){heir.stock??={};heir.stock[k]=(heir.stock[k]||0)+v;}
+  }else{
+    pay(p,s.town,estate,'unclaimed personal estate custody');
+    unclaimedSavings=custodyUnclaimedSavings(s,p);
+    unclaimedPossessions=inheritPossessions(s,p,null);
+  }
   if(p.partner!=null)s.people[p.partner].partner=null;
   const titles=[];
   for(const b of s.firms){
+    if(s.corporateTitleCustodyPolicy===true&&b.corporate){if(b.deputy===p.id)b.deputy=null;continue;}
     if(b.owner===p.id){
       b.owner=heir.id;
       // Corporate title will be reconciled by the organization's own leadership rules.
@@ -166,11 +190,13 @@ export function death(s,p,cause) {
     if(b.shares[p.id]!=null){b.shares[heir.id]=(b.shares[heir.id]||0)+b.shares[p.id];delete b.shares[p.id];}
     if(b.deputy===p.id)b.deputy=null;
   }
-  archiveEstate(s,probate,{cause,transferredCash:estate,transferredDebt:p.debt||0});
-  event(s,p.name+" died of "+cause+". "+estate+"d and "+(titles.join(", ")||"personal effects")+" passed to "+heir.name,"estate",[p.id,heir.id],{estate,titles,cause});
+  archiveEstate(s,probate,{cause,transferredCash:estate,transferredDebt:heir?p.debt||0:null,unclaimedPossessions,industryTransfers,...(unclaimed?{custody:'town',unclaimedSavings}:{})});
+  if(heir)event(s,p.name+" died of "+cause+". "+estate+"d and "+(titles.join(", ")||"personal effects")+" passed to "+heir.name,"estate",[p.id,heir.id],{estate,titles,cause});
+  else event(s,p.name+" died of "+cause+". Unclaimed personal estate placed in town custody.","estate",[p.id],{estate,titles,cause,custody:'town',unclaimedSavings});
   s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:Math.floor((p.health?.ageWeeks??p.age*52)/52),parents:p.parents||[],children:p.children||[],biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,dead:s.week,cause,cash:0,debt:0,trust:p.trust||{},health:p.health,...(p.justiceCases?{justiceCases:p.justiceCases}:{}),...(p.incidentImpacts?{incidentImpacts:p.incidentImpacts}:{}),...(p.incidentArchive?{incidentArchive:p.incidentArchive}:{}),...(p.incidentSequence?{incidentSequence:p.incidentSequence}:{}),...(p.medicalReceipts?{medicalReceipts:p.medicalReceipts}:{}),excludedChildren:p.excludedChildren||[],estrangedFrom:p.estrangedFrom||[]};
+  if(!weeklySettlement)reconcileCorporateOfficeDeath(s,p.id);
   if(wasPlayer){
-    if(successor){s.playerId=successor.id;s.dynasty.push(successor.id);successor.residence??={kind:"unrecorded"};if(s.social)s.social.location="street";event(s,successor.name+" inherited the family estate and is now the player character","player succession",[p.id,successor.id],{cause});}
+    if(successor){s.playerId=successor.id;s.dynasty.push(successor.id);successor.residence??={kind:"unrecorded"};if(s.social)s.social.location="street";event(s,playerSuccessionText(successor.name,heir?.name,heir?.id===successor.id,unclaimed?'town':null),"player succession",[p.id,successor.id],{cause,playerSuccessor:successor.id,estateRecipient:heir?.id??null,...(unclaimed?{custody:'town'}:{})});}
     else{s.gameOver={week:s.week,player:p.id,cause};event(s,p.name+" died without a living adult child. The dynasty ended.","game over",[p.id],{cause});}
   }
 }
@@ -190,22 +216,14 @@ export function lives(s) {
   for (const p of active) {
     if (s.people[p.id]!==p || p.dead) continue;
     const cause=healthWeek(s,p,(msg,kind,actors,facts)=>event(s,msg,kind,actors,facts));
-    if(cause){death(s,p,cause);continue;}
+    if(cause){death(s,p,cause,{weeklySettlement:true});continue;}
     if (p.barred) p.barred--;
     if (p.sick) p.sick--;
     else if (rng.next() < 0.005) {
       p.sick = 2;
       event(s, p.name + " caught fever", "illness", [p.id]);
     }
-    const due = Math.min(p.cash, p.debt, 4);
-    const bankDue = Math.min(due, p.bankDebt || 0);
-    if (bankDue) {
-      pay(p, s.bank, bankDue);
-      p.bankDebt -= bankDue;
-    }
-    pay(p, s.court, due - bankDue);
-    recordCourtPayment(s,p,p,due-bankDue, p.debt-bankDue-(p.bankDebt||0));
-    p.debt -= due;
+    settleCombinedDebt(s,p,p,4);
     settleNotes(s,p);
     if (s.week % 4 === 0) {
       // Affluent households purchase domestic service and property upkeep.
@@ -240,9 +258,7 @@ export function lives(s) {
           (q) => s.people[q.id] === q && q.debt && q !== p && p.trust[q.id] > 0,
         );
         if (debtor) {
-          const nonBank=debtor.debt-(debtor.bankDebt||0);
-          const paid=pay(p, s.court, Math.min(8, debtor.debt));
-          debtor.debt-=paid;recordCourtPayment(s,debtor,p,paid,nonBank);
+          settleCombinedDebt(s,debtor,p,8);
           bond(p, debtor, 1);
         }
       }
@@ -268,8 +284,7 @@ export function lives(s) {
     }
     const mate = s.people[p.partner];
     if (mate && p.debt){
-      const nonBank=p.debt-(p.bankDebt||0),paid=pay(mate,s.court,Math.min(mate.cash,p.debt));
-      p.debt-=paid;recordCourtPayment(s,p,mate,paid,nonBank);
+      settleCombinedDebt(s,p,mate,p.debt);
     }
     if (p.id !== s.playerId && p.partner == null && rng.next() < chance(0.15, p.traits.lust)) {
       const q = active.find(
@@ -308,8 +323,9 @@ export function lives(s) {
       if(p.rep||p.dead)continue;familyFields(p);p.age++;
       const cause=healthWeek(s,p,()=>{},52);
       if(cause){
-        const heir=heirs(s,p)[0],estate=p.cash;const probate=captureEstate(s,p,{mode:"background",heir});industrySuccession(s,p,heir);transitSuccession(s,p,heir);pay(p,heir||s.town,estate);
-        archiveEstate(s,probate,{cause,transferredCash:estate});
+        const heir=heirs(s,p)[0],estate=p.cash;const probate=captureEstate(s,p,{mode:"background",heir});const industryTransfers=industrySuccession(s,p,heir,{recipientBasis:heir?'legal-heir':'legacy-fallback'});transitSuccession(s,p,heir);pay(p,heir||s.town,estate);
+        const unclaimedPossessions=inheritPossessions(s,p,heir);
+        archiveEstate(s,probate,{cause,transferredCash:estate,unclaimedPossessions,industryTransfers});
         if(p.partner!=null)s.people[p.partner].partner=null;
         s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:p.age,cash:0,dead:s.week,cause,parents:p.parents,children:p.children,biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,health:p.health};continue;
       }

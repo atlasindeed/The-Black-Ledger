@@ -183,3 +183,19 @@ func pose_camera(camera:Camera3D,t:float):
  camera.position=a.lerp(b,t)
  camera.look_at(focus_a.lerp(focus_b,t),Vector3.UP)
 
+
+# Frame exactly the already bound property using its stored rotation. The
+# observer view reserves the right side of the screen for the action card.
+func frame_site(camera:Camera3D,id:String,card=false)->bool:
+ if not roots.has(id):return false
+ var center=roots[id].position
+ var orientation=roots[id].get_child(1).rotation.y
+ frame_area(camera,center,orientation,card)
+ return true
+
+func frame_area(camera:Camera3D,center:Vector3,orientation:float,card=false):
+ camera.position=center+Vector3(-7,5.8,16).rotated(Vector3.UP,orientation)
+ var target=center+Vector3(0,3.5,0)
+ camera.look_at(target,Vector3.UP)
+ camera.fov=44. if card else 37.
+ if card:camera.look_at(target+camera.basis.x*4.15+Vector3.UP*.95,Vector3.UP)

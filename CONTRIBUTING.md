@@ -4,6 +4,7 @@ Contributions are welcome and entirely voluntary.
 
 - Start with the [bounty board](BOUNTIES.md). Claim a task on the [public issue board](https://github.com/atlasindeed/The-Black-Ledger/issues) and wait for maintainer confirmation before implementing. Atlas-directed work has priority; see the [claim procedure](AGENTS.md#work-claims-required-before-implementation).
 - Discuss substantial changes before beginning work.
+- Include the exact commit and the commands you ran. For native changes use the [disposable replay checks](presentation/living/PROTOTYPE.md#reproduce-an-opening). Keep raw saves private.
 - Follow the engineering guidelines in [AGENTS.md](AGENTS.md).
 - Work from your own fork, on the confirmed scope. Submit focused pull requests toward the shared `dev` integration branch as directed, with tests and provenance disclosures. The owner alone approves promotion to `main`; no additional long-lived project branches.
 - Accepted contributions will receive appropriate credit.

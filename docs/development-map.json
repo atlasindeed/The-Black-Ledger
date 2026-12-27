@@ -17,16 +17,16 @@
           "name": "Save & replay",
           "status": "verified",
           "scope": "Terminal commands save, recover and replay the same deterministic world.",
-          "evidence": "M31: two-seed 13-week unified profile and save/restore parity. Older ordinary 200-year and full-world 100-year results are historical revision-pinned evidence; new unified century gate open.",
-          "source": "../reboot/transport-report.md"
+          "evidence": "All four campaign profiles support source fingerprint, annual save hash and next-week exact replay. An actual uninterrupted experimental two-year campaign matches the direct resumed equivalent, including annual/event records and final save.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "family",
           "name": "Named families",
           "status": "verified",
           "scope": "Named families, reciprocal marriage, descendants, and recorded local background introduction.",
-          "evidence": "Century kinship replay; current two 10-year comparisons remove 61 coarse cross-ward matches using recorded presence. 375 native. Housing and hunger remain separate.",
-          "source": "../reboot/background-family-report.md"
+          "evidence": "Actual seeded kinship supports family-defined proprietor and workforce groups. The mature year-11 city records legal great-/great-great-parent paths; actual Abraham Chase tree shows 25 instead of nine people. Viewer access and existing kinship policy remain unchanged.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "courtship",
@@ -41,8 +41,8 @@
           "name": "Heirs",
           "status": "verified",
           "scope": "Death, inherited holdings and generational continuity exist in the playable model.",
-          "evidence": "The century report traces living descendants and named businesses changing hands.",
-          "source": "../reboot/century-audit-report.md"
+          "evidence": "Actual ongoing estates retain purchased property and legal titles; paired disinheritance cases separate the playable adult descendant from the legal recipient. Voluntary departure must settle ordinary firm, industrial and route title. Exact save/replay.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "seeded-disposition",
@@ -57,8 +57,8 @@
           "name": "Personal gear",
           "status": "verified",
           "scope": "Stable physical item records, paid local stock-backed wardrobe variants, layered wearable slots, shared loose carrying space, title and estate custody.",
-          "evidence": "Ordinary Godot life bought two boot variants, waistcoat, belt and apron; equipped boot mesh material swapped using the same owned IDs. Named NPC purchase, estate collection and authored stock proven. Broader retail and garment silhouettes remain open. Optional nonfootwear actual NPC/player paid apron replacement after calendar expiry; prior worn item retained. Optional recorded equipped work/travel wear caused earlier paid footwear replacement in two 104-week runs; Optional actual staffed paid leather repairs preserve item ID, recorded wear and custody; Optional actual farm-hoe manufacture, finite paid local acquisition and selected lawful paid-work wear verified; other tools, autonomous repair and wider retail remain open.",
-          "source": "../reboot/evidence/ordinary-tool-lifecycle/REPORT.md"
+          "evidence": "Actual paid replacements retire344 expired household items and preserve35 fitted maker histories. Optional 31 paid premium pottery choices use two actual work units vs one and share ordinary replacement function; maker origin remains tied to actual title.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "local-counters",
@@ -78,16 +78,16 @@
           "name": "Funded named jobs",
           "status": "verified",
           "scope": "Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events.",
-          "evidence": "Ordinary funded named roles and wage evidence. Voluntary omnibus exit/retirement, accrued paid work, observed local application, and dated private owner-approved/refused wages. Actual y60 2→6d manual offer, no forced replacement after opt-in. New full-world actual autonomous bargaining: 34 requests, 4 approvals, 4 refusals; route hungry person-weeks 474→434.",
-          "source": "../reboot/transit-employment-report.md"
+          "evidence": "Written local job posts use actual owner, vacancy, acquired notice, expiry and shared time. Two 8-week trials record 15 actual hires; a new worker pays no fee to obtain a job and receives actual later wage for recorded attendance. Earlier voluntary claims preserve unpaid real work.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "chains",
           "name": "Representative chains",
           "status": "verified",
           "scope": "Two representative chains maintain actual staff, inputs, carriage, output and payments.",
-          "evidence": "Source-derived reusable definitions cover six chains; a new four-node paper chain inserts an actual warehouse without runtime edits. The 245-test checkpoint passed 200 years; current timed bakery and named coal inputs pass. Optional textile durable demand exposed a nonoperating mill; default correction awaits review. Explicit unified fresh prototype composes competitive workshops, repair, tool use and finite outside trade; two-seed 52-week checks conserve money but hunger remains worse than default; economic stability remains open.",
-          "source": "../reboot/evidence/unified-prototype/REPORT.md"
+          "evidence": "Reusable four-stage definitions compile ordinary funded premises, owners and ten staff; two proprietor families and a worker family selected from actual graph; 13-week actual output, wages and consumers, unique employment and exact resume.",
+          "source": "../reboot/industry-opening-family-authoring.md"
         },
         {
           "id": "sustainability",
@@ -95,8 +95,8 @@
           "status": "partial",
           "priority": 1,
           "scope": "Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately.",
-          "evidence": "Exact seed1853 century conserves 6,033,006d weekly; 101 annual checkpoints. Reopens 2,829→1,091 and Town cash +190,756d, but ordinary closures7→126, open firms30→19, cumulative missed provisions rise, municipal cash310d after loans. Actual named cash concentration and causal wage/food squeeze documented; welfare and viability remain partial.",
-          "source": "../reboot/evidence/century-f6f2514/README.md"
+          "evidence": "Measured annual v2 matched hunger972→865/1,016→899; current source enterprise add-ons leave year-one outcomes exactly equal after removing policy flags, money6,033,006d. Current mature-run capacity decline reflects real labor scarcity and owner decisions; wider viability remains partial.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "diversity",
@@ -161,8 +161,8 @@
           "name": "Named payroll",
           "status": "verified",
           "scope": "Actual named receipts across standing/casual commercial, industrial, construction, cooperative, public and omnibus wages.",
-          "evidence": "47,689 named transfers over 208 matched weekly states; separate actual 80d construction, 377 native. No wage-policy changes.",
-          "source": "../reboot/named-income-report.md"
+          "evidence": "Actual named wage and accrued-duty receipts date the person, employer, earned week and payment. Two actual ward playthroughs paid 2d obligations in funded 1d installments; industrial partial and unpaid claims persist. Nominal aggregate rosters and wage-equivalents are distinct.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "entitled-payroll-view",
@@ -222,8 +222,8 @@
           "name": "Operating transport",
           "status": "verified",
           "scope": "Named riders pay fares, workers receive pay, and owners can receive distributions.",
-          "evidence": "Actual named boardings debit finite seats and fares at start; return tickets use seats without duplicate fare; displaced journey evidence records real reservations; 261 native checks pass. Actual explicit current titleholder required for share transfer; no inferred opening owner, 52 default matched weeks exact.",
-          "source": "../reboot/transport-report.md"
+          "evidence": "Actual finite service seats, fares, named physical attendance and funded replacement hiring. Two 52-week integrated campaigns restore actual route capacity from 30/0 and 0/0 to 90/90 and 90/120; no seat added before replacement work. Household welfare varies by seed.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "movement",
@@ -324,8 +324,8 @@
           "name": "Staffed vice markets",
           "status": "partial",
           "scope": "Named market actors, ordinary capital and funded consumption in fictional illicit sectors.",
-          "evidence": "Distinct staffed venues, finite inventory, actual consumers and paid liabilities tested; catalog and autonomous demand coverage incomplete.",
-          "source": "../docs/release-consolidation.md"
+          "evidence": "Four26-week pairs corrected 1,101 product-label errors; 2,104 real venue purchases match actual buyer, seller, commodity, stock and paid amount. Wider continuous fictional careers remain partial.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "casework-and-credit",
@@ -361,8 +361,8 @@
           "name": "Independent businesses",
           "status": "partial",
           "scope": "Enterprises can enter and exit based on opportunity rather than a lifetime branch cap.",
-          "evidence": "Uncapped entry persists. Paid casual labor enables branch retail. Independently matched five-year runs still show repeated closures and mixed wage and hunger outcomes. Current lawful cloth matched scarcity: cash/room-fundable1,312 vs500 fixed input lots; actual dynamic source and generic actor eligibility remain open. Optional actual low-ID lawful employment receipts across two104w pairs; broader founder and timed eligibility pending.",
-          "source": "../reboot/viability-report.md"
+          "evidence": "Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "managers",
@@ -378,24 +378,24 @@
           "status": "partial",
           "priority": 5,
           "scope": "Scalable authority, ownership, staff, delegation and independent rivals across a diverse network.",
-          "evidence": "The integrated checkpoint verifies bounded mandates and voluntary industry/transit title transfers. Broader legacy-equity rules, authority, competing empires and late-horizon economic viability remain open.",
-          "source": "../reboot/delegation-report.md"
+          "evidence": "Existing enrolled organization successor assumes actual office/title; old personally funded mandate expires, actual earlier receipt remains paid. Two actual withdrawal/death pairs, exact replay; broader delegated empire remains partial.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "mandates-titles",
           "name": "Mandates & title transfers",
           "status": "verified",
           "scope": "Real named employee mandates with weekly funded bounds and voluntary industry/transit title transfers requiring attendance, money, authority and consent.",
-          "evidence": "Actual 16-unit shared founding and local title validation; six natural minority stakes traded voluntarily. Paid sole title reuse retains old enterprise history; automatic reuse and new construction remain open.",
-          "source": "../reboot/second-foundation-report.md"
+          "evidence": "Actual corporate office vacancy expires the previous owner’s personal mandate once; representative corporate assets do not enter personal estates. Real wage claims persist through controlling and minority title sales and later employer repayment.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "construction-crews",
           "name": "Build crews",
           "status": "verified",
           "scope": "New commissioned works require real timber, funded escrow, named workers and paid attended worker-days.",
-          "evidence": "Existing paid bakery expansion and bridge regressions retained exactly. Optional local approved development right and funded materials/40 named worker-days creates vacant 65th registered shell; separate funded founding. Same NPC actor eligibility, optional and subject to actor choice.",
-          "source": "../reboot/evidence/funded-development-shell/README.md"
+          "evidence": "Two actual 120d shared-actor bakery expansions use 40 paid worker-days each. Separate named council-approved Central approach costs160d including right, actual4 timber and40 paid days; paid approach+bridge registers built-unopened geometry only. Actual title, footprint and reserve costs preserved.",
+          "source": "../reboot/simulation-integrations-report.md"
         }
       ]
     },
@@ -407,7 +407,7 @@
           "name": "Playable terminal",
           "status": "verified",
           "scope": "An ordinary new game exposes commands, contextual views and meaningful decisions.",
-          "evidence": "Exact held Engine240 native/200-year/Godot evidence; prior 440 native, 29 connected, 34 standalone checks, terminal/source proof and actual mid-purchase save/reload. Full flagship Windows packaging and a new pinned century remain open.",
+          "evidence": "Unified opening reproduced 24 terminal comparisons and 34 native states. 513 engine, 36 connected and 44 standalone-game checks passed. Windows packaging and long-term welfare remain open.",
           "source": "../docs/development-status.md"
         },
         {
@@ -415,8 +415,8 @@
           "name": "Visual city & ledger",
           "status": "partial",
           "scope": "An integrated interactive map, rich person context, illustrated encounters and evolving player-facing affairs.",
-          "evidence": "Native graphical unified 34-state UI/save parity, visually inspected gallery and registered-city binder. Full navigation, varied interiors and final Windows QA remain open.",
-          "source": "../presentation/living/evidence/consolidated-ledger/README.md",
+          "evidence": "Paid completion raised 50 bound exteriors across 65 plots to 51 across 66. Fifteen plots lack meshes. The optional view indexes the full observed market list, stages an inspected counter and frames a registered tavern. Tenancy alone leaves the shell unchanged.",
+          "source": "../presentation/living/evidence/relief-pass/README.md",
           "developerPrototype": true
         },
         {
@@ -456,8 +456,8 @@
           "name": "Connected life plates",
           "status": "verified",
           "scope": "A player save selects authored scenes through reservations, registered occupancy and acquired knowledge. Seven venue and workplace plates; travel shares the clock.",
-          "evidence": "34 native desktop inputs and exact saved-world parity: Night Jar shift, food, rented home and sleep. Unique street and parcel scenes remain in development.",
-          "source": "../presentation/living/evidence/consolidated-ledger/README.md"
+          "evidence": "34 opening saves, then 103 native state comparisons on the regular route. Another 131 comparisons cover a different start, an actual property loss, court receipt and housing outcomes. Free inspection and cancellation preserve the save. The earlier legacy route has its own evidence.",
+          "source": "../presentation/living/evidence/first-week/README.md"
         },
         {
           "id": "public-city-diagram",
@@ -557,26 +557,26 @@
   ],
   "readiness": {
     "stage": "Playable prototype — not release-ready",
-    "basis": "2ddfeff8b4e3a544c55a5784690362398ce60145",
-    "summary": "A tested opening exists. A broadly playable crime RPG and a dependable desktop release remain open.",
+    "basis": "3d7cc7c69edb343479aff12dfa3f28584d66fc62",
+    "summary": "Two native first weeks replay exactly; current simulator scope expands through measured paid work, family, title and property. Long-term viability and desktop release remain open.",
     "gates": [
       {
         "id": "opening-week",
         "name": "A playable first week",
-        "status": "open",
-        "short": "Three-day opening matched; sustained, divergent week still unproven.",
-        "evidence": "34 genuine native UI frames match the independent terminal replay, including work, food and rented home; the recorded opening ends at unit 216 with 20d. A separate legacy itinerary is not a second new-game life.",
+        "status": "passed",
+        "short": "Regular post or casual work, four verified endings after seven days on seed 1851.",
+        "evidence": "The regular post route and a separate casual worker route cover wages, food, introductions and housing. Native and terminal saves agree after every order. One branch records a shop loss, a later bootleg liquor conviction, an 18d fine and loss of the room. One seed and one employer.",
         "acceptance": "Two substantially different seven-day lives through ordinary UI actions, with food, lodging, paid work, relationships, a meaningful choice and persistent consequences; save/reopen and alternatives verified.",
-        "source": "../presentation/living/evidence/consolidated-ledger/README.md"
+        "source": "../presentation/living/evidence/first-week/README.md"
       },
       {
         "id": "economic-viability",
         "name": "Viable everyday economy",
         "status": "open",
-        "short": "Money reconciles; affordable necessities, durable employment and circulation remain mixed.",
-        "evidence": "The tested unified prototype conserves money, but the two-seed year-one histories report worse hunger than default; unattended tool and repair commerce remains incomplete. Real wages and market transactions are verified slices.",
+        "short": "Actual livelihoods, employer obligations and production are measurable; repeat long-horizon viability remains open.",
+        "evidence": "Actual annual v2 pairs: hungry-person-weeks972→865 and1,016→899, open14→13 and13→15. Later enterprise options preserve matched year-one states after removing only flags; money6,033,006d and exact continuation. Long-horizon staffing and family access require further evidence.",
         "acceptance": "Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.",
-        "source": "../reboot/evidence/unified-prototype/REPORT.md"
+        "source": "../reboot/simulation-integrations-report.md"
       },
       {
         "id": "crime-loop",
@@ -600,10 +600,10 @@
         "id": "connected-play",
         "name": "Connected scene experience",
         "status": "open",
-        "short": "Selected venues and registered plots work; broader interactions and accessibility remain open.",
-        "evidence": "The native opening, staffed tavern and market, and registered city bind 50 of 65 opening plots (51 of 66 after one completed shell). Fifteen templates remain unbound; reused street artwork is illustrative.",
+        "short": "Selected venues and counters work; broader interactions, keyboard access and performance remain open.",
+        "evidence": "Observed people, a staffed counter, registered frontage and a paid building are connected to the real world. The registered view binds 50 of 65 opening plots; fifteen remain unbound. The waterfront is illustrative and the relief view is opt-in.",
         "acceptance": "A single canonical Daybook/scene/map client exposes the representative playable actions, accessible navigation, meaningful scene transitions and reusable art without requiring a one-to-one rendered city.",
-        "source": "../presentation/living/evidence/consolidated-ledger/README.md"
+        "source": "../presentation/living/evidence/relief-pass/README.md"
       },
       {
         "id": "release-gate",

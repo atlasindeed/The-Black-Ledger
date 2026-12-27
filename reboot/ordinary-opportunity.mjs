@@ -1,4 +1,5 @@
 // Ordinary local opportunity assessment: identity never determines admission.
+import {heldRepresentative} from './title-holder.mjs';
 import {employmentRecords,explicitAppointment,implicitRecruitmentAllowed} from './employment.mjs';
 import {availableForFirmWork} from './business-judgment.mjs';
 import {lawfulStandaloneFirm} from './market.mjs';
@@ -7,7 +8,7 @@ export const ordinaryOpportunityEnabled=s=>s.ordinaryOpportunityPolicy===true;
 export function ordinaryTitleAvailable(s,p){
  if(!availableForFirmWork(s,p))return false;
  // Only genuine shuttered lawful premises can lose their old exclusion.
- return !s.firms.some(b=>b.owner===p.id&&!lawfulStandaloneFirm(b));
+ return !s.firms.some(b=>heldRepresentative(b,p)&&!lawfulStandaloneFirm(b));
 }
 export function assessOrdinaryOpportunity(s,p,{owner=null,allowWard=true,allowTitle=true,qualified=true,funded=true,commuteDays=null,retirement=false}={}){
  const reasons=[];

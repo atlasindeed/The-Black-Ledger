@@ -1,7 +1,7 @@
 import {parseCampaignArguments,campaignUsage} from './campaign-arguments.mjs';
-import {startPrototype} from './prototype-profile.mjs';
+import {startPrototype,startIntegratedExperimental} from './prototype-profile.mjs';
 import {toolOffers,toolView} from './ordinary-tool.mjs';
-import {repairRequests} from './durable-repair.mjs';
+import {repairOffers} from './durable-repair.mjs';
 import {sellerAskView} from './seller-commodity-ask.mjs';
 import {civicPolicyView} from './civic-policy.mjs';
 import {monthlyProvisionText} from './monthly-provision-view.mjs';
@@ -55,9 +55,11 @@ try {
 }
 const {seed,path,assoc,pw,fullWorld,monthlyProvisionPolicy,appointmentExitAutonomy,
   teacherDevelopment,ordinaryProprietorChoice,ordinaryDurableRepair,
-  competitiveWorkshops,ordinaryTools,prototype,help}=launch;
+  competitiveWorkshops,ordinaryTools,prototype,integratedExperimental,experiments=[],help}=launch;
 if(help){console.log(campaignUsage);process.exit(0);}
 const existing=existsSync(path);
+if(prototype&&integratedExperimental)throw Error("Select only one fresh campaign profile.");
+if(integratedExperimental&&(existing||fullWorld||assoc||pw||monthlyProvisionPolicy||appointmentExitAutonomy||teacherDevelopment||ordinaryProprietorChoice||competitiveWorkshops||ordinaryDurableRepair||ordinaryTools))throw Error("--integrated-experimental selects a fresh complete profile; use an unused save path without other selectors. Resume without the flag.");
 if(prototype&&existing)throw Error("--prototype is for a fresh save; resume without the flag.");
 if(prototype&&(assoc||pw||monthlyProvisionPolicy||appointmentExitAutonomy||teacherDevelopment||ordinaryProprietorChoice||competitiveWorkshops||ordinaryDurableRepair||ordinaryTools))throw Error("--prototype already chooses one coherent profile; omit separate optional selectors.");
 if(monthlyProvisionPolicy&&!fullWorld&&!existing)throw Error("--physical-provisions requires --full-world for a new campaign");
@@ -65,7 +67,7 @@ if(appointmentExitAutonomy&&!fullWorld&&!existing)throw Error("--voluntary-work 
 if(teacherDevelopment&&!fullWorld&&!existing)throw Error("--teacher-development requires --full-world for a new campaign");
 if(ordinaryProprietorChoice&&!fullWorld&&!existing)throw Error("--proprietor-choice requires --full-world for a new campaign");
 if(competitiveWorkshops&&!existing&&!fullWorld)throw Error('Choose --full-world for the workshop pilot');
-const s=existing?load(path):prototype?startPrototype(seed):startCampaign(seed,{fullWorld,competitiveWorkshops,extraIndustries:competitiveWorkshops?potteryScenario():[],monthlyProvisionPolicy,appointmentExitAutonomy,teacherDevelopment,ordinaryProprietorChoice,ordinaryDurableRepair,ordinaryTools});
+const s=existing?load(path):integratedExperimental?startIntegratedExperimental(seed,experiments):prototype?startPrototype(seed):startCampaign(seed,{fullWorld,competitiveWorkshops,extraIndustries:competitiveWorkshops?potteryScenario():[],monthlyProvisionPolicy,appointmentExitAutonomy,teacherDevelopment,ordinaryProprietorChoice,ordinaryDurableRepair,ordinaryTools});
 if(ordinaryTools&&s.ordinaryTools!==true)throw Error("Ordinary tools require a new full-world campaign or an existing tool-policy save.");
 if(competitiveWorkshops&&!s.workshops)throw Error('Choose a fresh save for the workshop pilot');
 if(s.workshops)console.log('Market Ward workshops · makers to inspect · buyfrom NUMBER PRODUCT to purchase');
@@ -89,8 +91,11 @@ function show(rlStarted = false) {
   console.log(
     c.population +
       " residents · " +
-      c.employed +
-      " working · Fen County imports " +
+      (c.employment
+       ? (c.employment.totals?c.employment.totals.pooledPaidWageEquivalents+" pooled 4d wage-equivalents":"pooled payroll not yet observed")+
+         " · "+c.employment.currentNamedActiveAppointments+" named appointments · "+(c.employment.namedWageRecipientsDatedWeek??"unrecorded")+" named wage recipients (dated week "+(c.employment.settlementWeek??"unrecorded")+")"
+       : c.employed+" working")+
+      " · Fen County imports " +
       s.importedFoodPortions +
       " food portions / exports " +
       s.exports +
@@ -128,7 +133,7 @@ function show(rlStarted = false) {
   );
   for (const b of s.firms) {
     const title = b.corporate
-      ? group(s, b.org) + " (trustee " + person(s, b.owner) + ")"
+      ? group(s, b.org) + (b.corporateCustody?" (dormant custody)":" (trustee " + person(s, b.owner) + ")")
       : person(s, b.owner);
     console.log(
       "[" +
@@ -221,7 +226,7 @@ for await (const line of rl) {
   if(line==="shoes"){console.log(footwearView(s,me));rl.prompt();continue;}
   if(line==="wardrobe"){const w=wardrobeOffers(s,me);console.log(w.local?w.seller+"\n"+w.offers.map(x=>(x.seller?x.seller+" · ":"")+x.product+" · "+x.label+" · "+x.price+"d · "+x.stock+" available").join("\n"):"Visit Market Ward for actual wardrobe offers.");rl.prompt();continue;}
   if(line==="tools"){console.log(JSON.stringify({localOffers:toolOffers(s,me),ownedTools:toolView(s,me)},null,2));rl.prompt();continue;}
-  if(line==="repairs"){const rows=repairRequests(s,me);console.log(rows.length?rows.map(q=>q.item+" · "+q.seller+" · "+q.price+"d on completed repair, possible condition "+q.condition+"→"+q.possibleCondition+"%, deposit now, collect locally after settlement").join("\n"):"No eligible observed local repair offers.");rl.prompt();continue;}
+  if(line==="repairs"){const rows=repairOffers(s,me);console.log(rows.length?rows.map(q=>q.item+" · ["+q.facility+"] "+q.seller+" · "+q.price+"d on completed repair, possible condition "+q.condition+"→"+q.possibleCondition+"%, deposit now, collect locally after settlement").join("\n"):"No eligible observed local repair offers.");rl.prompt();continue;}
   if(line==="possessions"){const a=possessionView(s,me);console.log(a.length?a.map(x=>x.id+" · "+x.label+" · "+x.condition+" · "+(x.equipped?"equipped":x.custody)+(x.wardName?" in "+x.wardName:"")).join("\n"):"No recorded durable personal possessions.");const c=carryingView(me);console.log("Carried space "+c.used+"/"+c.limit);rl.prompt();continue;}
   if(line==="provisions"){console.log([monthlyProvisionText(me),provisionsView(s,me)].filter(Boolean).join("\n"));rl.prompt();continue;}
   if(line==="processorcapital"){
@@ -324,7 +329,7 @@ for await (const line of rl) {
       );
     }
     console.log(
-      "Eligible adult heirs · " +
+      "Adult children eligible for player succession · " +
         (eligibleHeirs(s, me)
           .map((q) => q.name)
           .join(", ") || "none"),

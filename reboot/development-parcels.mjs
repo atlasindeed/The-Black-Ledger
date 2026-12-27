@@ -1,3 +1,4 @@
+import {centralApproachPhysicalSpurs} from './central-approach.mjs';
 import {WORK_DAYS_PER_WEEK} from './action-time.mjs';
 // Approved empty municipal land, not an inferred title on opening housing or
 // infrastructure. The municipal freehold is retained; paid exclusive building
@@ -14,7 +15,8 @@ export function validDevelopmentGeometry(s,p){
  if(p.center.x!==(b.minX+b.maxX)/2||p.center.y!==(b.minY+b.maxY)/2||!onFrontage)return false;
  const distance=Math.hypot(p.frontage.x-n.x,p.frontage.y-n.y);if(distance<=0||distance>12)return false;
  const boxes=[...Object.values(g.plots),...(s.openingHousing?.buildings??[]),...(s.openingInfrastructure?.sites??[])].map(q=>q.bounds);
- const edges=Object.values(g.edges).flatMap(e=>e.polyline.slice(1).map((c,i)=>[e.polyline[i],c]));
+ const roads=[...Object.values(g.edges).map(e=>e.polyline),...centralApproachPhysicalSpurs(s)];
+ const edges=roads.flatMap(p=>p.slice(1).map((c,i)=>[p[i],c]));
  return !boxes.some(q=>overlap(b,q,.5)||intersects(p.frontage,n,q,.3))&&!edges.some(([a,c])=>intersects(a,c,b,3.6));
 }
 export function enableDevelopmentParcels(s){

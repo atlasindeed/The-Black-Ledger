@@ -19,20 +19,33 @@ function terms(s,x){
  const after=garmentCondition(s,repaired);if(repaired.replaceWeek<=s.week||durableUseDue(s,repaired)||after<=condition)return null;
  return {d,condition,after,extension};
 }
-export function durableRepairQuote(s,p,id){
+export function durableRepairQuote(s,p,id,facility=null){
  if(s.ordinaryDurableRepair!==true||s.people[p?.id]!==p||!live(p)||p.age<18)return null;
  const x=held(p,id),t=x&&terms(s,x);if(!t)return null;
- const f=s.industry.facilities.find(f=>f.chain===t.d.sellerChain&&!f.closed&&local(s,p,f));if(!f)return null;
+ const f=s.industry.facilities.find(f=>f.chain===t.d.sellerChain&&!f.closed&&local(s,p,f)&&(facility==null||f.id===facility));if(!f)return null;
  return {item:x.id,facility:f.id,seller:f.name,price:t.d.price,condition:t.condition,possibleCondition:t.after,extension:t.extension,units:t.d.visitUnits,available:p.cash>=t.d.price&&!p.sick&&(!p.schedule||!forced(p))&&!isOccupied(p,clockUnits(s))&&!(p.restrictedUntil>clockUnits(s))&&!p.repairRequest,existingRequest:p.repairRequest?.item===x.id};
 }
 export function repairRequests(s,p){return (p.durables??[]).map(x=>durableRepairQuote(s,p,x.id)).filter(Boolean);}
-export function requestDurableRepair(s,p,id,advance){
- const q=durableRepairQuote(s,p,id);if(!q?.available)throw Error('Need a local open workshop, own repairable garment, funds and available time');
+export function repairOffers(s,p){if(s.ordinaryDurableRepair!==true||!s.industry)return [];return (p.durables??[]).flatMap(x=>s.industry.facilities.map(f=>durableRepairQuote(s,p,x.id,f.id)).filter(Boolean));}
+function acceptRepairRequest(s,p,id,q,kind){
+ const current=durableRepairQuote(s,p,id,q.facility);
+ if(!current?.available||current.price!==q.price)return {status:'interrupted'};
+ const x=held(p,id);x.equipped=false;x.ward=facilityWard(s.industry.facilities[q.facility]);transfer(s,x,'repair',q.facility);
+ return p.repairRequest={item:id,facility:q.facility,price:q.price,requestedWeek:s.week,unit:clockUnits(s),kind};
+}
+export function requestDurableRepair(s,p,id,advance,facility=null){
+ const q=durableRepairQuote(s,p,id,facility);if(!q?.available)throw Error('Need a local open workshop, own repairable garment, funds and available time');
  const start=clockUnits(s),temporary=!p.rep&&!p.schedule;advance(p,{action:'requestrepair'},q.units);
  if(temporary&&!p.schedule?.current)delete p.schedule;
- if(clockUnits(s)!==start+q.units||!live(p)||!held(p,id)||!local(s,p,s.industry.facilities[q.facility])||p.cash<q.price)return {status:'interrupted'};
- const x=held(p,id);x.equipped=false;x.ward=facilityWard(s.industry.facilities[q.facility]);transfer(s,x,'repair',q.facility);
- return p.repairRequest={item:id,facility:q.facility,price:q.price,requestedWeek:s.week,unit:clockUnits(s),kind:'timed local request'};
+ if(clockUnits(s)!==start+q.units)return {status:'interrupted'};
+ return acceptRepairRequest(s,p,id,q,'timed local request');
+}
+export function requestCoarseDurableRepair(s,p,id,facility,spend){
+ if(p?.rep||p?.id===s.playerId)throw Error('Detailed actor uses the timed repair request');
+ const q=durableRepairQuote(s,p,id,facility);
+ if(!q?.available)throw Error('Need a local funded repair quote');
+ spend(s,p,q.units);
+ return acceptRepairRequest(s,p,id,q,'weekly local request');
 }
 export function eligibleRepairOrders(s,f){
  if(s.ordinaryDurableRepair!==true||f.closed)return [];
