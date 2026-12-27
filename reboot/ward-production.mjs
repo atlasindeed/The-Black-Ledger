@@ -161,7 +161,7 @@ export function wardFood(s,i,demand) {
     if(own.has(p.id)){const draw=own.get(p.id);localNamed++;localOwnProvision++;ownProvisions.push({person:p.id,facility:draw.facility,item:draw.item});continue;}
     const kin=directProvisionKin(s,p);
     const sponsor=directProvisionSponsor(s,p)||
-      (p.age<18?kin.find(q=>{
+      (p.age<18&&p.cash<REGIONAL_PORTION_PRICE?kin.find(q=>{
         // A parent who has already secured their own current provision may
         // voluntarily spend the last small reserve on their local child.
         if(!q||!alive(q)||q.id===s.playerId||q.rep||q.age<18||q.cash<REGIONAL_PORTION_PRICE||

@@ -104,4 +104,12 @@ Replacement hiring uses existing observed paid vacancies and appointment rules; 
 
 The optional employment report distinguishes nominal roster and appointment counts from physically supported paid wage-equivalents, reconciling actual pooled payroll and food outlays. Industry estate evidence records actual title transfers and beneficiary/custody outcomes; the Missing Heir puzzle reads the same archived facts without changing inheritance policy.
 
-Integrated focused gates: replacement/title 17/17, standing offers and reporting 13/13, Missing Heir 9/9, initial selectable profile 8/8, living connected projection 41/41. The named profile's final activation regression is rerun with the standing listing switch included.
+Integrated focused gates: replacement/title 17/17, standing offers and reporting 13/13, Missing Heir 9/9, initial selectable profile 8/8, living connected projection 41/41. The named profile's final activation regression includes the standing listing switch.
+
+The complete named-profile activation (including the fifteenth standing listing switch) passed 8/8 tests, including direct fresh CLI creation, exact previous manually selected flags, 13-week play/save/replay and actual funded local sales.
+
+## Household replacement and dependent reserves
+
+The ordinary funded household replacement purchase now retires its expired, accessible, same-owner household item rather than leaving an accumulating duplicate. The archived title records actual buyer, seller, price, original transfer history and successor. Manual purchases may deliberately retain an old item; inaccessible, serviceable and inherited holdings are not indiscriminately removed. In two matched 104-week continuations (weeks 105–209), 344 genuine paid replacements retired old vessels (161 and183). Paid sales remained identical (419 and438 cumulative), as did all sampled resident cash, wages, hunger, firm stock, workers, and complete town/regional accounts. All four saves replayed exactly. This makes durable property lifecycles consistent without introducing demand or boosting receipts artificially.
+
+A narrow family reserve correction now lets an independently funded minor pay their actual food bill before drawing their already-fed parent's last small reserve. Ordinary solvent family sponsorship is unchanged. Across four paired 52-week campaigns, two state histories remained identical; nine unnecessary emergency support charges were avoided in the other two and all three genuinely needful observed emergency meals were maintained. Total hungry-person-weeks changed 893→892 and 1,174→1,168 in the affected campaigns; minor hunger/end-week hunger did not change. All monetary and physical provision accounts and replay hashes passed.

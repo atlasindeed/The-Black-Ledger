@@ -880,7 +880,7 @@ export function industryWeek(s){
         if(!(s.region.stock[h.product]>0)){failedVisit(s,p);missed++;}
        }
        if(!(s.region.stock[h.product]>0)){if(localWorkshops)continue;break;}
-       if(h.possession){if(s.ordinaryDurableLifecycle===true&&!durableReplacementDue(s,p,{...h.possession,product:h.product}))continue;purchaseDurable(s,{payer:p,seller:s.region,definition:{...h.possession,product:h.product},price:h.price,household:true});c.durableSales??={};c.durableSales[h.product]=(c.durableSales[h.product]||0)+1;}
+       if(h.possession){if(s.ordinaryDurableLifecycle===true&&!durableReplacementDue(s,p,{...h.possession,product:h.product}))continue;purchaseDurable(s,{payer:p,seller:s.region,definition:{...h.possession,product:h.product},price:h.price,household:true,replaceExpiredHousehold:true});c.durableSales??={};c.durableSales[h.product]=(c.durableSales[h.product]||0)+1;}
        else{pay(p,s.region,h.price);consume(s,p,h.product,h.price);s.region.stock[h.product]--;c.consumed[h.product]=(c.consumed[h.product]||0)+1;}
        receipt(s,c,h.kind,'regional exchange',p.name,h.product,1,h.price,[p.id]);
       }

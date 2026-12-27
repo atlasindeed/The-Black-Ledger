@@ -462,6 +462,7 @@ export function order(s, p, q, wearer = p, coarse = false) {
     price: q.price,
     wearNow: !!f.footwear,
     household: !f.footwear,
+    replaceExpiredHousehold: coarse && !f.footwear,
     fittedFor: shoe ? wearer.id : null,
     replaceWeek: shoe
       ? s.week + (wearer.age < 18 ? Math.ceil(d.serviceWeeks / 2) : d.serviceWeeks)

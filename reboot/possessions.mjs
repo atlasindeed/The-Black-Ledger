@@ -1,6 +1,6 @@
 import {verifyRepairHistory} from './durable-repair.mjs';
 import {durableUseDue,validateWearProfile,durableWearProfile,verifyDurableWear} from './durable-use.mjs';
-import {durableExpiry} from './durable-lifecycle.mjs';
+import {durableExpiry,durableReplacementDue} from './durable-lifecycle.mjs';
 // Durable personal property uses the same title/custody transfer records as
 // other goods. A purchase removes actual stock; an object is not a second
 // copy of the seller's inventory. Item metadata is fictional game data.
@@ -54,11 +54,13 @@ export function durablePurchaseSpace(s,recipient,d,{wearNow=false,fittedFor=null
 }
 // Domain seller/recipient eligibility (working local retail or the existing
 // household provision settlement) must be checked before this boundary.
-export function purchaseDurable(s,{payer,recipient=payer,seller,definition,price,wearNow=false,fittedFor=null,replaceWeek=null,household=false}){
+export function purchaseDurable(s,{payer,recipient=payer,seller,definition,price,wearNow=false,fittedFor=null,replaceWeek=null,household=false,replaceExpiredHousehold=false}){
  const d=validatePossessionDefinition(definition);replaceWeek=durableExpiry(s,d,replaceWeek);
  if(s.people[payer?.id]!==payer||s.people[recipient?.id]!==recipient||!alive(payer)||!alive(recipient)||!(seller===s.region||s.industry?.facilities?.includes(seller)||s.firms?.includes(seller))||seller.closed||!Number.isSafeInteger(price)||price<=0||payer.cash<price||!(seller.stock?.[d.product]>0)||wearNow&&!d.slot)throw Error('Need real durable stock, funds and valid owner');
  if(fittedFor!=null&&fittedFor!==recipient.id)throw Error('Invalid fitted owner');
- const {old,affordable}=durablePurchaseSpace(s,recipient,d,{wearNow,fittedFor,household});
+ const {old:equippedOld,affordable}=durablePurchaseSpace(s,recipient,d,{wearNow,fittedFor,household});
+ const householdOld=replaceExpiredHousehold&&s.ordinaryDurableLifecycle===true&&household&&payer===recipient&&fittedFor==null&&durableReplacementDue(s,recipient,d)?items(recipient).find(x=>x.owner===recipient.id&&x.item===d.product&&x.type==='household'&&x.holder===recipient.id&&x.ward===home(recipient)):null;
+ const old=equippedOld??householdOld;
  if(!affordable)throw Error('Insufficient carrying space for durable purchase');
  pay(payer,seller,price,d.category==='footwear'||d.product==='footwear'?'footwear sale':'durable household goods');
  seller.stock[d.product]--;
@@ -67,7 +69,7 @@ export function purchaseDurable(s,{payer,recipient=payer,seller,definition,price
  transfer(s,x,household?'household':'person',recipient.id,price);
  x.history.at(-1).owner=recipient.id;
  if(household)x.ward=home(recipient);
- if(old){x.replaced=old.id;retire(s,recipient,old);}
+ if(old){x.replaced=old.id;retire(s,recipient,old);if(householdOld){(s.retiredPossessions.household??={})[old.id]={id:old.id,item:old.item,owner:old.owner,origin:old.origin,boughtWeek:old.boughtWeek,replaceWeek:old.replaceWeek??null,ward:old.ward,paid:old.paid,replacedBy:x.id,history:structuredClone(old.history)};}}
  (recipient.durables??=[]).push(x);
  if(wearNow)wear(recipient,x);
  return x;
@@ -144,5 +146,6 @@ export function verifyPossessions(s){
    ids.add(x.id);verifyDurableWear(x);verifyRepairHistory(s,x);
   }
  }
+ for(const [id,r] of Object.entries(s.retiredPossessions?.household??{})){if(id!==r.id||ids.has(id)||r.history?.at(-1)?.type!=='retired'||r.history.at(-1).id!==null||r.replacedBy===id||typeof r.replacedBy!=='string')throw Error('Invalid retired household possession');}
  return true;
 }
