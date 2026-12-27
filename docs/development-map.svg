@@ -5,7 +5,7 @@
 <text x="20" y="34" font-size="30" font-weight="700" letter-spacing=".65">THE BLACK LEDGER  /  DEVELOPMENT &amp; RELEASE READINESS</text>
 <text x="20" y="61" font-size="20" fill="#f1d4a3" font-weight="700">Playable prototype — not release-ready</text>
 <text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence 8021cef</text>
-<text x="20" y="85" font-size="16" fill="#dbe2e7">Reviewed simulator has natural 62-year adult succession, exact core economy audit and measured optional investment, tenure, transport and budget policies. Economic viability, divergent careers and graphical release remain open.</text>
+<text x="20" y="85" font-size="16" fill="#dbe2e7">Reviewed simulator has natural 62-year adult succession, matched 50-year core audit, and optional investment, tenure, transport and budget policies. Sustained paid work, crime agency and graphical release remain open.</text>
 <g id="gate-opening-week"><title>A playable first week — PASSED. The regular post route and a separate casual worker route cover wages, food, introductions and housing. Native and terminal saves agree after every order. One branch records a shop loss, a later bootleg liquor conviction, an 18d fine and loss of the room. One seed and one employer. Acceptance: Two substantially different seven-day lives through ordinary UI actions, with food, lodging, paid work, relationships, a meaningful choice and persistent consequences; save/reopen and alternatives verified.</title>
 <rect x="20" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="34" y="132" font-size="20" font-weight="700">A playable first week</text>
@@ -14,13 +14,13 @@
 <text x="34" y="157" font-size="17" fill="#dbe2e7">Regular post or casual work, four verified</text>
 <text x="34" y="178" font-size="17" fill="#dbe2e7">endings after seven days on seed 1851.</text>
 </g>
-<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. A mature matched trial eliminates 26 redundant new outlets while preserving nearly identical sales, wages and household hunger. Two-year combined options improve paid labor but increase cumulative hunger; sustained funded livelihoods remain open. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
+<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. Actual 50-year core V3 records 1,336 closure events across 58 firms, 1,215 without paid labor. Separate optional portfolio trials measurably reduce redundant new outlets; durable livelihoods and funded trade remain unresolved. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
 <rect x="544" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="558" y="132" font-size="20" font-weight="700">Viable everyday economy</text>
 <rect x="968" y="114" width="74" height="25" fill="#9a692e" rx="3"/>
 <text x="1005" y="132" font-size="13" text-anchor="middle" font-weight="700">OPEN</text>
-<text x="558" y="157" font-size="17" fill="#dbe2e7">Twenty-year exact comparison: less hunger,</text>
-<text x="558" y="178" font-size="17" fill="#dbe2e7">fewer paid industrial weeks and more closures.</text>
+<text x="558" y="157" font-size="17" fill="#dbe2e7">Fifty-year exact historical comparison: early</text>
+<text x="558" y="178" font-size="17" fill="#dbe2e7">food gains reverse, paid industrial work falls.</text>
 </g>
 <g id="gate-crime-loop"><title>Crime-first agency — OPEN. Shared fictional incident records, consequences and casework exist; the affiliation, leadership, staffed market and emergent campaign units remain partial. Acceptance: Several distinct fictional life choices use existing shared rules, knowledge, time, funds and consequences across crime, employment and relationships, with success and failure reflected in the same saved world and client.</title>
 <rect x="1068" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
@@ -136,7 +136,7 @@
 <text x="34" y="982.47" font-size="15" font-weight="700">chains</text>
 <text x="34" y="1020.976" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately. Evidence: Exact seed1851 paired V3 20-year audit: cumulative hunger exposure 53,966→44,543, paid industrial work 72,224→50,348, closures 90→154. Money conserved, economic balance remains open.</title>
+<g id="unit-sustainability"><title>Sustainable economy — Partial. Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately. Evidence: The matched historical 50-year core confirms currency and save continuity, but V3 records more hungry person-weeks and roughly half the industrial paid attendance. Optional investment trials are separate.</title>
 <rect x="25" y="1034.976" width="150" height="113.012" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="1051.976" font-size="11" font-weight="700" fill="#e5ded0">P1</text>
 <text x="34" y="1089.482" font-size="20" font-weight="700">Sustainable</text>

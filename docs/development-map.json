@@ -95,8 +95,8 @@
           "status": "partial",
           "priority": 1,
           "scope": "Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately.",
-          "evidence": "Exact seed1851 paired V3 20-year audit: cumulative hunger exposure 53,966→44,543, paid industrial work 72,224→50,348, closures 90→154. Money conserved, economic balance remains open.",
-          "source": "../docs/development-status.md"
+          "evidence": "The matched historical 50-year core confirms currency and save continuity, but V3 records more hungry person-weeks and roughly half the industrial paid attendance. Optional investment trials are separate.",
+          "source": "../docs/economy-50-year-verification.md"
         },
         {
           "id": "diversity",
@@ -558,7 +558,7 @@
   "readiness": {
     "stage": "Playable prototype — not release-ready",
     "basis": "8021cef7eb5a86ed7766963b2ee29668345d6e06",
-    "summary": "Reviewed simulator has natural 62-year adult succession, exact core economy audit and measured optional investment, tenure, transport and budget policies. Economic viability, divergent careers and graphical release remain open.",
+    "summary": "Reviewed simulator has natural 62-year adult succession, matched 50-year core audit, and optional investment, tenure, transport and budget policies. Sustained paid work, crime agency and graphical release remain open.",
     "gates": [
       {
         "id": "opening-week",
@@ -573,10 +573,10 @@
         "id": "economic-viability",
         "name": "Viable everyday economy",
         "status": "open",
-        "short": "Twenty-year exact comparison: less hunger, fewer paid industrial weeks and more closures.",
-        "evidence": "A mature matched trial eliminates 26 redundant new outlets while preserving nearly identical sales, wages and household hunger. Two-year combined options improve paid labor but increase cumulative hunger; sustained funded livelihoods remain open.",
+        "short": "Fifty-year exact historical comparison: early food gains reverse, paid industrial work falls.",
+        "evidence": "Actual 50-year core V3 records 1,336 closure events across 58 firms, 1,215 without paid labor. Separate optional portfolio trials measurably reduce redundant new outlets; durable livelihoods and funded trade remain unresolved.",
         "acceptance": "Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.",
-        "source": "../reboot/simulation-integrations-report.md"
+        "source": "../docs/economy-50-year-verification.md"
       },
       {
         "id": "crime-loop",

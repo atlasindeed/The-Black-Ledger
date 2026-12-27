@@ -15,13 +15,13 @@ Include the source revision, seed, horizon, Node/Godot version and commands in e
 
 ### Current simulator development reference
 
-See [simulation integration evidence](reboot/simulation-integrations-report.md) for the latest development experiments, and the [resumable annual observer](reboot/README.md#resumable-annual-audit) for #7. Independent benchmark verification remains useful. For #22, trace actual receipts and funded orders rather than merely raising quotas; for #24, distinguish actual household sponsorship and purchase timing from lack of income; for #25, measure stock, paid wear/replacement and repair against the pinned comparison. The current report adds actual outlet portfolio and municipal review comparisons, while retaining the earlier two-year and exact 20-year core comparisons and natural 62-year succession. Keep the original issue benchmarks when reproducing earlier results.
+See [simulation integration evidence](reboot/simulation-integrations-report.md) for the latest development experiments, and the [resumable annual observer](reboot/README.md#resumable-annual-audit) for #7. Independent benchmark verification remains useful. For #22, trace actual receipts and funded orders rather than merely raising quotas; for #24, distinguish actual household sponsorship and purchase timing from lack of income; for #25, measure stock, paid wear/replacement and repair against the pinned comparison. The current report adds actual outlet portfolio and municipal review comparisons, while retaining the earlier two-year and exact 50-year historical core comparisons and natural 62-year succession. Keep the original issue benchmarks when reproducing earlier results.
 
 ## Available challenges
 
 | Priority | Claimable issue | Deliverable |
 |---|---|---|
-| P0 — economic correctness | [#22: Diagnose repeated zero-receipt business closures](https://github.com/atlasindeed/The-Black-Ledger/issues/22) | Trace actual stock access, paid labor and repeated failed reopening decisions; distinguish funded demand from unsupported receipts. |
+| P0 — economic correctness | [#22: Diagnose repeated zero-receipt business closures](https://github.com/atlasindeed/The-Black-Ledger/issues/22) | Trace the [50-year closure record](docs/economy-50-year-verification.md): repeated failed sites, actual stock access and paid labor; distinguish funded demand from unsupported receipts. |
 | P0 — playable build | [#3: Verify Windows launch, assets and saves](https://github.com/atlasindeed/The-Black-Ledger/issues/3) | Graphical install, representative scene import, one complete day and identical resume. |
 | P1 — reproducible measurement | [#7: Benchmark configurable century audit](https://github.com/atlasindeed/The-Black-Ledger/issues/7) | Audit the existing configurable annual observer: confirm revision identity, resource/ledger measurements, checkpoint hashes and repeatable restart. |
 | P1 — information parity | [#9: Audit news visibility for each observer](https://github.com/atlasindeed/The-Black-Ledger/issues/9) | Audit remaining event disclosure after partial visibility filtering; test acquired information and actor-specific access. |

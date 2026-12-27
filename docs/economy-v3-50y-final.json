@@ -1,0 +1,93 @@
+{
+  "seed": 1851,
+  "year": 50,
+  "sourceHash": "f90e9cc4059f8f6730c9db0886bf824dc50b7b47ce712d037ce4644d8768b053",
+  "bothConserve": true,
+  "profiles": {
+    "prototype": {
+      "stateHash": "1644daa9e40e736171e1ebe52e626b9574eac812987f4563466ba73bc04afd2d",
+      "nextHash": "495b647415d79f08c20eecca5fa4b2d3818b4dcaa9503c56d9560d60ffcda4a3",
+      "population": 43437,
+      "money": 6033006,
+      "hungry": 51,
+      "observed": {
+        "fromYear": 1,
+        "hungryPersonWeeks": 174210,
+        "unfulfilledNamedPersonWeeks": 169186,
+        "namedIndustrialPaidPersonWeeks": 172750
+      },
+      "open": 27,
+      "closures": 1008,
+      "reopens": 975,
+      "cash": {
+        "people": 266410,
+        "town": 1313379,
+        "local": 96210,
+        "region": 2042439,
+        "federal": 250000,
+        "wards": 1992600,
+        "firms": 9067,
+        "savings": 0
+      },
+      "closuresByMarket": {
+        "gambling": 56,
+        "adult vice": 78,
+        "extortion": 275,
+        "opium": 128,
+        "bootleg liquor": 113,
+        "cloth": 82,
+        "protection racket": 201,
+        "fraud": 14,
+        "freight": 58,
+        "smuggled silk": 3
+      },
+      "reasons": {
+        "no receipts": 962,
+        "penalty loss": 25,
+        "operating deficit": 21
+      }
+    },
+    "experimental": {
+      "stateHash": "bbd07929ac499d9f9104f8d309bd39c2dee946935a2971e926d8e5b75d8411ca",
+      "nextHash": "2f7c5cff9d9fcb375e6ca6806b8f7e52b741a09691e30d7bb0ab36f518a3fce6",
+      "population": 43445,
+      "money": 6033006,
+      "hungry": 77,
+      "observed": {
+        "fromYear": 1,
+        "hungryPersonWeeks": 177216,
+        "unfulfilledNamedPersonWeeks": 163596,
+        "namedIndustrialPaidPersonWeeks": 86802
+      },
+      "open": 26,
+      "closures": 1336,
+      "reopens": 1296,
+      "cash": {
+        "people": 194346,
+        "town": 1720551,
+        "local": 82594,
+        "region": 1711740,
+        "federal": 250000,
+        "wards": 1992600,
+        "firms": 7916,
+        "savings": 0
+      },
+      "closuresByMarket": {
+        "adult vice": 42,
+        "gambling": 24,
+        "extortion": 336,
+        "opium": 381,
+        "cloth": 22,
+        "bootleg liquor": 202,
+        "fraud": 11,
+        "freight": 22,
+        "protection racket": 296
+      },
+      "reasons": {
+        "penalty loss": 11,
+        "no receipts": 1324,
+        "operating deficit": 1
+      }
+    }
+  }
+}

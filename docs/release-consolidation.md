@@ -1,5 +1,11 @@
 # Release verification
 
+## Completed matched 50-year historical core audit
+
+The exact repaired-core prototype and integrated V3 seed-1851 campaigns both reached year 50 and independently replayed their final saved state. Both conserve 6,033,006d. Cumulative hungry resident-weeks were 174,210→177,216, actual paid industrial resident-weeks 172,750→86,802, and closure events 1,008→1,336 (58 distinct closing firms in V3, 1,278 repeated events; 1,215 with no paid labor). Earlier twenty-year household improvements do not persist to the full horizon. The later selectable investment review has separate actual mature-city evidence below.
+
+[Full matched audit and reproducible commands](economy-50-year-verification.md) · [Annual structured data](economy-v3-50y-data.json).
+
 ## Reviewed investment and budget decisions · 27 December 2026
 
 Reviewed source [8021cef](https://github.com/atlasindeed/The-Black-Ledger/tree/8021cef7eb5a86ed7766963b2ee29668345d6e06) passes 725 native engine checks, 41 connected-client checks, six development-map checks and both separately enabled long-observer tests. Four actual 104-week campaigns on two seeds reproduce annual state and next-week hashes; the prior seven-selection states are unchanged when the two added options are not selected. All money reconciles.
