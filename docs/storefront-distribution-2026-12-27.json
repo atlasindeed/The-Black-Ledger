@@ -141,6 +141,26 @@
       "openingWeek": 1,
       "closingWeek": 105,
       "money": 6033006
+    },
+    {
+      "seed": 1851,
+      "mode": "combined",
+      "hunger": 2494,
+      "paidRosterWeeks": 8433,
+      "horizon": 104,
+      "openingWeek": 1,
+      "closingWeek": 105,
+      "money": 6033006
+    },
+    {
+      "seed": 1853,
+      "mode": "combined",
+      "hunger": 2144,
+      "paidRosterWeeks": 9352,
+      "horizon": 104,
+      "openingWeek": 1,
+      "closingWeek": 105,
+      "money": 6033006
     }
   ],
   "matureProductSales": {

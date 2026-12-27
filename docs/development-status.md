@@ -254,8 +254,8 @@ The selectable `mobile-outlet-visits` policy lets an existing paid cart crew acq
 |---|---:|---:|---:|---:|
 | 1851 mature 52 weeks | 2,099 / 3,086 | 2,085 / 3,101 | 2,077 / 3,092 | 2,085 / 3,082 |
 | 1853 mature 52 weeks | 2,339 / 3,247 | 2,339 / 3,247 | 2,338 / 3,242 | 2,343 / 3,249 |
-| 1851 fresh 104 weeks | 2,294 / 8,854 | 2,482 / 9,304 | 2,449 / 8,620 | — |
-| 1853 fresh 104 weeks | 2,248 / 9,287 | 2,108 / 9,098 | 2,271 / 9,365 | — |
+| 1851 fresh 104 weeks | 2,294 / 8,854 | 2,482 / 9,304 | 2,449 / 8,620 | 2,494 / 8,433 |
+| 1853 fresh 104 weeks | 2,248 / 9,287 | 2,108 / 9,098 | 2,271 / 9,365 | 2,144 / 9,352 |
 
 Actual mature visiting counter sales: 356 and 21 by seed; fresh: 492 and 409. Market Ward's ordinary household purchases precede extra dispatch. Parke and other local grocers sold seven distinct physical provisions. Seed 1851 Holmes Shoemakers sold 18 rather than 14 actual clothing and accessory articles and retained six distinct merchandise lines. Seed 1853 had no active cobbler sales in either mature run. All measured monetary, physical stock and paid worker constraints reconcile. Fresh 104-week controls with both new options disabled match the exact earlier startup-enabled save bytes for both seeds. The two policies remain independently selectable because fresh welfare and mature sales are mixed; general cloth tailoring, wider storefront founding and distribution still require work.
 
