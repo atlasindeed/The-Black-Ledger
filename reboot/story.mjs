@@ -460,6 +460,7 @@ export function describe(s, [week, raw, f]) {
     case "apprentice":
       return a + " trained as an apprentice at " + at(11) + ".";
     case "estate":
+      if(f.custody==="town")return a+(f.cause?" died of "+f.cause+". ":" died. ")+"No eligible beneficiary; "+(f.estate+(f.unclaimedSavings||0))+"d was placed in town custody.";
       return (
         a +
         (f.cause ? " died of " + f.cause + ". " : " died. ") +

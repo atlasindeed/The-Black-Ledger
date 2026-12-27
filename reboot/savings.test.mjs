@@ -4,7 +4,7 @@ import {start,act,actSavings,census} from './game.mjs';
 import {startCampaign} from './campaign-start.mjs';
 import {savingsBalance,savingsView,settleSavings,verifySavings} from './savings.mjs';
 import {ownWorth} from './social.mjs';
-import {death} from './lives.mjs';
+import {death,heirs} from './lives.mjs';
 import {save,load} from './save.mjs';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -33,12 +33,25 @@ test('named NPC can use the same service and account, without exposing its balan
  assert.equal(savingsBalance(s,q),25);assert.equal(savingsView(s,p).balance,0);assert.equal(savingsView(s,p).receipt,undefined);assert.equal(p.cash,6);
  assert.equal(s.playerId,0);assert.equal(census(s).money,money);
 });
-test('interest spends actual bank reserve and estates transfer the claim exactly once',()=>{
- const s=arrive(start()),q=s.people[15],money=census(s).money,bank=s.bank.cash;
- actSavings(s,q,'bankdeposit 50');s.week=52;settleSavings(s);
+test('interest spends actual bank reserve; legitimate heir receives the account claim exactly once',()=>{
+ const s=start(),q=s.people[13];s.playerId=q.id;s.dynasty=[q.id];q.residence??={kind:'unrecorded'};arrive(s);
+ const heir=heirs(s,q).find(x=>x.age>=18),money=census(s).money,bank=s.bank.cash;
+ assert.ok(heir);act(s,'bankdeposit 50');s.week=52;settleSavings(s);
  assert.equal(savingsBalance(s,q),51);assert.equal(s.bank.cash,bank-1);assert.equal(s.bank.savings.cash,51);
- death(s,q,'test estate');assert.equal(s.bank.savings.accounts[q.id],undefined);assert.equal(s.bank.savings.cash,51);assert.equal(Object.values(s.bank.savings.accounts).reduce((n,a)=>n+a.balance,0),51);
+ death(s,q,'test estate');assert.equal(s.estateRegistry.at(-1).settlement.recipient,heir.id);
+ assert.equal(s.bank.savings.accounts[q.id],undefined);assert.equal(savingsBalance(s,heir),51);assert.equal(s.bank.savings.cash,51);
+ assert.equal(Object.values(s.bank.savings.accounts).reduce((n,a)=>n+a.balance,0),51);
  assert.equal(census(s).money,money);assert.equal(verifySavings(s),true);
+});
+test('unclaimed savings and personal cash pass to existing town custody exactly once, not an unrelated resident',()=>{
+ const s=arrive(start()),q=s.people[15],money=census(s).money,bank=s.bank.cash;
+ assert.deepEqual(heirs(s,q),[]);actSavings(s,q,'bankdeposit 50');s.week=52;settleSavings(s);
+ assert.equal(savingsBalance(s,q),51);assert.equal(s.bank.cash,bank-1);assert.equal(s.bank.savings.cash,51);
+ const town=s.town.cash,cash=q.cash;death(s,q,'test estate');const probate=s.estateRegistry.at(-1);
+ assert.equal(probate.settlement.recipient,null);assert.equal(probate.settlement.custody,'town');assert.equal(probate.estate.savings,51);assert.equal(probate.settlement.unclaimedSavings,51);
+ assert.equal(s.bank.savings.accounts[q.id],undefined);assert.equal(s.bank.savings.cash,0);assert.equal(s.town.cash,town+cash+51);
+ assert.equal(census(s).money,money);assert.equal(verifySavings(s),true);
+ const settled=structuredClone(s);death(s,q,'test estate');assert.deepEqual(s,settled);
 });
 test('actual terminal commands preserve exact save and receipt; no new savings state for an untouched world',()=>{
  const s=arrive(startCampaign()),d=mkdtempSync(tmpdir()+'/savings-');try{

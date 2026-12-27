@@ -68,3 +68,15 @@ export function inheritSavings(s,p,heir){
  verifySavings(s);
  return amount;
 }
+
+
+// Unclaimed personal deposits are actual cash, not an additional estate wallet.
+export function custodyUnclaimedSavings(s,p){
+ const v=s.bank?.savings;if(!v?.accounts[p.id])return 0;
+ const amount=v.accounts[p.id].balance;
+ pay(v,s.town,amount,'unclaimed savings estate custody');
+ delete v.accounts[p.id];
+ (v.journal??=[]).push({owner:p.id,kind:'unclaimed estate custody',amount,balance:0,unit:clockUnits(s),recipient:'town'});
+ verifySavings(s);
+ return amount;
+}

@@ -9,17 +9,20 @@ export function captureEstate(s,p,{mode,heir,successor=null}){
     q.id===p.partner||p.marriages?.includes(q.id)||q.parents?.some(id=>p.parents?.includes(id))||q.id===heir?.id));
   const legalChildren=ids(p.children),legalParents=ids(p.parents),married=ids(p.marriages),spouse=p.partner??null;
   const estate={cash:p.cash??0,debt:p.debt??0,bankDebt:p.bankDebt??0,tableDebt:Object.entries(p.tableDebt??{}).map(([firm,amount])=>({firm,amount})),firmHoldings:(s.firms??[]).filter(b=>b.owner===p.id||b.shares?.[p.id]!=null).map(b=>({firm:b.id,name:b.name,owner:b.owner===p.id,shares:b.shares?.[p.id]??0,corporate:!!b.corporate}))};
+  if(s.bank?.savings?.accounts[p.id]?.balance)estate.savings=s.bank.savings.accounts[p.id].balance;
+  const transit=(s.transport?.routes??[]).filter(r=>r.shares?.[p.id]!=null).map(r=>({route:r.id,shares:r.shares[p.id]}));if(transit.length)estate.transitHoldings=transit;
   if(p.durables?.length)estate.possessions=p.durables.map(x=>({id:x.id,item:x.item,type:x.type,holder:x.holder}));
   const snapshot={id:'estate:'+p.id+':'+s.week,week:s.week,unit:s.clock?.units??null,mode,subject:personFacts(p),legalChildren,legalParents,married,spouse,excluded:ids(p.excludedChildren),candidates:candidates.map(personFacts),estate,settlement:{recipient:heir?.id??null,playerSuccessor:successor?.id??null}};
   return snapshot;
 }
-export function archiveEstate(s,snapshot,{cause,transferredCash,transferredDebt=null,unclaimedPossessions=[]}={}){
+export function archiveEstate(s,snapshot,{cause,transferredCash,transferredDebt=null,unclaimedPossessions=[],custody=null,unclaimedSavings=0}={}){
   s.estateRegistry??=[];
   if(s.estateRegistry.some(x=>x.id===snapshot.id))throw Error('Probate record already settled');
   // Capture only after successful underlying transfers; no balancing money is introduced.
   snapshot.cause=cause;snapshot.settlement.transferredCash=transferredCash;
   snapshot.settlement.transferredDebt=transferredDebt;
   if(unclaimedPossessions.length)snapshot.settlement.unclaimedPossessions=unclaimedPossessions;
+  if(custody){snapshot.settlement.custody=custody;snapshot.settlement.unclaimedSavings=unclaimedSavings;}
   s.estateRegistry.push(snapshot);
   return snapshot;
 }

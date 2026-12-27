@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {startCampaign} from './campaign-start.mjs';
-import {start,act,advanceWorld,census} from './game.mjs';
-import {ownedProvisionOffers,takeOwnedProvision,observeOutletWholesale} from './industry.mjs';
-import {collectOwnProvision,provisionsView} from './provisions.mjs';
+import {start,act,actSourceRetention,advanceWorld,census} from './game.mjs';
+import {ownedProvisionOffers,takeOwnedProvision,observeOutletWholesale,sourceRetentionOffers} from './industry.mjs';
+import {collectOwnProvision,provisionsView,nearbyStaples} from './provisions.mjs';
 import {detail} from './lives.mjs';
 import {forwardHeld,uncommittedFinished} from './forward-orders.mjs';
 import {livelihoodView} from './livelihoods.mjs';
@@ -31,26 +31,51 @@ test('opening sole-owned finished poultry producer provides one real egg to actu
  assert.equal(census(s).money,total);
 });
 function playerOutlet(){
- const s=startCampaign(),p=s.people[0],commands=[];assert.equal(p.cash,6);
+ const s=startCampaign(),p=s.people[0],commands=[];let requestBefore=null;assert.equal(p.cash,6);
  const run=cmd=>{for(let i=0;i<20;i++){if(p.schedule.fatigue>=8||p.schedule.awake>=8){act(s,'sleep 8h');commands.push('sleep 8h');}commands.push(cmd);const r=act(s,cmd);if(!r?.forcedRest&&!r?.travelOnly)return;}throw Error('Blocked '+cmd);};
  for(let i=0;i<20&&p.cash<70;i++)run('work 10');run('next');
  while(p.locationWard!==3)run('walk 3');
  observeOutletWholesale(s,p);commands.push('wholesalenotices');
  while(p.locationWard!==2)run('walk 2');run('openstall');
  const f=s.industry.facilities.find(f=>f.outlet&&f.owner===p.id);assert.ok(f&&f.shares[p.id]===100);
- for(let i=0;i<30&&!ownedProvisionOffers(s,p).length;i++){
+ for(let i=0;i<30&&!(p.cash<4&&ownedProvisionOffers(s,p).length);i++){
   run('next');
   if(f.outlet.inTransit.length&&stock(f)===0){
    const item=f.outlet.inTransit[0].item,before=structuredClone(s);
    assert.throws(()=>act(s,'takeprovision '+f.id+' '+item),/Need sole title/);assert.deepEqual(s,before);
   }
+  const request=sourceRetentionOffers(s,p).find(o=>o.facility===f.id&&o.kind==='outlet');
+  if(p.cash<4&&request&&!ownedProvisionOffers(s,p).length){
+   requestBefore=structuredClone(s);
+   const cash=p.cash,firmCash=f.cash,quantity=stock(f),unit=s.clock.units;
+   run('retainprovision '+f.id);
+   assert.equal(s.clock.units,unit+2);assert.equal(p.cash,cash);assert.equal(f.cash,firmCash);assert.equal(stock(f),quantity);
+   assert.equal(p.sourceProvisionRequest.status,'pending');assert.equal(p.sourceProvisionRequest.item,request.item);
+  }
  }
- const offer=ownedProvisionOffers(s,p).find(o=>o.facility===f.id);assert.ok(offer,'actual funded stall eventually holds unsold goods');assert.ok(f.stock[offer.item]>0);
- verifyOutlet(f);return {s,p,f,offer,commands,run};
+ const offer=ownedProvisionOffers(s,p).find(o=>o.facility===f.id);assert.ok(offer,'actual funded stall holds unsold or explicitly retained paid inbound stock');assert.ok(f.stock[offer.item]>0);
+ verifyOutlet(f);return {s,p,f,offer,commands,run,requestBefore};
 }
 test('sixpenny fresh player earns wages, invests in local stall, collects paid-for own finished goods with real time, eats and exactly replays terminal save',()=>{
- const {s,p,f,offer,commands,run}=playerOutlet();
+ const {s,p,f,offer,commands,run,requestBefore}=playerOutlet();
  assert.ok(f.outlet.arrived>0&&f.outlet.materialsPaid>0&&f.outlet.wages>0);assert.ok(f.stock[offer.item]>0);
+ if(f.outlet.householdReserve){
+  assert.equal(f.outlet.householdReserve.item,offer.item);assert.equal(p.sourceProvisionRequest.status,'allocated');assert.equal(p.sourceProvisionRequest.kind,'outlet');
+  if(f.stock[offer.item]===1)assert.ok(!nearbyStaples(s,p).some(o=>o.shop===f.name&&o.item===offer.item));
+  assert.ok(requestBefore);
+  const duplicate=structuredClone(s);assert.throws(()=>act(s,'retainprovision '+f.id),/Need a local sole source/);assert.deepEqual(s,duplicate);
+  // Identical actual request boundary for the same independently played NPC.
+  const npc=structuredClone(requestBefore),np=npc.people[p.id];npc.playerId=1;
+  const at=npc.clock.units,npcCash=np.cash,npcFirmCash=npc.industry.facilities[f.id].cash;
+  actSourceRetention(npc,np,'retainprovision '+f.id);
+  assert.equal(npc.clock.units,at+2);assert.equal(np.cash,npcCash);assert.equal(npc.industry.facilities[f.id].cash,npcFirmCash);assert.equal(np.sourceProvisionRequest.item,offer.item);assert.equal(np.sourceProvisionRequest.requestedUnit,p.sourceProvisionRequest.requestedUnit);
+  // The allocated lot is held for this week only; next week it returns to ordinary stock/sale.
+  const release=structuredClone(s);act(release,'next');assert.equal(release.people[p.id].sourceProvisionRequest.status,'released');assert.equal(release.industry.facilities[f.id].outlet.householdReserve,undefined);verifyOutlet(release.industry.facilities[f.id]);assert.equal(census(release).money,total);
+  // A pending request with actual absence at arrival cannot hold stock remotely.
+  const away=structuredClone(requestBefore),ap=away.people[p.id];act(away,'retainprovision '+f.id);act(away,'walk 3');assert.notEqual(ap.locationWard,f.ward);const due=ap.sourceProvisionRequest.dueWeek;
+  for(let i=0;i<10&&away.week<due;i++){act(away,'sleep 8h');if(away.week>=due)break;act(away,'idle 8h');if(away.week>=due)break;act(away,'idle 8h');}assert.equal(away.week,due);assert.notEqual(ap.locationWard,f.ward);
+  assert.equal(ap.sourceProvisionRequest.status,'lapsed');assert.equal(away.industry.facilities[f.id].outlet.householdReserve,undefined);verifyOutlet(away.industry.facilities[f.id]);assert.equal(census(away).money,total);
+ }
  assert.match(provisionsView(s,p),new RegExp('takeprovision '+f.id+' '+offer.item));
  const cash=p.cash,firmCash=f.cash,qty=f.stock[offer.item],unit=s.clock.units,held=p.foodStock||0,sales=f.outlet.sold,receipts=f.outlet.receipts;
  assert.ok(cash<4,'this proprietor cannot afford the ordinary posted 4d purchase at the demonstrated checkpoint');
@@ -59,7 +84,7 @@ test('sixpenny fresh player earns wages, invests in local stall, collects paid-f
  act(remote,'walk 3');assert.notEqual(rp.locationWard,f.ward);const remoteBefore=structuredClone(remote);
  assert.throws(()=>act(remote,'takeprovision '+f.id+' '+offer.item),/Need sole title/);assert.deepEqual(remote,remoteBefore);
  run('takeprovision '+f.id+' '+offer.item);assert.equal(s.clock.units,unit+2);assert.equal(p.cash,cash);assert.equal(f.cash,firmCash);assert.equal(f.stock[offer.item],qty-1);assert.equal(p.foodStock,held+1);assert.equal(p.foodStockKinds[offer.item],1);
- assert.equal(f.outlet.sold,sales);assert.equal(f.outlet.receipts,receipts);assert.equal(f.outlet.householdDrawn,1);assert.equal(p.lastOwnProvision.unit,unit);assert.equal(p.lastOwnProvision.units,2);verifyOutlet(f);
+ assert.equal(f.outlet.sold,sales);assert.equal(f.outlet.receipts,receipts);assert.equal(f.outlet.householdDrawn,1);if(p.sourceProvisionRequest?.kind==='outlet'){assert.equal(p.sourceProvisionRequest.status,'collected');assert.equal(f.outlet.householdReserve,undefined);}assert.equal(p.lastOwnProvision.unit,unit);assert.equal(p.lastOwnProvision.units,2);verifyOutlet(f);
  const after=structuredClone(s);assert.throws(()=>act(s,'takeprovision '+f.id+' '+offer.item),/Need sole title/);assert.deepEqual(s,after);
  run('eat');assert.equal(p.foodStock,held);assert.equal(p.foodStockKinds[offer.item],undefined);assert.equal(p.hungry,false);assert.equal(census(s).money,total);
  const d=mkdtempSync(tmpdir()+'/owner-provision-');try{

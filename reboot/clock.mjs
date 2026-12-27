@@ -1,4 +1,5 @@
 import {chooseTransitExpansion} from './autonomous-transit-expansion.mjs';
+import {affordableCommutePlan} from './commute-choice.mjs';
 import {recordDurableActivity} from './durable-use.mjs';
 import {SELLER_ASK_COMMANDS,finishSellerAsk,chooseSellerAsk,chooseCoarseSellerAsk} from './seller-commodity-ask.mjs';
 import {EXTERNAL_ACTIONS,finishExternal,chooseExternalBid} from './ordinary-external.mjs';
@@ -54,14 +55,14 @@ function choose(p,owned,s){
  const now=clockUnits(s),t=timeOf(now),day=t.dayUnit,a=schedule(p),house=homeWard(s,p);
  const clinicProvider=isClinicProvider(s,p),clinicOnly=clinicProvider&&!p.rep;
  const deskOnly=(s.government?.publicDesk?.clerk===p.id&&p.civicJob==='clerk'&&!p.rep)||clinicOnly;
- const go=destination=>s.transport&&destination!=null&&destination>=0&&(p.locationWard??house)!==destination?travelPlan(s,p,destination):null;
+ const go=(destination,intent=null)=>s.transport&&destination!=null&&destination>=0&&(p.locationWard??house)!==destination?(intent&&s.affordableCommutes===true?affordableCommutePlan(s,p,destination,intent):travelPlan(s,p,destination)):null;
  if(p.restrictedUntil>now)return {action:day<24||day>=88?'sleep':'recovery',units:Math.min(4,p.restrictedUntil-now)};
  if(forced(p)){if(p.civicReviewJourney)cancelCivicReviewJourney(s,p);return {action:'forced rest'};}
  if(s.civicPolicyCharter===true&&p.rep){if(!p.civicReviewJourney)beginCivicReviewJourney(s,p);if(p.civicReviewJourney){const review=chooseCivicReviewJourney(s,p);if(review)return review;}}
  const care=chooseMedical(s,p,now);if(care)return care;
  if(p.sick)return {action:'sleep',units:16};
  // Go home before retiring; sleep may occur elsewhere if the remaining day is exhausted.
- if(day>=88||day<24){if(day>=88&&p.locationWard!==house){const trip=go(house);if(trip)return trip;}return {action:'sleep',units:(day<24?24:120)-day};}
+ if(day>=88||day<24){if(day>=88&&p.locationWard!==house){const trip=go(house,'home');if(trip)return trip;}return {action:'sleep',units:(day<24?24:120)-day};}
  // If no affordable local serving is available after work, a hungry actor
  // may physically visit a remembered public food destination before bed.
  // Ordinary local meal windows and existing hunger rules stay unchanged.
@@ -92,7 +93,7 @@ function choose(p,owned,s){
  if(firm==null&&owned?.length){firm=owned[t.day%owned.length];goal=s.wards.findIndex(w=>w.name===s.firms[firm]?.ward);}
  if(firm!=null&&t.weekday<=WORK_DAYS_PER_WEEK&&day>=24&&day<68&&a.workDayUnits<32&&
   (employment?.kind!=='ward'||day<32||day+actionUnits('work')<=64&&a.workDayUnits+actionUnits('work')<=32)){
-  const trip=go(goal);if(trip)return trip;
+  const trip=go(goal,'work');if(trip)return trip;
   if(day<32)return {action:'idle',units:32-day};
   // A named ordinary clerk serves in real quarter-hour work windows.
   const publicDesk=s.government?.publicDesk?.clerk===p.id&&p.civicJob==='clerk'&&!p.rep;
@@ -106,14 +107,14 @@ function choose(p,owned,s){
  // Leisure is a real destination and a reservation, not a projected location.
  // Unhoused actors prioritize subsistence/rest by default; they can still explicitly visit public places.
  // Family members visiting together select the same home-based venue on leisure days.
- if(deskOnly&&p.locationWard!==house&&(day>=68||t.weekday>WORK_DAYS_PER_WEEK)){const trip=go(house);if(trip)return trip;}
+ if(deskOnly&&p.locationWard!==house&&(day>=68||t.weekday>WORK_DAYS_PER_WEEK)){const trip=go(house,'home');if(trip)return trip;}
  if(!deskOnly&&p.age>=18&&(p.residence?.kind!=='street'||t.weekday===7&&p.partner!=null)&&day>=32&&day<80&&(firm==null||day>=68||t.weekday>WORK_DAYS_PER_WEEK)){
   const group={id:house};
   const preferred=preferredVenue(group,t.day),dest=PUBLIC_VENUES[preferred],trip=go(dest);
   if(trip)return trip;
   return {action:'leisure',venue:preferred,units:Math.min(4,80-day)};
  }
- if(day>=80){const trip=go(house);if(trip)return trip;}
+ if(day>=80){const trip=go(house,'home');if(trip)return trip;}
  const boundary=[28,32,64,68,72,80,88,96].find(x=>x>day)||96;
  return {action:'idle',units:Math.max(1,boundary-day)};
 }
@@ -131,6 +132,7 @@ function begin(s,p,activity,units){const a=schedule(p),act=asAction(activity);
  chooseServiceConsent(s,p,act);
  if((p.restrictedUntil??Infinity)<=clockUnits(s)){s.events.push([s.week,p.name+' returned from '+p.restriction+'.',{kind:'release',actors:[p.id],unit:clockUnits(s)}]);delete p.restriction;delete p.restrictedUntil;}
  const reservation=reserveActor(p,act,clockUnits(s),units);
+ if(reservation.commuteChoice){const witness={...reservation.commuteChoice,unit:clockUnits(s),week:s.week,from:reservation.from,to:reservation.to};const summary=p.commuteChoiceSummary?.week===s.week?p.commuteChoiceSummary:(p.commuteChoiceSummary={week:s.week,workDecisions:0,homeDecisions:0});summary[witness.intent+'Decisions']++;p.lastCommuteChoice=witness;}
  if(reservation.mealDestination!=null&&p.mealTrip?.day!==reservation.mealDay)p.mealTrip={day:reservation.mealDay,ward:reservation.mealDestination,status:'travelling'};
  if(reservation.action==='travel'&&reservation.route!=null){boardTransitRide(s,p,reservation);const record=p.physicalCommute;if(record?.week===s.week&&reservation.boarding?.status==='boarded'){record.paid+=reservation.boarding.paid;record.rides++;if(!record.routes.includes(reservation.route))record.routes.push(reservation.route);}}
  if(reservation.serviceFallback)recordServiceFallback(s,p,reservation);
