@@ -8,6 +8,26 @@ The actual year-20 city was examined under the existing policy and the optional 
 
 [Full five-year comparison and chart](mature-portfolio-five-year.md) · [Annual evidence](provision-outlet-mature-5y-data.json).
 
+## Historical ordinary establishment networks · 27 December 2026
+
+Reviewed source [06fa487](https://github.com/atlasindeed/The-Black-Ledger/tree/06fa4870564ee318e98b1de8b11d69dbc73a344b): 741 ordinary engine, 47 connected-client and six development-map checks, plus two separately enabled long-observer checks.
+
+The selectable `competitive-staple-network` and dependent `competitive-exchange-network` experiments use the [period establishment-size priors](historical-establishment-distribution.md) and reusable opening market authoring. Grain, dairy, poultry, roots, and livestock can have independent proprietors, physical stocks, wages and capital at each existing stage. The author may select a concentrated stage instead of a small-employer distribution. Supplier selection uses the amount actually requested, not excess seller inventory; equally effective offers compete through deterministic buyer choices.
+
+Two 104-week matched campaigns use 43 and 44 establishments instead of 15, with the same 65 opening worker slots and exactly 6,033,006d in both worlds. The existing default and previously selected thirteen-option saves have unchanged exact final bytes. Actual plural forward orders use real processors and carriers; with `forward-order-templates` and its prerequisite `multi-forward-orders`, 15 and 8 arrived, 360d and 192d were actually paid, across two processors in each run; the second includes eggs.
+
+| 104 weeks | Baseline | Selected | Baseline | Selected |
+|---|---:|---:|---:|---:|
+| Seed | 1851 | 1851 | 1853 | 1853 |
+| Hungry resident-weeks | 2,422 | 2,294 | 2,164 | 2,236 |
+| Unmet named resident-weeks | 2,356 | 2,213 | 2,125 | 2,159 |
+| Paid named industrial resident-weeks | 8,238 | 7,902 | 8,539 | 8,185 |
+| Firm closure events | 18 | 14 | 36 | 38 |
+
+The optional market structure and ownership/stock accounting work; these outcomes are mixed. Sustainable wages, demand, pricing and startup capital require further development. The separate mandatory-price and pass-through experiments did not pass viability review and are not included.
+
+[Matched saved-state and establishment evidence](competitive-market-network-2026-12-27.json).
+
 ## Independently funded forward orders · 27 December 2026
 
 Reviewed source [f93e363](https://github.com/atlasindeed/The-Black-Ledger/tree/f93e363049f000749577a7cb638372e0e660f8bd): 734 ordinary engine, 47 connected-client and six development-map checks, plus two separately enabled long-observer checks.

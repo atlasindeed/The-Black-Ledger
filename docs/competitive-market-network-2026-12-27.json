@@ -1,0 +1,404 @@
+{
+  "tests": {
+    "engine": 741,
+    "connectedClient": 47,
+    "map": 6,
+    "longObserver": 2
+  },
+  "sourceHash": "c295c24d8627075030bc178988e8a20b2f128f71fb316d6f787b4713d42d3c2c",
+  "campaigns": {
+    "1851": {
+      "off": {
+        "chains": {
+          "livestock": {
+            "stages": {
+              "source": 1,
+              "carrier": 1,
+              "processor": 1
+            },
+            "openingWorkerSlots": 13,
+            "converted": 1415,
+            "delivered": 1415,
+            "wages": 1608
+          },
+          "grain": {
+            "stages": {
+              "source": 1,
+              "carrier": 1,
+              "processor": 1
+            },
+            "openingWorkerSlots": 13,
+            "converted": 2890,
+            "delivered": 2888,
+            "wages": 8174
+          },
+          "dairy": {
+            "stages": {
+              "source": 1,
+              "carrier": 1,
+              "processor": 1
+            },
+            "openingWorkerSlots": 13,
+            "converted": 3195,
+            "delivered": 3195,
+            "wages": 8189
+          },
+          "poultry": {
+            "stages": {
+              "source": 1,
+              "carrier": 1,
+              "processor": 1
+            },
+            "openingWorkerSlots": 13,
+            "converted": 2974,
+            "delivered": 2968,
+            "wages": 8189
+          },
+          "roots": {
+            "stages": {
+              "source": 1,
+              "carrier": 1,
+              "processor": 1
+            },
+            "openingWorkerSlots": 13,
+            "converted": 2729,
+            "delivered": 2719,
+            "wages": 7876
+          }
+        },
+        "money": 6033006,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2422,
+          "unfulfilledNamedPersonWeeks": 2356,
+          "namedIndustrialPaidPersonWeeks": 8238
+        },
+        "closures": 18,
+        "finalHungry": 31,
+        "independentOrders": {
+          "count": 0,
+          "arrived": 0,
+          "paid": 0,
+          "buyers": 0,
+          "carriers": 0,
+          "processors": 0
+        },
+        "checkpoints": [
+          {
+            "week": 1,
+            "stateHash": "169a7b8b406cadacae9bfdac401b2d1ba78c43cb7fe5a677bb8769e6ddd673c3",
+            "nextHash": null,
+            "money": 6033006
+          },
+          {
+            "week": 53,
+            "stateHash": "4e1e0b4f28a232db0a100510ce5e564bb360857328443157e763614478744d3f",
+            "nextHash": "16505348f92610aec1b3aa81dc13facbdc4c1dd12a52ea2f59010fb816664077",
+            "money": 6033006
+          },
+          {
+            "week": 105,
+            "stateHash": "59534abf74bd31bc9c58f9bfc18531d95d04e8f898351dcadc729c3de6fdaa05",
+            "nextHash": "133ee933f6f263e64f56a7d68af324a9290b08f6dc1ae6a0bbda90778904d12e",
+            "money": 6033006
+          }
+        ],
+        "finalSaveSha256": "59534abf74bd31bc9c58f9bfc18531d95d04e8f898351dcadc729c3de6fdaa05"
+      },
+      "on": {
+        "chains": {
+          "livestock": {
+            "stages": {
+              "source": 4,
+              "carrier": 3,
+              "processor": 2
+            },
+            "openingWorkerSlots": 13,
+            "converted": 1703,
+            "delivered": 1703,
+            "wages": 1868
+          },
+          "grain": {
+            "stages": {
+              "source": 2,
+              "carrier": 2,
+              "processor": 3
+            },
+            "openingWorkerSlots": 13,
+            "converted": 2922,
+            "delivered": 2922,
+            "wages": 8188
+          },
+          "dairy": {
+            "stages": {
+              "source": 4,
+              "carrier": 2,
+              "processor": 2
+            },
+            "openingWorkerSlots": 13,
+            "converted": 3166,
+            "delivered": 3166,
+            "wages": 7859
+          },
+          "poultry": {
+            "stages": {
+              "source": 5,
+              "carrier": 2,
+              "processor": 3
+            },
+            "openingWorkerSlots": 13,
+            "converted": 3079,
+            "delivered": 3079,
+            "wages": 8094
+          },
+          "roots": {
+            "stages": {
+              "source": 4,
+              "carrier": 2,
+              "processor": 3
+            },
+            "openingWorkerSlots": 13,
+            "converted": 1840,
+            "delivered": 1840,
+            "wages": 6350
+          }
+        },
+        "money": 6033006,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2294,
+          "unfulfilledNamedPersonWeeks": 2213,
+          "namedIndustrialPaidPersonWeeks": 7902
+        },
+        "closures": 14,
+        "finalHungry": 21,
+        "independentOrders": {
+          "count": 17,
+          "arrived": 15,
+          "paid": 360,
+          "buyers": 8,
+          "carriers": 2,
+          "processors": 2
+        },
+        "checkpoints": [
+          {
+            "week": 1,
+            "stateHash": "73ecff51921faf410e03f46e5c4e15455ec7a86102601a03e178035c1885c4c9",
+            "nextHash": null,
+            "money": 6033006
+          },
+          {
+            "week": 53,
+            "stateHash": "ce4686004dca1814d09be7299b48eef7f5f189dbc37771eab729aec38716b31d",
+            "nextHash": "fd677ff8b1cde9045d0f1a4e29eec3fed7bd1cde78e7f9874af32596e05cf4a6",
+            "money": 6033006
+          },
+          {
+            "week": 105,
+            "stateHash": "b53a7eb66a9b367f85c4160506748958b3359f9734010a8592f82f0225538a56",
+            "nextHash": "6eb5c3fac38202b674212511ba45a6e41c3724c165664917fa5c93169a6f1826",
+            "money": 6033006
+          }
+        ],
+        "finalSaveSha256": "b53a7eb66a9b367f85c4160506748958b3359f9734010a8592f82f0225538a56"
+      }
+    },
+    "1853": {
+      "off": {
+        "chains": {
+          "livestock": {
+            "stages": {
+              "source": 1,
+              "carrier": 1,
+              "processor": 1
+            },
+            "openingWorkerSlots": 13,
+            "converted": 1128,
+            "delivered": 1128,
+            "wages": 1713
+          },
+          "grain": {
+            "stages": {
+              "source": 1,
+              "carrier": 1,
+              "processor": 1
+            },
+            "openingWorkerSlots": 13,
+            "converted": 2941,
+            "delivered": 2941,
+            "wages": 8189
+          },
+          "dairy": {
+            "stages": {
+              "source": 1,
+              "carrier": 1,
+              "processor": 1
+            },
+            "openingWorkerSlots": 13,
+            "converted": 3187,
+            "delivered": 3187,
+            "wages": 8185
+          },
+          "poultry": {
+            "stages": {
+              "source": 1,
+              "carrier": 1,
+              "processor": 1
+            },
+            "openingWorkerSlots": 13,
+            "converted": 3076,
+            "delivered": 3071,
+            "wages": 8189
+          },
+          "roots": {
+            "stages": {
+              "source": 1,
+              "carrier": 1,
+              "processor": 1
+            },
+            "openingWorkerSlots": 13,
+            "converted": 2917,
+            "delivered": 2912,
+            "wages": 8188
+          }
+        },
+        "money": 6033006,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2164,
+          "unfulfilledNamedPersonWeeks": 2125,
+          "namedIndustrialPaidPersonWeeks": 8539
+        },
+        "closures": 36,
+        "finalHungry": 28,
+        "independentOrders": {
+          "count": 0,
+          "arrived": 0,
+          "paid": 0,
+          "buyers": 0,
+          "carriers": 0,
+          "processors": 0
+        },
+        "checkpoints": [
+          {
+            "week": 1,
+            "stateHash": "d941cdeb546f66fb0faa7a47344992e51ee1841ac66ffff3ff32eaf2f3878e1a",
+            "nextHash": null,
+            "money": 6033006
+          },
+          {
+            "week": 53,
+            "stateHash": "c12212002fffc0c778cbae2c526b483954f17fe2d5fdd48bb12b4c9ede5adc6e",
+            "nextHash": "7090ebfada058c67b3d4aa69b421e7194919d96ffe4f9a2a4f3cdd9f426488d5",
+            "money": 6033006
+          },
+          {
+            "week": 105,
+            "stateHash": "4b0d967f3b883c198d50601c99cab7c9b386aa2279363f96ae87e621b2cb4bc4",
+            "nextHash": "7700479633dd908580279a0f29c489b542e8976d626814c10f1f07ae5eb40676",
+            "money": 6033006
+          }
+        ],
+        "finalSaveSha256": "4b0d967f3b883c198d50601c99cab7c9b386aa2279363f96ae87e621b2cb4bc4"
+      },
+      "on": {
+        "chains": {
+          "livestock": {
+            "stages": {
+              "source": 3,
+              "carrier": 2,
+              "processor": 4
+            },
+            "openingWorkerSlots": 13,
+            "converted": 1081,
+            "delivered": 1081,
+            "wages": 1573
+          },
+          "grain": {
+            "stages": {
+              "source": 2,
+              "carrier": 2,
+              "processor": 4
+            },
+            "openingWorkerSlots": 13,
+            "converted": 2853,
+            "delivered": 2853,
+            "wages": 8172
+          },
+          "dairy": {
+            "stages": {
+              "source": 4,
+              "carrier": 2,
+              "processor": 2
+            },
+            "openingWorkerSlots": 13,
+            "converted": 3106,
+            "delivered": 3106,
+            "wages": 7920
+          },
+          "poultry": {
+            "stages": {
+              "source": 3,
+              "carrier": 3,
+              "processor": 3
+            },
+            "openingWorkerSlots": 13,
+            "converted": 2370,
+            "delivered": 2370,
+            "wages": 7492
+          },
+          "roots": {
+            "stages": {
+              "source": 5,
+              "carrier": 2,
+              "processor": 3
+            },
+            "openingWorkerSlots": 13,
+            "converted": 2332,
+            "delivered": 2332,
+            "wages": 7822
+          }
+        },
+        "money": 6033006,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2236,
+          "unfulfilledNamedPersonWeeks": 2159,
+          "namedIndustrialPaidPersonWeeks": 8185
+        },
+        "closures": 38,
+        "finalHungry": 28,
+        "independentOrders": {
+          "count": 9,
+          "arrived": 8,
+          "paid": 192,
+          "buyers": 2,
+          "carriers": 4,
+          "processors": 2
+        },
+        "checkpoints": [
+          {
+            "week": 1,
+            "stateHash": "69c591004cd16795d9eda43feb669dbe9fb316e68f90d9d59f95eb697df3cbfd",
+            "nextHash": null,
+            "money": 6033006
+          },
+          {
+            "week": 53,
+            "stateHash": "68d641b94012d0977f08a6bb71dd52de7dd4e7206471bea6a5cb16875a0b4649",
+            "nextHash": "0f86ba16b47626f80868da4f73eb3b7ef63a414071ed68388462fc91a4bf371b",
+            "money": 6033006
+          },
+          {
+            "week": 105,
+            "stateHash": "03b50adc143e41c4db8f51f9612f103f9fcb9460c67985ebea23165ef06e0892",
+            "nextHash": "c4814d9dff9534c60f4d839d2d17ce7a5c806aabb7ab807591fc90ab580217b0",
+            "money": 6033006
+          }
+        ],
+        "finalSaveSha256": "03b50adc143e41c4db8f51f9612f103f9fcb9460c67985ebea23165ef06e0892"
+      }
+    }
+  },
+  "scope": "Explicit selection only; mixed welfare and competitive outcomes; no change to default or older saved campaigns."
+}
