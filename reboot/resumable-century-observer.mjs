@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {startCampaign} from './campaign-start.mjs';
 import {startPrototype,startIntegratedExperimental} from './prototype-profile.mjs';
 import {campaignSeed} from './campaign-arguments.mjs';
+import {selectCampaignExperiments} from './campaign-experiments.mjs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {ledgerAccounts} from './ledger-accounts.mjs';
@@ -18,16 +19,19 @@ import {keyOf} from './commerce.mjs';
 import {mkdtempSync,rmSync,appendFileSync,readFileSync,writeFileSync,existsSync,mkdirSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-const args=process.argv.slice(2),checkpointIndex=args.indexOf('--checkpoint-dir');
+const rawArgs=process.argv.slice(2),args=[],experimentNames=[];
+for(let i=0;i<rawArgs.length;i++){if(rawArgs[i]==='--experiment')experimentNames.push(rawArgs[++i]);else args.push(rawArgs[i]);}
+const experiments=selectCampaignExperiments(experimentNames),checkpointIndex=args.indexOf('--checkpoint-dir');
 let checkpointDir=null;
 if(checkpointIndex>=0){
  assert(checkpointIndex===args.length-2&&args[checkpointIndex+1]&&!args[checkpointIndex+1].startsWith('--'),'--checkpoint-dir must be followed by a directory');
  checkpointDir=args[checkpointIndex+1];args.splice(checkpointIndex,2);
 }
-assert(args.length<=7,'Usage: node reboot/resumable-century-observer.mjs POLICY YEARS SEED EVENTS [RESUME_SAVE RESUME_LOG RESUME_EVENTS] [--checkpoint-dir DIR]');
+assert(args.length<=7,'Usage: node reboot/resumable-century-observer.mjs POLICY YEARS SEED EVENTS [RESUME_SAVE RESUME_LOG RESUME_EVENTS] [--checkpoint-dir DIR] [--experiment NAME ...]');
 const [policy='full', y='100',seed='1851',eventFile='events.jsonl',resumeSave,resumeLog,resumeEvents]=args;
 assert(!existsSync(eventFile),'Choose a new event output file for each run');
 assert(['full','ordinary','prototype','experimental'].includes(policy),'Choose full, ordinary, prototype or experimental');
+assert(!experiments.length||policy==='experimental','Experiments select the experimental campaign only');
 const years=Number(y),seedNumber=campaignSeed(seed);assert(Number.isSafeInteger(years)&&years>0&&years<=200);
 assert((resumeSave&&resumeLog&&resumeEvents)||(!resumeSave&&!resumeLog&&!resumeEvents),'Resume requires all three matching saved artifacts');
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -46,10 +50,11 @@ function runtimeFingerprint(){
  visit(runtimeDir);return digest.digest('hex');
 }
 const sourceHash=runtimeFingerprint();
-const open=()=>policy==='prototype'?startPrototype(seedNumber):policy==='experimental'?startIntegratedExperimental(seedNumber):startCampaign(seedNumber,{fullWorld:policy==='full'});
+const open=()=>policy==='prototype'?startPrototype(seedNumber):policy==='experimental'?startIntegratedExperimental(seedNumber,experiments):startCampaign(seedNumber,{fullWorld:policy==='full'});
 let s=resumeSave?load(resumeSave):open();const money=census(s).money;
 assert.ok(Number.isSafeInteger(s.seed)&&s.seed>=0);
 assert.equal(!!s.criminalMarkets,policy!=='ordinary');
+assert.deepEqual(s.experimentalAddons??[],experiments,'Resume requires the same experiment selection');
 if(policy==='prototype'||policy==='experimental')assert.ok(s.workshops&&s.ordinaryExternal&&s.ordinaryProprietorChoice);
 if(policy==='experimental')assert.ok(s.chronologicalCommutes&&s.aggregateEmploymentReporting&&s.industrialEarnedExit);
 if(checkpointDir)mkdirSync(checkpointDir,{recursive:true});
@@ -73,7 +78,7 @@ let observed={fromYear:1,hungryPersonWeeks:0,unfulfilledNamedPersonWeeks:0,named
 function funds(){return {people:s.people.reduce((n,p)=>n+p.cash,0),town:s.town.cash,local:s.government.cash,region:s.region.cash,federal:s.federal.cash,wards:s.wards.reduce((n,p)=>n+p.cash,0),firms:s.firms.reduce((n,p)=>n+p.cash,0),savings:s.bank.savings?.cash??0};}
 function summary(year,nextHash=null){
  const c=census(s);const living=s.people.filter(p=>!p.dead&&!p.departed);let worth=living.filter(p=>p.age>=18).map(p=>ownWorth(s,p)).sort((a,b)=>a-b);
- console.log(JSON.stringify({policy,seed:seedNumber,year,week:s.week,sourceHash,stateHash:hash(s),nextHash,observed,...c,hungry:living.filter(p=>p.hungry).length,living:living.length,worth:[0,.5,.9,1].map(q=>worth[Math.floor(q*(worth.length-1))]),cash:funds(),totalFirms:s.firms.length,...totals,closureScreen,topRepeatedSites:Object.entries(reopenByFirm).sort((a,b)=>b[1]-a[1]).slice(0,5),topRepeatedInvestors:Object.entries(reopenByActor).sort((a,b)=>b[1]-a[1]).slice(0,5),annual}));
+ console.log(JSON.stringify({policy,seed:seedNumber,year,week:s.week,...(experiments.length?{experiments}:{}),sourceHash,stateHash:hash(s),nextHash,observed,...c,hungry:living.filter(p=>p.hungry).length,living:living.length,worth:[0,.5,.9,1].map(q=>worth[Math.floor(q*(worth.length-1))]),cash:funds(),totalFirms:s.firms.length,...totals,closureScreen,topRepeatedSites:Object.entries(reopenByFirm).sort((a,b)=>b[1]-a[1]).slice(0,5),topRepeatedInvestors:Object.entries(reopenByActor).sort((a,b)=>b[1]-a[1]).slice(0,5),annual}));
  annual={};
 }
 let startYear=1;
@@ -82,7 +87,7 @@ if(resumeSave){
  assert(!existsSync(eventFile),"choose a new output events file");
  const history=readFileSync(resumeLog,'utf8').trim().split('\n').filter(x=>x.startsWith('{')).map(JSON.parse);
  const state=history.at(-1);assert.equal(state.week,s.week);assert.equal(state.money,money);
- assert.equal(state.policy,policy);assert.equal(state.seed,seedNumber);assert.equal(s.week,state.year*52+1);assert(years>state.year);
+ assert.equal(state.policy,policy);assert.equal(state.seed,seedNumber);assert.deepEqual(state.experiments??[],experiments);assert.equal(s.week,state.year*52+1);assert(years>state.year);
  if(state.sourceHash)assert.equal(state.sourceHash,sourceHash,'Resume requires exact observed runtime fingerprint');
  if(state.stateHash)assert.equal(hash(s),state.stateHash,'Resume save does not match logged state hash');
  observed=state.observed?structuredClone(state.observed):{fromYear:state.year+1,hungryPersonWeeks:0,unfulfilledNamedPersonWeeks:0,namedIndustrialPaidPersonWeeks:0};

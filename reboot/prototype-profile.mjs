@@ -8,6 +8,9 @@ import {enableOrdinaryExternal} from './ordinary-external.mjs';
 import {enableOrdinarySharedCounters} from './ordinary-counter.mjs';
 import {enableAutonomousDurableRepair} from './autonomous-repair.mjs';
 import {enableOrdinaryMakerProvenance} from './maker-provenance.mjs';
+import {enableMakerQuality} from './maker-quality.mjs';
+import {enableCorporateTitleCustody} from './corporate-custody.mjs';
+import {campaignExperiments,selectCampaignExperiments} from './campaign-experiments.mjs';
 const authored=JSON.parse(readFileSync(new URL('./industry-source-catalog.json',import.meta.url),'utf8'));
 const prototypeField=JSON.parse(readFileSync(new URL('./prototype-source-field.json',import.meta.url),'utf8'));
 export const prototypeProfileName='blackwater-unified-prototype-1';
@@ -24,7 +27,8 @@ export function startPrototype(seed=1851){
 }
 
 export const integratedExperimentalProfileName='blackwater-integrated-experimental-2';
-export function startIntegratedExperimental(seed=1851){
+export function startIntegratedExperimental(seed=1851,experiments=[]){
+ const selected=selectCampaignExperiments(experiments);
  const s=startPrototype(seed);
  // Keep policy activation and interdependent switches in one constructor.
  s.chronologicalCommutes=true;
@@ -45,6 +49,12 @@ export function startIntegratedExperimental(seed=1851){
  s.cooperativeEarnedDutyClaims=true;
  s.industrialEarnedExit=true;
  enableOrdinaryMakerProvenance(s);
+ for(const name of selected){
+  if(name==='maker-workmanship')enableMakerQuality(s);
+  else if(name==='corporate-custody')enableCorporateTitleCustody(s);
+  else s[campaignExperiments[name].flag]=true;
+ }
+ if(selected.length)s.experimentalAddons=selected;
  if(!s.clock||!s.appointmentExitAutonomy||!s.ordinaryTools||!s.ordinaryDurableRepair||!s.workshops||!s.ordinaryExternal)throw Error('Experimental profile dependencies are missing');
  return s;
 }

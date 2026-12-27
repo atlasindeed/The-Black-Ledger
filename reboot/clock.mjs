@@ -72,17 +72,24 @@ function choose(p,owned,s){
  // If no affordable local serving is available after work, a hungry actor
  // may physically visit a remembered public food destination before bed.
  // Ordinary local meal windows and existing hunger rules stay unchanged.
- if(day>=68&&day<88&&(p.hungry||pendingMonthlyProvision(p))&&!(p.foodStock>0)&&p.lastMealDay!==t.day&&p.mealAttempt!==t.day*2+1){
-  const b=provisionBakery(s,p),local=(b&&b.loaves>0&&p.cash>=3)||(p.cash>=4&&nearbyStaples(s,p).length)||ownedProvisionOffers(s,p).length;
-  if(!local){const journey=provisionTrip(s,p,t);if(journey)return journey;}
+ const freeFoodDay=s.daytimeProvisionAutonomy===true&&p.rep&&p.age>=18&&(t.weekday>WORK_DAYS_PER_WEEK||(!employmentIdentity(s,p)&&!owned?.length));
+ const daytimeFood=freeFoodDay&&(p.hungry||pendingMonthlyProvision(p))&&day>=32&&(day<68||p.mealTrip?.day===t.day&&p.mealTrip.daytime&&day<88);
+ const daytimeAttempt=daytimeFood&&p.daytimeMealAttempt!==t.day;
+ if(freeFoodDay&&p.mealTrip?.day===t.day&&p.mealTrip.daytime&&p.mealTrip.returnedUnit==null&&(p.mealTrip.status==='fed'||p.daytimeMealAttempt===t.day)){
+  if(p.locationWard===house)p.mealTrip.returnedUnit=now;
+  else {const trip=travelPlan(s,p,house,'walk');if(trip)return trip;}
  }
- if((p.hungry||pendingMonthlyProvision(p)||p.foodStock>0)&&p.lastMealDay!==t.day&&(day>=72||day>=(earlySleep?.awake?earlySleep.wake:24)&&day<28)&&p.mealAttempt!==t.day*2+(day>=72?1:0)){
+ if((daytimeAttempt||day>=68&&day<88&&p.mealAttempt!==t.day*2+1)&&(p.hungry||pendingMonthlyProvision(p))&&!(p.foodStock>0)&&p.lastMealDay!==t.day){
+  const b=provisionBakery(s,p),local=(b&&b.loaves>0&&p.cash>=3)||(p.cash>=4&&nearbyStaples(s,p).length)||ownedProvisionOffers(s,p).length;
+  if(!local){const journey=provisionTrip(s,p,t,{daytime:daytimeAttempt});if(journey)return journey;}
+ }
+ if((p.hungry||pendingMonthlyProvision(p)||p.foodStock>0)&&p.lastMealDay!==t.day&&(daytimeAttempt||(day>=72||day>=(earlySleep?.awake?earlySleep.wake:24)&&day<28)&&p.mealAttempt!==t.day*2+(day>=72?1:0))){
    if(p.foodStock>0)return {action:'eat'};
    const own=ownedProvisionOffers(s,p)[0];if(own)return {action:'takeprovision',facility:own.facility,item:own.item};
    const b=provisionBakery(s,p);if(b&&b.loaves>0&&p.cash>=3)return {action:'buybread'};
    if(p.cash>=4&&nearbyStaples(s,p).length)return {action:'buyprovision'};
    const search=chooseProvisionSearch(s,p);if(search)return search;
-   p.mealAttempt=t.day*2+(day>=72?1:0);
+   if(daytimeAttempt)p.daytimeMealAttempt=t.day;else p.mealAttempt=t.day*2+(day>=72?1:0);
  }
  if(day>=72&&day<80){const share=chooseKinProvision(s,p);if(share)return share;}
  if(day>=68&&day<80){const capital=chooseOutletPayroll(s,p);if(capital)return capital;}
@@ -141,7 +148,7 @@ function begin(s,p,activity,units){const a=schedule(p),act=asAction(activity);
  const reservation=reserveActor(p,act,clockUnits(s),units);
  if(reservation.earlyWorkWake)p.earlyWorkWake=reservation.earlyWorkWake;
  if(reservation.commuteChoice){const witness={...reservation.commuteChoice,unit:clockUnits(s),week:s.week,from:reservation.from,to:reservation.to};const summary=p.commuteChoiceSummary?.week===s.week?p.commuteChoiceSummary:(p.commuteChoiceSummary={week:s.week,workDecisions:0,homeDecisions:0});summary[witness.intent+'Decisions']++;p.lastCommuteChoice=witness;}
- if(reservation.mealDestination!=null&&p.mealTrip?.day!==reservation.mealDay)p.mealTrip={day:reservation.mealDay,ward:reservation.mealDestination,status:'travelling'};
+ if(reservation.mealDestination!=null&&p.mealTrip?.day!==reservation.mealDay)p.mealTrip={day:reservation.mealDay,ward:reservation.mealDestination,status:'travelling',...(reservation.mealDaytime?{daytime:true}:{})};
  if(reservation.action==='travel'&&reservation.route!=null){boardTransitRide(s,p,reservation);const record=p.physicalCommute;if(record?.week===s.week&&reservation.boarding?.status==='boarded'){record.paid+=reservation.boarding.paid;record.rides++;if(!record.routes.includes(reservation.route))record.routes.push(reservation.route);}}
  if(reservation.action==='travel'&&reservation.workJourney)recordWorkJourneyBoard(s,p,reservation);
  if(reservation.serviceFallback)recordServiceFallback(s,p,reservation);

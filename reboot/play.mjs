@@ -55,7 +55,7 @@ try {
 }
 const {seed,path,assoc,pw,fullWorld,monthlyProvisionPolicy,appointmentExitAutonomy,
   teacherDevelopment,ordinaryProprietorChoice,ordinaryDurableRepair,
-  competitiveWorkshops,ordinaryTools,prototype,integratedExperimental,help}=launch;
+  competitiveWorkshops,ordinaryTools,prototype,integratedExperimental,experiments=[],help}=launch;
 if(help){console.log(campaignUsage);process.exit(0);}
 const existing=existsSync(path);
 if(prototype&&integratedExperimental)throw Error("Select only one fresh campaign profile.");
@@ -67,7 +67,7 @@ if(appointmentExitAutonomy&&!fullWorld&&!existing)throw Error("--voluntary-work 
 if(teacherDevelopment&&!fullWorld&&!existing)throw Error("--teacher-development requires --full-world for a new campaign");
 if(ordinaryProprietorChoice&&!fullWorld&&!existing)throw Error("--proprietor-choice requires --full-world for a new campaign");
 if(competitiveWorkshops&&!existing&&!fullWorld)throw Error('Choose --full-world for the workshop pilot');
-const s=existing?load(path):integratedExperimental?startIntegratedExperimental(seed):prototype?startPrototype(seed):startCampaign(seed,{fullWorld,competitiveWorkshops,extraIndustries:competitiveWorkshops?potteryScenario():[],monthlyProvisionPolicy,appointmentExitAutonomy,teacherDevelopment,ordinaryProprietorChoice,ordinaryDurableRepair,ordinaryTools});
+const s=existing?load(path):integratedExperimental?startIntegratedExperimental(seed,experiments):prototype?startPrototype(seed):startCampaign(seed,{fullWorld,competitiveWorkshops,extraIndustries:competitiveWorkshops?potteryScenario():[],monthlyProvisionPolicy,appointmentExitAutonomy,teacherDevelopment,ordinaryProprietorChoice,ordinaryDurableRepair,ordinaryTools});
 if(ordinaryTools&&s.ordinaryTools!==true)throw Error("Ordinary tools require a new full-world campaign or an existing tool-policy save.");
 if(competitiveWorkshops&&!s.workshops)throw Error('Choose a fresh save for the workshop pilot');
 if(s.workshops)console.log('Market Ward workshops · makers to inspect · buyfrom NUMBER PRODUCT to purchase');

@@ -18,7 +18,29 @@ node reboot/play.mjs blackwater-experimental.json --seed 1851 --integrated-exper
 
 The named profile adds chronological and affordable commuting, service-window transit capacity, expansion and funded replacement hiring, finite regional food and textile markets with pooled food orders and partial provisions, autonomous external bids, shared retail counters, autonomous paid repairs, proprietor-authorized standing durable listings and net-income appointment choice. Employment status separates nominal roster counts from actual paid wage-equivalents. The current integrated profile also preserves earned cooperative and standard industrial wages, including unpaid former-worker claims, and records actual workshop maker provenance. Resume using the ordinary save path without a selector.
 
-For unattended save creation: `node reboot/prototype-launch.mjs NEW_SAVE 1851 --integrated-experimental`.
+### Select additional experiments
+
+The integrated profile accepts named, independently selectable add-ons for a fresh save:
+
+```sh
+node reboot/play.mjs blackwater-enterprise.json --integrated-experimental --experiment standing-firm-wages --experiment corporate-custody --experiment venture-expansion
+```
+
+| Experiment | Scope |
+|---|---|
+| standing-firm-wages | Actual unpaid enterprise wages |
+| corporate-custody | Corporate title and personal estate separation |
+| venture-expansion | Shared funded premise expansion action |
+| stock-aware-procurement | Purchase against existing stock and actual work |
+| inventory-reserve | Bounded reserve after actual supply shortfall; requires stock-aware-procurement |
+| maker-workmanship | Paid production and service-life variants |
+| late-family-support | Established family's newly paid senior support |
+| early-shift-planning | Feasible earlier departure after completed home sleep |
+| daytime-provision | Actual funded food journey during free daytime |
+
+Resume the saved game without selectors. Annual observers and fresh prototype launchers accept the same repeated experiment names.
+
+For unattended save creation: `node reboot/prototype-launch.mjs NEW_SAVE 1851 --integrated-experimental`. Add the same optional `--experiment NAME` switches when required.
 
 Use `help`, `map`, `jobs`, contextual views, and ordinary game actions. The shared clock tracks 96 quarter-hour units/day, 672/week; older save calendars migrate once. Inspecting known information is free; actions and travel occupy time. Save files are persistent and backed by the same resolver used by native tests.
 
