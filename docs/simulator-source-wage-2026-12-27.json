@@ -1,0 +1,5605 @@
+{
+  "runtimeFingerprint": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+  "reviewed": {
+    "private": "ddb9f7f528bc24c5a203fb84319c6865a4f1c670",
+    "public": "0fe6eabd9bc3c342199f1cb3c53fe93da67c7a28"
+  },
+  "native": {
+    "node": "24.24.0",
+    "enginePass": 731,
+    "engineDeliberateLongSkip": 1,
+    "connectedClientPass": 41,
+    "mapPass": 6,
+    "longObserverPass": 2,
+    "fullExit": 0
+  },
+  "optionAdded": "industrial-input-wage-offers",
+  "matched104Weeks": {
+    "1851-off": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "339294262c37035368e6a1decdebe026021bd64df2315c56bd56032c0a222667",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27312,
+          "town": 1877784,
+          "local": 119775,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5572,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "06e71a937088fabd6015a0aeb27e177a749284fbd4fa1514f832c1d159b0116d",
+        "nextHash": "1f9bb31662b8241bd55945a74372f16f75b2e447c2d7e37ff449cee3650ae76a",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 804,
+          "unfulfilledNamedPersonWeeks": 752,
+          "namedIndustrialPaidPersonWeeks": 4625
+        },
+        "money": 6033006,
+        "hungry": 11,
+        "open": 11,
+        "closures": 10,
+        "reopens": 2,
+        "cash": {
+          "people": 46601,
+          "town": 1860870,
+          "local": 117546,
+          "region": 1746171,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5639,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "4ba0fd0649498d45c3b6e9f7af15953c7fe7b1d08808707de77fb6babbb01988",
+        "nextHash": "4ba6e7fc423cc958202e55c517863395f2c006fcd485d0da85eb16aaf66d200c",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2525,
+          "unfulfilledNamedPersonWeeks": 2459,
+          "namedIndustrialPaidPersonWeeks": 8093
+        },
+        "money": 6033006,
+        "hungry": 21,
+        "open": 12,
+        "closures": 23,
+        "reopens": 9,
+        "cash": {
+          "people": 79413,
+          "town": 1845099,
+          "local": 112699,
+          "region": 1735058,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5113,
+          "savings": 0
+        }
+      }
+    ],
+    "1851-selected": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "3575daeca30b392f9a7ff42b14e1b6a2f9e90cb31d201e72143b8dfc7ff4d552",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27312,
+          "town": 1877784,
+          "local": 119775,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5572,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "7eed50160dfda6dfb716a128f2b2a989a7a34a8671ebb243c9942ca5c1481fec",
+        "nextHash": "b83dcc2b9fd2f90c342a56cff55df5658533b15f5728cd68e2e799235ae462ef",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 804,
+          "unfulfilledNamedPersonWeeks": 752,
+          "namedIndustrialPaidPersonWeeks": 4625
+        },
+        "money": 6033006,
+        "hungry": 11,
+        "open": 11,
+        "closures": 10,
+        "reopens": 2,
+        "cash": {
+          "people": 46601,
+          "town": 1860870,
+          "local": 117546,
+          "region": 1746171,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5639,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "8aa41ba0206db81237408704c785f09442995aafffea24e34fe88ebef5cf7eb0",
+        "nextHash": "54eafc2e868bf0c3eddbd49eaad04f7df633a00c8af0191569a190aa38f45e26",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2516,
+          "unfulfilledNamedPersonWeeks": 2450,
+          "namedIndustrialPaidPersonWeeks": 8118
+        },
+        "money": 6033006,
+        "hungry": 25,
+        "open": 10,
+        "closures": 24,
+        "reopens": 8,
+        "cash": {
+          "people": 78451,
+          "town": 1845646,
+          "local": 112870,
+          "region": 1735831,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 4928,
+          "savings": 0
+        }
+      }
+    ],
+    "1853-off": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "997d21bc67fdc480d4c0821b6f08661baca6392b7dd743e5b12eeec9a26d5608",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27200,
+          "town": 1877838,
+          "local": 119900,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5345,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "0ea47451de6eaffe60f8465dc321f64989ff0fc39bade3aceec8e9faef4c5cbf",
+        "nextHash": "479de10262c8d37adc2cf80b3897469aaa108e52b7c61ff13f693e5f1e529232",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 623,
+          "unfulfilledNamedPersonWeeks": 592,
+          "namedIndustrialPaidPersonWeeks": 4692
+        },
+        "money": 6033006,
+        "hungry": 8,
+        "open": 11,
+        "closures": 19,
+        "reopens": 11,
+        "cash": {
+          "people": 39225,
+          "town": 1868256,
+          "local": 118118,
+          "region": 1745780,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 4991,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "cfa8e7860f2c4f195725482b26c0cdb984b1686b440e62df09a50d180169e8f0",
+        "nextHash": "a117e8764507df21b8db23060afa787201b68c9e6e10e95b113555aeb3adffec",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2233,
+          "unfulfilledNamedPersonWeeks": 2141,
+          "namedIndustrialPaidPersonWeeks": 8413
+        },
+        "money": 6033006,
+        "hungry": 32,
+        "open": 13,
+        "closures": 36,
+        "reopens": 23,
+        "cash": {
+          "people": 64254,
+          "town": 1858476,
+          "local": 112912,
+          "region": 1735399,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6393,
+          "savings": 0
+        }
+      }
+    ],
+    "1853-selected": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "89374c395eabf6293643a27f44d6e7cfbd6ad8246c28ee46da0951b1ecc7d39f",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27200,
+          "town": 1877838,
+          "local": 119900,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5345,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "6f4bace4da0df29a5791836831354d907018d502e2685c83e95630b216741fd9",
+        "nextHash": "a6cfd3ce03940b0bd6225f5eb4531bb4a6fc9b4babcca0b92df20792b2211ae0",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 623,
+          "unfulfilledNamedPersonWeeks": 592,
+          "namedIndustrialPaidPersonWeeks": 4692
+        },
+        "money": 6033006,
+        "hungry": 8,
+        "open": 11,
+        "closures": 19,
+        "reopens": 11,
+        "cash": {
+          "people": 39225,
+          "town": 1868256,
+          "local": 118118,
+          "region": 1745780,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 4991,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "7bbd5336cb2e57773be5f9ad529ee3d338c6320b43499d2a3b7f41c8e118f16d",
+        "stateHash": "4d343d98e6113255d6696b8455db1ac438807b713280a2945f1daef5edb929ab",
+        "nextHash": "2b87e9435c82383a05ca29776510fbfe968835adeb1e24d1176ca69460e0c863",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2233,
+          "unfulfilledNamedPersonWeeks": 2141,
+          "namedIndustrialPaidPersonWeeks": 8413
+        },
+        "money": 6033006,
+        "hungry": 32,
+        "open": 13,
+        "closures": 36,
+        "reopens": 23,
+        "cash": {
+          "people": 64254,
+          "town": 1858476,
+          "local": 112912,
+          "region": 1735399,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6393,
+          "savings": 0
+        }
+      }
+    ]
+  },
+  "finalSaveSha256": {
+    "1851-off": "4ba0fd0649498d45c3b6e9f7af15953c7fe7b1d08808707de77fb6babbb01988",
+    "1851-selected": "8aa41ba0206db81237408704c785f09442995aafffea24e34fe88ebef5cf7eb0",
+    "1853-off": "cfa8e7860f2c4f195725482b26c0cdb984b1686b440e62df09a50d180169e8f0",
+    "1853-selected": "4d343d98e6113255d6696b8455db1ac438807b713280a2945f1daef5edb929ab"
+  },
+  "retainedWageEvents": {
+    "1851-off": {
+      "total": {
+        "industrial wage offer": 8
+      },
+      "capacityReviewedOffers": []
+    },
+    "1851-selected": {
+      "total": {
+        "industrial wage offer": 9,
+        "industrial wage agreement": 1
+      },
+      "capacityReviewedOffers": [
+        {
+          "kind": "industrial wage offer",
+          "actors": [
+            15
+          ],
+          "block": 2258,
+          "unit": 36132,
+          "id": "50:36132",
+          "owner": 15,
+          "facility": 50,
+          "ward": 7,
+          "rate": 7,
+          "postedWeek": 54,
+          "postedUnit": 36132,
+          "expiresWeek": 55,
+          "budget": {
+            "affordable": true,
+            "receipts": 56,
+            "reserve": 13,
+            "cash": 160,
+            "unpaidClaims": 0,
+            "otherCosts": 0,
+            "plannedPayroll": 13,
+            "operatingResidual": 43
+          },
+          "hiringEvidence": {
+            "week": 54,
+            "noticeWeek": 53,
+            "item": "flax",
+            "ward": 7,
+            "ownSold": 8,
+            "paid": 56,
+            "shortage": 4,
+            "stock": 0,
+            "existing": 8,
+            "added": 15,
+            "marginal": 4,
+            "price": 7,
+            "incrementalReceipts": 28
+          },
+          "status": "posted"
+        }
+      ]
+    },
+    "1853-off": {
+      "total": {
+        "industrial wage offer": 35
+      },
+      "capacityReviewedOffers": []
+    },
+    "1853-selected": {
+      "total": {
+        "industrial wage offer": 35
+      },
+      "capacityReviewedOffers": []
+    }
+  },
+  "sourceFarms": {
+    "1851-off": [
+      {
+        "id": 50,
+        "name": "Day Flax Farm 50",
+        "owner": 15,
+        "ward": 7,
+        "stock": {
+          "flax": 24
+        },
+        "workers": [
+          193
+        ],
+        "paidWorkers": [
+          193
+        ],
+        "created": 379,
+        "delivered": 355,
+        "wages": 318,
+        "paidInputReceipts": 2485,
+        "cash": 317
+      },
+      {
+        "id": 51,
+        "name": "North Flax Farm 51",
+        "owner": 30,
+        "ward": 6,
+        "stock": {},
+        "workers": [],
+        "paidWorkers": [],
+        "created": 0,
+        "delivered": 0,
+        "wages": 0,
+        "paidInputReceipts": 0,
+        "cash": 60
+      },
+      {
+        "id": 52,
+        "name": "Hart Flax Farm 52",
+        "owner": 1,
+        "ward": 1,
+        "stock": {
+          "flax": 25
+        },
+        "workers": [],
+        "paidWorkers": [],
+        "created": 25,
+        "delivered": 0,
+        "wages": 60,
+        "paidInputReceipts": 0,
+        "cash": 0
+      }
+    ],
+    "1851-selected": [
+      {
+        "id": 50,
+        "name": "Day Flax Farm 50",
+        "owner": 15,
+        "ward": 7,
+        "stock": {
+          "flax": 24
+        },
+        "workers": [
+          193,
+          47
+        ],
+        "paidWorkers": [
+          193,
+          47
+        ],
+        "created": 386,
+        "delivered": 362,
+        "wages": 667,
+        "paidInputReceipts": 2534,
+        "cash": 314
+      },
+      {
+        "id": 51,
+        "name": "North Flax Farm 51",
+        "owner": 30,
+        "ward": 6,
+        "stock": {},
+        "workers": [],
+        "paidWorkers": [],
+        "created": 0,
+        "delivered": 0,
+        "wages": 0,
+        "paidInputReceipts": 0,
+        "cash": 60
+      },
+      {
+        "id": 52,
+        "name": "Hart Flax Farm 52",
+        "owner": 1,
+        "ward": 1,
+        "stock": {
+          "flax": 30
+        },
+        "workers": [
+          76
+        ],
+        "paidWorkers": [],
+        "created": 30,
+        "delivered": 0,
+        "wages": 36,
+        "paidInputReceipts": 0,
+        "cash": 24
+      }
+    ],
+    "1853-off": [
+      {
+        "id": 53,
+        "name": "North Flax Farm 53",
+        "owner": 30,
+        "ward": 6,
+        "stock": {},
+        "workers": [],
+        "paidWorkers": [],
+        "created": 0,
+        "delivered": 0,
+        "wages": 0,
+        "paidInputReceipts": 0,
+        "cash": 60
+      },
+      {
+        "id": 55,
+        "name": "Shaw Flax Farm 55",
+        "owner": 2,
+        "ward": 2,
+        "stock": {},
+        "workers": [],
+        "paidWorkers": [],
+        "created": 0,
+        "delivered": 0,
+        "wages": 0,
+        "paidInputReceipts": 0,
+        "cash": 60
+      }
+    ],
+    "1853-selected": [
+      {
+        "id": 53,
+        "name": "North Flax Farm 53",
+        "owner": 30,
+        "ward": 6,
+        "stock": {},
+        "workers": [],
+        "paidWorkers": [],
+        "created": 0,
+        "delivered": 0,
+        "wages": 0,
+        "paidInputReceipts": 0,
+        "cash": 60
+      },
+      {
+        "id": 55,
+        "name": "Shaw Flax Farm 55",
+        "owner": 2,
+        "ward": 2,
+        "stock": {},
+        "workers": [],
+        "paidWorkers": [],
+        "created": 0,
+        "delivered": 0,
+        "wages": 0,
+        "paidInputReceipts": 0,
+        "cash": 60
+      }
+    ]
+  },
+  "actualMatched13WeekTrials": {
+    "positive": {
+      "off": {
+        "kind": "off",
+        "initial": 54,
+        "rows": [
+          {
+            "week": 54,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 54,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 0
+                },
+                "cash": 160,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6
+                },
+                "created": 16,
+                "delivered": 16,
+                "paid": 112,
+                "wages": 12,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "1f9bb31662b8241bd55945a74372f16f75b2e447c2d7e37ff449cee3650ae76a",
+            "comparableHash": "1f9bb31662b8241bd55945a74372f16f75b2e447c2d7e37ff449cee3650ae76a",
+            "hungry": 14
+          },
+          {
+            "week": 55,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 55,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 0
+                },
+                "cash": 210,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6
+                },
+                "created": 24,
+                "delivered": 24,
+                "paid": 168,
+                "wages": 18,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "6effcc3f769816135a52aa8bb22f9446b8bff429445d327fb8a90441344b6044",
+            "comparableHash": "6effcc3f769816135a52aa8bb22f9446b8bff429445d327fb8a90441344b6044",
+            "hungry": 17
+          },
+          {
+            "week": 56,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 56,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 0
+                },
+                "cash": 258,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "municipal tax": 2
+                },
+                "created": 32,
+                "delivered": 32,
+                "paid": 224,
+                "wages": 24,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "b669a9fa51f124bacfb09e100ee601b45e80cb3906d87bad53d329da63ce703b",
+            "comparableHash": "b669a9fa51f124bacfb09e100ee601b45e80cb3906d87bad53d329da63ce703b",
+            "hungry": 27
+          },
+          {
+            "week": 57,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 57,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 0
+                },
+                "cash": 300,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 8
+                },
+                "created": 40,
+                "delivered": 40,
+                "paid": 280,
+                "wages": 30,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "eebb3118cddec26b91ccdd59ea7dde798e706e63808285ce0d4781f339bcf7ec",
+            "comparableHash": "eebb3118cddec26b91ccdd59ea7dde798e706e63808285ce0d4781f339bcf7ec",
+            "hungry": 35
+          },
+          {
+            "week": 58,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 58,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 0
+                },
+                "cash": 325,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 25
+                },
+                "created": 48,
+                "delivered": 48,
+                "paid": 336,
+                "wages": 36,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "5e9c42ccc0b2bf0177ec52308a126d3bca257e7530e0cde4d8bd6d56a6378f08",
+            "comparableHash": "5e9c42ccc0b2bf0177ec52308a126d3bca257e7530e0cde4d8bd6d56a6378f08",
+            "hungry": 40
+          },
+          {
+            "week": 59,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 59,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 0
+                },
+                "cash": 350,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 25
+                },
+                "created": 56,
+                "delivered": 56,
+                "paid": 392,
+                "wages": 42,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "d9fdd3cbb337c44b65ae6604a307aebe1e9300ab1bf5e8871c3c539e091ba2eb",
+            "comparableHash": "d9fdd3cbb337c44b65ae6604a307aebe1e9300ab1bf5e8871c3c539e091ba2eb",
+            "hungry": 40
+          },
+          {
+            "week": 60,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 60,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 0
+                },
+                "cash": 373,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 25,
+                  "municipal tax": 2
+                },
+                "created": 64,
+                "delivered": 64,
+                "paid": 448,
+                "wages": 48,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "1414932c21ec0d3aa2c0a7cb5fed9395637848130b4084701b2804f5568ad80b",
+            "comparableHash": "1414932c21ec0d3aa2c0a7cb5fed9395637848130b4084701b2804f5568ad80b",
+            "hungry": 36
+          },
+          {
+            "week": 61,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 61,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 0
+                },
+                "cash": 398,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 25
+                },
+                "created": 72,
+                "delivered": 72,
+                "paid": 504,
+                "wages": 54,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "9b86acc4c4904e25c4bf3764fef7dec24679596a0404c28bac3b454ad411ec8a",
+            "comparableHash": "9b86acc4c4904e25c4bf3764fef7dec24679596a0404c28bac3b454ad411ec8a",
+            "hungry": 43
+          },
+          {
+            "week": 62,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 62,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 2
+                },
+                "cash": 416,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 80,
+                "delivered": 78,
+                "paid": 546,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "3f39e0bd698aaaede9a9bd21f3c8297bc3516b759d2388cad2befef728fb6dc3",
+            "comparableHash": "3f39e0bd698aaaede9a9bd21f3c8297bc3516b759d2388cad2befef728fb6dc3",
+            "hungry": 39
+          },
+          {
+            "week": 63,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 63,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 2
+                },
+                "cash": 441,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 25
+                },
+                "created": 88,
+                "delivered": 86,
+                "paid": 602,
+                "wages": 66,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "56d35d2ee29aa8009251edd1fab076f465386d4b2bf8489cfcc1fe25fb2ce169",
+            "comparableHash": "56d35d2ee29aa8009251edd1fab076f465386d4b2bf8489cfcc1fe25fb2ce169",
+            "hungry": 38
+          },
+          {
+            "week": 64,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 64,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 2
+                },
+                "cash": 464,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 25,
+                  "municipal tax": 2
+                },
+                "created": 96,
+                "delivered": 94,
+                "paid": 658,
+                "wages": 72,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "b2bff69ad7bf1f03f1d15d144123e570da48863f218090b336b37830ae3e1aeb",
+            "comparableHash": "b2bff69ad7bf1f03f1d15d144123e570da48863f218090b336b37830ae3e1aeb",
+            "hungry": 33
+          },
+          {
+            "week": 65,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 65,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 2
+                },
+                "cash": 300,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 214
+                },
+                "created": 104,
+                "delivered": 102,
+                "paid": 714,
+                "wages": 78,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "3a44b59759f2ed97a4a8d56bb4240b2b2d290dbf0af592da8a9d1eaca623ff0a",
+            "comparableHash": "3a44b59759f2ed97a4a8d56bb4240b2b2d290dbf0af592da8a9d1eaca623ff0a",
+            "hungry": 38
+          },
+          {
+            "week": 66,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 66,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 2
+                },
+                "cash": 325,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 25
+                },
+                "created": 112,
+                "delivered": 110,
+                "paid": 770,
+                "wages": 84,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "48447b9865dd51255431c527e88727b131bf21fd119de2b391c50d832d752321",
+            "comparableHash": "48447b9865dd51255431c527e88727b131bf21fd119de2b391c50d832d752321",
+            "hungry": 16
+          },
+          {
+            "week": 67,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 67,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 2
+                },
+                "cash": 350,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 25
+                },
+                "created": 120,
+                "delivered": 118,
+                "paid": 826,
+                "wages": 90,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "71191804deff54c544b52e5ac7690a9cbaa690c0f06af94cdafff38f696900ff",
+            "comparableHash": "71191804deff54c544b52e5ac7690a9cbaa690c0f06af94cdafff38f696900ff",
+            "hungry": 15
+          }
+        ],
+        "events": [],
+        "final": "71191804deff54c544b52e5ac7690a9cbaa690c0f06af94cdafff38f696900ff",
+        "next": "dd7bd74c5a68e115c4bcb4cd790c8a9c3efd1322fa3b203b542f025c855872e4",
+        "verified": true
+      },
+      "on": {
+        "kind": "on",
+        "initial": 54,
+        "rows": [
+          {
+            "week": 54,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 54,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 0
+                },
+                "cash": 160,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6
+                },
+                "created": 16,
+                "delivered": 16,
+                "paid": 112,
+                "wages": 12,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 56,
+                  "reserve": 13,
+                  "cash": 160,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 43
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "9ab7a8a3e1e8a40298020b94913877e9916f256432f2c8a73d8c2ba041cc67c5",
+            "comparableHash": "1f9bb31662b8241bd55945a74372f16f75b2e447c2d7e37ff449cee3650ae76a",
+            "hungry": 14
+          },
+          {
+            "week": 55,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 55,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 0
+                },
+                "cash": 210,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 6
+                },
+                "created": 24,
+                "delivered": 24,
+                "paid": 168,
+                "wages": 18,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 56,
+                  "reserve": 13,
+                  "cash": 210,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 43
+                },
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "posted"
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "4df29c4a8bab19a0dba1bf2bc68651bffe4fbc4d2a6289dde3b5ce0b54595a85",
+            "comparableHash": "4b7d60da6eb4236207c0cc7b06787f1078f9bfbdec7e34e3f6bfd992c78c5c65",
+            "hungry": 17
+          },
+          {
+            "week": 56,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 56,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 56,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 5
+                },
+                "cash": 266,
+                "receipts": {
+                  "local business inputs": 70
+                },
+                "spent": {
+                  "industrial payroll": 12,
+                  "municipal tax": 2
+                },
+                "created": 39,
+                "delivered": 34,
+                "paid": 238,
+                "wages": 30,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "68ad947a9441156aa26490a8d9e9839797805c1b52db8718000b14af916b8a1a",
+            "comparableHash": "652bfbe20bdc1794c0205923f64d065f54a0a16701d721b949a9d7166d2ae1bb",
+            "hungry": 27
+          },
+          {
+            "week": 57,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 57,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 57,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 12
+                },
+                "cash": 300,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 9
+                },
+                "created": 54,
+                "delivered": 42,
+                "paid": 294,
+                "wages": 43,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "9978fc49f5c2cc74769431b0e87b5da939f9f518f652933c71a12b878d196f89",
+            "comparableHash": "e55eec2e371759ff3d82f5fb1be884b4b7a82c1bc72de78c63633d34bdb2fb62",
+            "hungry": 35
+          },
+          {
+            "week": 58,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 58,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 58,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 19
+                },
+                "cash": 322,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 21
+                },
+                "created": 69,
+                "delivered": 50,
+                "paid": 350,
+                "wages": 56,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "531b8ac93387b22d61478ecaca27dd5397dcfc3cf9fa3c815b05058395723df1",
+            "comparableHash": "a76466d002e341322e1f400dc54a01731514da985e1fa4fbb53ced001058b2be",
+            "hungry": 40
+          },
+          {
+            "week": 59,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 59,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 59,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 337,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 14
+                },
+                "created": 80,
+                "delivered": 56,
+                "paid": 392,
+                "wages": 69,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "e2b11a5b36deaee19dc5f622f9b22136c9ac1de80087836eb144fa21e52ba6e4",
+            "comparableHash": "7a6ab1c32761e5a7a57633fc117bfb6b68032e60a6592f78f489aab0ea431f3f",
+            "hungry": 40
+          },
+          {
+            "week": 60,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 60,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 60,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 22
+                },
+                "cash": 358,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 21,
+                  "municipal tax": 1
+                },
+                "created": 86,
+                "delivered": 64,
+                "paid": 448,
+                "wages": 82,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "a258174129e72dd99b1f16ae5ae2fa78d8346da96105b029325a6035b1fc22d4",
+            "comparableHash": "984273a99d36e11665be659f5ab4f46c470ec7ee759a110ab94244245793a5be",
+            "hungry": 36
+          },
+          {
+            "week": 61,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 61,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 61,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 22
+                },
+                "cash": 380,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 21
+                },
+                "created": 94,
+                "delivered": 72,
+                "paid": 504,
+                "wages": 95,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "8e3f05695a9f9ef02c8e1c548a1a00e96088d29f81cc95481fcb3f2f5d912b14",
+            "comparableHash": "03d2627423ef1bd60a67369d3ea11da474781d6d5f21a9486b0706b196fa9ecf",
+            "hungry": 43
+          },
+          {
+            "week": 62,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 62,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 62,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 395,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 14
+                },
+                "created": 102,
+                "delivered": 78,
+                "paid": 546,
+                "wages": 108,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "966ab380a6dd94922a299b74a285f35c1f927226aa50caa6c1f13b220f0cfd22",
+            "comparableHash": "52ebdb4740ba2f0bd5b6812d1f62dfa2f41b8f578b183de2b6d1effdee7b8d69",
+            "hungry": 39
+          },
+          {
+            "week": 63,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 63,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 63,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 22
+                },
+                "cash": 417,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 21
+                },
+                "created": 108,
+                "delivered": 86,
+                "paid": 602,
+                "wages": 121,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "f10d7f28d64bc1de3a287a855119ee94e911f2b4bdd00866c84ca765ff50c235",
+            "comparableHash": "8ba998ebb89f07e8712623499c4466f04c65aab0c47c4a80c588c31a39adc068",
+            "hungry": 38
+          },
+          {
+            "week": 64,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 64,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 64,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 22
+                },
+                "cash": 438,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 21,
+                  "municipal tax": 1
+                },
+                "created": 116,
+                "delivered": 94,
+                "paid": 658,
+                "wages": 134,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "de9347d2d6c90bbd2103192408f7925ed87a80bf7ae81ac571668d6cc7732911",
+            "comparableHash": "159ecdd1c07c46dfbad4bb438be991f1c99b56fd6c13661689b1574275ef8844",
+            "hungry": 32
+          },
+          {
+            "week": 65,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 65,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 65,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 22
+                },
+                "cash": 300,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 181
+                },
+                "created": 124,
+                "delivered": 102,
+                "paid": 714,
+                "wages": 147,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "cdec56fea94e573aec0860e496fc7d3c0843e24ed5deca99f51c60d1c60c460e",
+            "comparableHash": "9a469c76821505e6855f7ccc847db033bc68ffb4daf3c92d54e8c8d0d6e169e8",
+            "hungry": 38
+          },
+          {
+            "week": 66,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 66,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 66,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 22
+                },
+                "cash": 322,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 21
+                },
+                "created": 132,
+                "delivered": 110,
+                "paid": 770,
+                "wages": 160,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "c2203752b53d813122ea6f721f50449d48f1bdf6798663a86879c5ef9642b15b",
+            "comparableHash": "0e5f0b040065f68b43083222523e21e5466f0d27e4deb5c1a58cb9755cb73e0b",
+            "hungry": 16
+          },
+          {
+            "week": 67,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 67,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "name": "Georgetta Kinney",
+                    "paid": {
+                      "week": 67,
+                      "facility": 50,
+                      "amount": 7
+                    }
+                  }
+                ],
+                "weekly": [
+                  193,
+                  47
+                ],
+                "stock": {
+                  "flax": 22
+                },
+                "cash": 344,
+                "receipts": {
+                  "local business inputs": 56
+                },
+                "spent": {
+                  "industrial payroll": 13,
+                  "dividend": 21
+                },
+                "created": 140,
+                "delivered": 118,
+                "paid": 826,
+                "wages": 173,
+                "budget": null,
+                "posted": {
+                  "id": "50:36132",
+                  "owner": 15,
+                  "facility": 50,
+                  "ward": 7,
+                  "rate": 7,
+                  "postedWeek": 54,
+                  "postedUnit": 36132,
+                  "expiresWeek": 55,
+                  "budget": {
+                    "affordable": true,
+                    "receipts": 56,
+                    "reserve": 13,
+                    "cash": 160,
+                    "unpaidClaims": 0,
+                    "otherCosts": 0,
+                    "plannedPayroll": 13,
+                    "operatingResidual": 43
+                  },
+                  "hiringEvidence": {
+                    "week": 54,
+                    "noticeWeek": 53,
+                    "item": "flax",
+                    "ward": 7,
+                    "ownSold": 8,
+                    "paid": 56,
+                    "shortage": 4,
+                    "stock": 0,
+                    "existing": 8,
+                    "added": 15,
+                    "marginal": 4,
+                    "price": 7,
+                    "incrementalReceipts": 28
+                  },
+                  "status": "accepted",
+                  "worker": 47,
+                  "acceptedWeek": 55,
+                  "acceptedUnit": 36804,
+                  "terms": {
+                    "fullWeek": 7,
+                    "approvedWeek": 55,
+                    "unit": 36804,
+                    "owner": 15,
+                    "effectiveSettlementWeek": 57,
+                    "budget": {
+                      "affordable": true,
+                      "receipts": 56,
+                      "reserve": 13,
+                      "cash": 210,
+                      "unpaidClaims": 0,
+                      "otherCosts": 0,
+                      "plannedPayroll": 13,
+                      "operatingResidual": 43
+                    },
+                    "proposal": {
+                      "worker": 47,
+                      "rate": 7,
+                      "offerId": "50:36132",
+                      "owner": 15,
+                      "postedWeek": 54,
+                      "acceptedWeek": 55,
+                      "ward": 7
+                    }
+                  }
+                }
+              }
+            ],
+            "money": 6033006,
+            "hash": "89660bb1fcc55f36a3fc37057e11ffbf40be530352fddfc7da568b13edc63486",
+            "comparableHash": "829aa371737213b874a07b4e05560b6a85b4abcef6ff31cd4deea15c8b8d6d39",
+            "hungry": 15
+          }
+        ],
+        "events": [
+          {
+            "kind": "industrial wage offer",
+            "actors": [
+              15
+            ],
+            "block": 2258,
+            "unit": 36132,
+            "id": "50:36132",
+            "owner": 15,
+            "facility": 50,
+            "ward": 7,
+            "rate": 7,
+            "postedWeek": 54,
+            "postedUnit": 36132,
+            "expiresWeek": 55,
+            "budget": {
+              "affordable": true,
+              "receipts": 56,
+              "reserve": 13,
+              "cash": 160,
+              "unpaidClaims": 0,
+              "otherCosts": 0,
+              "plannedPayroll": 13,
+              "operatingResidual": 43
+            },
+            "hiringEvidence": {
+              "week": 54,
+              "noticeWeek": 53,
+              "item": "flax",
+              "ward": 7,
+              "ownSold": 8,
+              "paid": 56,
+              "shortage": 4,
+              "stock": 0,
+              "existing": 8,
+              "added": 15,
+              "marginal": 4,
+              "price": 7,
+              "incrementalReceipts": 28
+            },
+            "status": "posted"
+          },
+          {
+            "kind": "industrial wage agreement",
+            "actors": [
+              47,
+              15
+            ],
+            "block": 2300,
+            "unit": 36804,
+            "facility": 50,
+            "offerId": "50:36132",
+            "rate": 7,
+            "effectiveSettlementWeek": 57,
+            "budget": {
+              "affordable": true,
+              "receipts": 56,
+              "reserve": 13,
+              "cash": 210,
+              "unpaidClaims": 0,
+              "otherCosts": 0,
+              "plannedPayroll": 13,
+              "operatingResidual": 43
+            }
+          },
+          {
+            "kind": "industrial appointment acceptance",
+            "actors": [
+              47,
+              15
+            ],
+            "block": 2300,
+            "unit": 36804,
+            "week": 55,
+            "facility": 50,
+            "fromWard": 7,
+            "ward": 7,
+            "rate": 7,
+            "start": 36800,
+            "status": "accepted"
+          }
+        ],
+        "final": "89660bb1fcc55f36a3fc37057e11ffbf40be530352fddfc7da568b13edc63486",
+        "next": "7d6b0457be2a39704b19eccb4cb9b5b2ff9ae8eb8ea9b659c88b4af0ef9b512d",
+        "verified": true
+      }
+    },
+    "abundant": {
+      "off": {
+        "kind": "off",
+        "initial": 105,
+        "rows": [
+          {
+            "week": 105,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 105,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 317,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 379,
+                "delivered": 355,
+                "paid": 2485,
+                "wages": 318,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "4ba0fd0649498d45c3b6e9f7af15953c7fe7b1d08808707de77fb6babbb01988",
+            "comparableHash": "4ba0fd0649498d45c3b6e9f7af15953c7fe7b1d08808707de77fb6babbb01988",
+            "hungry": 21
+          },
+          {
+            "week": 106,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 106,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 335,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 385,
+                "delivered": 361,
+                "paid": 2527,
+                "wages": 324,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "4ba6e7fc423cc958202e55c517863395f2c006fcd485d0da85eb16aaf66d200c",
+            "comparableHash": "4ba6e7fc423cc958202e55c517863395f2c006fcd485d0da85eb16aaf66d200c",
+            "hungry": 30
+          },
+          {
+            "week": 107,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 107,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 353,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 391,
+                "delivered": 367,
+                "paid": 2569,
+                "wages": 330,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "9a8efaa2cdf5e6dc5b8def0f3bde989f43d3ea02e1bd9b2c7b1aed67a65ac314",
+            "comparableHash": "9a8efaa2cdf5e6dc5b8def0f3bde989f43d3ea02e1bd9b2c7b1aed67a65ac314",
+            "hungry": 30
+          },
+          {
+            "week": 108,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 108,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 370,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18,
+                  "municipal tax": 1
+                },
+                "created": 397,
+                "delivered": 373,
+                "paid": 2611,
+                "wages": 336,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "5312778ef7f9d720a4f4313089b7a61542c274b044a1922c8467984f53ffb5e8",
+            "comparableHash": "5312778ef7f9d720a4f4313089b7a61542c274b044a1922c8467984f53ffb5e8",
+            "hungry": 42
+          },
+          {
+            "week": 109,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 109,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 388,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 403,
+                "delivered": 379,
+                "paid": 2653,
+                "wages": 342,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "79117c9c0ce67b64ce71f9ee7049b886f5b96f90c7d03ca0f012d3c9c4c31250",
+            "comparableHash": "79117c9c0ce67b64ce71f9ee7049b886f5b96f90c7d03ca0f012d3c9c4c31250",
+            "hungry": 48
+          },
+          {
+            "week": 110,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 110,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 406,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 409,
+                "delivered": 385,
+                "paid": 2695,
+                "wages": 348,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "e286ce3abb8854138ee88f7427326b2c85652166cc88770417a039f5473d6a5f",
+            "comparableHash": "e286ce3abb8854138ee88f7427326b2c85652166cc88770417a039f5473d6a5f",
+            "hungry": 57
+          },
+          {
+            "week": 111,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 111,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 424,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 415,
+                "delivered": 391,
+                "paid": 2737,
+                "wages": 354,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "fe1038606253038798916bf0a6eebf8347dc61ac9a839961e0e8dd81035f6889",
+            "comparableHash": "fe1038606253038798916bf0a6eebf8347dc61ac9a839961e0e8dd81035f6889",
+            "hungry": 47
+          },
+          {
+            "week": 112,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 112,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 441,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18,
+                  "municipal tax": 1
+                },
+                "created": 421,
+                "delivered": 397,
+                "paid": 2779,
+                "wages": 360,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "c65b382eb298d882af8ce3ea33f18a53dd8b9dce53c8f8e72b420e303dd47c3d",
+            "comparableHash": "c65b382eb298d882af8ce3ea33f18a53dd8b9dce53c8f8e72b420e303dd47c3d",
+            "hungry": 58
+          },
+          {
+            "week": 113,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 113,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 459,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 427,
+                "delivered": 403,
+                "paid": 2821,
+                "wages": 366,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "2dcc8d9ad047e946de05cc55f5dcd2a46631ac631638f88088353481c75d85a8",
+            "comparableHash": "2dcc8d9ad047e946de05cc55f5dcd2a46631ac631638f88088353481c75d85a8",
+            "hungry": 52
+          },
+          {
+            "week": 114,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 114,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 477,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 433,
+                "delivered": 409,
+                "paid": 2863,
+                "wages": 372,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "88d1d80489d01aa1643d9af34f18bd2b31608db218ae7dfc9cb8c349383b32d7",
+            "comparableHash": "88d1d80489d01aa1643d9af34f18bd2b31608db218ae7dfc9cb8c349383b32d7",
+            "hungry": 59
+          },
+          {
+            "week": 115,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 115,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 26
+                },
+                "cash": 488,
+                "receipts": {
+                  "local business inputs": 28
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 11
+                },
+                "created": 439,
+                "delivered": 413,
+                "paid": 2891,
+                "wages": 378,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "4db8ddb8c93e5890949c37d513ae2de0fd4fb8665708edde2027ee3ee6fa7693",
+            "comparableHash": "4db8ddb8c93e5890949c37d513ae2de0fd4fb8665708edde2027ee3ee6fa7693",
+            "hungry": 52
+          },
+          {
+            "week": 116,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 116,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 26
+                },
+                "cash": 499,
+                "receipts": {
+                  "local business inputs": 28
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 11
+                },
+                "created": 443,
+                "delivered": 417,
+                "paid": 2919,
+                "wages": 384,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "3525346a63f39c919a176e760034f8c1e2e2052f5d9d7787fae97fe7eb53ebf0",
+            "comparableHash": "3525346a63f39c919a176e760034f8c1e2e2052f5d9d7787fae97fe7eb53ebf0",
+            "hungry": 54
+          },
+          {
+            "week": 117,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 117,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 300,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 235
+                },
+                "created": 447,
+                "delivered": 423,
+                "paid": 2961,
+                "wages": 390,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "d1f9ba0118e8495c7604bee2d26adaefc50007a9c19bca5a4c2c4df38f826b78",
+            "comparableHash": "d1f9ba0118e8495c7604bee2d26adaefc50007a9c19bca5a4c2c4df38f826b78",
+            "hungry": 49
+          },
+          {
+            "week": 118,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 118,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 318,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 453,
+                "delivered": 429,
+                "paid": 3003,
+                "wages": 396,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": null,
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": null,
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "6ab26e7f130f5062d17d386b51edc2bc6d33169c91cdd5278cc1c022aed7bfa2",
+            "comparableHash": "6ab26e7f130f5062d17d386b51edc2bc6d33169c91cdd5278cc1c022aed7bfa2",
+            "hungry": 26
+          }
+        ],
+        "events": [],
+        "final": "6ab26e7f130f5062d17d386b51edc2bc6d33169c91cdd5278cc1c022aed7bfa2",
+        "next": "335bb413ac0c27bb4f083d3edfdd26bf6dcc0bf58a7f39c1bc632a78d2011a40",
+        "verified": true
+      },
+      "on": {
+        "kind": "on",
+        "initial": 105,
+        "rows": [
+          {
+            "week": 105,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 105,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 317,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 379,
+                "delivered": 355,
+                "paid": 2485,
+                "wages": 318,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 317,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 29
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "5652a0086a0382e3d92f833d61ebb4638751425407b854d3d552dbd0b683a70c",
+            "comparableHash": "4ba0fd0649498d45c3b6e9f7af15953c7fe7b1d08808707de77fb6babbb01988",
+            "hungry": 21
+          },
+          {
+            "week": 106,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 106,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 335,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 385,
+                "delivered": 361,
+                "paid": 2527,
+                "wages": 324,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 335,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 29
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "178f09db3a0a94c49ce5f4bbb9881414bfbb6dd589cc51584e84d827a23d8d78",
+            "comparableHash": "4ba6e7fc423cc958202e55c517863395f2c006fcd485d0da85eb16aaf66d200c",
+            "hungry": 30
+          },
+          {
+            "week": 107,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 107,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 353,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 391,
+                "delivered": 367,
+                "paid": 2569,
+                "wages": 330,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 353,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 29
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "5f629ef43b53f6ff9131c8c4fe39d61531e19a8fc8fafe835928f1902792ecea",
+            "comparableHash": "9a8efaa2cdf5e6dc5b8def0f3bde989f43d3ea02e1bd9b2c7b1aed67a65ac314",
+            "hungry": 30
+          },
+          {
+            "week": 108,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 108,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 370,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18,
+                  "municipal tax": 1
+                },
+                "created": 397,
+                "delivered": 373,
+                "paid": 2611,
+                "wages": 336,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 370,
+                  "unpaidClaims": 0,
+                  "otherCosts": 1,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 28
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "a09001f89a9716611fba0411c82e542a601cdff6b4ab5753ba198770cc0ff757",
+            "comparableHash": "5312778ef7f9d720a4f4313089b7a61542c274b044a1922c8467984f53ffb5e8",
+            "hungry": 42
+          },
+          {
+            "week": 109,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 109,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 388,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 403,
+                "delivered": 379,
+                "paid": 2653,
+                "wages": 342,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 388,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 29
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "95b4fa0cce5dda8942423319dd625119b52e0bf7b341569f620507017db87196",
+            "comparableHash": "79117c9c0ce67b64ce71f9ee7049b886f5b96f90c7d03ca0f012d3c9c4c31250",
+            "hungry": 48
+          },
+          {
+            "week": 110,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 110,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 406,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 409,
+                "delivered": 385,
+                "paid": 2695,
+                "wages": 348,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 406,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 29
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "acf6a36f0350ead743cd82ccb61e7b5949cdeb45febe999b3ed392caabab507c",
+            "comparableHash": "e286ce3abb8854138ee88f7427326b2c85652166cc88770417a039f5473d6a5f",
+            "hungry": 57
+          },
+          {
+            "week": 111,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 111,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 424,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 415,
+                "delivered": 391,
+                "paid": 2737,
+                "wages": 354,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 424,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 29
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "3a9d4857ace89d2be49280973cfe16b173623791abbb3bd1de2eddbdc54b5516",
+            "comparableHash": "fe1038606253038798916bf0a6eebf8347dc61ac9a839961e0e8dd81035f6889",
+            "hungry": 47
+          },
+          {
+            "week": 112,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 112,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 441,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18,
+                  "municipal tax": 1
+                },
+                "created": 421,
+                "delivered": 397,
+                "paid": 2779,
+                "wages": 360,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 441,
+                  "unpaidClaims": 0,
+                  "otherCosts": 1,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 28
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "1b7f0f4cb2374fbd6ebdde4a0b6a79dec1fc3c5b247eeba9408de50a286b46bd",
+            "comparableHash": "c65b382eb298d882af8ce3ea33f18a53dd8b9dce53c8f8e72b420e303dd47c3d",
+            "hungry": 58
+          },
+          {
+            "week": 113,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 113,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 459,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 427,
+                "delivered": 403,
+                "paid": 2821,
+                "wages": 366,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 459,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 29
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "e5d0f8b4dc98d8e69156ea5c71e1e1fc9f3ebb37fcd86af40c6be567d2bf0c59",
+            "comparableHash": "2dcc8d9ad047e946de05cc55f5dcd2a46631ac631638f88088353481c75d85a8",
+            "hungry": 52
+          },
+          {
+            "week": 114,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 114,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 477,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 433,
+                "delivered": 409,
+                "paid": 2863,
+                "wages": 372,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 477,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 29
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "27e381e8e0fe4f83bbcb66f1cb91e870d51fe82f33d905e0795aecd7bf17f9f5",
+            "comparableHash": "88d1d80489d01aa1643d9af34f18bd2b31608db218ae7dfc9cb8c349383b32d7",
+            "hungry": 59
+          },
+          {
+            "week": 115,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 115,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 26
+                },
+                "cash": 488,
+                "receipts": {
+                  "local business inputs": 28
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 11
+                },
+                "created": 439,
+                "delivered": 413,
+                "paid": 2891,
+                "wages": 378,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 28,
+                  "reserve": 13,
+                  "cash": 488,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 15
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "ca04cc32dda11acff1ca1ce8c9d63cd27a8090ec73b12eb31f862b9162ab9628",
+            "comparableHash": "4db8ddb8c93e5890949c37d513ae2de0fd4fb8665708edde2027ee3ee6fa7693",
+            "hungry": 52
+          },
+          {
+            "week": 116,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 116,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 26
+                },
+                "cash": 499,
+                "receipts": {
+                  "local business inputs": 28
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 11
+                },
+                "created": 443,
+                "delivered": 417,
+                "paid": 2919,
+                "wages": 384,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 28,
+                  "reserve": 13,
+                  "cash": 499,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 15
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "29e3424513524de95d9cb1df0ad1509c90d45c9c097ed0816775da710a46642a",
+            "comparableHash": "3525346a63f39c919a176e760034f8c1e2e2052f5d9d7787fae97fe7eb53ebf0",
+            "hungry": 54
+          },
+          {
+            "week": 117,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 117,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 300,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 235
+                },
+                "created": 447,
+                "delivered": 423,
+                "paid": 2961,
+                "wages": 390,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 300,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 29
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "124016f6ae6ddcd7edac195bd0a97d807e522d1cea52f13548261342f8b6b576",
+            "comparableHash": "d1f9ba0118e8495c7604bee2d26adaefc50007a9c19bca5a4c2c4df38f826b78",
+            "hungry": 49
+          },
+          {
+            "week": 118,
+            "farms": [
+              {
+                "id": 50,
+                "name": "Day Flax Farm 50",
+                "owner": 15,
+                "staff": [
+                  {
+                    "id": 193,
+                    "name": "Sam Grady",
+                    "paid": {
+                      "week": 118,
+                      "facility": 50,
+                      "amount": 6
+                    }
+                  }
+                ],
+                "weekly": [
+                  193
+                ],
+                "stock": {
+                  "flax": 24
+                },
+                "cash": 318,
+                "receipts": {
+                  "local business inputs": 42
+                },
+                "spent": {
+                  "industrial payroll": 6,
+                  "dividend": 18
+                },
+                "created": 453,
+                "delivered": 429,
+                "paid": 3003,
+                "wages": 396,
+                "budget": {
+                  "affordable": true,
+                  "receipts": 42,
+                  "reserve": 13,
+                  "cash": 318,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 13,
+                  "operatingResidual": 29
+                },
+                "posted": null
+              },
+              {
+                "id": 51,
+                "name": "North Flax Farm 51",
+                "owner": 30,
+                "staff": [],
+                "weekly": [],
+                "stock": {},
+                "cash": 60,
+                "receipts": {},
+                "spent": {},
+                "created": 0,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 0,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 60,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              },
+              {
+                "id": 52,
+                "name": "Hart Flax Farm 52",
+                "owner": 1,
+                "staff": [],
+                "weekly": [],
+                "stock": {
+                  "flax": 25
+                },
+                "cash": 0,
+                "receipts": {},
+                "spent": {},
+                "created": 25,
+                "delivered": 0,
+                "paid": 0,
+                "wages": 60,
+                "budget": {
+                  "affordable": false,
+                  "receipts": 0,
+                  "reserve": 7,
+                  "cash": 0,
+                  "unpaidClaims": 0,
+                  "otherCosts": 0,
+                  "plannedPayroll": 7,
+                  "operatingResidual": -7
+                },
+                "posted": null
+              }
+            ],
+            "money": 6033006,
+            "hash": "930abcb30e34abf57f604c4966ac1209ee0896e94252dcc6784b092af9e94d42",
+            "comparableHash": "6ab26e7f130f5062d17d386b51edc2bc6d33169c91cdd5278cc1c022aed7bfa2",
+            "hungry": 26
+          }
+        ],
+        "events": [],
+        "final": "930abcb30e34abf57f604c4966ac1209ee0896e94252dcc6784b092af9e94d42",
+        "next": "76682b7e6d5168bd71842fec11c4de1a31b7ab31056c68b7d267a91edd89d370",
+        "verified": true
+      }
+    }
+  },
+  "nativeSave": {
+    "godot": "4.8",
+    "seed": 1851,
+    "clock": {
+      "unit": 69888,
+      "week": 105,
+      "day": 729,
+      "hour": 0,
+      "minute": 0
+    },
+    "player": {
+      "name": "Kit Finch",
+      "age": 20
+    },
+    "cash": 13,
+    "sha256": "8aa41ba0206db81237408704c785f09442995aafffea24e34fe88ebef5cf7eb0"
+  }
+}

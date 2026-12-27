@@ -1,5 +1,15 @@
 # Release verification
 
+## Reviewed source-industry investment and wages · 27 December 2026
+
+Reviewed source [0fe6eab](https://github.com/atlasindeed/The-Black-Ledger/tree/0fe6eabd9bc3c342199f1cb3c53fe93da67c7a28) passes 731 native engine checks, 41 connected-client checks, six development-map checks and both separately enabled long-observer cases. Godot 4.8 opened the actual twelve-option year-two campaign without changing its saved state.
+
+The same shared industrial wage contract now accepts actual source-producer trading receipts and lets a proprietor evaluate public shortages against existing stock, land and staffing capacity. In the actual week-54 Day Flax Farm, eight lots sold for 56d, stock was exhausted and four lots of funded demand remained. Owner May Reed independently posted 7d and Georgetta Kinney accepted from a 6d cooperative; the wage was actually paid. The selected 13-week trial delivers two more lots earlier, but by week 67 total physical deliveries are 102 in both arms with 20 more ending stock and 83d additional paid wages. The week-105 stock-rich trial yields no new offer and all normalized states are identical.
+
+![Actual matched Day Flax Farm wages and physical deliveries](flax-source-wage-trial.png)
+
+The fresh two-seed 104-week checks retain all currency and exact annual continuation. seed 1851: hunger 2,525→2,516, paid industrial resident-weeks 8,093→8,118, closures 23→24, reopenings 9→8; seed 1853: hunger 2,233→2,233, paid industrial resident-weeks 8,413→8,413, closures 36→36, reopenings 23→23. The eleven-option controls match the preceding reviewed output byte-for-byte. Seed 1853 also has exact normalized selected/control final states, with no additional source offer. Across the full two-year seed 1851 trial, Day Farm delivers 355→362 lots, receives 2,485→2,534d and pays 318→667d wages. The source policy remains selectable. [Structured source-wage evidence](simulator-source-wage-2026-12-27.json).
+
 ## Reviewed industrial wage offers · 27 December 2026
 
 Reviewed source [3a99108](https://github.com/atlasindeed/The-Black-Ledger/tree/3a991082fbe7eb991e0f69982a263b5510fb4b93) passes 729 native engine checks, 41 connected-client checks, six development-map checks and both separately enabled long-observer cases. Godot 4.8 opened the actual eleven-option year-two campaign without changing its saved state.
