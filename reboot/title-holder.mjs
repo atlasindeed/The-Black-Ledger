@@ -17,3 +17,10 @@ export function beneficialTitleAccount(s,kind,asset,holder) {
  if(kind==='route'&&holder==='public')return s.government;
  return s.people[holder];
 }
+
+// The existing departure rule requires business title and positions to be
+// settled first. Include every registered local asset kind, not only firms.
+export function hasRegisteredBusinessInterest(s,p) {
+ const assets=[...(s.firms??[]),...(s.industry?.facilities??[]),...(s.transport?.routes??[])];
+ return assets.some(asset=>registeredOwnerId(asset)===p.id||(asset.shares?.[p.id]??0)>0);
+}

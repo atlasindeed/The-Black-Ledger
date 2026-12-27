@@ -57,7 +57,7 @@ import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, invest
 import {settleWardFinance} from './ward-finance.mjs';
 import {capitalBalances} from './ledger-accounts.mjs';
 import {enablePoolLedger} from './pool-ledger.mjs';
-import { seedWardJobs, wardWorkers, prepareWardJob, WARD_JOB_COMMANDS, wardFood, settlePooledRegionalFood, settleLateTransitProvision, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
+import { seedWardJobs, wardWorkers, prepareWardJob, WARD_JOB_COMMANDS, wardFood, settlePooledRegionalFood, settleNewBreadProvision, settleLateTransitProvision, productionRecord, initWardFood, resetWardFood } from './ward-production.mjs';
 import { seedGenealogy, ensureGenealogy } from './genealogy.mjs';
 import { initSocial, foundFamilies, socialAction, socialParticipants, socialMarriage, socialWeek, leaveCity, known, available, onVisit, prepareProfileEncounter, completeProfileEncounter } from "./social.mjs";
 import { initPopulationHealth } from "./health.mjs";
@@ -417,6 +417,7 @@ function operate(s, b, rng) {
     // Grain lots yield a physical household stock under the campaign clock; legacy
     // bootstrap accounting also uses a generic bundle. Trained labour raises yield.
     b.loaves = units * (crew.length ? 8 : 4);
+    settleNewBreadProvision(s,b);
   }
   let customer = town,
     amount = units * price;

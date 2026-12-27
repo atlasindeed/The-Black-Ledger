@@ -120,9 +120,9 @@ const transitWages=(s,p)=>(p.namedWageEvidence?.find(x=>x.week===s.week)?.source
 const awaitingTransitWages=(s,p)=>p.transitJob!=null||s.transport?.routes.some(r=>r.formerWageClaims?.some(c=>c.person===p.id&&c.dueWeek<=s.week&&c.amount>c.paid));
 const bakeryAt=(s,i)=>s.firms.filter(b=>b.market==='bread'&&!b.closed&&b.ward===s.wards[i].name&&b.loaves>0);
 export const settledProvision=(s,p)=>p.wardProvision?.week===s.week;
-function localPurchase(s,i,payer,wanted){
+function localPurchase(s,i,payer,wanted,seller=null){
   let sold=0;
-  for(const b of bakeryAt(s,i)){
+  for(const b of bakeryAt(s,i).filter(b=>!seller||b===seller)){
     const quantity=Math.min(wanted-sold,b.loaves,Math.floor(payer.cash/LOCAL_PORTION_PRICE));
     if(quantity>0){pay(payer,b,quantity*LOCAL_PORTION_PRICE,'household bread');b.loaves-=quantity;sold+=quantity;}
     if(sold===wanted)break;
@@ -185,6 +185,7 @@ export function wardFood(s,i,demand) {
     localNamed+=local;localStaple+=staple?1:0;paidStaple+=staple?.paid||0;regionalNamed+=regional;paid+=cost;unmetNamed+=1-local-regional;
     p.wardProvision={week:s.week,ward:i,fulfilled:!!(local+regional),source:local?'local':regional?'region':null,payer:payer.id,paid:cost,...(cost&&extended?{familySupport:extended.relation}:{}),...(staple?{item:staple.item,facility:staple.facility}:{})};
     p.hungry=!p.wardProvision.fulfilled;
+    if(p.hungry&&payer===p&&p.age>=18&&p.cash>=LOCAL_PORTION_PRICE&&s.firms.some(b=>b.market==='bread'&&!b.closed&&b.ward===s.wards[i].name))p.wardProvision.awaitingBakedStock={cash:p.cash};
     if(p.hungry&&payer===p&&p.age>=18&&p.cash<REGIONAL_PORTION_PRICE&&awaitingTransitWages(s,p))p.wardProvision.unfundedTransit={cash:p.cash,paidWages:transitWages(s,p)};
     if(cost)customers.push({person:p.id,payer:payer.id,source:p.wardProvision.source,paid:cost,...(extended?{familySupport:extended.relation}:{}),...(staple?{item:staple.item,facility:staple.facility}:{})});
   }
@@ -214,6 +215,29 @@ export function settlePooledRegionalFood(s){
  }
  closePooledRegionalFoodOrders(s);
 }
+function recordLateNamedPortion(district,p,source,price,details){
+ const flow=district.last,key=source==='local'?'localNamed':'regionalNamed';
+ flow[key]++;flow.unmetNamed--;flow.portions++;flow.namedConsumed++;flow.paid+=price;
+ flow.customers.push({person:p.id,payer:p.id,source,paid:price,...details});
+ district.provision[key]++;district.provision.unmetNamed--;district.food++;district.namedFood++;district.foodPayments+=price;
+}
+// A bakery makes this week's physical bread after the ward's initial
+// market. A resident with a missed funded slot can buy the newly baked loaf
+// before the bakery closes its own operating books.
+export function settleNewBreadProvision(s,b){
+ if(!s.clock||b.market!=='bread'||b.closed||!b.loaves)return;
+ const i=s.wards.findIndex(w=>w.name===b.ward),district=s.wards[i]?.production,flow=district?.last;
+ if(flow?.week!==s.week)return;
+ for(const p of s.people){
+  const r=p.wardProvision;
+  if(!r?.awaitingBakedStock||r.week!==s.week||r.ward!==i||r.fulfilled||r.payer!==p.id||!alive(p)||p.rep||p.age<18||!p.hungry||p.foodStock>0||p.sick||p.locationWard!==i||homeWard(s,p)!==i||r.awaitingBakedStock.cash<LOCAL_PORTION_PRICE||p.cash<LOCAL_PORTION_PRICE)continue;
+  if(flow.unmetNamed<1||flow.customers.some(x=>x.person===p.id))throw Error('New bread purchase has no unsettled named slot');
+  if(!localPurchase(s,i,p,1,b))break;
+  p.wardProvision={week:s.week,ward:i,fulfilled:true,source:'local',payer:p.id,paid:LOCAL_PORTION_PRICE,newlyBaked:{firm:b.id,cashAtAssessment:r.awaitingBakedStock.cash}};
+  p.hungry=false;
+  recordLateNamedPortion(district,p,'local',LOCAL_PORTION_PRICE,{newlyBaked:b.id});
+ }
+}
 // Omnibus payroll clears after household settlement. Close a previously
 // unfunded named slot with its own newly paid wages, using remaining stock.
 export function settleLateTransitProvision(s){
@@ -231,15 +255,13 @@ export function settleLateTransitProvision(s){
   if(flow?.week!==s.week||flow.unmetNamed<1||flow.customers.some(x=>x.person===p.id))throw Error('Late provision has no unsettled named slot');
   const paid=bread?localPurchase(s,i,p,1):regionalPurchase(s,p,1,i);
   if(!paid)continue;
-  const source=bread?'local':'region',key=bread?'localNamed':'regionalNamed';
+  const source=bread?'local':'region';
   p.wardProvision={week:s.week,ward:i,fulfilled:true,source,payer:p.id,paid:price,lateTransit:{cashAtAssessment:a.cash,wagesPaidAfterAssessment:earned,unit:clockUnits(s)}};
   p.hungry=false;
   // The current weekly hardship observation was provisional; retain all
   // historical observations and the actual earlier civic review.
   if(p.householdNeed){p.householdNeed=p.householdNeed.filter(x=>x.week!==s.week);if(!p.householdNeed.length)delete p.householdNeed;}
-  flow[key]++;flow.unmetNamed--;flow.portions++;flow.namedConsumed++;flow.paid+=price;
-  flow.customers.push({person:p.id,payer:p.id,source,paid:price,lateTransit:true});
-  district.provision[key]++;district.provision.unmetNamed--;district.food++;district.namedFood++;district.foodPayments+=price;
+  recordLateNamedPortion(district,p,source,price,{lateTransit:true});
  }
 }
 export function productionRecord(s,i,flow){

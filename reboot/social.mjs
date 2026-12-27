@@ -239,11 +239,12 @@ export function socialWeek(s){
   }
 }
 import {savingsBalance} from './savings.mjs';
+import {hasRegisteredBusinessInterest} from './title-holder.mjs';
 import {departPossessions} from './possessions.mjs';
 export function leaveCity(s,p){
   const q=s.people[p.partner];check(alive(q)&&q.age>=18&&q.locationWard===p.locationWard,'Both spouses must meet and choose to depart together');
   const r=relation(s,p,q);check(r?.status==='married','Choose a mutually established household first');
-  check(!s.firms.some(b=>b.shares[p.id]||b.shares[q.id])&&!s.orgs.some(g=>g?.active&&[p.id,q.id].includes(g.leader))&&!p.debt&&!q.debt,'Settle debts, business ownership and positions before departure');
+  check(!hasRegisteredBusinessInterest(s,p)&&!hasRegisteredBusinessInterest(s,q)&&!s.orgs.some(g=>g?.active&&[p.id,q.id].includes(g.leader))&&!p.debt&&!q.debt,'Settle debts, business ownership and positions before departure');
   check(!savingsBalance(s,p)&&!savingsBalance(s,q),'Withdraw personal savings before leaving the city');
   if(r.attachment+20*personality(s,q).independence<90){event(s,q.name+' did not agree to leave Blackwater','departure declined',[p.id,q.id]);return;}
   if(p.residence?.kind==="rented")delete s.social.rooms[p.residence.tenant];
