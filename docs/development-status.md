@@ -2,6 +2,14 @@
 
 [Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development map](development-map.md) · [Bounties](../BOUNTIES.md)
 
+## Reviewed optional simulator integrations · 27 December 2026
+
+Reviewed source [28bdfca](https://github.com/atlasindeed/The-Black-Ledger/tree/28bdfca54e4605a7e4ce0788fc2afd0f96a597f2): Linux local regression passed 721 engine checks, 41 connected-client checks, six development-map checks, and both separately enabled long-observer cases. The original ordinary suite skips only that explicitly selected long case. Exact year-one and year-two state and continuation replay passed for both seeds with seven additional policies enabled and separately disabled; both disabled runs match the prior reviewed profile.
+
+Paid transport restart, authored finite tenure, funded aggregate household wallets, evidence-informed enterprise reopening, multi-input production, exterior orders and explicit recorded obligations are available as scoped experiments or authored variants. The ordinary campaign remains unchanged.
+
+At year two, the seven-option test lowered cumulative hungry-person-weeks 2,510→2,422 and 2,317→2,191; paid industrial person-weeks changed 7,641→7,679 and 8,215→7,816. Business closures changed 15→19 and 28→43. These mixed results leave sustained livelihoods and market viability open. [Structured verification data](simulator-optional-2026-12-27.json) · [Detailed implementation evidence](../reboot/simulation-integrations-report.md).
+
 ## Reviewed simulator checkpoint · 27 December 2026
 
 The reviewed source at [b424d6e](https://github.com/atlasindeed/The-Black-Ledger/tree/b424d6ec32b019c1dbedc3182112c8e26c4dcf8a) passed 689 native engine checks (1 deliberate long-observer gate skipped in the ordinary suite and run separately), 41 connected-client checks, and six development-map checks on Linux. The dedicated resumable observer passed both cases, including exact direct-versus-resumed annual events and state. Four matched 104-week repaired-runtime campaigns reproduced their complete prior hashes and conserved 6,033,006d.

@@ -1,0 +1,371 @@
+{
+  "runtimeFingerprint": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+  "reviewed": {
+    "private": "d55c95f80d9fe508564b4e6b2b42e52a86291c9e",
+    "public": "28bdfca54e4605a7e4ce0788fc2afd0f96a597f2"
+  },
+  "native": {
+    "node": "24.24.0",
+    "enginePass": 721,
+    "engineDeliberateLongSkip": 1,
+    "connectedClientPass": 41,
+    "mapPass": 6,
+    "longObserverPass": 2,
+    "fullExit": 0
+  },
+  "selection": [
+    "coproduct-allocation",
+    "exterior-bid-review",
+    "municipal-tenure",
+    "route-restart",
+    "ward-household-wallets",
+    "reopening-evidence",
+    "recorded-enterprise-obligations"
+  ],
+  "matched": {
+    "1851-off": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "f864dfc71c3800411da314936d67ddc997e2f12ecd14f284f54a793995ab96b6",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27312,
+          "town": 1877784,
+          "local": 119775,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5572,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "aee7c76b8b685c3c1cbed09b9f79c5089a6402271da05465b01ed6987c0d0eb0",
+        "nextHash": "67b5f91b95ac1e21bd5f428ac70e8724fd4279571afd47a54a886878970fee5a",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 821,
+          "unfulfilledNamedPersonWeeks": 782,
+          "namedIndustrialPaidPersonWeeks": 4667
+        },
+        "money": 6033006,
+        "hungry": 16,
+        "open": 13,
+        "closures": 7,
+        "reopens": 1,
+        "cash": {
+          "people": 44535,
+          "town": 1861689,
+          "local": 117665,
+          "region": 1748721,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6165,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "092842ebbea4c7ede05db9ef8fe726f51289671d82a72c8655ce5382eb54abce",
+        "nextHash": "180d6889dd72d04790a65d27bb6e65cc6f154f7d46bca68f992d0246a943579a",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2510,
+          "unfulfilledNamedPersonWeeks": 2438,
+          "namedIndustrialPaidPersonWeeks": 7641
+        },
+        "money": 6033006,
+        "hungry": 22,
+        "open": 17,
+        "closures": 15,
+        "reopens": 6,
+        "cash": {
+          "people": 79740,
+          "town": 1839193,
+          "local": 113442,
+          "region": 1739618,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6750,
+          "savings": 0
+        }
+      }
+    ],
+    "1851-options": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "c8fbebf7f65ff1595e39d57b788c285404e55f0eaa6e74aab4ac65daf37b1725",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27312,
+          "town": 1877784,
+          "local": 119775,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5572,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "57efbef94f524aa42b753085724667f9ca45d39a9c6638524d1b28e9f54d94c2",
+        "nextHash": "5f8fd6845ddb227e903857e79cd7a18c0ff847cd50ed32fe238014687af5a191",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 794,
+          "unfulfilledNamedPersonWeeks": 750,
+          "namedIndustrialPaidPersonWeeks": 4613
+        },
+        "money": 6033006,
+        "hungry": 19,
+        "open": 13,
+        "closures": 7,
+        "reopens": 1,
+        "cash": {
+          "people": 47183,
+          "town": 1858416,
+          "local": 117210,
+          "region": 1749236,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5792,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "1e048a123b3d74af8d06c03380569b8033cdee22877805da4e5a801369935ecb",
+        "nextHash": "e98f36c5cc227e2e90f018f1fe6844d9ce72e1e7462678e6c661bff6183df129",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2422,
+          "unfulfilledNamedPersonWeeks": 2352,
+          "namedIndustrialPaidPersonWeeks": 7679
+        },
+        "money": 6033006,
+        "hungry": 29,
+        "open": 16,
+        "closures": 19,
+        "reopens": 9,
+        "cash": {
+          "people": 88292,
+          "town": 1831202,
+          "local": 111712,
+          "region": 1738662,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6679,
+          "savings": 0
+        }
+      }
+    ],
+    "1853-off": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "b62b79357af334c696a279a7f0a570ccf78e413aff65be278815e88cd1887e91",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27200,
+          "town": 1877838,
+          "local": 119900,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5345,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "617f2deb837a319fde072d61a9787fa79beff7f46ed94b533642cb01a44ca48a",
+        "nextHash": "3f0d52376202a150f10a99b792626f6d7f1ab85011a4891214e22e6f184c29f0",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 775,
+          "unfulfilledNamedPersonWeeks": 741,
+          "namedIndustrialPaidPersonWeeks": 4720
+        },
+        "money": 6033006,
+        "hungry": 14,
+        "open": 14,
+        "closures": 11,
+        "reopens": 6,
+        "cash": {
+          "people": 44276,
+          "town": 1861023,
+          "local": 118247,
+          "region": 1749130,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5569,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "ecf2c60d6560ad4bcba171f65aa25b8e7621075b79036b2d240cf0025a901d49",
+        "nextHash": "e339e3f63a7716c8f7e9efb031c1be54ce7a18456146d2996e3084a67fc3c1d2",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2317,
+          "unfulfilledNamedPersonWeeks": 2268,
+          "namedIndustrialPaidPersonWeeks": 8215
+        },
+        "money": 6033006,
+        "hungry": 24,
+        "open": 15,
+        "closures": 28,
+        "reopens": 17,
+        "cash": {
+          "people": 80599,
+          "town": 1835488,
+          "local": 114436,
+          "region": 1742828,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5794,
+          "savings": 0
+        }
+      }
+    ],
+    "1853-options": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "a62c6344c21b90381b5162dd98fbb802be96880458fc4151429eeefa21099f3c",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27200,
+          "town": 1877838,
+          "local": 119900,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5345,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "60af35b4b8203796a47a0d6180acfc97167f4fd88294358f4c316be057551f0a",
+        "nextHash": "76b4367474b08fd9633699b53de9af37fa29bf694f499a4fde882476c936f486",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 764,
+          "unfulfilledNamedPersonWeeks": 738,
+          "namedIndustrialPaidPersonWeeks": 4662
+        },
+        "money": 6033006,
+        "hungry": 16,
+        "open": 14,
+        "closures": 19,
+        "reopens": 14,
+        "cash": {
+          "people": 42918,
+          "town": 1858965,
+          "local": 118449,
+          "region": 1749977,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6368,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "559054d76982ed7f63a0b4a40819c1df511ae15bcfd4d0d3462eb3b1ab2950e4",
+        "stateHash": "299175b7a056a22769e38abf28fe2feab7ee6c6cd108c052a03b51e722db785f",
+        "nextHash": "107416f41019c1944c7f533239064878b285d4cac3c1fbe8a663338baa924f81",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2191,
+          "unfulfilledNamedPersonWeeks": 2151,
+          "namedIndustrialPaidPersonWeeks": 7816
+        },
+        "money": 6033006,
+        "hungry": 25,
+        "open": 18,
+        "closures": 43,
+        "reopens": 35,
+        "cash": {
+          "people": 76103,
+          "town": 1837757,
+          "local": 114345,
+          "region": 1741628,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6442,
+          "savings": 0
+        }
+      }
+    ]
+  }
+}

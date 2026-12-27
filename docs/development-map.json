@@ -86,7 +86,7 @@
           "name": "Representative chains",
           "status": "verified",
           "scope": "Two representative chains maintain actual staff, inputs, carriage, output and payments.",
-          "evidence": "Reusable four-stage definitions compile ordinary funded premises, owners and ten staff; two proprietor families and a worker family selected from actual graph; 13-week actual output, wages and consumers, unique employment and exact resume.",
+          "evidence": "Reusable four-stage definitions compile ordinary funded premises, owners and ten staff; two proprietor families and a worker family selected from actual graph; 13-week actual output, wages and consumers, unique employment and exact resume. Actual optional multi-input bookbinding consumes separately paid paper and timber.",
           "source": "../reboot/industry-opening-family-authoring.md"
         },
         {
@@ -113,7 +113,7 @@
           "status": "partial",
           "priority": 3,
           "scope": "Explain opening support or actual hardship for every one of the 340 named residents: jobs, family, ownership, savings, retirement or need.",
-          "evidence": "Actual 20-year matched V3 provision improvement with substantially lower industrial paid work and smaller municipal treasury. Household and firm viability remain measured separately.",
+          "evidence": "Actual 20-year matched V3 provision improvement with substantially lower industrial paid work and smaller municipal treasury. Household and firm viability remain measured separately. An optional finite ward household wallet spends only actual earned pay on food and clothing.",
           "source": "../docs/development-status.md"
         },
         {
@@ -222,7 +222,7 @@
           "name": "Operating transport",
           "status": "verified",
           "scope": "Named riders pay fares, workers receive pay, and owners can receive distributions.",
-          "evidence": "Actual finite service seats, fares, named physical attendance and funded replacement hiring. Two 52-week integrated campaigns restore actual route capacity from 30/0 and 0/0 to 90/90 and 90/120; no seat added before replacement work. Household welfare varies by seed.",
+          "evidence": "Actual finite service seats, fares, named physical attendance and funded replacement hiring. Two 52-week integrated campaigns restore actual route capacity from 30/0 and 0/0 to 90/90 and 90/120; no seat added before replacement work. Household welfare varies by seed. A funded owner-authorized trial with independent paid worker restored 30 real seats and subsequent ordinary fare revenue.",
           "source": "../reboot/simulation-integrations-report.md"
         },
         {
@@ -361,7 +361,7 @@
           "name": "Independent businesses",
           "status": "partial",
           "scope": "Enterprises can enter and exit based on opportunity rather than a lifetime branch cap.",
-          "evidence": "Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial.",
+          "evidence": "Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial. Optional prior input evidence lets an owner defer another unsupported reopening; long viability remains unresolved.",
           "source": "../reboot/simulation-integrations-report.md"
         },
         {
@@ -557,8 +557,8 @@
   ],
   "readiness": {
     "stage": "Playable prototype — not release-ready",
-    "basis": "b424d6ec32b019c1dbedc3182112c8e26c4dcf8a",
-    "summary": "Two native first weeks replay exactly; the reviewed simulation now has a natural 62-year adult succession and paired 20-year audit. Financial viability, divergent careers and graphical release remain open.",
+    "basis": "28bdfca54e4605a7e4ce0788fc2afd0f96a597f2",
+    "summary": "The reviewed simulator has a natural 62-year adult succession, paired 20-year core audit, and seven optional two-year policies tested on two seeds. Economic viability, divergent careers and graphical release remain open.",
     "gates": [
       {
         "id": "opening-week",
@@ -574,7 +574,7 @@
         "name": "Viable everyday economy",
         "status": "open",
         "short": "Twenty-year exact comparison: less hunger, fewer paid industrial weeks and more closures.",
-        "evidence": "Both corrected V3 campaigns conserve all money and replay every annual checkpoint. Paid work, market receipts and operating survivability need further improvement.",
+        "evidence": "The corrected V3 core and optional seven-policy comparisons conserve all currency and replay every recorded annual state. Household access, paid work and closure outcomes are mixed; recurring funded trade and operating survivability remain open.",
         "acceptance": "Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.",
         "source": "../reboot/simulation-integrations-report.md"
       },
@@ -610,7 +610,7 @@
         "name": "Desktop release & onboarding",
         "status": "open",
         "short": "Linux native checks pass; Windows launch, packaged play and user experience remain unverified.",
-        "evidence": "Reviewed Linux source passes 689 engine and 41 connected-client checks. Separate exact observer and actual dynasty passed. Windows packaging and user-facing release remain open.",
+        "evidence": "Reviewed Linux source passes 721 engine and 41 connected-client checks, six map checks and both separate long-observer cases. Windows packaging and user-facing release remain open.",
         "acceptance": "Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.",
         "source": "../ROADMAP.md"
       }

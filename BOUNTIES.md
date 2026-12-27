@@ -8,14 +8,14 @@ Voluntary engineering challenges. The linked issues track the current scope, cla
 
 | Build | Verified baseline and scope |
 |---|---|
-| Public source / external claims | Start from the reviewed [public baseline `b424d6e`](https://github.com/atlasindeed/The-Black-Ledger/tree/b424d6ec32b019c1dbedc3182112c8e26c4dcf8a) unless your issue or existing claim specifies a benchmark. Record the full revision. Preserve the original comparison when repeating a historical audit. |
+| Public source / external claims | Start from the reviewed [public baseline `28bdfca`](https://github.com/atlasindeed/The-Black-Ledger/tree/28bdfca54e4605a7e4ce0788fc2afd0f96a597f2) unless your issue or existing claim specifies a benchmark. Record the full revision. Preserve the original comparison when repeating a historical audit. |
 | Native evidence | [34-state opening, 25-action reception replay and paid construction](presentation/living/evidence/december-opening/README.md) |
 
 Include the source revision, seed, horizon, Node/Godot version and commands in every report. Compare like-for-like runs and report conservation alongside other economic measurements. The [development status](docs/development-status.md) records the relevant measured outcomes for this branch.
 
 ### Current simulator development reference
 
-See [simulation integration evidence](reboot/simulation-integrations-report.md) for the latest development experiments, and the [resumable annual observer](reboot/README.md#resumable-annual-audit) for #7. Independent benchmark verification remains useful. For #22, trace actual receipts and funded orders rather than merely raising quotas; for #24, distinguish actual household sponsorship and purchase timing from lack of income; for #25, measure stock, paid wear/replacement and repair against the pinned comparison. The current report includes exact 20-year paired results, actual enterprise liabilities, posted recruitment, and a natural 62-year succession. Keep the original issue benchmarks when reproducing earlier results. Keep the issue's historical benchmark unchanged when reproducing its results.
+See [simulation integration evidence](reboot/simulation-integrations-report.md) for the latest development experiments, and the [resumable annual observer](reboot/README.md#resumable-annual-audit) for #7. Independent benchmark verification remains useful. For #22, trace actual receipts and funded orders rather than merely raising quotas; for #24, distinguish actual household sponsorship and purchase timing from lack of income; for #25, measure stock, paid wear/replacement and repair against the pinned comparison. The current report adds seven optional policies with matched two-year results, while retaining exact 20-year core comparisons and a natural 62-year succession. Keep the original issue benchmarks when reproducing earlier results.
 
 ## Available challenges
 

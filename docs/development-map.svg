@@ -4,8 +4,8 @@
 <rect x="0" y="0" width="1600" height="1312" fill="#172029" rx="8"/>
 <text x="20" y="34" font-size="30" font-weight="700" letter-spacing=".65">THE BLACK LEDGER  /  DEVELOPMENT &amp; RELEASE READINESS</text>
 <text x="20" y="61" font-size="20" fill="#f1d4a3" font-weight="700">Playable prototype — not release-ready</text>
-<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence b424d6e</text>
-<text x="20" y="85" font-size="16" fill="#dbe2e7">Two native first weeks replay exactly; the reviewed simulation now has a natural 62-year adult succession and paired 20-year audit. Financial viability, divergent careers and graphical release remain open.</text>
+<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence 28bdfca</text>
+<text x="20" y="85" font-size="16" fill="#dbe2e7">The reviewed simulator has a natural 62-year adult succession, paired 20-year core audit, and seven optional two-year policies tested on two seeds. Economic viability, divergent careers and graphical release remain open.</text>
 <g id="gate-opening-week"><title>A playable first week — PASSED. The regular post route and a separate casual worker route cover wages, food, introductions and housing. Native and terminal saves agree after every order. One branch records a shop loss, a later bootleg liquor conviction, an 18d fine and loss of the room. One seed and one employer. Acceptance: Two substantially different seven-day lives through ordinary UI actions, with food, lodging, paid work, relationships, a meaningful choice and persistent consequences; save/reopen and alternatives verified.</title>
 <rect x="20" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="34" y="132" font-size="20" font-weight="700">A playable first week</text>
@@ -14,7 +14,7 @@
 <text x="34" y="157" font-size="17" fill="#dbe2e7">Regular post or casual work, four verified</text>
 <text x="34" y="178" font-size="17" fill="#dbe2e7">endings after seven days on seed 1851.</text>
 </g>
-<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. Both corrected V3 campaigns conserve all money and replay every annual checkpoint. Paid work, market receipts and operating survivability need further improvement. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
+<g id="gate-economic-viability"><title>Viable everyday economy — OPEN. The corrected V3 core and optional seven-policy comparisons conserve all currency and replay every recorded annual state. Household access, paid work and closure outcomes are mixed; recurring funded trade and operating survivability remain open. Acceptance: Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.</title>
 <rect x="544" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="558" y="132" font-size="20" font-weight="700">Viable everyday economy</text>
 <rect x="968" y="114" width="74" height="25" fill="#9a692e" rx="3"/>
@@ -48,7 +48,7 @@
 <text x="558" y="293" font-size="17" fill="#dbe2e7">interactions, keyboard access and performance</text>
 <text x="558" y="314" font-size="17" fill="#dbe2e7">remain open.</text>
 </g>
-<g id="gate-release-gate"><title>Desktop release &amp; onboarding — OPEN. Reviewed Linux source passes 689 engine and 41 connected-client checks. Separate exact observer and actual dynasty passed. Windows packaging and user-facing release remain open. Acceptance: Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.</title>
+<g id="gate-release-gate"><title>Desktop release &amp; onboarding — OPEN. Reviewed Linux source passes 721 engine and 41 connected-client checks, six map checks and both separate long-observer cases. Windows packaging and user-facing release remain open. Acceptance: Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.</title>
 <rect x="1068" y="220" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="1082" y="247" font-size="20" font-weight="700">Desktop release &amp; onboarding</text>
 <rect x="1492" y="229" width="74" height="25" fill="#9a692e" rx="3"/>
@@ -130,7 +130,7 @@
 <text x="34" y="872.458" font-size="22" font-weight="700">named jobs</text>
 <text x="34" y="903.964" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-chains"><title>Representative chains — Demonstrated slice. Two representative chains maintain actual staff, inputs, carriage, output and payments. Evidence: Reusable four-stage definitions compile ordinary funded premises, owners and ten staff; two proprietor families and a worker family selected from actual graph; 13-week actual output, wages and consumers, unique employment and exact resume.</title>
+<g id="unit-chains"><title>Representative chains — Demonstrated slice. Two representative chains maintain actual staff, inputs, carriage, output and payments. Evidence: Reusable four-stage definitions compile ordinary funded premises, owners and ten staff; two proprietor families and a worker family selected from actual graph; 13-week actual output, wages and consumers, unique employment and exact resume. Actual optional multi-input bookbinding consumes separately paid paper and timber.</title>
 <rect x="25" y="917.964" width="150" height="113.012" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="34" y="964.47" font-size="15" font-weight="700">Representative</text>
 <text x="34" y="982.47" font-size="15" font-weight="700">chains</text>
@@ -150,7 +150,7 @@
 <text x="34" y="1231.494" font-size="22" font-weight="700">diversity</text>
 <text x="34" y="1255" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PARTIAL</text>
 </g>
-<g id="unit-livelihoods"><title>Opening livelihoods — Partial. Explain opening support or actual hardship for every one of the 340 named residents: jobs, family, ownership, savings, retirement or need. Evidence: Actual 20-year matched V3 provision improvement with substantially lower industrial paid work and smaller municipal treasury. Household and firm viability remain measured separately.</title>
+<g id="unit-livelihoods"><title>Opening livelihoods — Partial. Explain opening support or actual hardship for every one of the 340 named residents: jobs, family, ownership, savings, retirement or need. Evidence: Actual 20-year matched V3 provision improvement with substantially lower industrial paid work and smaller municipal treasury. Household and firm viability remain measured separately. An optional finite ward household wallet spends only actual earned pay on food and clothing.</title>
 <rect x="179" y="800.952" width="111.5" height="152.016" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="188" y="817.952" font-size="11" font-weight="700" fill="#e5ded0">P3</text>
 <text x="188" y="874.96" font-size="14" font-weight="700">Opening</text>
@@ -238,7 +238,7 @@
 <text x="661.375" y="713.25" font-size="21" font-weight="700">care</text>
 <text x="661.375" y="749" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-transport"><title>Operating transport — Demonstrated slice. Named riders pay fares, workers receive pay, and owners can receive distributions. Evidence: Actual finite service seats, fares, named physical attendance and funded replacement hiring. Two 52-week integrated campaigns restore actual route capacity from 30/0 and 0/0 to 90/90 and 90/120; no seat added before replacement work. Household welfare varies by seed.</title>
+<g id="unit-transport"><title>Operating transport — Demonstrated slice. Named riders pay fares, workers receive pay, and owners can receive distributions. Evidence: Actual finite service seats, fares, named physical attendance and funded replacement hiring. Two 52-week integrated campaigns restore actual route capacity from 30/0 and 0/0 to 90/90 and 90/120; no seat added before replacement work. Household welfare varies by seed. A funded owner-authorized trial with independent paid worker restored 30 real seats and subsequent ordinary fare revenue.</title>
 <rect x="765.25" y="468" width="108.875" height="143.5" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="774.25" y="529.75" font-size="16" font-weight="700">Operating</text>
 <text x="774.25" y="548.75" font-size="16" font-weight="700">transport</text>
@@ -345,7 +345,7 @@
 <text x="1014" y="547.806" font-size="16" font-weight="700">&amp; titles</text>
 <text x="1014" y="599.611" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-creation"><title>Independent businesses — Partial. Enterprises can enter and exit based on opportunity rather than a lifetime branch cap. Evidence: Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial.</title>
+<g id="unit-creation"><title>Independent businesses — Partial. Enterprises can enter and exit based on opportunity rather than a lifetime branch cap. Evidence: Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial. Optional prior input evidence lets an owner defer another unsupported reopening; long viability remains unresolved.</title>
 <rect x="1124" y="468" width="115" height="141.611" fill="#9a692e" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="1133" y="528.806" font-size="14" font-weight="700">Independent</text>
 <text x="1133" y="545.806" font-size="14" font-weight="700">businesses</text>
