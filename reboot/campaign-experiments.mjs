@@ -20,6 +20,7 @@ export const campaignExperiments=Object.freeze({
  'reopening-evidence':Object.freeze({flag:'ordinaryReopeningEvidence',description:'Let ordinary proprietors inspect actual local inputs before repeating a failed reopening'}),
  'municipal-budget-review':Object.freeze({flag:'municipalBudgetCharter',description:'Require actual named council approval for a finite appropriation of collected Town rents'}),
  'outlet-portfolio-review':Object.freeze({flag:'ordinaryOutletPortfolioReview',description:'Review existing paid local outlet capacity before committing further proprietor capital'}),
+ 'outlet-payroll-review':Object.freeze({flag:'ordinaryOutletPayrollReview',requires:'outlet-portfolio-review',description:'Review paid local demand and prior trade before recapitalizing a stocked outlet wage reserve'}),
  'industrial-applications':Object.freeze({flag:'ordinaryIndustrialApplications',description:'Use timed local voluntary industrial applications and reciprocal cooperative transfers'}),
  'industrial-wage-offers':Object.freeze({flag:'ordinaryIndustrialWageOffers',requires:'industrial-applications',description:'Actual local owners may post a genuinely funded competitive industrial wage offer'}),
  'industrial-input-wage-offers':Object.freeze({flag:'ordinaryIndustrialInputWageOffers',requires:'industrial-wage-offers',description:'Ordinary industrial inputs and direct production can fund competitive wages from actual local trading receipts'}),

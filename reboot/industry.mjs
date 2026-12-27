@@ -705,10 +705,23 @@ export function fundOutletPayroll(s,p,f,time){
  return r;
 }
 function willingOutletPayroll(s,p,f){
- const q=outletPayrollQuote(s,p,f);if(!q.eligible||!publishedProvisionSearchCount(s,f.ward))return false;
+ const q=outletPayrollQuote(s,p,f);if(!q.eligible)return false;
  const dependents=(p.children||[]).map(id=>s.people[id]).filter(x=>alive(x)&&x.age<18&&homeWard(s,x)===homeWard(s,p)).length;
  if(p.cash-q.cost<4*(1+dependents)||Math.min(countStock(f),outletDemand(s,f.ward))*STAPLE_PRICE<=6)return false;
- const d=disposition(p);return d.virtue==='diligence'||d.traits.greed>.35;
+ const d=disposition(p);
+ if(publishedProvisionSearchCount(s,f.ward)&&(d.virtue==='diligence'||d.traits.greed>.35))return true;
+ return outletPayrollInvestmentReview(s,p,f)?.invest===true;
+}
+// Reuse the purchase-side appraisal for a previously trading stock-backed
+// outlet. Receipts and a prior paid appointment are evidence, not orders;
+// the same local title, household reserve, margin and time rules apply.
+export function outletPayrollInvestmentReview(s,p,f){
+ if(s.ordinaryOutletPayrollReview!==true||s.ordinaryOutletPortfolioReview!==true)return null;
+ const q=outletPayrollQuote(s,p,f);if(!q.eligible)return null;
+ const a=f.outlet,flow=s.wards[f.ward]?.production?.last;
+ if(!a.sold||!(a.lastWork?.wage>0)||a.lastWork.week<s.week-6||!flow||![s.week,s.week-1].includes(flow.week))return null;
+ const paidUnits=flow.regionalNamed||0,offeredUnits=countStock(f),forecastUnits=Math.min(paidUnits,offeredUnits);
+ return ordinaryInvestmentPreference(s,p,{kind:'stock-backed outlet payroll',ward:f.ward,demandWeek:s.week-1,supplyWeek:s.week,paidUnits,offeredUnits,forecastUnits,capital:q.cost,margin:STAPLE_PRICE-OUTLET_WHOLESALE,payroll:6});
 }
 export function prepareOutletPayroll(s,p,line){
  const [cmd,id,extra]=line.trim().split(/\s+/),f=s.industry.facilities[Number(id)],now=clockUnits(s);
