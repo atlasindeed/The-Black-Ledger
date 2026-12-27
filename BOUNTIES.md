@@ -8,14 +8,14 @@ Voluntary engineering challenges. The linked issues track the current scope, cla
 
 | Build | Verified baseline and scope |
 |---|---|
-| Public source / external claims | Start from the reviewed [public baseline `0fe6eab`](https://github.com/atlasindeed/The-Black-Ledger/tree/0fe6eabd9bc3c342199f1cb3c53fe93da67c7a28) unless your issue or existing claim specifies a benchmark. Record the full revision. Preserve the original comparison when repeating a historical audit. |
+| Public source / external claims | Start from the reviewed [public baseline `028d131`](https://github.com/atlasindeed/The-Black-Ledger/tree/028d131dd37db4e534bdab75e407c315b97423b3) unless your issue or existing claim specifies a benchmark. Record the full revision. Preserve the original comparison when repeating a historical audit. |
 | Native evidence | [34-state opening, 25-action reception replay and paid construction](presentation/living/evidence/december-opening/README.md) |
 
 Include the source revision, seed, horizon, Node/Godot version and commands in every report. Compare like-for-like runs and report conservation alongside other economic measurements. The [development status](docs/development-status.md) records the relevant measured outcomes for this branch.
 
 ### Current simulator development reference
 
-See [simulation integration evidence](reboot/simulation-integrations-report.md) for the latest development experiments, and the [resumable annual observer](reboot/README.md#resumable-annual-audit) for #7. Independent benchmark verification remains useful. For #22, trace actual receipts and funded orders rather than merely raising quotas; for #24, distinguish actual household sponsorship and purchase timing from lack of income; for #25, measure stock, paid wear/replacement and repair against the pinned comparison. The current report adds shortage-responsive source hiring, funded wage negotiation and reciprocal employment, the completed five-year mature outlet comparison and named municipal review, while retaining the earlier two-year and exact 50-year historical core comparisons and natural 62-year succession. Keep the original issue benchmarks when reproducing earlier results.
+See [simulation integration evidence](reboot/simulation-integrations-report.md) for the latest development experiments, and the [resumable annual observer](reboot/README.md#resumable-annual-audit) for #7. Independent benchmark verification remains useful. For #22, trace actual receipts and funded orders rather than merely raising quotas; for #24, distinguish actual household sponsorship and purchase timing from lack of income; for #25, the latest durable-procurement trial isolates excess raw purchases, but two-year staffing and welfare remain mixed. Measure replacement and repair against the pinned comparison. The current report adds shortage-responsive source hiring, funded wage negotiation and reciprocal employment, the completed five-year mature outlet comparison and named municipal review, while retaining the earlier two-year and exact 50-year historical core comparisons and natural 62-year succession. Keep the original issue benchmarks when reproducing earlier results.
 
 ## Available challenges
 

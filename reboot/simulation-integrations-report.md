@@ -364,3 +364,19 @@ A two-seed, 104-week screen found 53 affordable source-vacancy weeks in seed 185
 The matched 13-week runs show two more physical deliveries cumulatively at weeks 56–58; by week 67 both had delivered 102 new lots. Actual source production increased 104→124 lots, ending stock 2→22, paid wages 78→161d and closing farm cash 350→344d. Cumulative city hungry resident-weeks were 417→416. The earlier stock-rich week-105 comparison has no new offer and exact normalized states through all 13 weeks; actual 74 lots delivered, 78d paid wages and 604 hungry resident-weeks in both arms. All four arms conserve 6,033,006d and reproduce exact saved continuation. The result models a genuine response to shortage and the risk that demand subsequently subsides.
 
 Across fresh two-seed 104-week matched campaigns, the eleven-option controls reproduce their preceding complete annual and final saved states byte-for-byte. With the twelfth option selected, seed 1851 records one demand-qualified source offer and acceptance; Day Farm deliveries increase 355→362 lots and paid input receipts 2,485→2,534d, while wages increase 318→667d. City hungry resident-weeks change 2,525→2,516, paid industrial resident-weeks 8,093→8,118, open firms 12→10 and closure/reopen events 23/9→24/8. Seed 1853 has no funded source offer and its entire final normalized state matches the control, with all economic metrics unchanged. The new option remains selectable.
+
+### Follow-up: durable input procurement (27 December)
+
+Reproduced the original farm-implement liquidity failure against the twelve-option reviewed baseline. The generic stock-aware policy already constrains local staple procurement but omitted author-defined durable retail processors. On both seeds, adding durable processors to that same existing opt-in rule makes inbound raw requirements respect current finished-stock room, existing raw inventory and the actual secondary stock destination. No existing wage is cancelled, all actual output and payment records remain, and no buyer is created.
+
+| Seed and policy | W14 processor cash | Raw lots held | Paid processor worker-weeks (13 weeks) | Paid tool sales |
+|---|---:|---:|---:|---:|
+| 1851 reviewed 12 selections | 1d | 71 | 12 | 4 |
+| 1851 existing stock-aware | 0d | 71 | 12 | 4 |
+| 1851 extended stock-aware | 59d | 0 | 26 | 4 |
+| 1853 reviewed 12 selections | 0d | 77 | 13 | 7 |
+| 1853 existing stock-aware | 0d | 77 | 13 | 7 |
+| 1853 extended stock-aware | 76d | 0 | 26 | 7 |
+
+At 104 weeks, all six arms conserve 6,033,006d. Existing→extended stock-aware: seed 1851 hunger 2,711→2,476, paid industrial resident-weeks 8,073→8,129, closures 14→19, tool purchases 6→6; seed 1853 hunger 2,396→2,473, paid industrial resident-weeks 8,472→7,778, closures 47→52, tool purchases 13→9. Both extended processors are unstaffed at year two, though their raw stock is now zero. Existing and extended selections both differ from the reviewed twelve-option control, so do not infer a universal welfare improvement. The targeted physical accounting tests pass; the extended candidate is not merged. Further work must address actual paid service capacity, owner scheduling and replacement demand, not simply inventory limits.
+

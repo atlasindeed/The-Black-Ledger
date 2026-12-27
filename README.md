@@ -32,7 +32,7 @@ The native launcher restores the asset pack and creates or resumes your local sa
 
 For the experimental etched view, run `node presentation/living/launch.mjs --relief`. Browse people, inspect local counters and visit an observed frontage from the same save. Add `--reduced-motion` to skip plate turns. [Native relief gallery and replay](presentation/living/evidence/relief-pass/README.md).
 
-[Follow two lives for seven days](presentation/living/evidence/first-week/README.md). Kit can take a regular post or make ends meet on casual shifts. Review a Street Book choice for free and see how a single decision can put next week’s rent at risk.
+[Follow two lives for seven days](presentation/living/evidence/first-week/README.md). Kit can take a regular post or make ends meet on casual shifts. Review a Street Book choice and see how a single decision can put next week’s rent at risk. [Follow the regular-post week](presentation/living/SEVEN-DAYS.md) with the new reservation shortcut.
 
 ## What you can do
 
@@ -58,7 +58,7 @@ The registered view draws 50 of the opening city's 65 records. The remaining foo
 
 ## Development
 
-The reviewed simulator source at [0fe6eab](https://github.com/atlasindeed/The-Black-Ledger/tree/0fe6eabd9bc3c342199f1cb3c53fe93da67c7a28) passes 731 native engine and 41 connected-client checks. Shortage-responsive source hiring, funded wage offers, voluntary employment transitions, investment and municipal reviews have [actual matched evidence](docs/development-status.md). The [completed 50-year core audit](docs/economy-50-year-verification.md) identifies repeated closures and lost paid industrial work. A separate [five-year mature investment trial](docs/mature-portfolio-five-year.md) reduces redundant outlet openings.
+The reviewed simulator source at [028d131](https://github.com/atlasindeed/The-Black-Ledger/tree/028d131dd37db4e534bdab75e407c315b97423b3) passes 731 native engine and 44 connected-client checks. Shortage-responsive source hiring, funded wage offers, voluntary employment transitions, investment and municipal reviews have [actual matched evidence](docs/development-status.md). The [completed 50-year core audit](docs/economy-50-year-verification.md) identifies repeated closures and lost paid industrial work. A separate [five-year mature investment trial](docs/mature-portfolio-five-year.md) reduces redundant outlet openings.
 
 [![Development map](docs/development-map.svg)](docs/development-map.md)
 

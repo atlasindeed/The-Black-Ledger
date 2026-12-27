@@ -1,5 +1,11 @@
 # Release verification
 
+## Reviewed client and simulator consolidation · 27 December 2026
+
+Source [028d131](https://github.com/atlasindeed/The-Black-Ledger/tree/028d131dd37db4e534bdab75e407c315b97423b3) retains the identical reviewed simulator and all seven standalone game runtimes. The prior simulator gate passed 731 engine checks, six map checks and both long-observer checks. The synchronized Linux Godot 4.8 client passes 44 connected-client checks. A reopened real scheduled shift completes in one activation with exactly the same full save as eleven quarter-hour ticks; a changed reservation or actor and weekly settlement pause the shortcut. The opening replay matches all 34 native and terminal states. The [seven-day booking replay](../presentation/living/SEVEN-DAYS.md) independently matches 38 shared native states and the two continuations (eight and seven states), ending at unit 672 with 13d/no portion or 10d/one portion. The original individual-tick route remains available. No save format or economic policy changed.
+
+An isolated durable-procurement trial uses the same stock-aware input requirement as local staple processors. It preserves actual paid attendance and completed output but avoids buying inputs for finished stock beyond capacity. In the matched first 13 weeks, processor raw holdings at Riverbend fall 71→0 and 77→0 lots for seeds 1851 and 1853; cash at week 14 is 0→59d and 0→76d compared with existing stock-aware procurement, and paid worker-weeks are 12→26 and 13→26. Both comparison arms retain the same four/seven actual tools purchased. The two-year results diverge: both candidate processors again have no paid staff, and seed 1853 loses substantially more paid industrial resident-weeks. The candidate is retained separately; no default or release option changes. See [simulation evidence](../reboot/simulation-integrations-report.md).
+
 ## Reviewed source-industry investment and wages · 27 December 2026
 
 Reviewed source [0fe6eab](https://github.com/atlasindeed/The-Black-Ledger/tree/0fe6eabd9bc3c342199f1cb3c53fe93da67c7a28) passes 731 native engine checks, 41 connected-client checks, six development-map checks and both separately enabled long-observer cases. Godot 4.8 opened the actual twelve-option year-two campaign without changing its saved state.
