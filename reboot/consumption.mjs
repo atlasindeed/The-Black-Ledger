@@ -20,7 +20,7 @@ export function customersFor(s, item, price, seller) {
       p.health,
   );
 }
-export function consume(s, p, item, price) {
+export function consume(s, p, item, price, receipt=null) {
   if (!s.criminalMarkets || !controlled.has(item)) return;
   const use = ((p.consumption ??= {})[item] ??= {
     spent: 0,
@@ -31,6 +31,7 @@ export function consume(s, p, item, price) {
   use.spent += price;
   use.purchases++;
   use.last = p.lastControlledWeek = s.week;
+  if(receipt)p.lastControlledPurchase={week:s.week,item,quantity:1,paid:price,...receipt};
   use.tolerance = Math.min(8, use.tolerance + 1);
   if (use.tolerance >= 3) use.dependency = Math.min(6, use.dependency + 1);
   p.health.wear += use.tolerance;

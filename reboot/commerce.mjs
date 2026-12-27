@@ -179,8 +179,8 @@ export function personal(s, p, cmd, k, qty) {
     check(
       bag.stock[item] >= qty &&
         s.demand[k] >= qty &&
-        s.town.cash >= price * qty,
-      "Insufficient inventory or remaining demand",
+        (s.criminalMarkets?customersFor(s,item,price,p).length>=qty:s.town.cash>=price*qty),
+      "Insufficient inventory or remaining funded demand",
     );
   if (buying) {trade(s.region,bag,item,price,qty);exchangeShipment(s,item,p,qty,price*qty,"individual purchase");}
   else {

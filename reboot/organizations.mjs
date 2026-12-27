@@ -78,24 +78,44 @@ export function setup(s) {
   s.demand = { liquor: 31, opium: 21, hashish: 16 };
   s.region.stock.hashish = 20;
 }
-function successor(s, g) {
+function successor(s, g, reason) {
+  const previousLeader = g.leader;
   const next = members(s, g)
     .filter((p) => p.age >= 18)
     .sort((a, b) => b.rank - a.rank || b.skill - a.skill)[0];
   g.leader = next?.id ?? null;
-  transfer(s, g);
+  const representativeChanges = transfer(s, g);
   if (next)
     event(s, next.name + " succeeded to " + g.name, "succession", [next.id], {
-      org: g.id,
+      org: g.id, previousLeader, newLeader: g.leader, reason, representativeChanges,
+    });
+  else if(previousLeader!=null)
+    event(s, g.name + " had no eligible office successor", "office vacancy", [], {
+      org: g.id, previousLeader, newLeader: null, reason, representativeChanges,
     });
 }
 function transfer(s, g) {
-  for (const b of holdings(s, g).filter(
-    (b) => b.corporate && g.leader != null && b.owner !== g.leader,
-  )) {
-    b.owner = g.leader;
-    b.shares = { [g.leader]: 100 };
+  const changes=[];
+  for (const b of holdings(s, g).filter(b=>b.corporate)) {
+    const ownerBefore=b.owner;
+    const titleChanged=g.leader!=null&&b.owner!==g.leader;
+    const sharesBefore=titleChanged?{...b.shares}:null;
+    if(titleChanged){
+      b.owner = g.leader;
+      b.shares = { [g.leader]: 100 };
+    }
+    // Existing mandates draw the named authorizing person's funds, not
+    // the organization's. Their personal consent cannot pass to a new
+    // office holder, even if a separate estate transfer changed owner
+    // before this governance boundary.
+    let expiredAuthority=null;
+    if(b.authority&&b.authority.owner!==g.leader){
+      expiredAuthority={...b.authority,last:b.authority.last?{...b.authority.last}:null};
+      delete b.authority;
+    }
+    if(titleChanged||expiredAuthority)changes.push({firm:b.id,ownerBefore,ownerAfter:b.owner,...(titleChanged?{sharesBefore,sharesAfter:{...b.shares}}:{}),...(expiredAuthority?{expiredAuthority}:{})});
   }
+  return changes;
 }
 export function depart(s, p) {
   const g = s.orgs[p.house];
@@ -108,7 +128,7 @@ export function depart(s, p) {
   p.rep[g.id] = (p.rep[g.id] || 0) - 2;
   p.house = 0;
   if (g.leader === p.id) {
-    successor(s, g);
+    successor(s, g, "membership withdrawal");
     if (g.leader == null) dissolve(s, g);
   }
   event(s, p.name + " left " + g.name, "membership", [p.id], { org: g.id });
@@ -152,10 +172,10 @@ export function claim(s, p) {
   pay(p, g, 40);
   const old = g.leader;
   g.leader = p.id;
-  transfer(s, g);
+  const representativeChanges=transfer(s, g);
   if (old != null) bond(p, s.people[old], -3);
   event(s, p.name + " took command of " + g.name, "leadership", [p.id, old], {
-    org: g.id,
+    org: g.id, previousLeader:old, newLeader:g.leader, reason:"recorded leadership claim", representativeChanges,
   });
 }
 export function split(s, p, name) {
@@ -202,7 +222,7 @@ function dissolve(s, g) {
 export function organizations(s) {
   for (const g of s.orgs.slice(1)) {
     if (!g.active) continue;
-    if (s.people[g.leader]?.house !== g.id) successor(s, g);
+    if (s.people[g.leader]?.house !== g.id) {const old=s.people[g.leader];successor(s,g,old?.dead?"death":old?.departed?"departure":"office holder unavailable");}
     const roster = members(s, g);
     if (!roster.length) {
       dissolve(s, g);

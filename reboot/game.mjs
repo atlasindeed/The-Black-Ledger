@@ -453,7 +453,7 @@ function operate(s, b, rng) {
   if(observedBreadOnly)b.sales=Object.entries(b.pending?.received||{}).filter(([k])=>earnedReceipts.has(k)).reduce((n,[,v])=>n+v,0);
   else if(serviced)b.sales=serviceAccounts(b).sales;
   else if(fundedFinal)b.sales=fundedLawfulOrder(b,customer,item,units,price,s.week,amount>0);
-  else b.sales = (b.market==="opium"||s.criminalMarkets&&controlled.has(b.market))&&customer===town?settleNamedRetail(s,"opium",b,units,price):pay(customer,b,Math.min(customer.cash,Math.max(0,amount)),"sales");
+  else b.sales = (b.market==="opium"||s.criminalMarkets&&controlled.has(b.market))&&customer===town?settleNamedRetail(s,b.market,b,units,price):pay(customer,b,Math.min(customer.cash,Math.max(0,amount)),"sales");
   if (b.client != null && b.sales){
     log(
       s,

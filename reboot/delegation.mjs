@@ -17,6 +17,7 @@ function all(s){return [...s.firms.map(x=>'firm:'+x.id),...(s.industry?.faciliti
 function employee(s,record,id){
  const p=s.people[id];return alive(p)&&p.age>=18&&(record.kind==='firm'?p.job===record.id:record.kind==='industry'?p.industryJob===record.id&&record.asset.workers.includes(id):p.transitJob===record.id&&record.asset.workers.includes(id));
 }
+function validAuthority(s,r,m){return !!m&&alive(registeredOwner(s,r.asset))&&m.owner===registeredOwnerId(r.asset)&&employee(s,r,m.manager);}
 function present(s,r,p){if(!employee(s,r,p.id)||p.sick)return false;if(!s.clock)return true;return p.rep?(p.schedule?.work?.[r.kind==='firm'?r.id:r.kind==='industry'?'industry:'+r.id:'transit:'+r.id]||0)>0:coarseAttendance(s,p,r.ward)>0;}
 function staffCount(s,r){return r.kind==='firm'?s.people.filter(p=>employee(s,r,p.id)).length:r.asset.workers.length;}
 function reserve(s,r){return r.kind==='firm'?2*((r.asset.rent||0)+staffCount(s,r)*(r.asset.rate||0)):r.kind==='industry'?2*staffCount(s,r)*6+24:2*staffCount(s,r)*6;}
@@ -34,7 +35,7 @@ export function delegationWeek(s){
  const assigned=new Set();
  for(const r of all(s)){
   const a=r.asset,owner=registeredOwner(s,a),m=a.authority;
-  if(m&&(!alive(owner)||m.owner!==registeredOwnerId(a)||!employee(s,r,m.manager))){delete a.authority;continue;}
+  if(m&&!validAuthority(s,r,m)){delete a.authority;continue;}
   if(!m&&alive(owner)&&owner.id!==s.playerId&&s.week%4===0&&a.cash<reserve(s,r)&&owner.cash>=48&&!assigned.has(owner.id)){
    const q=s.people.find(p=>p.id!==owner.id&&present(s,r,p));if(q){authorize(s,owner,r.token,q.id,Math.min(48,owner.cash-24));assigned.add(owner.id);}
   }
@@ -67,7 +68,7 @@ export function delegationWeek(s){
 }
 export function mandateView(s,p){
  const owned=all(s).filter(r=>registeredOwnerId(r.asset)===p.id);
- return ['MANAGEMENT AUTHORITY · actual employees and weekly limits',...owned.map(r=>{const a=r.asset,m=a.authority;return r.token+' '+a.name+' · cash '+a.cash+'d · '+(m?s.people[m.manager]?.name+' limit '+m.limit+'d/week; last '+(m.last?.amount??'pending')+'d':'direct management');}),...(owned.length?[]:['No controlled lawful assets.'])].join('\n');
+ return ['MANAGEMENT AUTHORITY · actual employees and weekly limits',...owned.map(r=>{const a=r.asset,m=validAuthority(s,r,a.authority)?a.authority:null;return r.token+' '+a.name+' · cash '+a.cash+'d · '+(m?s.people[m.manager]?.name+' limit '+m.limit+'d/week; last '+(m.last?.amount??'pending')+'d':'direct management');}),...(owned.length?[]:['No controlled lawful assets.'])].join('\n');
 }
 function accessible(p,r){return alive(p)&&(p.locationWard===0||p.locationWard===r.ward||!p.rep&&(p.homeWard===0||p.homeWard===r.ward||p.lastCommute?.days>0&&p.lastCommute.work===r.ward));}
 export function listShare(s,p,token,price){

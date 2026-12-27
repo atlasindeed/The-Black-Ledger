@@ -915,7 +915,7 @@ export function industryWeek(s){
        }
        if(!(s.region.stock[h.product]>0)){if(localWorkshops)continue;break;}
        if(h.possession){if(s.ordinaryDurableLifecycle===true&&!durableReplacementDue(s,p,{...h.possession,product:h.product}))continue;const purchased=purchaseDurable(s,{payer:p,seller:s.region,definition:{...h.possession,product:h.product},price:h.price,household:true,replaceExpiredHousehold:true});recordWorkmanshipChoice(s,purchased,qualityChoice,beforeCash,regionalAvailable);c.durableSales??={};c.durableSales[h.product]=(c.durableSales[h.product]||0)+1;}
-       else{pay(p,s.region,h.price);consume(s,p,h.product,h.price);s.region.stock[h.product]--;c.consumed[h.product]=(c.consumed[h.product]||0)+1;}
+       else{pay(p,s.region,h.price);consume(s,p,h.product,h.price,{seller:{kind:"exchange"}});s.region.stock[h.product]--;c.consumed[h.product]=(c.consumed[h.product]||0)+1;}
        receipt(s,c,h.kind,'regional exchange',p.name,h.product,1,h.price,[p.id]);
       }
       if(localWorkshops)publishOrders(s,h.product,funded,missed,workmanship);
@@ -1016,13 +1016,14 @@ export function settleNamedRetail(s,item,seller,qty,price,account=seller,channel
   if(!c&&!personal)return pay(s.town,account,qty*price,'sales');
   const candidates=personal?customersFor(s,item,price,seller):s.people.filter(p=>alive(p)&&p.age>=18&&!p.rep&&p.cash>=price&&p.id!==seller.id);
   const rng=new Rng((s.seed^s.week^Math.imul((seller.owner??seller.id??0)+1,76541))>>>0);
-  let sold=0;
+  let sold=0;const paidBuyers=[];
   const buyers=rng.shuffle(candidates);
   if(personal){
    if(buyers.length<qty)throw Error('Insufficient funded adult demand');
    buyers.sort((a,b)=>(b.consumption?.[item]?.dependency||0)-(a.consumption?.[item]?.dependency||0));
   }
-  for(const p of buyers){if(sold>=qty)break;pay(p,account,price,'sales');sold++;consume(s,p,item,price);if(c)receipt(s,c,channel,seller.name,p.name,item,1,price,[seller.owner??seller.id,p.id].filter(x=>x!=null));}
+  for(const p of buyers){if(sold>=qty)break;pay(p,account,price,'sales');sold++;if(personal)paidBuyers.push({person:p.id,paid:price});consume(s,p,item,price,{seller:{kind:channel==='venue'?'firm':'resident',id:seller.id}});if(c)receipt(s,c,channel,seller.name,p.name,item,1,price,[seller.owner??seller.id,p.id].filter(x=>x!=null));}
+  if(personal&&channel==='venue'&&seller.lastSale?.week===s.week)Object.assign(seller.lastSale,{item,buyers:paidBuyers,amount:sold*price});
   const remainder=qty-sold;if(remainder){pay(s.town,account,remainder*price,'sales');receipt(s,c,'aggregate '+channel,seller.name,'city aggregate market',item,remainder,remainder*price,[seller.owner??seller.id].filter(x=>x!=null));}
   if(c)c.consumed[item]=(c.consumed[item]||0)+qty;return qty*price;
 }

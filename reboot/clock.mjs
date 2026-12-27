@@ -2,6 +2,7 @@ import {finishVentureExpansion} from './venture-expansion.mjs';
 import {identifyWorkJourney,recordWorkJourneyBoard,recordWorkJourneyArrival} from './work-journey.mjs';
 import {chooseTransitExpansion} from './autonomous-transit-expansion.mjs';
 import {affordableCommutePlan} from './commute-choice.mjs';
+import {earlyWorkSleep,earlyWorkEvening} from './shift-planning.mjs';
 import {recordOwnerInputAttendance} from './owner-input-attendance.mjs';
 import {recordDurableActivity} from './durable-use.mjs';
 import {SELLER_ASK_COMMANDS,finishSellerAsk,chooseSellerAsk,chooseCoarseSellerAsk} from './seller-commodity-ask.mjs';
@@ -66,7 +67,8 @@ function choose(p,owned,s){
  const care=chooseMedical(s,p,now);if(care)return care;
  if(p.sick)return {action:'sleep',units:16};
  // Go home before retiring; sleep may occur elsewhere if the remaining day is exhausted.
- if(day>=88||day<24){if(day>=88&&p.locationWard!==house){const trip=go(house,'home');if(trip)return trip;}return {action:'sleep',units:(day<24?24:120)-day};}
+ const earlySleep=earlyWorkSleep(s,p,t);
+ if(day>=88||day<24&&!earlySleep?.awake){if(day>=88&&p.locationWard!==house){const trip=go(house,'home');if(trip)return trip;}return {action:'sleep',units:(day<24?24:120)-day};}
  // If no affordable local serving is available after work, a hungry actor
  // may physically visit a remembered public food destination before bed.
  // Ordinary local meal windows and existing hunger rules stay unchanged.
@@ -74,7 +76,7 @@ function choose(p,owned,s){
   const b=provisionBakery(s,p),local=(b&&b.loaves>0&&p.cash>=3)||(p.cash>=4&&nearbyStaples(s,p).length)||ownedProvisionOffers(s,p).length;
   if(!local){const journey=provisionTrip(s,p,t);if(journey)return journey;}
  }
- if((p.hungry||pendingMonthlyProvision(p)||p.foodStock>0)&&p.lastMealDay!==t.day&&(day>=72||day>=24&&day<28)&&p.mealAttempt!==t.day*2+(day>=72?1:0)){
+ if((p.hungry||pendingMonthlyProvision(p)||p.foodStock>0)&&p.lastMealDay!==t.day&&(day>=72||day>=(earlySleep?.awake?earlySleep.wake:24)&&day<28)&&p.mealAttempt!==t.day*2+(day>=72?1:0)){
    if(p.foodStock>0)return {action:'eat'};
    const own=ownedProvisionOffers(s,p)[0];if(own)return {action:'takeprovision',facility:own.facility,item:own.item};
    const b=provisionBakery(s,p);if(b&&b.loaves>0&&p.cash>=3)return {action:'buybread'};
@@ -95,7 +97,7 @@ function choose(p,owned,s){
  if(s.incidentResponsePolicy){const response=chooseIncidentResponse(s,p,{beforeWork:true});if(response&&day+(response.units??actionUnits(response))<=68)return response;}
  const employment=employmentIdentity(s,p);let firm=employment?.scheduleKey??null,goal=employment?.ward??null;
  if(firm==null&&owned?.length){firm=owned[t.day%owned.length];goal=s.wards.findIndex(w=>w.name===s.firms[firm]?.ward);}
- if(firm!=null&&t.weekday<=WORK_DAYS_PER_WEEK&&day>=24&&day<68&&a.workDayUnits<32&&
+ if(firm!=null&&t.weekday<=WORK_DAYS_PER_WEEK&&day>=(earlySleep?.awake?earlySleep.wake:24)&&day<68&&a.workDayUnits<32&&
   (employment?.kind!=='ward'||day<32||day+actionUnits('work')<=64&&a.workDayUnits+actionUnits('work')<=32)){
   const trip=go(goal,'work');if(trip)return trip;
   if(day<32)return {action:'idle',units:32-day};
@@ -104,6 +106,7 @@ function choose(p,owned,s){
   return {action:'work',firm,units:Math.min(publicDesk||clinicProvider?4:actionUnits('work'),32-a.workDayUnits,68-day),...(publicDesk?{publicDesk:true}:{}),...(clinicProvider?{medicalClinic:true}:{})};
  }
  if(day<=76&&p.house){const duty=chooseDuty(s,p);if(duty)return duty;}
+ const evening=earlyWorkEvening(s,p,t);if(evening){if(evening.sleep)return evening.sleep;const trip=go(house,'home');if(trip)return trip;}
  if(p.id!==s.playerId&&(s.criminalMarkets||s.incidentResponsePolicy)&&day<=76){const trade=chooseTrade(s,p);if(trade)return trade;}
  const incident=chooseIncident(s,p);if(incident)return incident;
  const association=chooseAssociation(s,p);if(association)return association;
@@ -136,6 +139,7 @@ function begin(s,p,activity,units){const a=schedule(p),act=asAction(activity);
  chooseServiceConsent(s,p,act);
  if((p.restrictedUntil??Infinity)<=clockUnits(s)){s.events.push([s.week,p.name+' returned from '+p.restriction+'.',{kind:'release',actors:[p.id],unit:clockUnits(s)}]);delete p.restriction;delete p.restrictedUntil;}
  const reservation=reserveActor(p,act,clockUnits(s),units);
+ if(reservation.earlyWorkWake)p.earlyWorkWake=reservation.earlyWorkWake;
  if(reservation.commuteChoice){const witness={...reservation.commuteChoice,unit:clockUnits(s),week:s.week,from:reservation.from,to:reservation.to};const summary=p.commuteChoiceSummary?.week===s.week?p.commuteChoiceSummary:(p.commuteChoiceSummary={week:s.week,workDecisions:0,homeDecisions:0});summary[witness.intent+'Decisions']++;p.lastCommuteChoice=witness;}
  if(reservation.mealDestination!=null&&p.mealTrip?.day!==reservation.mealDay)p.mealTrip={day:reservation.mealDay,ward:reservation.mealDestination,status:'travelling'};
  if(reservation.action==='travel'&&reservation.route!=null){boardTransitRide(s,p,reservation);const record=p.physicalCommute;if(record?.week===s.week&&reservation.boarding?.status==='boarded'){record.paid+=reservation.boarding.paid;record.rides++;if(!record.routes.includes(reservation.route))record.routes.push(reservation.route);}}
@@ -159,6 +163,7 @@ function begin(s,p,activity,units){const a=schedule(p),act=asAction(activity);
 }
 function complete(s,p){
  const a=schedule(p),cur=a.current;if(!cur)return;
+ if(cur.action==='sleep'&&cur.earlyWorkWake&&cur.until===clockUnits(s)&&p.earlyWorkWake?.until===cur.until)p.earlyWorkWake.completed=true;
  if(cur.action==="contract duty"||cur.action==="assign duty")finishDuty(s,p,cur);
  if(cur.action==="propertytrade")finishProperty(s,p,cur);
  if(cur.impactResponse)completeIncidentResponse(s,p,cur);
