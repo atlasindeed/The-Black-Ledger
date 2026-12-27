@@ -43,7 +43,7 @@ export function clearEmploymentPointer(p,kind,expected){
 export function releaseIndustryJob(s,p){
  if(p.industryJob==null)return;
  const f=s.industry?.facilities[p.industryJob];
- if(f){f.workers=f.workers.filter(id=>id!==p.id);if(f.missedCommutes)delete f.missedCommutes[p.id];}
+ if(f){closeWageContract(f,p.id,s.week);f.workers=f.workers.filter(id=>id!==p.id);if(f.missedCommutes)delete f.missedCommutes[p.id];}
  clearEmploymentPointer(p,'industry');
 }
 // Storage authority: current roster and standing personal appointment are one identity.

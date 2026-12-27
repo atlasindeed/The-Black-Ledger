@@ -62,6 +62,7 @@ import {informationWeek,observeOffers,validateKnownSubscription} from './informa
 import { planCoarseCommutes, initMobility,travelPlan,buyTransit,transitWeek } from './mobility.mjs';
 import {usesLocalApplication,prepareLocalApplication} from './local-firm-application.mjs';
 import {prepareIndustrialApplication} from './industrial-application.mjs';
+import {prepareIndustrialHiringOffer} from './industrial-hiring-offer.mjs';
 import { initCivic,civicWeek,publicStudy,publicApply,publicResign,civicPetition,LOCAL_TRAINING_COMMANDS,prepareLocalTraining } from './civic.mjs';
 import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, investIndustry, buyFootwear, buyWardrobe, settleCityFootwear, prepareLawfulIndustry, lawfulIndustryPaid, applyLawfulJob, resignLawfulJob, finishStapleRetail, openStapleOutlet,reopenStapleOutlet,sourceRetentionRequest,commitSourceRetention } from './industry.mjs';
 import {settleWardFinance} from './ward-finance.mjs';
@@ -987,6 +988,7 @@ export function actSavings(s,actor,line){
 export function actShareProvision(s,p,line){
  requireActiveActor(s,p);const a=prepareKinProvision(s,p,line),before=p.lastKinProvisionGiven;advanceActor(s,p,a);return p.lastKinProvisionGiven&&p.lastKinProvisionGiven!==before?p.lastKinProvisionGiven:{status:'interrupted'};
 }
+export function actIndustrialHiringOffer(s,p,line){requireActiveActor(s,p);const a=prepareIndustrialHiringOffer(s,p,line),before=p.lastIndustrialHiringOffer;advanceActor(s,p,a);return p.lastIndustrialHiringOffer&&p.lastIndustrialHiringOffer!==before?p.lastIndustrialHiringOffer:{status:'interrupted'};}
 export function actIndustrialApplication(s,p,line){
  requireActiveActor(s,p);const a=prepareIndustrialApplication(s,p,line),before=p.lastIndustrialApplication;advanceActor(s,p,a);return p.lastIndustrialApplication&&p.lastIndustrialApplication!==before?p.lastIndustrialApplication:{status:'interrupted'};
 }
@@ -1095,6 +1097,7 @@ function actCore(s, line) {
   if(cmd==='reliefclaim')return actReliefClaim(s,p,line);
   if(cmd==='industryresign')return actIndustrialExit(s,p,line);
   if(s.ordinaryIndustrialApplications===true&&cmd==='lawfulapply')return actIndustrialApplication(s,p,line);
+  if(cmd==='postindustrialwage')return actIndustrialHiringOffer(s,p,line);
   if(WARD_JOB_COMMANDS.has(cmd))return actWardJob(s,p,line);
   if(cmd==='consultclinic')return actMedical(s,p,line);
   if(['inspectcounter','localbuy','localsell'].includes(cmd))return actLocalMarket(s,p,line);

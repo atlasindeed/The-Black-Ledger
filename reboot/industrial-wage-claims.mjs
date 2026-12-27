@@ -1,3 +1,4 @@
+import {contractedWage} from './wage-contract.mjs';
 import {WORK_DAYS_PER_WEEK,clockUnits} from './action-time.mjs';
 import {validEarnedWageClaim,settleEarnedWagePayment} from './earned-wage-payment.mjs';
 import {eligibleRelation} from './estate-evidence.mjs';
@@ -7,6 +8,7 @@ const alive=p=>p&&!p.dead&&!p.departed;
 // Same full-week rate used by ordinary industrial payroll. The chain is the
 // actual employer's wage source; no guessed rate from a generic occupation.
 export const industryPayrollRate=c=>c.wageRate??(c.localRetail?6:2);
+export const industrialActualWage=(f,c,worker,settlementWeek)=>contractedWage(f,worker,settlementWeek,industryPayrollRate(c));
 export function industrialWageForUnits(rate,units){if(!valid(rate)||!valid(units))throw Error('Invalid actual industrial wage units');return Math.floor(rate*Math.min(FULL_WEEK,units)/FULL_WEEK);}
 export function closedIndustrialWork(f,id,week){
  const rows=(f.formerWageClaims||[]).filter(x=>x.person===id&&x.earnedWeek===week);
@@ -19,7 +21,7 @@ export function industrialEarnedExitPreview(s,p,f){
  // assigned forward-order work have different existing obligations. Keep
  // their accrued-work exit guard until their actual terms can be unified.
  if(!chain||chain.directSource||s.industry.forwardOrders?.some(o=>o.status==='reserved'&&o.worker===p.id&&o.processor===f.id))return null;
- const work=p.schedule?.work?.['industry:'+f.id]||0,units=work*16,rate=industryPayrollRate(chain);
+ const work=p.schedule?.work?.['industry:'+f.id]||0,units=work*16,rate=industrialActualWage(f,chain,p.id,s.week+1);
  if(!valid(units)||units<=0||!valid(rate)||rate<=0)return null;
  const cumulativeWorkUnits=Math.min(FULL_WEEK,units),prior=closedIndustrialWork(f,p.id,s.week),amount=industrialWageForUnits(rate,cumulativeWorkUnits)-prior.amount;
  if(cumulativeWorkUnits<prior.units||!valid(amount))throw Error('Industrial earned wage claim does not reconcile');

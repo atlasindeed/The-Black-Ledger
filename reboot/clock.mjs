@@ -18,6 +18,7 @@ import {finishChildSchool} from './child-school.mjs';
 import {beginAppointmentJourney,chooseAppointmentJourney,cancelAppointmentJourney} from './appointment-autonomy.mjs';
 import {chooseLocalApplication,finishLocalApplication} from './local-firm-application.mjs';
 import {finishIndustrialApplication} from './industrial-application.mjs';
+import {chooseIndustrialHiringOffer,finishIndustrialHiringOffer} from './industrial-hiring-offer.mjs';
 import {LOCAL_TRAINING_COMMANDS,chooseLocalTraining,finishLocalTraining} from './civic.mjs';
 import {finishIndustrialExit} from './industrial-exit.mjs';
 import {pendingMonthlyProvision,completeMonthlyProvision,expireMonthlyProvision} from './monthly-provision.mjs';
@@ -102,6 +103,7 @@ function choose(p,owned,s){
  if(s.ordinarySources||s.ordinaryExternalAutonomy===true){const source=chooseSource(s,p)||chooseOrdinaryFreight(s,p)||chooseExternalBid(s,p);if(source)return source;}
  if(s.teacherJobApplicationPolicy===true){const job=chooseLocalApplication(s,p);if(job)return job;}
  if(s.teacherTrainingPolicy===true){const training=chooseLocalTraining(s,p);if(training)return training;}
+ const hiringOffer=chooseIndustrialHiringOffer(s,p);if(hiringOffer)return hiringOffer;
  const sellerAsk=chooseSellerAsk(s,p);if(sellerAsk)return sellerAsk;
  const premise=choosePremise(s,p);if(premise)return premise;
  const formation=chooseFormation(s,p);if(formation)return formation;
@@ -202,6 +204,7 @@ function complete(s,p){
  if(CIVIC_POLICY_ACTIONS.has(cur.action))finishCivicPolicy(s,p,cur);
  if(cur.localApplication)finishLocalApplication(s,p,cur);
  if(cur.industrialApplication)finishIndustrialApplication(s,p,cur);
+ if(cur.action==='postindustrialwage')finishIndustrialHiringOffer(s,p,cur);
  if(cur.action==='eat'&&cur.executed)completeMonthlyProvision(s,p);
  if(cur.action==='fundstall')finishOutletPayroll(s,p,cur);
  if(processorCapitalCommands.has(cur.action))finishProcessorCapital(s,p,cur);
@@ -254,9 +257,9 @@ export function advanceUnits(s,settle,count,playerAction=null,worldOnly=false){
   // Ordinary source decisions run on the same real reservations for coarse
   // residents when actually local and available on their free Saturday. No
   // promotion, cash grant, hidden vacancy, or person-specific designation.
-  if((s.ordinarySources||s.ordinaryExternalAutonomy===true)&&transitTime.weekday===6&&transitTime.dayUnit===32){for(const p of s.people){if(!p||p.rep||crew.people.includes(p)||transitCrew.includes(p)||appointmentCrew.includes(p)||civicReviewCrew.includes(p)||p.schedule?.current)continue;const action=chooseSource(s,p)||chooseOrdinaryFreight(s,p)||chooseExternalBid(s,p);if(action){const temporary=!p.schedule;begin(s,p,action,action.units??actionUnits(action));(s.clock.temporarySourceActors??=[]).push({id:p.id,temporary});}}}
+  if((s.ordinarySources||s.ordinaryExternalAutonomy===true||s.ordinaryIndustrialWageOffers===true)&&transitTime.weekday===6&&transitTime.dayUnit===32){for(const p of s.people){if(!p||p.rep||crew.people.includes(p)||transitCrew.includes(p)||appointmentCrew.includes(p)||civicReviewCrew.includes(p)||p.schedule?.current)continue;const action=chooseSource(s,p)||chooseOrdinaryFreight(s,p)||chooseExternalBid(s,p)||chooseIndustrialHiringOffer(s,p);if(action){const temporary=!p.schedule;begin(s,p,action,action.units??actionUnits(action));(s.clock.temporarySourceActors??=[]).push({id:p.id,temporary});}}}
   const sourceCrew=[];
-  for(const r of [...s.clock.temporarySourceActors||[]]){const p=s.people[r.id];if(!p||p.dead||p.departed||crew.people.includes(p)||transitCrew.includes(p)||appointmentCrew.includes(p)||civicReviewCrew.includes(p)){s.clock.temporarySourceActors=s.clock.temporarySourceActors.filter(x=>x.id!==r.id);continue;}if(!p.schedule?.current){const a=chooseSource(s,p)||chooseOrdinaryFreight(s,p)||chooseExternalBid(s,p);if(a)begin(s,p,a,a.units??actionUnits(a));}if(p.schedule?.current)sourceCrew.push(p);else{if(r.temporary&&!p.rep)delete p.schedule;s.clock.temporarySourceActors=s.clock.temporarySourceActors.filter(x=>x.id!==r.id);}}
+  for(const r of [...s.clock.temporarySourceActors||[]]){const p=s.people[r.id];if(!p||p.dead||p.departed||crew.people.includes(p)||transitCrew.includes(p)||appointmentCrew.includes(p)||civicReviewCrew.includes(p)){s.clock.temporarySourceActors=s.clock.temporarySourceActors.filter(x=>x.id!==r.id);continue;}if(!p.schedule?.current){const a=chooseSource(s,p)||chooseOrdinaryFreight(s,p)||chooseExternalBid(s,p)||chooseIndustrialHiringOffer(s,p);if(a)begin(s,p,a,a.units??actionUnits(a));}if(p.schedule?.current)sourceCrew.push(p);else{if(r.temporary&&!p.rep)delete p.schedule;s.clock.temporarySourceActors=s.clock.temporarySourceActors.filter(x=>x.id!==r.id);}}
   if(s.clock.temporarySourceActors&&!s.clock.temporarySourceActors.length)delete s.clock.temporarySourceActors;
   // Actual coarse ordinary sellers may use the same Saturday idle time;
   // no remote access, no overlapping special journey, no permanent detail.

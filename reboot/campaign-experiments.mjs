@@ -21,6 +21,7 @@ export const campaignExperiments=Object.freeze({
  'municipal-budget-review':Object.freeze({flag:'municipalBudgetCharter',description:'Require actual named council approval for a finite appropriation of collected Town rents'}),
  'outlet-portfolio-review':Object.freeze({flag:'ordinaryOutletPortfolioReview',description:'Review existing paid local outlet capacity before committing further proprietor capital'}),
  'industrial-applications':Object.freeze({flag:'ordinaryIndustrialApplications',description:'Use timed local voluntary industrial applications and reciprocal cooperative transfers'}),
+ 'industrial-wage-offers':Object.freeze({flag:'ordinaryIndustrialWageOffers',requires:'industrial-applications',description:'Actual local owners may post a genuinely funded competitive industrial wage offer'}),
  'recorded-enterprise-obligations':Object.freeze({flag:'strictEnterpriseObligations',description:'Require an actual current recorded counterparty and authority for fictional enterprise transfers'})
 });
 export function selectCampaignExperiments(names=[]){

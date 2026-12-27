@@ -1,8 +1,10 @@
+import {currentIndustrialHiringOffer,industrialNoticeRate,industrialPlannedPayroll,acceptIndustrialHiringOffer} from './industrial-hiring-offer.mjs';
+import {closeWageContract} from './wage-contract.mjs';
 import {aggregateHouseholdPayer} from './ward-household-wallet.mjs';
 import {openingFamilyComponents,chooseOpeningFamilyOwners,chooseOpeningWorkerFamily,familyOpeningCandidates} from './opening-family-roles.mjs';
 import {qualityByBase,chooseWorkmanship,recordWorkmanshipChoice} from './maker-quality.mjs';
 import {inventoryReserveQuote,recordInventoryReserve} from './ordinary-inventory-reserve.mjs';
-import {industryPayrollRate,industrialWageForUnits,closedIndustrialWork,settleIndustrialFormerClaims} from './industrial-wage-claims.mjs';
+import {industrialActualWage,industryPayrollRate,industrialWageForUnits,closedIndustrialWork,settleIndustrialFormerClaims} from './industrial-wage-claims.mjs';
 import {planRecipeInputs,consumeRecipeSupplement} from './multi-input-production.mjs';
 import {ownerInputAttendance} from './owner-input-attendance.mjs';
 import {beneficialTitleAccount,heldRepresentative} from './title-holder.mjs';
@@ -72,13 +74,13 @@ function staffing(s,f,preferred=[],workAccess=false,openingPreference=null){
 // never merely because the employer had an unfunded payroll.
 // Public wage notices disclose only a funded opening and advertised weekly rate.
 // A transfer is atomic: the old role is retained if the advertised post is gone.
-const lawfulOpening=f=>lawfulLocal(f)&&!f.closed&&f.workers.length<f.capacityWorkers&&f.cash>=lawfulRate(f)*(f.workers.length+1);
-export function lawfulJobNotice(s,f){return lawfulOpening(f)?{facility:f.id,name:f.name,ward:facilityWard(f),rate:lawfulRate(f),week:s.week}:null;}
+const lawfulOpening=(s,f)=>lawfulLocal(f)&&!f.closed&&f.workers.length<f.capacityWorkers&&f.cash>=industrialPlannedPayroll(s,f);
+export function lawfulJobNotice(s,f){const a=currentIndustrialHiringOffer(s,f);return lawfulOpening(s,f)?{facility:f.id,name:f.name,ward:facilityWard(f),rate:industrialNoticeRate(s,f),week:s.week,...(a?{offerId:a.id}:{})}:null;}
 export function observeLawfulJobs(s,p){
  const here=p.locationWard??p.homeWard;
  const known=p.knownLawfulJobs??={};
  for(const f of s.industry.facilities.filter(f=>lawfulLocal(f)&&facilityWard(f)===here)){
-  if(lawfulOpening(f))known[f.id]={facility:f.id,name:f.name,ward:here,rate:lawfulRate(f),week:s.week};
+  const q=lawfulJobNotice(s,f);if(q)known[f.id]=q;
   else delete known[f.id];
  }
  return Object.values(known);
@@ -89,16 +91,17 @@ export function lawfulJobsView(s,p){
 }
 const freeForLawful=(s,p,f)=>capable(p)&&!p.civicJob&&p.transitJob==null&&p.id!==f.owner&&
  (p.industryJob==null||lawfulLocal(s.industry.facilities[p.industryJob]))&&(ordinaryOpportunityEnabled(s)?ordinaryTitleAvailable(s,p):!s.firms.some(b=>heldRepresentative(b,p)));
-export function lawfulJobEligible(s,p,f){return !!f&&freeForLawful(s,p,f)&&p.industryJob!==f.id&&lawfulOpening(f)&&(p.locationWard??p.homeWard)===facilityWard(f);}
+export function lawfulJobEligible(s,p,f){return !!f&&freeForLawful(s,p,f)&&p.industryJob!==f.id&&!(s.ordinaryIndustrialWageOffers===true&&f.formerWageClaims?.some(x=>x.person===p.id&&x.earnedWeek>=s.week-1))&&lawfulOpening(s,f)&&(p.locationWard??p.homeWard)===facilityWard(f);}
 export function applyLawfulJob(s,p,f){
- const notice=p.knownLawfulJobs?.[f?.id],here=p.locationWard??p.homeWard;
- if(!f||!notice||notice.ward!==here||notice.week!==s.week||notice.rate!==lawfulRate(f)||
- !freeForLawful(s,p,f)||p.industryJob===f.id||!lawfulOpening(f))throw Error('Need a current local funded wage notice and eligible worker');
+ const notice=p.knownLawfulJobs?.[f?.id],here=p.locationWard??p.homeWard,offer=currentIndustrialHiringOffer(s,f);
+ if(!f||!notice||notice.ward!==here||notice.week!==s.week||notice.rate!==industrialNoticeRate(s,f)||notice.offerId!==offer?.id||offer&&f.wageContracts?.[p.id]?.terms.some(t=>t.approvedWeek===s.week)||
+ !freeForLawful(s,p,f)||p.industryJob===f.id||s.ordinaryIndustrialWageOffers===true&&f.formerWageClaims?.some(x=>x.person===p.id&&x.earnedWeek>=s.week-1)||!lawfulOpening(s,f))throw Error('Need a current local funded wage notice and eligible worker');
  const from=p.industryJob??null,old=from==null?null:s.industry.facilities[from],miss=old?.missedCommutes?.[p.id],last=p.lastCommute;
  // A voluntary transfer can coincide with an already-recorded second
  // genuine missed commute. Record the vacated old post, not a fictitious
  // compulsory dismissal, before clearing its actual attendance records.
  if(!p.rep&&old&&last?.week===s.week-1&&last.work===facilityWard(old)&&last.days===0&&miss?.week===s.week-2&&miss.count>=1)event(s,p.name+' vacated an unreachable industrial post by accepting another lawful job','industrial vacancy',[p.id,old.owner],{facility:old.id,reason:'voluntary transfer after two recorded missed commutes',missedWeeks:[miss.week,last.week]});
+ if(offer&&!acceptIndustrialHiringOffer(s,p,f,notice))throw Error('The posted funded wage offer changed');
  releaseIndustryJob(s,p);attachRosterEmployment(p,'industry',f);
  event(s,p.name+' took a lawful wage post at '+f.name,'lawful wage application',[p.id,f.owner],{facility:f.id,from,rate:notice.rate});
  return f;
@@ -122,7 +125,7 @@ function voluntaryLocalApplications(s){
   const units=actionUnits('lawfulapply');
   if(budget(['sleep','work','work','eat','prepare','shop',units])>UNITS_PER_DAY)continue;
   const known=observeLawfulJobs(s,p),net=payRecord.amount-(p.lastCommute?.week===s.week-1?p.lastCommute.paid:0);
-  const choice=known.filter(n=>n.week===s.week&&n.ward===p.homeWard&&n.rate>net&&n.facility!==from.id)
+  const choice=known.filter(n=>n.week===s.week&&n.ward===p.homeWard&&n.rate>net&&n.facility!==from.id&&!n.offerId)
    .sort((a,b)=>b.rate-a.rate||a.facility-b.facility).find(n=>freeForLawful(s,p,s.industry.facilities[n.facility]));
   if(!choice){
    // A worker can leave an actually unpaid appointment, not a fictitious
@@ -142,22 +145,22 @@ export function prepareLawfulIndustry(s){
  fundCoarseOutletPayroll(s);
  for(const f of s.industry?.facilities||[]){
   if(!lawfulLocal(f))continue;
-  if(f.closed){for(const id of f.workers){const p=s.people[id];clearEmploymentPointer(p,'industry',f.id);}f.workers=[];delete f.missedCommutes;continue;}
+  if(f.closed){for(const id of f.workers){const p=s.people[id];closeWageContract(f,id,s.week);clearEmploymentPointer(p,'industry',f.id);}f.workers=[];delete f.missedCommutes;continue;}
   const ward=facilityWard(f);
   const keep=[];
   for(const id of f.workers){
    const p=s.people[id];
-   if(!workerOk(s,p,f.id)){clearEmploymentPointer(p,'industry',f.id);if(f.missedCommutes)delete f.missedCommutes[id];continue;}
+   if(!workerOk(s,p,f.id)){closeWageContract(f,id,s.week);clearEmploymentPointer(p,'industry',f.id);if(f.missedCommutes)delete f.missedCommutes[id];continue;}
    if(!p.rep&&p.lastCommute?.week===s.week-1&&p.lastCommute.work===ward){
     const previous=f.missedCommutes?.[id];
     if(p.lastCommute.days===0){f.missedCommutes??={};const count=previous?.week===s.week-1?previous.count:previous?.week===s.week-2?previous.count+1:1;f.missedCommutes[id]={week:s.week-1,count};
-     if(count>=2){clearEmploymentPointer(p,'industry',f.id);delete f.missedCommutes[id];event(s,p.name+' left an unreachable industrial post','industrial vacancy',[p.id,f.owner],{facility:f.id,reason:'two recorded missed commutes'});continue;}
+     if(count>=2){closeWageContract(f,id,s.week);clearEmploymentPointer(p,'industry',f.id);delete f.missedCommutes[id];event(s,p.name+' left an unreachable industrial post','industrial vacancy',[p.id,f.owner],{facility:f.id,reason:'two recorded missed commutes'});continue;}
     }else if(f.missedCommutes)delete f.missedCommutes[id];
    }
    keep.push(id);
   }
   f.workers=keep;for(const id of Object.keys(f.missedCommutes||{}))if(!keep.includes(Number(id)))delete f.missedCommutes[id];
-  if(!f.workshop&&f.cash>=lawfulRate(f))staffing(s,f,[],true);
+  if(!f.workshop&&f.cash>=lawfulRate(f)&&!currentIndustrialHiringOffer(s,f))staffing(s,f,[],true);
  }
 }
 export function lawfulIndustryPaid(s,p){const f=p.industryJob==null?null:s.industry?.facilities[p.industryJob];return !!f&&lawfulLocal(f)&&f.weeklyWeek===s.week&&!!f.weekly?.includes(p.id);}
@@ -251,7 +254,7 @@ function markIdleLawfulPay(s,f){
 }
 function wage(s,f,c,forward=null,{toolUse=true}={}){
   const lawful=lawfulLocal(f)&&!!s.clock;if(!lawful)staffing(s,f);else f.weeklyWeek=s.week;if(lawful&&f.closed){f.weekly=[];f.weeklyEffort=0;return 0;}
-  const paid=[],rate=industryPayrollRate(c);let effort=0;for(const id of f.workers){const p=s.people[id];if(id===forward?.worker||!workerOk(s,p,f.id))continue;const actual=p.lastCommute?.week===s.week&&p.lastCommute.work===facilityWard(f)?coarseAttendance(s,p,facilityWard(f)):0;let fraction=f.outside||!s.clock?1:p.rep?Math.min(1,(p.schedule?.work?.['industry:'+f.id]||0)/(WORK_DAYS_PER_WEEK*2)):lawful?actual:coarseAttendance(s,p);let wage=Math.floor(rate*fraction);const closed=closedIndustrialWork(f,p.id,s.week-1);if(closed.rows.length){const units=Math.min(WORK_DAYS_PER_WEEK*32,(p.schedule?.work?.['industry:'+f.id]||0)*16);if(!Number.isSafeInteger(units)||units<closed.units)throw Error('Current industrial payroll lost previously closed attendance');fraction=(units-closed.units)/(WORK_DAYS_PER_WEEK*32);wage=industrialWageForUnits(rate,units)-closed.amount;if(wage<0)throw Error('Duplicate industrial wage claim');}if(lawful)p.lastLawfulPay={week:s.week,facility:f.id,amount:0};let actualPaid=0;if(wage&&f.cash>=wage){actualPaid=payNamedWage(s,f,p,wage,'industrial payroll','industrial',f.id);if(lawful)p.lastLawfulPay.amount=wage;if(lawful&&!p.rep&&p.lastCommute?.week===s.week)recordDurableActivity(s,p,'work',Math.floor(fraction*WORK_DAYS_PER_WEEK*32),{settlement:'industrial:'+f.id});if(lawful&&toolUse&&s.ordinaryTools===true)recordPaidToolWork(s,p,f,Math.floor(fraction*WORK_DAYS_PER_WEEK*32),actualPaid);paid.push(id);c.wages+=wage;effort+=fraction;}if(!f.outside&&!f.construction)recordAppointmentAssessment(s,p,'industry',f.id,fraction,wage,actualPaid);}
+  const paid=[];let effort=0;for(const id of f.workers){const p=s.people[id],rate=industrialActualWage(f,c,id,s.week);if(id===forward?.worker||!workerOk(s,p,f.id))continue;const actual=p.lastCommute?.week===s.week&&p.lastCommute.work===facilityWard(f)?coarseAttendance(s,p,facilityWard(f)):0;let fraction=f.outside||!s.clock?1:p.rep?Math.min(1,(p.schedule?.work?.['industry:'+f.id]||0)/(WORK_DAYS_PER_WEEK*2)):lawful?actual:coarseAttendance(s,p);let wage=Math.floor(rate*fraction);const closed=closedIndustrialWork(f,p.id,s.week-1);if(closed.rows.length){const units=Math.min(WORK_DAYS_PER_WEEK*32,(p.schedule?.work?.['industry:'+f.id]||0)*16);if(!Number.isSafeInteger(units)||units<closed.units)throw Error('Current industrial payroll lost previously closed attendance');fraction=(units-closed.units)/(WORK_DAYS_PER_WEEK*32);wage=industrialWageForUnits(rate,units)-closed.amount;if(wage<0)throw Error('Duplicate industrial wage claim');}if(lawful)p.lastLawfulPay={week:s.week,facility:f.id,amount:0};let actualPaid=0;if(wage&&f.cash>=wage){actualPaid=payNamedWage(s,f,p,wage,'industrial payroll','industrial',f.id);if(lawful)p.lastLawfulPay.amount=wage;if(lawful&&!p.rep&&p.lastCommute?.week===s.week)recordDurableActivity(s,p,'work',Math.floor(fraction*WORK_DAYS_PER_WEEK*32),{settlement:'industrial:'+f.id});if(lawful&&toolUse&&s.ordinaryTools===true)recordPaidToolWork(s,p,f,Math.floor(fraction*WORK_DAYS_PER_WEEK*32),actualPaid);paid.push(id);c.wages+=wage;effort+=fraction;}if(!f.outside&&!f.construction)recordAppointmentAssessment(s,p,'industry',f.id,fraction,wage,actualPaid);}
   f.weekly=forward?[forward.worker,...paid]:paid;f.weeklyEffort=effort+(forward?1:0);return effort;
 }
 function move(s,c,from,to,item,wanted,kind,details=null){
