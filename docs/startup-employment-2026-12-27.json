@@ -1,0 +1,327 @@
+{
+  "option": "industrial-startup-offers",
+  "requires": "industrial-wage-offers",
+  "tests": {
+    "engine": 744,
+    "connected": 47,
+    "map": 6,
+    "observer": 2
+  },
+  "paired": {
+    "1851": {
+      "52": {
+        "off": {
+          "hungerResidentWeeks": 2099,
+          "paidRosterWeeks": 3086,
+          "livestockProduced": 624,
+          "livestockDelivered": 624,
+          "livestockWages": 416,
+          "trials": [],
+          "money": 6033006,
+          "stateHash": "c81dcd6879cb9ab8d37a1d574b064132a72c618b45b87b172ba389586c3b5fcf"
+        },
+        "on": {
+          "hungerResidentWeeks": 2099,
+          "paidRosterWeeks": 3086,
+          "livestockProduced": 624,
+          "livestockDelivered": 624,
+          "livestockWages": 416,
+          "trials": [],
+          "money": 6033006,
+          "stateHash": "bf020e66dfe2132b8cedb1b42870e960768026084a22205c092a0550a6189455"
+        }
+      },
+      "104": {
+        "off": {
+          "hungerResidentWeeks": 2294,
+          "paidRosterWeeks": 8854,
+          "livestockProduced": 1673,
+          "livestockDelivered": 1673,
+          "livestockWages": 1842,
+          "trials": [],
+          "money": 6033006,
+          "stateHash": "aeee63512ac3a1cafe58d5a9defb59f739bd842d4d81c16eb06fa44e9907d0a1",
+          "annualReloadFinalSha256": "b53a7eb66a9b367f85c4160506748958b3359f9734010a8592f82f0225538a56"
+        },
+        "on": {
+          "hungerResidentWeeks": 2294,
+          "paidRosterWeeks": 8854,
+          "livestockProduced": 1673,
+          "livestockDelivered": 1673,
+          "livestockWages": 1842,
+          "trials": [],
+          "money": 6033006,
+          "stateHash": "42276a214c7a1bb5a098368a268066aefdff114d0c3ea2184b903af98547e04b"
+        }
+      }
+    },
+    "1853": {
+      "52": {
+        "off": {
+          "hungerResidentWeeks": 2327,
+          "paidRosterWeeks": 3147,
+          "livestockProduced": 0,
+          "livestockDelivered": 0,
+          "livestockWages": 114,
+          "trials": [],
+          "money": 6033006,
+          "stateHash": "3b2a6cf0bd04495aed6392eb0d6f5fd708fbf3c2456511319b72bf7e18d1b822"
+        },
+        "on": {
+          "hungerResidentWeeks": 2339,
+          "paidRosterWeeks": 3247,
+          "livestockProduced": 344,
+          "livestockDelivered": 344,
+          "livestockWages": 687,
+          "trials": [
+            {
+              "id": 5,
+              "name": "Cobb Provisions Works",
+              "cash": 306,
+              "workers": [
+                81
+              ],
+              "paid": [
+                81
+              ],
+              "worker": "Anastasia Fleming",
+              "pay": {
+                "week": 157,
+                "facility": 5,
+                "amount": 7
+              },
+              "offer": "accepted",
+              "trial": {
+                "stage": "processor",
+                "week": 110,
+                "item": "meat",
+                "recordedFunded": 10,
+                "recordedFilled": 0,
+                "marketShortage": 10,
+                "competingCommitments": 0,
+                "lots": 8,
+                "raw": "cattle lots",
+                "available": 112,
+                "inputPrice": 2,
+                "conservativePrice": 3,
+                "conservativeReceipts": 24,
+                "materialBudget": 16,
+                "fullWeekWage": 7,
+                "reserveWeeks": 3,
+                "capitalAtRisk": 69,
+                "owner": 76,
+                "worker": 81,
+                "offerId": "5:73100",
+                "acceptedWeek": 110,
+                "acceptedUnit": 73764,
+                "openingCash": 300
+              },
+              "statement": {
+                "week": 157,
+                "opening": 301,
+                "received": {
+                  "goods": 32
+                },
+                "spent": {
+                  "industrial payroll": 7,
+                  "goods": 16,
+                  "dividend": 4
+                },
+                "closing": 306
+              }
+            },
+            {
+              "id": 29,
+              "name": "Betts Cartage",
+              "cash": 262,
+              "workers": [
+                102
+              ],
+              "paid": [
+                102
+              ],
+              "worker": "Newton Schmidt",
+              "pay": {
+                "week": 157,
+                "facility": 29,
+                "amount": 7
+              },
+              "offer": "accepted",
+              "trial": {
+                "stage": "carrier",
+                "week": 127,
+                "item": "cattle lots",
+                "recordedFunded": 8,
+                "recordedFilled": 0,
+                "marketShortage": 8,
+                "competingCommitments": 0,
+                "lots": 8,
+                "raw": "cattle lots",
+                "available": 73,
+                "inputPrice": 1,
+                "conservativePrice": 2,
+                "conservativeReceipts": 16,
+                "materialBudget": 8,
+                "fullWeekWage": 7,
+                "reserveWeeks": 3,
+                "capitalAtRisk": 45,
+                "owner": 124,
+                "worker": 102,
+                "offerId": "29:84532",
+                "acceptedWeek": 127,
+                "acceptedUnit": 85188,
+                "openingCash": 316
+              },
+              "statement": {
+                "week": 157,
+                "opening": 269,
+                "received": {},
+                "spent": {
+                  "industrial payroll": 7
+                },
+                "closing": 262
+              }
+            }
+          ],
+          "money": 6033006,
+          "stateHash": "c9b75fab62fee94249d6901b1a6855641c3a713d79b6d550884d3f3bcf211050"
+        }
+      },
+      "104": {
+        "off": {
+          "hungerResidentWeeks": 2236,
+          "paidRosterWeeks": 9236,
+          "livestockProduced": 1051,
+          "livestockDelivered": 1051,
+          "livestockWages": 1547,
+          "trials": [],
+          "money": 6033006,
+          "stateHash": "03b50adc143e41c4db8f51f9612f103f9fcb9460c67985ebea23165ef06e0892",
+          "annualReloadFinalSha256": "03b50adc143e41c4db8f51f9612f103f9fcb9460c67985ebea23165ef06e0892"
+        },
+        "on": {
+          "hungerResidentWeeks": 2248,
+          "paidRosterWeeks": 9287,
+          "livestockProduced": 1367,
+          "livestockDelivered": 1367,
+          "livestockWages": 1994,
+          "trials": [
+            {
+              "id": 5,
+              "name": "Cobb Provisions Works",
+              "cash": 305,
+              "workers": [
+                102
+              ],
+              "paid": [
+                102
+              ],
+              "worker": "Newton Schmidt",
+              "pay": {
+                "week": 105,
+                "facility": 5,
+                "amount": 7
+              },
+              "offer": "accepted",
+              "trial": {
+                "stage": "processor",
+                "week": 60,
+                "item": "meat",
+                "recordedFunded": 14,
+                "recordedFilled": 0,
+                "marketShortage": 14,
+                "competingCommitments": 0,
+                "lots": 8,
+                "raw": "cattle lots",
+                "available": 88,
+                "inputPrice": 2,
+                "conservativePrice": 3,
+                "conservativeReceipts": 24,
+                "materialBudget": 16,
+                "fullWeekWage": 7,
+                "reserveWeeks": 3,
+                "capitalAtRisk": 69,
+                "owner": 76,
+                "worker": 102,
+                "offerId": "5:39500",
+                "acceptedWeek": 60,
+                "acceptedUnit": 40164,
+                "openingCash": 350
+              },
+              "statement": {
+                "week": 105,
+                "opening": 300,
+                "received": {
+                  "goods": 32
+                },
+                "spent": {
+                  "industrial payroll": 7,
+                  "goods": 16,
+                  "dividend": 4
+                },
+                "closing": 305
+              }
+            },
+            {
+              "id": 29,
+              "name": "Betts Cartage",
+              "cash": 305,
+              "workers": [
+                220
+              ],
+              "paid": [
+                220
+              ],
+              "worker": "Adolph Nelson",
+              "pay": {
+                "week": 105,
+                "facility": 29,
+                "amount": 7
+              },
+              "offer": "accepted",
+              "trial": {
+                "stage": "carrier",
+                "week": 79,
+                "item": "cattle lots",
+                "recordedFunded": 8,
+                "recordedFilled": 0,
+                "marketShortage": 8,
+                "competingCommitments": 0,
+                "lots": 8,
+                "raw": "cattle lots",
+                "available": 73,
+                "inputPrice": 1,
+                "conservativePrice": 2,
+                "conservativeReceipts": 16,
+                "materialBudget": 8,
+                "fullWeekWage": 7,
+                "reserveWeeks": 3,
+                "capitalAtRisk": 45,
+                "owner": 124,
+                "worker": 220,
+                "offerId": "29:52276",
+                "acceptedWeek": 79,
+                "acceptedUnit": 52932,
+                "openingCash": 300
+              },
+              "statement": {
+                "week": 105,
+                "opening": 300,
+                "received": {
+                  "goods": 16
+                },
+                "spent": {
+                  "industrial payroll": 7,
+                  "dividend": 4
+                },
+                "closing": 305
+              }
+            }
+          ],
+          "money": 6033006,
+          "stateHash": "39d9c62ef28443539638c731927fba4c5f5bb6c37261853421778b87a7cffb7e"
+        }
+      }
+    }
+  }
+}

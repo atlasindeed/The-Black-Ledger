@@ -8,6 +8,25 @@ The actual year-20 city was examined under the existing policy and the optional 
 
 [Full five-year comparison and chart](mature-portfolio-five-year.md) · [Annual evidence](provision-outlet-mature-5y-data.json).
 
+## Reserve-funded ordinary startup employment · 27 December 2026
+
+Reviewed source [43fd125](https://github.com/atlasindeed/The-Black-Ledger/tree/43fd125f9f62ee8a9a4e7b05e96baee5bf9bbaba): 744 native engine, 47 connected-client, six map and two long-observer checks.
+
+The selectable `industrial-startup-offers` policy uses an actual reserve of business capital, recent funded ordinary demand, physical raw inventory, attainable wages and the existing timed local wage-offer and application commands. It does not record speculative demand as sales. Owners travel to inspect their own establishments, and workers may accept or decline. A cautious proprietor can decline an uneconomic opening. New carriers restock against the actual paid processor's demand, not fictitious throughput.
+
+In a mature seed 1853 city, Cobb Provisions Works had 300d, no employees or output, and 16 actual funded household requests went unfilled at the exchange. Its owner travelled 16 quarter-hours round trip and spent four posting actual terms. A cooperative worker accepted at week 110; the company paid 7d for full attendance after the initial settlement. After reserves of raw goods ran out, an independent carrier owner posted an offer using the actual eight funded upstream requests. A second worker accepted, paid transport restored supply, and eight finished lots per week resumed. Both firms ultimately face ordinary demand and rival firms; the first carrier later loses sales to a competing staffed carrier.
+
+| Actual 52-week mature-city pair | 1851 control | 1851 selected | 1853 control | 1853 selected |
+|---|---:|---:|---:|---:|
+| Livestock lots produced | 624 | 624 | 0 | 344 |
+| Livestock wages paid | 416d | 416d | 114d | 687d |
+| Paid industrial roster-weeks | 3,086 | 3,086 | 3,147 | 3,247 |
+| Hungry resident-weeks | 2,099 | 2,099 | 2,327 | 2,339 |
+
+Fresh 104-week seed 1851 remains unchanged in measured economic outcomes; seed 1853 livestock production rises from 1,081 to 1,397 and actual sector wages from 1,573d to 2,020d, while hungry resident-weeks rise from 2,236 to 2,248. The startup option remains explicit and the default unchanged. Both fresh 104-week unselected worlds reproduce the exact prior saved states; all paired worlds preserve 6,033,006d and raw inventory accounting. The regional exchange still buys meat at 4d and sells it at 3d; the startup profitability appraisal uses the conservative actual household price, not the exchange's higher payment. Wider circulation and consumer welfare remain open.
+
+[Matched startup employment and upstream evidence](startup-employment-2026-12-27.json).
+
 ## Independently financed family farms · 27 December 2026
 
 Reviewed source [cdcda8d](https://github.com/atlasindeed/The-Black-Ledger/tree/cdcda8d33e3d28714007412add3e1a33e03b553e): 743 native engine, 47 connected-client, six map and two long-observer checks.
