@@ -157,7 +157,7 @@ export function death(s,p,cause) {
   if(heir)reconcileBankDebt(s,heir);
   const probate=captureEstate(s,p,{mode:"detailed",heir,successor});
   if(heir&&!heir.rep)detail(heir);
-  industrySuccession(s,p,heir);transitSuccession(s,p,heir);
+  const industryTransfers=industrySuccession(s,p,heir,{recipientBasis:legalHeir?'legal-heir':'legacy-fallback'});transitSuccession(s,p,heir);
   const estate=p.cash;
   let unclaimedSavings=0,unclaimedPossessions=[];
   if(heir){
@@ -187,7 +187,7 @@ export function death(s,p,cause) {
     if(b.shares[p.id]!=null){b.shares[heir.id]=(b.shares[heir.id]||0)+b.shares[p.id];delete b.shares[p.id];}
     if(b.deputy===p.id)b.deputy=null;
   }
-  archiveEstate(s,probate,{cause,transferredCash:estate,transferredDebt:heir?p.debt||0:null,unclaimedPossessions,...(unclaimed?{custody:'town',unclaimedSavings}:{})});
+  archiveEstate(s,probate,{cause,transferredCash:estate,transferredDebt:heir?p.debt||0:null,unclaimedPossessions,industryTransfers,...(unclaimed?{custody:'town',unclaimedSavings}:{})});
   if(heir)event(s,p.name+" died of "+cause+". "+estate+"d and "+(titles.join(", ")||"personal effects")+" passed to "+heir.name,"estate",[p.id,heir.id],{estate,titles,cause});
   else event(s,p.name+" died of "+cause+". Unclaimed personal estate placed in town custody.","estate",[p.id],{estate,titles,cause,custody:'town',unclaimedSavings});
   s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:Math.floor((p.health?.ageWeeks??p.age*52)/52),parents:p.parents||[],children:p.children||[],biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,dead:s.week,cause,cash:0,debt:0,trust:p.trust||{},health:p.health,...(p.justiceCases?{justiceCases:p.justiceCases}:{}),...(p.incidentImpacts?{incidentImpacts:p.incidentImpacts}:{}),...(p.incidentArchive?{incidentArchive:p.incidentArchive}:{}),...(p.incidentSequence?{incidentSequence:p.incidentSequence}:{}),...(p.medicalReceipts?{medicalReceipts:p.medicalReceipts}:{}),excludedChildren:p.excludedChildren||[],estrangedFrom:p.estrangedFrom||[]};
@@ -319,9 +319,9 @@ export function lives(s) {
       if(p.rep||p.dead)continue;familyFields(p);p.age++;
       const cause=healthWeek(s,p,()=>{},52);
       if(cause){
-        const heir=heirs(s,p)[0],estate=p.cash;const probate=captureEstate(s,p,{mode:"background",heir});industrySuccession(s,p,heir);transitSuccession(s,p,heir);pay(p,heir||s.town,estate);
+        const heir=heirs(s,p)[0],estate=p.cash;const probate=captureEstate(s,p,{mode:"background",heir});const industryTransfers=industrySuccession(s,p,heir,{recipientBasis:heir?'legal-heir':'legacy-fallback'});transitSuccession(s,p,heir);pay(p,heir||s.town,estate);
         const unclaimedPossessions=inheritPossessions(s,p,heir);
-        archiveEstate(s,probate,{cause,transferredCash:estate,unclaimedPossessions});
+        archiveEstate(s,probate,{cause,transferredCash:estate,unclaimedPossessions,industryTransfers});
         if(p.partner!=null)s.people[p.partner].partner=null;
         s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:p.age,cash:0,dead:s.week,cause,parents:p.parents,children:p.children,biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,health:p.health};continue;
       }

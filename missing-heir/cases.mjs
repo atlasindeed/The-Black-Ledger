@@ -14,7 +14,7 @@ export function playableCases(s){
   }).sort((a,b)=>a.week-b.week||a.subject.id-b.subject.id);
 }
 export function caseSummary(e){
-  const assetInterests=e.estate.firmHoldings.length, complicationCount=e.candidates.filter(q=>q.adopted||q.dead!=null||q.departed!=null||e.excluded.includes(q.id)||e.married.includes(q.id)&&q.id!==e.spouse).length;
+  const assetInterests=e.estate.firmHoldings.length+(e.estate.industryHoldings?.length??0), complicationCount=e.candidates.filter(q=>q.adopted||q.dead!=null||q.departed!=null||e.excluded.includes(q.id)||e.married.includes(q.id)&&q.id!==e.spouse).length;
   const complexityScore=e.candidates.length+complicationCount*2+Math.min(assetInterests,2);
   return {id:e.id,name:e.subject.name,week:e.week,ward:'Blackwater',candidates:e.candidates.length,mode:e.mode,amount:e.estate.cash,assetInterests,notable:e.estate.cash>=100||assetInterests>0,complexityScore,complexity:complexityScore>=8?'Complex':complexityScore>=5?'Intermediate':'Introductory'};
 }
@@ -28,7 +28,7 @@ export function caseDocuments(e){
    document('docket','Probate docket','Probate clerk, week '+e.week,[['Estate',e.subject.name],['Registry number',e.subject.id],['Deceased age',e.subject.age],['Date','Week '+e.week],['Register route',e.mode==='detailed'?'Detailed estate':'Annual estate'],['Death as recorded',e.cause??'Not recorded']]),
    document('civil','Civil & family register','Family ledger at estate opening',[['Registered children',list(e.legalChildren)],['Current spouse',e.spouse==null?'None recorded':list([e.spouse])],['Prior marriage records',list(e.married)],['Deceased legal parent references',list(e.legalParents)]]),
    document('restrictions','Notice of estate exclusions','Estate file at death',[['Recorded exclusions',list(e.excluded)],['Effect',e.mode==='detailed'?'Apply under the detailed estate rule.':'Recorded for reference. Not part of this annual route’s eligibility rule.']]),
-   document('accounts','Account inventory','Cash and obligations at death',[['Cash held',money(e.estate.cash)],['Recorded personal debt',money(e.estate.debt)],['Bank debt included in personal ledger',money(e.estate.bankDebt)],['Venue account obligations',e.estate.tableDebt.length?e.estate.tableDebt.map(x=>'Account '+x.firm+': '+money(x.amount)).join('; '):'None recorded'],['Physical firm ownership/share interests',e.estate.firmHoldings.length?e.estate.firmHoldings.map(x=>x.name+' ('+(x.owner?'named title; ':'')+x.shares+' recorded shares)').join('; '):'None recorded'],['Transfer rule',e.mode==='detailed'?'Cash and recorded personal debt transfer separately. No valuation of property is invented.':'Cash transfer recorded; this annual route does not record a transferred debt amount.']])
+   document('accounts','Account inventory','Cash and obligations at death',[['Cash held',money(e.estate.cash)],['Recorded personal debt',money(e.estate.debt)],['Bank debt included in personal ledger',money(e.estate.bankDebt)],['Venue account obligations',e.estate.tableDebt.length?e.estate.tableDebt.map(x=>'Account '+x.firm+': '+money(x.amount)).join('; '):'None recorded'],['Physical firm ownership/share interests',e.estate.firmHoldings.length?e.estate.firmHoldings.map(x=>x.name+' ('+(x.owner?'named title; ':'')+x.shares+' recorded shares)').join('; '):'None recorded'],['Industrial ownership/share interests',e.estate.industryHoldings?e.estate.industryHoldings.length?e.estate.industryHoldings.map(x=>x.name+' ('+(x.owner?'controlling title; ':'')+x.shares+'% recorded interest)').join('; '):'None recorded at opening':'Older estate record: industrial interests not captured'],['Transfer rule',e.mode==='detailed'?'Cash and recorded personal debt transfer separately. No valuation of property is invented.':'Cash transfer recorded; this annual route does not record a transferred debt amount.']])
  ];
  for(const q of candidates){
    docs.push(document('identity:'+q.id,q.name+' — residence return','Resident record at estate opening', [['Register number',String(q.id)],['Age at opening',String(q.age)],['Status at opening',status(q)],['Birth surname',q.birthSurname??'Not recorded']]));
@@ -70,7 +70,7 @@ export function verifyClaim(e,opened,claim){
  const expected=e.candidates.find(q=>q.id===e.settlement.recipient);
  const ok=selected.id===expected?.id&&claim.basis===role(e,expected)&&claim.cash===e.settlement.transferredCash&&rivalReason(e,expected,rival)!=null&&claim.rivalReason===rivalReason(e,expected,rival);
  if(!ok)return {accepted:false,reason:'The clerk returned this proposed settlement. Recheck the governing order, living status, legal relationship and cash figure and your stated reason for the competing claim.'};
- return {accepted:true,name:expected.name,basis:role(e,expected),cash:e.settlement.transferredCash,debt:e.settlement.transferredDebt,week:e.week,competingClaimant:rival.name,competingReason:rivalReasons.find(x=>x[0]===claim.rivalReason)?.[1],otherClaimants:e.candidates.length-1,filesOpened:new Set(opened).size,totalFiles:caseDocuments(e).length};
+ return {accepted:true,...(e.settlement.industryTransfers?{industryTransfers:e.settlement.industryTransfers.map(x=>({...x}))}:{}),name:expected.name,basis:role(e,expected),cash:e.settlement.transferredCash,debt:e.settlement.transferredDebt,week:e.week,competingClaimant:rival.name,competingReason:rivalReasons.find(x=>x[0]===claim.rivalReason)?.[1],otherClaimants:e.candidates.length-1,filesOpened:new Set(opened).size,totalFiles:caseDocuments(e).length};
 }
 
 // Do not offer a full hearing where a recorded rival cannot be resolved by
@@ -95,6 +95,6 @@ export function verifyFullClaim(e,opened,claim){
  const results=rows.map(row=>verifyClaim(e,opened,{personId:claim.personId,basis:claim.basis,cash:claim.cash,rivalId:row.personId,rivalReason:row.reason}));
  if(results.some(x=>!x.accepted))return {accepted:false,reason:'The clerk returned the complete audit. Recheck the governing order, actual transfer and every comparative finding.'};
  const accepted=results[0];
- return {accepted:true,mode:'full-audit',name:accepted.name,basis:accepted.basis,cash:accepted.cash,debt:accepted.debt,week:accepted.week,
+ return {accepted:true,...(accepted.industryTransfers?{industryTransfers:accepted.industryTransfers}:{}),mode:'full-audit',name:accepted.name,basis:accepted.basis,cash:accepted.cash,debt:accepted.debt,week:accepted.week,
   competingClaims:results.map(x=>({name:x.competingClaimant,reason:x.competingReason})),otherClaimants:results.length,filesOpened:accepted.filesOpened,totalFiles:accepted.totalFiles};
 }

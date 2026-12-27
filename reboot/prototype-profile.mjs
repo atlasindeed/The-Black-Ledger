@@ -5,6 +5,8 @@ import {readFileSync} from 'node:fs';
 import {startHistoricalSources} from './historical-source-start.mjs';
 import {potteryScenario} from './entry-scenario.mjs';
 import {enableOrdinaryExternal} from './ordinary-external.mjs';
+import {enableOrdinarySharedCounters} from './ordinary-counter.mjs';
+import {enableAutonomousDurableRepair} from './autonomous-repair.mjs';
 const authored=JSON.parse(readFileSync(new URL('./industry-source-catalog.json',import.meta.url),'utf8'));
 const prototypeField=JSON.parse(readFileSync(new URL('./prototype-source-field.json',import.meta.url),'utf8'));
 export const prototypeProfileName='blackwater-unified-prototype-1';
@@ -17,5 +19,28 @@ export function startPrototype(seed=1851){
  enableOrdinaryExternal(s);
  // Charter is an opt-in authority, not a passed law or automatic tax change.
  s.civicPolicyCharter=true;
+ return s;
+}
+
+export const integratedExperimentalProfileName='blackwater-integrated-experimental-1';
+export function startIntegratedExperimental(seed=1851){
+ const s=startPrototype(seed);
+ // Keep policy activation and interdependent switches in one constructor.
+ s.chronologicalCommutes=true;
+ s.transitExpansion=true;
+ s.aggregateRegionalTextiles=true;
+ enableOrdinaryExternal(s,{autonomousBids:true});
+ enableOrdinarySharedCounters(s);
+ s.transitServicePolicy='windows';
+ s.aggregateRegionalFood=true;
+ s.affordableCommutes=true;
+ s.aggregateRegionalFoodProcurement=true;
+ s.aggregateTextilePartialProvision=true;
+ enableAutonomousDurableRepair(s);
+ s.ordinaryNetAppointmentChoice=true;
+ s.transitReplacementAutonomy=true;
+ s.aggregateEmploymentReporting=true;
+ s.ordinaryStandingDurableListings=true;
+ if(!s.clock||!s.appointmentExitAutonomy||!s.ordinaryTools||!s.ordinaryDurableRepair||!s.workshops||!s.ordinaryExternal)throw Error('Experimental profile dependencies are missing');
  return s;
 }

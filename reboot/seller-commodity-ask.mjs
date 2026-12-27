@@ -8,6 +8,8 @@ import {homeWard} from './mobility.mjs';
 import {disposition} from './disposition.mjs';
 import {event} from './actor-records.mjs';
 import {industryTransferPrice} from './industry-production-terms.mjs';
+import {industryPolicy} from './industry-definitions.mjs';
+import {uncommittedFinished} from './forward-orders.mjs';
 export const SELLER_ASK_COMMANDS=new Set(['readcommodityask','setcommodityask']);
 const positive=x=>Number.isSafeInteger(x)&&x>0;
 const adult=(s,p)=>s.people[p?.id]===p&&p.age>=18&&!p.dead&&!p.departed&&!p.sick&&!(p.restrictedUntil>clockUnits(s))&&!(p.schedule?.fatigue>=8||p.schedule?.awake>=6);
@@ -31,6 +33,20 @@ export function ordinaryDurableWholesaleAsk(s,c,f){
 }
 const currentAsk=(s,c,f)=>durable(c)?ordinaryDurableWholesaleAsk(s,c,f):ordinarySupplierAsk(s,c,f);
 const permittedPrice=(c,n)=>positive(n)||durable(c)&&n===0;
+export function enableOrdinaryStandingDurableListings(s){
+ if(!s.clock||s.ordinaryCommodityPricing!==true||s.ordinarySharedCounters!==true)throw Error('Standing durable listings require ordinary local owner quotes and shared counters');
+ s.ordinaryStandingDurableListings=true;return s;
+}
+function observedDurableCounters(s,ward){
+ return s.industry.facilities.filter(f=>{
+  const a=f.outlet;if(!a||f.closed||f.outside||f.ward!==ward||a.openForWeek!==s.week||a.remainingUnits<4)return false;
+  return a.lastWork?.week===s.week&&a.lastWork.wage>0&&a.lastWork.workers.some(id=>{
+   const p=s.people[id];return adultTitleHolder(p)&&!p.sick&&p.industryJob===f.id&&f.weekly.includes(id)&&p.lastLawfulPay?.week===s.week&&p.lastLawfulPay.facility===f.id&&p.lastLawfulPay.amount>0;
+  });
+ }).map(f=>f.id);
+}
+const idleDurableStock=(s,c,f)=>durable(c)&&!ordinaryDurableWholesaleListing(s,c,f)&&uncommittedFinished(s,f,c.durableRetail.product)>=c.limit&&f.cash<industryPolicy(f).rate&&!(f.weeklyWeek===s.week&&f.weekly.length);
+
 export function ordinarySupplierAsk(s,c,f){return s.ordinaryCommodityPricing===true&&f.commodityAsk?.owner===f.owner&&positive(f.commodityAsk.price)?f.commodityAsk.price:c.businessInput.price;}
 function own(s,p,f){return adult(s,p)&&!!f&&!f.outside&&!f.closed&&!!chainFor(s,f)&&f.owner===p.id&&f.shares?.[p.id]>50&&facilityWard(f)===p.locationWard;}
 function observation(s,p,f,c){
@@ -41,7 +57,7 @@ function observation(s,p,f,c){
  // Cash-cost indication over all recorded output lots, NOT an imputed
  // inventory valuation or a promise every future unit costs this much.
  const local=commodityMarketNotice(s,'ward:'+ward,item),outside=commodityMarketNotice(s,'region',item,ward);
- return {week:s.week,unit:clockUnits(s),ward,facility:f.id,item,ask:currentAsk(s,c,f),...(durable(c)?{channel:'durable wholesale',retailPrice:c.durableRetail.price}:{}),onHand:f.stock[item]||0,cash:f.cash,capacity:f.capacity,reference:commodityQuote(s,'ward:'+ward,item,q.price),local,outside,book:relevant?{week:b.week,payroll,materials,producedLots:units,outputCashCost:units?Math.ceil((payroll+materials)/units):null}:null};
+ return {week:s.week,unit:clockUnits(s),ward,facility:f.id,item,ask:currentAsk(s,c,f),...(durable(c)?{channel:'durable wholesale',retailPrice:c.durableRetail.price,...(s.ordinaryStandingDurableListings===true?{uncommitted:uncommittedFinished(s,f,item),stockTarget:c.limit,payrollNeed:industryPolicy(f).rate,idleStock:idleDurableStock(s,c,f),localPaidCounters:observedDurableCounters(s,ward)}:{})}:{}),onHand:f.stock[item]||0,cash:f.cash,capacity:f.capacity,reference:commodityQuote(s,'ward:'+ward,item,q.price),local,outside,book:relevant?{week:b.week,payroll,materials,producedLots:units,outputCashCost:units?Math.ceil((payroll+materials)/units):null}:null};
 }
 export function prepareSellerAsk(s,p,line){
  const [action,id,price,...extra]=line.trim().split(/\s+/),f=s.industry?.facilities[Number(id)];
@@ -64,7 +80,7 @@ export function finishSellerAsk(s,p,a){
 // own savings/risk preferences can choose to hold versus propose a revised
 // ask. Only an explicit voluntary below-cost sale/liquidation is allowed;
 // automated ordinary decisions never cut below known cash-cost indication.
-export function chooseSellerAsk(s,p){
+function chooseBusinessSellerAsk(s,p){
  if(!adult(s,p)||p.id===s.playerId||s.ordinaryCommodityPricing!==true)return null;
  const t=timeOf(clockUnits(s));if(t.weekday!==6||t.dayUnit<68||t.dayUnit>=80)return null;
  const f=s.industry?.facilities.find(f=>own(s,p,f)&&!durable(chainFor(s,f)));if(!f||p.lastCommodityAsk?.week===s.week)return null;
@@ -83,6 +99,23 @@ export function chooseSellerAsk(s,p){
  if(proposed===k.ask)return null;
  try{return {...prepareSellerAsk(s,p,'setcommodityask '+f.id+' '+proposed),reason:'own observed paid costs and local offers'};}catch{return null;}
 }
+function chooseStandingDurableAsk(s,p){
+ if(s.ordinaryStandingDurableListings!==true||!adult(s,p)||p.id===s.playerId||s.ordinarySharedCounters!==true||s.ordinaryCommodityPricing!==true)return null;
+ const t=timeOf(clockUnits(s));if(t.weekday<6||t.dayUnit<28||t.dayUnit>=80||p.lastCommodityAsk?.week===s.week)return null;
+ // A reversible listing need not gamble new capital. The existing saving
+ // preference competes with reluctance to spend the owner's time. No actor
+ // or product identity selects this behavior.
+ const d=disposition(p);if(d.tastes.savings<=d.traits.sloth)return null;
+ const f=s.industry.facilities.find(f=>own(s,p,f)&&idleDurableStock(s,chainFor(s,f),f)&&observedDurableCounters(s,facilityWard(f)).length);
+ if(!f)return null;const c=chainFor(s,f),k=p.knownCommodityAsk?.[f.id],ask=ordinaryDurableWholesaleAsk(s,c,f);
+ if(!positive(ask))return null;
+ if(k?.week!==s.week||k.channel!=='durable wholesale'){try{return prepareSellerAsk(s,p,'readcommodityask '+f.id);}catch{return null;}}
+ if(k.ask!==ask||!k.idleStock||k.uncommitted<k.stockTarget||k.cash>=k.payrollNeed||!k.localPaidCounters?.length)return null;
+ // Preserve the actual existing voluntary passive price; this is permission
+ // to honor it during the owner's other commitments, not a price edit.
+ try{return {...prepareSellerAsk(s,p,'setcommodityask '+f.id+' '+ask),reason:'own observed idle finished stock and operating reserve; standing local counter permission at existing ask'};}catch{return null;}
+}
+export function chooseSellerAsk(s,p){return chooseBusinessSellerAsk(s,p)??chooseStandingDurableAsk(s,p);}
 export function chooseCoarseSellerAsk(s,p){
  // Temporary scheduler adapter only, not a second eligibility rule. The
  // same read/set actions replace real Saturday leisure, no commute grant.

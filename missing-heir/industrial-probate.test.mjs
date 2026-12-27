@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {startCampaign} from '../reboot/campaign-start.mjs';
+import {act} from '../reboot/game.mjs';
+import {death} from '../reboot/lives.mjs';
+import {syncPremises} from '../reboot/premise-world.mjs';
+import {caseDocuments,caseProjection,playableCases,verifyClaim,rivalReason} from './cases.mjs';
+import {probateRelationship} from '../reboot/estate-evidence.mjs';
+for(const seed of [1851,1853])test('actual acquired industrial asset enters dossier, transfer stays sealed until accepted, seed '+seed,()=>{
+ const s=startCampaign(seed),p=s.people[13];s.playerId=p.id;s.dynasty=[p.id];p.residence??={kind:'unrecorded'};
+ for(const cmd of ['work 10','sleep 8h','work 10','sleep 8h','industryinvest 17'])act(s,cmd);
+ s.playerId=0;s.dynasty=[0];death(s,p,'estate regression fixture');syncPremises(s);
+ const e=s.estateRegistry.at(-1),heir=e.candidates.find(x=>x.id===e.settlement.recipient),rival=e.candidates.find(x=>x.id!==heir.id&&rivalReason(e,heir,x)!=null);
+ assert.ok(playableCases(s).includes(e));const proj=caseProjection(e),docs=caseDocuments(e),accounts=docs.find(d=>d.id==='accounts');
+ assert.equal(proj.summary.assetInterests,e.estate.firmHoldings.length+1);
+ assert.ok(accounts.rows.some(([name,value])=>name==='Industrial ownership/share interests'&&value.includes('Westward Greengrocery')&&value.includes('25%')));
+ assert.equal(proj.industryTransfers,undefined);assert.ok(!JSON.stringify(docs).includes('industryTransfers'));assert.ok(!JSON.stringify(docs).includes('recipient'));
+ const claim={personId:heir.id,basis:probateRelationship(e,heir),cash:e.estate.cash,rivalId:rival.id,rivalReason:rivalReason(e,heir,rival)};
+ const rejected=verifyClaim(e,[],claim);assert.equal(rejected.accepted,false);assert.equal(rejected.industryTransfers,undefined);
+ const verdict=verifyClaim(e,docs.map(d=>d.id),claim);assert.equal(verdict.accepted,true);assert.deepEqual(verdict.industryTransfers,e.settlement.industryTransfers);
+ const historical=structuredClone(e);delete historical.estate.industryHoldings;delete historical.settlement.industryTransfers;
+ assert.ok(caseDocuments(historical).find(d=>d.id==='accounts').rows.some(([name,value])=>name==='Industrial ownership/share interests'&&value.includes('not captured')));
+ assert.equal(verifyClaim(historical,docs.map(d=>d.id),claim).industryTransfers,undefined);
+});

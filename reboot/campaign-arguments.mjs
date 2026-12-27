@@ -10,6 +10,7 @@ const flags = Object.freeze({
   '--workshop-pilot': 'competitiveWorkshops',
   '--ordinary-tools': 'ordinaryTools',
   '--prototype': 'prototype',
+  '--integrated-experimental': 'integratedExperimental',
   '--help': 'help',
 });
 
@@ -47,4 +48,4 @@ export function parseCampaignArguments(args) {
   return { seed, path: path ?? 'blackwater.save.json', ...options };
 }
 
-export const campaignUsage = 'Usage: node reboot/play.mjs [SAVE] [--seed INTEGER] [--full-world | --prototype] [options]\nUse -- before a save path beginning with a dash. Options: ' + Object.keys(flags).join(', ');
+export const campaignUsage = 'Usage: node reboot/play.mjs [SAVE] [--seed INTEGER] [--full-world | --prototype | --integrated-experimental] [options]\nUse -- before a save path beginning with a dash. Options: ' + Object.keys(flags).join(', ');

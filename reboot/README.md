@@ -8,6 +8,18 @@ The active deterministic simulation runs with Node.js 22 or newer. Start a fresh
 npm start -- blackwater-new.json
 ```
 
+## Campaign profiles
+
+`--prototype` selects the existing combined prototype. To start the integrated experimental simulator:
+
+```sh
+node reboot/play.mjs blackwater-experimental.json --seed 1851 --integrated-experimental
+```
+
+The named profile adds chronological and affordable commuting, service-window transit capacity, expansion and funded replacement hiring, finite regional food and textile markets with pooled food orders and partial provisions, autonomous external bids, shared retail counters, autonomous paid repairs, proprietor-authorized standing durable listings and net-income appointment choice. Employment status separates nominal roster counts from actual paid wage-equivalents. Resume using the ordinary save path without a selector.
+
+For unattended save creation: `node reboot/prototype-launch.mjs NEW_SAVE 1851 --integrated-experimental`.
+
 Use `help`, `map`, `jobs`, contextual views, and ordinary game actions. The shared clock tracks 96 quarter-hour units/day, 672/week; older save calendars migrate once. Inspecting known information is free; actions and travel occupy time. Save files are persistent and backed by the same resolver used by native tests.
 
 Begin with sixpence, find work, pursue education and relationships, manage businesses, buy shares, travel and support a family. Decisions shape the criminal and lawful worlds.

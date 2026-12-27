@@ -84,7 +84,7 @@ function choose(p,owned,s){
  if(day>=72&&day<80){const share=chooseKinProvision(s,p);if(share)return share;}
  if(day>=68&&day<80){const capital=chooseOutletPayroll(s,p);if(capital)return capital;}
  if(s.transitWageAutonomy){const wage=chooseDetailedTransitWage(s,p);if(wage)return wage;}
- if(s.transitExpansion){const expansion=chooseTransitExpansion(s,p);if(expansion)return expansion;}
+ if(s.transitExpansion||s.transitReplacementAutonomy){const expansion=chooseTransitExpansion(s,p);if(expansion)return expansion;}
  if(s.ordinarySources||s.ordinaryExternalAutonomy===true){const source=chooseSource(s,p)||chooseOrdinaryFreight(s,p)||chooseExternalBid(s,p);if(source)return source;}
  if(s.teacherJobApplicationPolicy===true){const job=chooseLocalApplication(s,p);if(job)return job;}
  if(s.teacherTrainingPolicy===true){const training=chooseLocalTraining(s,p);if(training)return training;}
@@ -218,7 +218,7 @@ export function advanceUnits(s,settle,count,playerAction=null,worldOnly=false){
  if(playerAction!=null)for(const p of crew.people.filter(p=>explicit.has(p.id)))scheduleActor(s,p,playerAction.participantActivities?.[p.id]??playerAction,count);
  while(clockUnits(s)<end){
   const now=clockUnits(s),transitTime=timeOf(now);
-  if((s.transitWageAutonomy||s.transitExpansion)&&transitTime.weekday===6&&transitTime.dayUnit===32){const ids=new Set(s.transitExpansion?s.people.map(p=>p.id):s.transport?.routes.flatMap(r=>r.workers)||[]);for(const id of ids){const p=s.people[id];if(!p||p.rep||crew.people.includes(p))continue;const action=(s.transitWageAutonomy?chooseCoarseTransitWage(s,p):null)||(s.transitExpansion?chooseTransitExpansion(s,p,true):null);if(action){begin(s,p,action,action.units);(s.clock.temporaryTransitActors??=[]).push(p.id);}}}
+  if((s.transitWageAutonomy||s.transitExpansion||s.transitReplacementAutonomy)&&transitTime.weekday===6&&transitTime.dayUnit===32){const ids=new Set(s.transitExpansion||s.transitReplacementAutonomy?s.people.map(p=>p.id):s.transport?.routes.flatMap(r=>r.workers)||[]);for(const id of ids){const p=s.people[id];if(!p||p.rep||crew.people.includes(p))continue;const action=(s.transitWageAutonomy?chooseCoarseTransitWage(s,p):null)||(s.transitExpansion||s.transitReplacementAutonomy?chooseTransitExpansion(s,p,true):null);if(action){begin(s,p,action,action.units);(s.clock.temporaryTransitActors??=[]).push(p.id);}}}
   const transitCrew=(s.clock.temporaryTransitActors||[]).map(id=>s.people[id]).filter(p=>p&&!p.rep&&!crew.people.includes(p)&&p.schedule?.current?.transitDecision?.mode==='coarse');
   if(s.appointmentExitAutonomy&&transitTime.weekday===6&&transitTime.dayUnit===32){for(const p of s.people){if(!p||crew.people.includes(p)||transitCrew.includes(p)||p.appointmentJourney)continue;if(beginAppointmentJourney(s,p))(s.clock.temporaryAppointmentActors??=[]).push(p.id);}}
   const appointmentCrew=[];
@@ -256,7 +256,7 @@ export function advanceUnits(s,settle,count,playerAction=null,worldOnly=false){
   if(day<24||day>=88)a.sleep+=crew.residents*delta;else if(t.weekday<=WORK_DAYS_PER_WEEK&&day>=32&&day<64){a.work+=crew.workers*delta;a.idle+=(crew.residents-crew.workers)*delta;}else a.idle+=crew.residents*delta;
   s.clock.units=next;s.clock.elapsed=Math.floor(next/16);
   for(const p of crew.people)if(schedule(p).current?.until===next)complete(s,p);
-  for(const p of transitCrew)if(schedule(p).current?.until===next){const decision=p.schedule.current.transitDecision,temporary=decision.temporarySchedule;complete(s,p);if(s.transitExpansion&&decision.source==='observed funded route expansion'){const nextAction=chooseTransitExpansion(s,p,true);if(nextAction){nextAction.transitDecision.temporarySchedule=temporary;begin(s,p,nextAction,nextAction.units);continue;}}if(temporary&&!p.rep)delete p.schedule;s.clock.temporaryTransitActors=s.clock.temporaryTransitActors.filter(id=>id!==p.id);if(!s.clock.temporaryTransitActors.length)delete s.clock.temporaryTransitActors;}
+  for(const p of transitCrew)if(schedule(p).current?.until===next){const decision=p.schedule.current.transitDecision,temporary=decision.temporarySchedule;complete(s,p);if((s.transitExpansion||s.transitReplacementAutonomy)&&['observed funded route expansion','observed funded route replacement'].includes(decision.source)){const nextAction=chooseTransitExpansion(s,p,true);if(nextAction){nextAction.transitDecision.temporarySchedule=temporary;begin(s,p,nextAction,nextAction.units);continue;}}if(temporary&&!p.rep)delete p.schedule;s.clock.temporaryTransitActors=s.clock.temporaryTransitActors.filter(id=>id!==p.id);if(!s.clock.temporaryTransitActors.length)delete s.clock.temporaryTransitActors;}
   for(const p of appointmentCrew)if(schedule(p).current?.until===next)complete(s,p);
   for(const p of civicReviewCrew)if(schedule(p).current?.until===next)complete(s,p);
   for(const p of sourceCrew)if(schedule(p).current?.until===next)complete(s,p);

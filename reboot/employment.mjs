@@ -50,7 +50,7 @@ export function releaseIndustryJob(s,p){
 // Already sold journeys are historical and never refunded or reallocated by this operation.
 export function releaseTransitJob(s,p){
  if(p.transitJob==null)return null;const r=s.transport?.routes[p.transitJob];
- if(r){closeWageContract(r,p.id,s.week);r.workers=r.workers.filter(id=>id!==p.id);if(r.capacityExpansion?.worker===p.id){delete r.capacityExpansion.worker;delete r.capacityExpansion.activatedWeek;}const ready=r.workers.filter(id=>s.people[id]?.transitApplication?.week!==s.week);r.capacity=r.capacityExpansion?transitOperatingCapacity({...r,workers:ready}):ready.length*30;}
+ if(r){closeWageContract(r,p.id,s.week);r.workers=r.workers.filter(id=>id!==p.id);if(r.capacityExpansion?.worker===p.id){delete r.capacityExpansion.worker;delete r.capacityExpansion.activatedWeek;}if(r.replacementAppointments?.[p.id])delete r.replacementAppointments[p.id];const ready=r.workers.filter(id=>s.people[id]?.transitApplication?.week!==s.week);r.capacity=r.capacityExpansion||r.replacementAppointments?transitOperatingCapacity({...r,workers:ready}):ready.length*30;}
  clearEmploymentPointer(p,'transit');return r;
 }
 // Existing coarse jobs become detailed appointments without retaining a second

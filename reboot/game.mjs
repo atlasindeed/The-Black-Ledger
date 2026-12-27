@@ -1,4 +1,5 @@
 import {beneficialTitleAccount} from './title-holder.mjs';
+import {aggregateEmploymentEvidence} from './aggregate-employment-evidence.mjs';
 import {closeAggregateRegionalFood} from './aggregate-regional-food.mjs';
 import {settleAutonomousRepairDemand} from './autonomous-repair.mjs';
 import {ordinaryToolAction,settleOrdinaryToolDemand} from './ordinary-tool.mjs';
@@ -241,6 +242,7 @@ export function census(s) {
     aggregate,
     named,
     employed: aggregate + named,
+    ...(s.aggregateEmploymentReporting===true?{employment:aggregateEmploymentEvidence(s,{aggregate,named,employed:aggregate+named})}:{}),
     open: s.firms.filter((b) => !b.closed).length,
     money: capitalBalances(s).total,
   };

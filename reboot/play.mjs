@@ -1,5 +1,5 @@
 import {parseCampaignArguments,campaignUsage} from './campaign-arguments.mjs';
-import {startPrototype} from './prototype-profile.mjs';
+import {startPrototype,startIntegratedExperimental} from './prototype-profile.mjs';
 import {toolOffers,toolView} from './ordinary-tool.mjs';
 import {repairOffers} from './durable-repair.mjs';
 import {sellerAskView} from './seller-commodity-ask.mjs';
@@ -55,9 +55,11 @@ try {
 }
 const {seed,path,assoc,pw,fullWorld,monthlyProvisionPolicy,appointmentExitAutonomy,
   teacherDevelopment,ordinaryProprietorChoice,ordinaryDurableRepair,
-  competitiveWorkshops,ordinaryTools,prototype,help}=launch;
+  competitiveWorkshops,ordinaryTools,prototype,integratedExperimental,help}=launch;
 if(help){console.log(campaignUsage);process.exit(0);}
 const existing=existsSync(path);
+if(prototype&&integratedExperimental)throw Error("Select only one fresh campaign profile.");
+if(integratedExperimental&&(existing||fullWorld||assoc||pw||monthlyProvisionPolicy||appointmentExitAutonomy||teacherDevelopment||ordinaryProprietorChoice||competitiveWorkshops||ordinaryDurableRepair||ordinaryTools))throw Error("--integrated-experimental selects a fresh complete profile; use an unused save path without other selectors. Resume without the flag.");
 if(prototype&&existing)throw Error("--prototype is for a fresh save; resume without the flag.");
 if(prototype&&(assoc||pw||monthlyProvisionPolicy||appointmentExitAutonomy||teacherDevelopment||ordinaryProprietorChoice||competitiveWorkshops||ordinaryDurableRepair||ordinaryTools))throw Error("--prototype already chooses one coherent profile; omit separate optional selectors.");
 if(monthlyProvisionPolicy&&!fullWorld&&!existing)throw Error("--physical-provisions requires --full-world for a new campaign");
@@ -65,7 +67,7 @@ if(appointmentExitAutonomy&&!fullWorld&&!existing)throw Error("--voluntary-work 
 if(teacherDevelopment&&!fullWorld&&!existing)throw Error("--teacher-development requires --full-world for a new campaign");
 if(ordinaryProprietorChoice&&!fullWorld&&!existing)throw Error("--proprietor-choice requires --full-world for a new campaign");
 if(competitiveWorkshops&&!existing&&!fullWorld)throw Error('Choose --full-world for the workshop pilot');
-const s=existing?load(path):prototype?startPrototype(seed):startCampaign(seed,{fullWorld,competitiveWorkshops,extraIndustries:competitiveWorkshops?potteryScenario():[],monthlyProvisionPolicy,appointmentExitAutonomy,teacherDevelopment,ordinaryProprietorChoice,ordinaryDurableRepair,ordinaryTools});
+const s=existing?load(path):integratedExperimental?startIntegratedExperimental(seed):prototype?startPrototype(seed):startCampaign(seed,{fullWorld,competitiveWorkshops,extraIndustries:competitiveWorkshops?potteryScenario():[],monthlyProvisionPolicy,appointmentExitAutonomy,teacherDevelopment,ordinaryProprietorChoice,ordinaryDurableRepair,ordinaryTools});
 if(ordinaryTools&&s.ordinaryTools!==true)throw Error("Ordinary tools require a new full-world campaign or an existing tool-policy save.");
 if(competitiveWorkshops&&!s.workshops)throw Error('Choose a fresh save for the workshop pilot');
 if(s.workshops)console.log('Market Ward workshops · makers to inspect · buyfrom NUMBER PRODUCT to purchase');
@@ -89,8 +91,11 @@ function show(rlStarted = false) {
   console.log(
     c.population +
       " residents · " +
-      c.employed +
-      " working · Fen County imports " +
+      (c.employment
+       ? (c.employment.totals?c.employment.totals.pooledPaidWageEquivalents+" pooled 4d wage-equivalents":"pooled payroll not yet observed")+
+         " · "+c.employment.currentNamedActiveAppointments+" named appointments · "+(c.employment.namedWageRecipientsDatedWeek??"unrecorded")+" named wage recipients (dated week "+(c.employment.settlementWeek??"unrecorded")+")"
+       : c.employed+" working")+
+      " · Fen County imports " +
       s.importedFoodPortions +
       " food portions / exports " +
       s.exports +

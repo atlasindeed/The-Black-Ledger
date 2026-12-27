@@ -1013,9 +1013,20 @@ function dividend(s,f){
   f.retainedEarnings-=distributed;if(f.outlet)f.outlet.dividends+=distributed;
 }
 
-export function industrySuccession(s,p,heir){
+export function industrySuccession(s,p,heir,{recipientBasis=heir?'selected-recipient':'legacy-fallback'}={}){
   releaseIndustryJob(s,p);
-  for(const f of s.industry?.facilities||[]){if(f.shares[p.id]!=null){const q=heir||s.people.find(x=>alive(x)&&x.age>=18&&x.id!==p.id);if(q){f.shares[q.id]=(f.shares[q.id]||0)+f.shares[p.id];delete f.shares[p.id];if(f.owner===p.id)f.owner=q.id;}}}
+  const receipts=[];
+  for(const f of s.industry?.facilities||[]){
+    if(f.shares[p.id]==null)continue;
+    const q=heir||s.people.find(x=>alive(x)&&x.age>=18&&x.id!==p.id);
+    const shares=f.shares[p.id],controllerBefore=f.owner;
+    if(q){
+      const recipientSharesBefore=f.shares[q.id]||0;
+      f.shares[q.id]=recipientSharesBefore+f.shares[p.id];delete f.shares[p.id];if(f.owner===p.id)f.owner=q.id;
+      receipts.push({facility:f.id,facilityName:f.name,subject:p.id,recipient:q.id,recipientName:q.name,basis:heir?recipientBasis:'legacy-fallback',shares,recipientSharesBefore,recipientSharesAfter:f.shares[q.id],controllerBefore,controllerAfter:f.owner});
+    }else receipts.push({facility:f.id,facilityName:f.name,subject:p.id,recipient:null,recipientName:null,basis:'no-recipient',shares:0,controllerBefore,controllerAfter:f.owner});
+  }
+  return receipts;
 }
 export function industryView(s,id,viewer=null){
   const d=s.industry;if(!d)return 'No industrial records yet';
