@@ -18,7 +18,7 @@ import {finishChildSchool} from './child-school.mjs';
 import {beginAppointmentJourney,chooseAppointmentJourney,cancelAppointmentJourney} from './appointment-autonomy.mjs';
 import {chooseLocalApplication,finishLocalApplication} from './local-firm-application.mjs';
 import {finishIndustrialApplication} from './industrial-application.mjs';
-import {chooseIndustrialHiringOffer,finishIndustrialHiringOffer} from './industrial-hiring-offer.mjs';
+import {chooseIndustrialHiringOffer,finishIndustrialHiringOffer,chooseStartupOwnerAction} from './industrial-hiring-offer.mjs';
 import {LOCAL_TRAINING_COMMANDS,chooseLocalTraining,finishLocalTraining} from './civic.mjs';
 import {finishIndustrialExit} from './industrial-exit.mjs';
 import {pendingMonthlyProvision,completeMonthlyProvision,expireMonthlyProvision} from './monthly-provision.mjs';
@@ -257,7 +257,7 @@ export function advanceUnits(s,settle,count,playerAction=null,worldOnly=false){
   // Ordinary source decisions run on the same real reservations for coarse
   // residents when actually local and available on their free Saturday. No
   // promotion, cash grant, hidden vacancy, or person-specific designation.
-  if((s.ordinarySources||s.ordinaryExternalAutonomy===true||s.ordinaryIndustrialWageOffers===true)&&transitTime.weekday===6&&transitTime.dayUnit===32){for(const p of s.people){if(!p||p.rep||crew.people.includes(p)||transitCrew.includes(p)||appointmentCrew.includes(p)||civicReviewCrew.includes(p)||p.schedule?.current)continue;const action=chooseSource(s,p)||chooseOrdinaryFreight(s,p)||chooseExternalBid(s,p)||chooseIndustrialHiringOffer(s,p);if(action){const temporary=!p.schedule;begin(s,p,action,action.units??actionUnits(action));(s.clock.temporarySourceActors??=[]).push({id:p.id,temporary});}}}
+  if((s.ordinarySources||s.ordinaryExternalAutonomy===true||s.ordinaryIndustrialWageOffers===true)&&transitTime.weekday===6&&transitTime.dayUnit===32){for(const p of s.people){if(!p||p.rep||crew.people.includes(p)||transitCrew.includes(p)||appointmentCrew.includes(p)||civicReviewCrew.includes(p))continue;const stale=p.schedule?.current&&p.schedule.current.until<=clockUnits(s)&&s.ordinaryIndustrialStartupOffers===true;if(p.schedule?.current&&!stale)continue;const action=stale?chooseStartupOwnerAction(s,p):chooseSource(s,p)||chooseOrdinaryFreight(s,p)||chooseExternalBid(s,p)||chooseIndustrialHiringOffer(s,p);if(action){const temporary=!p.schedule;begin(s,p,action,action.units??actionUnits(action));(s.clock.temporarySourceActors??=[]).push({id:p.id,temporary});}}}
   const sourceCrew=[];
   for(const r of [...s.clock.temporarySourceActors||[]]){const p=s.people[r.id];if(!p||p.dead||p.departed||crew.people.includes(p)||transitCrew.includes(p)||appointmentCrew.includes(p)||civicReviewCrew.includes(p)){s.clock.temporarySourceActors=s.clock.temporarySourceActors.filter(x=>x.id!==r.id);continue;}if(!p.schedule?.current){const a=chooseSource(s,p)||chooseOrdinaryFreight(s,p)||chooseExternalBid(s,p)||chooseIndustrialHiringOffer(s,p);if(a)begin(s,p,a,a.units??actionUnits(a));}if(p.schedule?.current)sourceCrew.push(p);else{if(r.temporary&&!p.rep)delete p.schedule;s.clock.temporarySourceActors=s.clock.temporarySourceActors.filter(x=>x.id!==r.id);}}
   if(s.clock.temporarySourceActors&&!s.clock.temporarySourceActors.length)delete s.clock.temporarySourceActors;

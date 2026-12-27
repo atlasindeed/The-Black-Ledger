@@ -912,6 +912,11 @@ function settleIndustryHouseholds(s,c,h,localWorkshops){
     // Actual household purchases from the conventional exchange, with named payers.
     if(h){
       const customers=s.people.filter(p=>(!s.criminalMarkets||!controlled.has(h.product)||p.lastControlledWeek!==s.week)&&alive(p)&&p.age>=18&&!p.rep&&p.cash>=h.price&&p.id%h.cadence===s.week%h.cadence&&(s.ordinaryDurableLifecycle!==true||!h.possession||durableReplacementDue(s,p,{...h.possession,product:h.product})));
+      // The exchange's public demand record counts actual due funded ordinary requests;
+      // requests are not payments and do not reveal individual household finances.
+      const publishStartup=s.ordinaryIndustrialStartupOffers===true&&c.network&&!c.localRetail&&!c.sourceOutside&&!c.processorRecipe&&!h.possession&&h.product===c.main&&!localWorkshops;
+      const requested=publishStartup?Math.min(customers.length,h.cap??customers.length):0;
+      let fulfilled=0;
       let funded=0,missed=0;const workmanship=qualityByBase(s,h.product)?{funded:0,missed:0}:null;
       if(entryMeter(s)&&householdWorkshop(c,h))entryMeter(s)(h.product,customers.filter(p=>p.homeWard===workshopWard).map(p=>p.id));
       for(const p of h.cap==null?customers:customers.slice(0,h.cap)){
@@ -928,12 +933,15 @@ function settleIndustryHouseholds(s,c,h,localWorkshops){
        if(h.possession){if(s.ordinaryDurableLifecycle===true&&!durableReplacementDue(s,p,{...h.possession,product:h.product}))continue;const purchased=purchaseDurable(s,{payer:p,seller:s.region,definition:{...h.possession,product:h.product},price:h.price,household:true,replaceExpiredHousehold:true});recordWorkmanshipChoice(s,purchased,qualityChoice,beforeCash,regionalAvailable);c.durableSales??={};c.durableSales[h.product]=(c.durableSales[h.product]||0)+1;}
        else{pay(p,s.region,h.price);consume(s,p,h.product,h.price,{seller:{kind:"exchange"}});s.region.stock[h.product]--;c.consumed[h.product]=(c.consumed[h.product]||0)+1;}
        receipt(s,c,h.kind,'regional exchange',p.name,h.product,1,h.price,[p.id]);
+       if(publishStartup)fulfilled++;
       }
       if(localWorkshops)publishOrders(s,h.product,funded,missed,workmanship);
+      if(publishStartup)(s.industry.ordinaryDemandNotices??={})[c.id]={week:s.week,item:h.product,price:h.price,funded:requested,filled:fulfilled,unfilled:requested-fulfilled,exchangeStock:s.region.stock[h.product]||0};
     }
 }
 function settleCompetitiveStaples(s,c){
  const sources=stageFacilities(s,c,'source'),carriers=stageFacilities(s,c,'carrier'),processors=stageFacilities(s,c,'processor');
+ const inputNotice=s.ordinaryIndustrialStartupOffers===true&&!c.sourceOutside&&!c.processorRecipe&&!c.transportPolicy?(s.industry.ordinaryInputDemandNotices??={})[c.id]={week:s.week,item:c.raw,price:industryTransferPrice('carrier'),funded:0,filled:0,unfilled:0}:null;
  const transfer=(sellers,buyer,wanted,kind)=>{
   let remaining=Math.max(0,wanted);
   const eligible=sellers.filter(f=>!f.closed&&(f.stock[c.raw]||0)>0);
@@ -961,7 +969,10 @@ function settleCompetitiveStaples(s,c){
   const desired=Math.max(0,Math.min(f.networkPrimaryLimit-reservedPrimary,mainRoom));
   const secondaryRoom=c.localRetail?f.networkSecondaryLimit-(f.stock[secondary]||0):Math.min(f.networkSecondaryLimit,PROCESSOR_SECONDARY_LIMIT-exchangeStock(secondary));
   const extraRoom=Math.max(0,secondaryRoom);
-  transfer(carriers,f,Math.max(0,Math.min(paid,desired+extraRoom)-(f.stock[c.raw]||0)),'delivered');
+  const requested=Math.max(0,Math.min(paid,desired+extraRoom)-(f.stock[c.raw]||0));
+  const fundedInput=inputNotice?Math.min(requested,Math.floor(f.cash/inputNotice.price),Math.max(0,f.capacity-Object.values(f.stock).reduce((n,v)=>n+v,0))):0;
+  const deliveredInput=transfer(carriers,f,requested,'delivered');
+  if(inputNotice){inputNotice.funded+=fundedInput;inputNotice.filled+=deliveredInput;inputNotice.unfilled+=Math.max(0,fundedInput-deliveredInput);}
   const raw=f.stock[c.raw]||0,reserve=Math.min(raw,paid,extraRoom,coproductNeed);
   const primary=Math.min(raw-reserve,paid-reserve,desired),extra=Math.min(Math.max(0,raw-primary),Math.max(0,paid-primary),extraRoom);
   coproductNeed-=reserve;
@@ -985,7 +996,15 @@ function settleCompetitiveStaples(s,c){
   if(made){f.stock[c.raw]=(f.stock[c.raw]||0)+made;c.created+=made;receipt(s,c,'farm output',f.name,f.name,c.raw,made,0,f.weekly,{facility:f.id});}
   if(s.clock)prepareSourceProvision(s,c,f,made);
  }
- for(const [i,f] of carriers.entries())transfer(sources,f,Math.floor(carrierEffort[i]*12),'transport departure');
+ // New risk-funded carriers replenish only against actual funded processor
+ // purchases this settlement, after existing sellers' physical commitments.
+ // This avoids spending the new wage reserve on phantom throughput.
+ const startupCarriers=inputNotice?carriers.filter(f=>f.startupTrial?.stage==='carrier'):[];
+ for(const [i,f] of carriers.entries())if(!startupCarriers.includes(f))transfer(sources,f,Math.floor(carrierEffort[i]*12),'transport departure');
+ for(const f of startupCarriers){
+  const stock=carriers.reduce((n,x)=>n+(x.stock[c.raw]||0),0),need=Math.max(0,inputNotice.funded-stock);
+  transfer(sources,f,Math.min(Math.floor(carrierEffort[carriers.indexOf(f)]*12),need),'transport departure');
+ }
  settleIndustryHouseholds(s,c,h,localWorkshops);
 }
 export function industryWeek(s){
