@@ -5,6 +5,7 @@ export const campaignExperiments=Object.freeze({
  'venture-expansion':Object.freeze({flag:'ordinaryVentureExpansion',included:true,description:'Enable the shared voluntary local funded expansion action'}),
  'competitive-staple-network':Object.freeze({flag:'ordinaryCompetitiveStapleNetwork',description:'Seed historically weighted independent establishments within the existing finite staple capacity'}),
  'competitive-exchange-network':Object.freeze({flag:'ordinaryCompetitiveExchangeNetwork',requires:'competitive-staple-network',description:'Apply authored independent establishments to eligible ordinary regional exchange chains'}),
+ 'historical-source-partnerships':Object.freeze({flag:'ordinaryHistoricalSourcePartnerships',requires:'competitive-staple-network',description:'Seed real independently financed family source holdings near existing local input buyers'}),
  'stock-aware-procurement':Object.freeze({flag:'ordinaryStockAwareProcurement',description:'Buy against actual paid production and existing raw stock'}),
  'inventory-reserve':Object.freeze({flag:'ordinaryInventoryReserve',requires:'stock-aware-procurement',description:'Allow a funded bounded reserve after recorded shortage'}),
  'maker-workmanship':Object.freeze({flag:'ordinaryMakerQuality',description:'Offer a real cost and service-life variant in participating workshops'}),

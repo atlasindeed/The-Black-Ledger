@@ -232,12 +232,18 @@ export function initIndustry(s,extraIndustries=[]){
 // through ordinary named payroll and shared business input settlement. No
 // opening stock, pre-assigned workers, capital from unrelated accounts, or
 // permanent artificial limit on the number of source instances.
-export function establishDirectSource(s,p,d,parcel){
+export function establishDirectSource(s,p,d,parcel,contributions=null){
  const node=d.nodes[0],n=s.industry.facilities.length,limit=sourceLandCapacity(d,parcel),id=d.id+':'+parcel.id;
- if(!d.directSource||limit<1||s.industry.chains.some(c=>c.id===id)||p.cash<d.directSource.openingCapital)throw Error('Funded unique productive land right required');
+ const parts=contributions??[{person:p.id,amount:d.directSource?.openingCapital,share:100}];
+ if(!d.directSource||limit<1||s.industry.chains.some(c=>c.id===id)||!Array.isArray(parts)||
+    new Set(parts.map(x=>x.person)).size!==parts.length||!parts.every(x=>Number.isSafeInteger(x.amount)&&x.amount>0&&Number.isSafeInteger(x.share)&&x.share>0&&alive(s.people[x.person])&&s.people[x.person].cash>=x.amount)||
+    parts.reduce((n,x)=>n+x.amount,0)!==d.directSource.openingCapital||parts.reduce((n,x)=>n+x.share,0)!==100||
+    !parts.some(x=>x.person===p.id&&x.share>50))throw Error('Funded unique productive land right required');
  const c={id,definitionId:d.id,raw:d.raw,goods:[...d.goods],main:d.main,limit:d.limit,sourceOutside:false,localRetail:false,seasonal:false,perishable:false,facilities:[n],created:0,converted:0,delivered:0,byGood:{},wages:0,consumed:{},transfers:0,wageRate:d.wageRate,businessInput:{...d.businessInput},directSource:{...d.directSource,landCapacity:limit,land:parcel.id},opening:0};
  const f={id:n,chain:id,stage:0,nodeId:node.id,stageKind:'source',visualPreset:node.visual,name:p.name.split(' ').at(-1)+' '+node.name+' '+n,role:node.role,outside:false,ward:parcel.ward,owner:p.id,shares:{[p.id]:100},offered:0,capacityWorkers:node.workers,capacity:d.limit,cash:0,stock:{},workers:[],weekly:[],closed:false,lawfulEmployment:true,wageRate:d.wageRate,sourceLand:parcel.id};
- pay(p,f,d.directSource.openingCapital,'industrial capital');s.industry.facilities.push(f);s.industry.chains.push(c);return f;
+ if(contributions)f.shares=Object.fromEntries(parts.map(x=>[x.person,x.share]));
+ for(const part of parts)pay(s.people[part.person],f,part.amount,'industrial capital');
+ s.industry.facilities.push(f);s.industry.chains.push(c);return f;
 }
 // A full source need not extract more goods to perform its existing
 // funded ordinary work appointment. Its actual standing stock can be

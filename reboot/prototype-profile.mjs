@@ -16,11 +16,11 @@ const authored=JSON.parse(readFileSync(new URL('./industry-source-catalog.json',
 const prototypeField=JSON.parse(readFileSync(new URL('./prototype-source-field.json',import.meta.url),'utf8'));
 export const prototypeProfileName='blackwater-unified-prototype-1';
 export function prototypeProfile(){return {fullWorld:true,competitiveWorkshops:true,medicalServices:true,transitWageAutonomy:true,monthlyProvisionPolicy:true,appointmentExitAutonomy:true,teacherDevelopment:true,ordinaryProprietorChoice:true,ordinaryOpportunityPolicy:true,ordinaryDurableLifecycle:true,ordinaryDurableUse:true,ordinaryDurableRepair:true,ordinaryTools:true,extraIndustries:potteryScenario()};}
-export function startPrototype(seed=1851,{wardHouseholdWallets=false,competitiveStapleNetwork=false,competitiveExchangeNetwork=false}={}){
+export function startPrototype(seed=1851,{wardHouseholdWallets=false,competitiveStapleNetwork=false,competitiveExchangeNetwork=false,historicalSourcePartnerships=false}={}){
  seed=campaignSeed(seed);
  const sourceCatalog=structuredClone(authored);
  sourceCatalog.land=sourceCatalog.land.map(p=>p.ward===prototypeField.ward?structuredClone(prototypeField):p);
- const s=startHistoricalSources(seed,{...prototypeProfile(),sourceCatalog,wardHouseholdWallets,competitiveStapleNetwork,competitiveExchangeNetwork});
+ const s=startHistoricalSources(seed,{...prototypeProfile(),sourceCatalog,wardHouseholdWallets,competitiveStapleNetwork,competitiveExchangeNetwork,historicalSourcePartnerships});
  enableOrdinaryExternal(s);
  // Charter is an opt-in authority, not a passed law or automatic tax change.
  s.civicPolicyCharter=true;
@@ -28,9 +28,9 @@ export function startPrototype(seed=1851,{wardHouseholdWallets=false,competitive
 }
 
 export const integratedExperimentalProfileName='blackwater-integrated-experimental-3';
-export function startIntegratedExperimental(seed=1851,experiments=[],{wardHouseholdWallets=false,competitiveStapleNetwork=false,competitiveExchangeNetwork=false}={}){
+export function startIntegratedExperimental(seed=1851,experiments=[],{wardHouseholdWallets=false,competitiveStapleNetwork=false,competitiveExchangeNetwork=false,historicalSourcePartnerships=false}={}){
  const selected=selectCampaignExperiments(experiments);
- const s=startPrototype(seed,{wardHouseholdWallets:wardHouseholdWallets||selected.includes('ward-household-wallets'),competitiveStapleNetwork:selected.includes('competitive-staple-network')||competitiveStapleNetwork,competitiveExchangeNetwork:selected.includes('competitive-exchange-network')||competitiveExchangeNetwork});
+ const s=startPrototype(seed,{wardHouseholdWallets:wardHouseholdWallets||selected.includes('ward-household-wallets'),competitiveStapleNetwork:selected.includes('competitive-staple-network')||competitiveStapleNetwork,competitiveExchangeNetwork:selected.includes('competitive-exchange-network')||competitiveExchangeNetwork,historicalSourcePartnerships:selected.includes('historical-source-partnerships')||historicalSourcePartnerships});
  // Keep policy activation and interdependent switches in one constructor.
  s.chronologicalCommutes=true;
  s.transitExpansion=true;
