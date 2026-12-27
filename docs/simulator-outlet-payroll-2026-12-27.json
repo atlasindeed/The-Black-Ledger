@@ -1,0 +1,2250 @@
+{
+  "scope": "Matched actual saved year-25 outlet payroll and independent fresh two-seed campaigns. Independently selected outlet-payroll-review requiring outlet-portfolio-review; previous 12-option control and campaign defaults unchanged.",
+  "freshMatched104Weeks": {
+    "1851-off": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "3575daeca30b392f9a7ff42b14e1b6a2f9e90cb31d201e72143b8dfc7ff4d552",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "7eed50160dfda6dfb716a128f2b2a989a7a34a8671ebb243c9942ca5c1481fec",
+        "nextHash": "b83dcc2b9fd2f90c342a56cff55df5658533b15f5728cd68e2e799235ae462ef",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 804,
+          "unfulfilledNamedPersonWeeks": 752,
+          "namedIndustrialPaidPersonWeeks": 4625
+        },
+        "money": 6033006,
+        "hungry": 11,
+        "open": 11,
+        "closures": 10,
+        "reopens": 2
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "8aa41ba0206db81237408704c785f09442995aafffea24e34fe88ebef5cf7eb0",
+        "nextHash": "54eafc2e868bf0c3eddbd49eaad04f7df633a00c8af0191569a190aa38f45e26",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2516,
+          "unfulfilledNamedPersonWeeks": 2450,
+          "namedIndustrialPaidPersonWeeks": 8118
+        },
+        "money": 6033006,
+        "hungry": 25,
+        "open": 10,
+        "closures": 24,
+        "reopens": 8
+      }
+    ],
+    "1851-on": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "169a7b8b406cadacae9bfdac401b2d1ba78c43cb7fe5a677bb8769e6ddd673c3",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "4e1e0b4f28a232db0a100510ce5e564bb360857328443157e763614478744d3f",
+        "nextHash": "16505348f92610aec1b3aa81dc13facbdc4c1dd12a52ea2f59010fb816664077",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 782,
+          "unfulfilledNamedPersonWeeks": 730,
+          "namedIndustrialPaidPersonWeeks": 4661
+        },
+        "money": 6033006,
+        "hungry": 20,
+        "open": 11,
+        "closures": 10,
+        "reopens": 2
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "59534abf74bd31bc9c58f9bfc18531d95d04e8f898351dcadc729c3de6fdaa05",
+        "nextHash": "133ee933f6f263e64f56a7d68af324a9290b08f6dc1ae6a0bbda90778904d12e",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2422,
+          "unfulfilledNamedPersonWeeks": 2356,
+          "namedIndustrialPaidPersonWeeks": 8238
+        },
+        "money": 6033006,
+        "hungry": 31,
+        "open": 14,
+        "closures": 18,
+        "reopens": 6
+      }
+    ],
+    "1853-off": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "89374c395eabf6293643a27f44d6e7cfbd6ad8246c28ee46da0951b1ecc7d39f",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "6f4bace4da0df29a5791836831354d907018d502e2685c83e95630b216741fd9",
+        "nextHash": "a6cfd3ce03940b0bd6225f5eb4531bb4a6fc9b4babcca0b92df20792b2211ae0",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 623,
+          "unfulfilledNamedPersonWeeks": 592,
+          "namedIndustrialPaidPersonWeeks": 4692
+        },
+        "money": 6033006,
+        "hungry": 8,
+        "open": 11,
+        "closures": 19,
+        "reopens": 11
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "4d343d98e6113255d6696b8455db1ac438807b713280a2945f1daef5edb929ab",
+        "nextHash": "2b87e9435c82383a05ca29776510fbfe968835adeb1e24d1176ca69460e0c863",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2233,
+          "unfulfilledNamedPersonWeeks": 2141,
+          "namedIndustrialPaidPersonWeeks": 8413
+        },
+        "money": 6033006,
+        "hungry": 32,
+        "open": 13,
+        "closures": 36,
+        "reopens": 23
+      }
+    ],
+    "1853-on": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "d941cdeb546f66fb0faa7a47344992e51ee1841ac66ffff3ff32eaf2f3878e1a",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "c12212002fffc0c778cbae2c526b483954f17fe2d5fdd48bb12b4c9ede5adc6e",
+        "nextHash": "7090ebfada058c67b3d4aa69b421e7194919d96ffe4f9a2a4f3cdd9f426488d5",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 607,
+          "unfulfilledNamedPersonWeeks": 582,
+          "namedIndustrialPaidPersonWeeks": 4719
+        },
+        "money": 6033006,
+        "hungry": 16,
+        "open": 12,
+        "closures": 20,
+        "reopens": 13
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "8c8444e7c6b930dc7aedc6948d372410d546c670eec361f4ed0081a95e62e3eb",
+        "stateHash": "4b0d967f3b883c198d50601c99cab7c9b386aa2279363f96ae87e621b2cb4bc4",
+        "nextHash": "7700479633dd908580279a0f29c489b542e8976d626814c10f1f07ae5eb40676",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2164,
+          "unfulfilledNamedPersonWeeks": 2125,
+          "namedIndustrialPaidPersonWeeks": 8539
+        },
+        "money": 6033006,
+        "hungry": 28,
+        "open": 11,
+        "closures": 36,
+        "reopens": 21
+      }
+    ]
+  },
+  "freshFinalOutlets": {
+    "1851-off": {
+      "payrollCapital": 56,
+      "paidWages": 5994,
+      "portionsSold": 6754,
+      "finalSaveSha256": "8aa41ba0206db81237408704c785f09442995aafffea24e34fe88ebef5cf7eb0"
+    },
+    "1851-on": {
+      "payrollCapital": 165,
+      "paidWages": 6738,
+      "portionsSold": 7148,
+      "finalSaveSha256": "59534abf74bd31bc9c58f9bfc18531d95d04e8f898351dcadc729c3de6fdaa05"
+    },
+    "1853-off": {
+      "payrollCapital": 66,
+      "paidWages": 6328,
+      "portionsSold": 7184,
+      "finalSaveSha256": "4d343d98e6113255d6696b8455db1ac438807b713280a2945f1daef5edb929ab"
+    },
+    "1853-on": {
+      "payrollCapital": 146,
+      "paidWages": 6654,
+      "portionsSold": 7654,
+      "finalSaveSha256": "4b0d967f3b883c198d50601c99cab7c9b386aa2279363f96ae87e621b2cb4bc4"
+    }
+  },
+  "actualMatched52Weeks": {
+    "off": {
+      "initialWeek": 1301,
+      "next": "3c53d97d5eaaa0cd316bf9b414526225b1d0df4ac3deebcf1aafbf009fe341f1",
+      "final": "9cce170782e57efc2d1f35200b29b80153a0c309b4680bc06c7e25174938f314",
+      "stateCheckpoints": {
+        "13": "4fdea7cdf1fcd069ae9435e189255148644807f3948977ee92b886d79c79e614",
+        "26": "23fc85c546b7ac760f0d04dbf2b8a26de310243b109f1d67440d0f193ab678d1",
+        "39": "23ea6a0ec1309f1b1488eceda53aa43086a2238c2b4fdd6ab0fde839ae850e78",
+        "52": "9cce170782e57efc2d1f35200b29b80153a0c309b4680bc06c7e25174938f314"
+      },
+      "cumulativeHungryPersonWeeks": 3259,
+      "cumulativePaidNamedIndustrialPersonWeeks": 2047,
+      "openingCash": 5,
+      "closingCash": 5,
+      "openingOwnerCash": 162,
+      "closingOwnerCash": 211,
+      "ownerCapitalByWeek": {},
+      "paidWeeks": 0,
+      "additionalSales": 0,
+      "additionalWages": 0,
+      "receipts": {},
+      "spending": {},
+      "rows": [
+        {
+          "week": 1301,
+          "cash": 5,
+          "stock": 12,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1302,
+          "cash": 5,
+          "stock": 12,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1303,
+          "cash": 5,
+          "stock": 11,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1304,
+          "cash": 5,
+          "stock": 10,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1305,
+          "cash": 5,
+          "stock": 9,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1306,
+          "cash": 5,
+          "stock": 8,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1307,
+          "cash": 5,
+          "stock": 7,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1308,
+          "cash": 5,
+          "stock": 6,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1309,
+          "cash": 5,
+          "stock": 5,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1310,
+          "cash": 5,
+          "stock": 4,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1311,
+          "cash": 5,
+          "stock": 3,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1312,
+          "cash": 5,
+          "stock": 2,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1313,
+          "cash": 5,
+          "stock": 1,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1314,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1315,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1316,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1317,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1318,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1319,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1320,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1321,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1322,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1323,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1324,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1325,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1326,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1327,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1328,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1329,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1330,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1331,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1332,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1333,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1334,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1335,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1336,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1337,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1338,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1339,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1340,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1341,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1342,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1343,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1344,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1345,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1346,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1347,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1348,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1349,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1350,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1351,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1352,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1353,
+          "cash": 5,
+          "stock": 0,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        }
+      ]
+    },
+    "on": {
+      "initialWeek": 1301,
+      "next": "9442d6df8feacfdb5ca658ca14e31c8f0fe3aa61b82d465fce539e3f867b5cb8",
+      "final": "f43793dcdade3244512df51d92274fd2667a5299069d9e79ed8838642fb9f454",
+      "stateCheckpoints": {
+        "13": "a49390b08c39d72e505d488027091a25a4fa40d9a87b907a5e869112b7e7555a",
+        "26": "fb0a43fbba73b35d500f1c86f8332875a0a8606b75c82247a77397c66fee93a6",
+        "39": "0a81ac978ecc2d75fe23ee020fd6c0a419ac7593abff4a800c163d610cb3cb83",
+        "52": "f43793dcdade3244512df51d92274fd2667a5299069d9e79ed8838642fb9f454"
+      },
+      "cumulativeHungryPersonWeeks": 3255,
+      "cumulativePaidNamedIndustrialPersonWeeks": 2064,
+      "openingCash": 5,
+      "closingCash": 40,
+      "openingOwnerCash": 162,
+      "closingOwnerCash": 63,
+      "ownerCapitalByWeek": {
+        "1302": 1,
+        "1307": 1,
+        "1331": 4,
+        "1336": 5,
+        "1339": 6,
+        "1346": 2,
+        "1349": 5
+      },
+      "paidWeeks": 45,
+      "additionalSales": 250,
+      "additionalWages": 270,
+      "receipts": {
+        "outlet payroll capital": 24,
+        "household staple core": 1000
+      },
+      "spending": {
+        "industrial payroll": 270,
+        "staple wholesale dispatch": 717,
+        "municipal tax": 2
+      },
+      "rows": [
+        {
+          "week": 1301,
+          "cash": 5,
+          "stock": 12,
+          "sold": 179,
+          "wages": 222,
+          "paidWorkers": [],
+          "ownersCapital": null
+        },
+        {
+          "week": 1302,
+          "cash": 48,
+          "stock": 0,
+          "sold": 191,
+          "wages": 228,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1302,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 162,
+            "personalAfter": 161,
+            "time": {
+              "week": 1302,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1303,
+          "cash": 6,
+          "stock": 0,
+          "sold": 191,
+          "wages": 234,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1302,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 162,
+            "personalAfter": 161,
+            "time": {
+              "week": 1302,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1304,
+          "cash": 47,
+          "stock": 0,
+          "sold": 203,
+          "wages": 240,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1302,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 162,
+            "personalAfter": 161,
+            "time": {
+              "week": 1302,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1305,
+          "cash": 5,
+          "stock": 0,
+          "sold": 203,
+          "wages": 246,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1302,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 162,
+            "personalAfter": 161,
+            "time": {
+              "week": 1302,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1306,
+          "cash": 5,
+          "stock": 12,
+          "sold": 203,
+          "wages": 246,
+          "paidWorkers": [],
+          "ownersCapital": {
+            "week": 1302,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 162,
+            "personalAfter": 161,
+            "time": {
+              "week": 1302,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1307,
+          "cash": 48,
+          "stock": 0,
+          "sold": 215,
+          "wages": 252,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1308,
+          "cash": 24,
+          "stock": 0,
+          "sold": 215,
+          "wages": 258,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1309,
+          "cash": 24,
+          "stock": 0,
+          "sold": 221,
+          "wages": 264,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1310,
+          "cash": 24,
+          "stock": 0,
+          "sold": 227,
+          "wages": 270,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1311,
+          "cash": 24,
+          "stock": 0,
+          "sold": 233,
+          "wages": 276,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1312,
+          "cash": 24,
+          "stock": 0,
+          "sold": 239,
+          "wages": 282,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1313,
+          "cash": 24,
+          "stock": 0,
+          "sold": 245,
+          "wages": 288,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1314,
+          "cash": 24,
+          "stock": 0,
+          "sold": 251,
+          "wages": 294,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1315,
+          "cash": 24,
+          "stock": 0,
+          "sold": 257,
+          "wages": 300,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1316,
+          "cash": 24,
+          "stock": 0,
+          "sold": 263,
+          "wages": 306,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1317,
+          "cash": 24,
+          "stock": 0,
+          "sold": 269,
+          "wages": 312,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1318,
+          "cash": 24,
+          "stock": 0,
+          "sold": 275,
+          "wages": 318,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1319,
+          "cash": 24,
+          "stock": 0,
+          "sold": 281,
+          "wages": 324,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1320,
+          "cash": 24,
+          "stock": 0,
+          "sold": 287,
+          "wages": 330,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1321,
+          "cash": 24,
+          "stock": 0,
+          "sold": 293,
+          "wages": 336,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1322,
+          "cash": 24,
+          "stock": 0,
+          "sold": 299,
+          "wages": 342,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1323,
+          "cash": 24,
+          "stock": 0,
+          "sold": 305,
+          "wages": 348,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1324,
+          "cash": 24,
+          "stock": 0,
+          "sold": 311,
+          "wages": 354,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1325,
+          "cash": 24,
+          "stock": 0,
+          "sold": 317,
+          "wages": 360,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1326,
+          "cash": 24,
+          "stock": 0,
+          "sold": 323,
+          "wages": 366,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1327,
+          "cash": 38,
+          "stock": 0,
+          "sold": 328,
+          "wages": 372,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1328,
+          "cash": 38,
+          "stock": 0,
+          "sold": 328,
+          "wages": 372,
+          "paidWorkers": [],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1329,
+          "cash": 2,
+          "stock": 0,
+          "sold": 328,
+          "wages": 378,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1330,
+          "cash": 2,
+          "stock": 10,
+          "sold": 328,
+          "wages": 378,
+          "paidWorkers": [],
+          "ownersCapital": {
+            "week": 1307,
+            "facility": 229,
+            "ward": 2,
+            "capital": 1,
+            "opening": 5,
+            "closing": 6,
+            "personalBefore": 156,
+            "personalAfter": 155,
+            "time": {
+              "week": 1307,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1331,
+          "cash": 40,
+          "stock": 0,
+          "sold": 338,
+          "wages": 384,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1331,
+            "facility": 229,
+            "ward": 2,
+            "capital": 4,
+            "opening": 2,
+            "closing": 6,
+            "personalBefore": 130,
+            "personalAfter": 126,
+            "time": {
+              "week": 1331,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1332,
+          "cash": 7,
+          "stock": 0,
+          "sold": 338,
+          "wages": 390,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1331,
+            "facility": 229,
+            "ward": 2,
+            "capital": 4,
+            "opening": 2,
+            "closing": 6,
+            "personalBefore": 130,
+            "personalAfter": 126,
+            "time": {
+              "week": 1331,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1333,
+          "cash": 37,
+          "stock": 0,
+          "sold": 347,
+          "wages": 396,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1331,
+            "facility": 229,
+            "ward": 2,
+            "capital": 4,
+            "opening": 2,
+            "closing": 6,
+            "personalBefore": 130,
+            "personalAfter": 126,
+            "time": {
+              "week": 1331,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1334,
+          "cash": 1,
+          "stock": 0,
+          "sold": 347,
+          "wages": 402,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1331,
+            "facility": 229,
+            "ward": 2,
+            "capital": 4,
+            "opening": 2,
+            "closing": 6,
+            "personalBefore": 130,
+            "personalAfter": 126,
+            "time": {
+              "week": 1331,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1335,
+          "cash": 1,
+          "stock": 10,
+          "sold": 347,
+          "wages": 402,
+          "paidWorkers": [],
+          "ownersCapital": {
+            "week": 1331,
+            "facility": 229,
+            "ward": 2,
+            "capital": 4,
+            "opening": 2,
+            "closing": 6,
+            "personalBefore": 130,
+            "personalAfter": 126,
+            "time": {
+              "week": 1331,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1336,
+          "cash": 39,
+          "stock": 0,
+          "sold": 357,
+          "wages": 408,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1336,
+            "facility": 229,
+            "ward": 2,
+            "capital": 5,
+            "opening": 1,
+            "closing": 6,
+            "personalBefore": 95,
+            "personalAfter": 90,
+            "time": {
+              "week": 1336,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1337,
+          "cash": 0,
+          "stock": 0,
+          "sold": 357,
+          "wages": 414,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1336,
+            "facility": 229,
+            "ward": 2,
+            "capital": 5,
+            "opening": 1,
+            "closing": 6,
+            "personalBefore": 95,
+            "personalAfter": 90,
+            "time": {
+              "week": 1336,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1338,
+          "cash": 0,
+          "stock": 11,
+          "sold": 357,
+          "wages": 414,
+          "paidWorkers": [],
+          "ownersCapital": {
+            "week": 1336,
+            "facility": 229,
+            "ward": 2,
+            "capital": 5,
+            "opening": 1,
+            "closing": 6,
+            "personalBefore": 95,
+            "personalAfter": 90,
+            "time": {
+              "week": 1336,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1339,
+          "cash": 44,
+          "stock": 0,
+          "sold": 368,
+          "wages": 420,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1339,
+            "facility": 229,
+            "ward": 2,
+            "capital": 6,
+            "opening": 0,
+            "closing": 6,
+            "personalBefore": 96,
+            "personalAfter": 90,
+            "time": {
+              "week": 1339,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1340,
+          "cash": 14,
+          "stock": 0,
+          "sold": 368,
+          "wages": 426,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1339,
+            "facility": 229,
+            "ward": 2,
+            "capital": 6,
+            "opening": 0,
+            "closing": 6,
+            "personalBefore": 96,
+            "personalAfter": 90,
+            "time": {
+              "week": 1339,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1341,
+          "cash": 34,
+          "stock": 0,
+          "sold": 376,
+          "wages": 432,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1339,
+            "facility": 229,
+            "ward": 2,
+            "capital": 6,
+            "opening": 0,
+            "closing": 6,
+            "personalBefore": 96,
+            "personalAfter": 90,
+            "time": {
+              "week": 1339,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1342,
+          "cash": 9,
+          "stock": 0,
+          "sold": 378,
+          "wages": 438,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1339,
+            "facility": 229,
+            "ward": 2,
+            "capital": 6,
+            "opening": 0,
+            "closing": 6,
+            "personalBefore": 96,
+            "personalAfter": 90,
+            "time": {
+              "week": 1339,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1343,
+          "cash": 36,
+          "stock": 0,
+          "sold": 387,
+          "wages": 444,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1339,
+            "facility": 229,
+            "ward": 2,
+            "capital": 6,
+            "opening": 0,
+            "closing": 6,
+            "personalBefore": 96,
+            "personalAfter": 90,
+            "time": {
+              "week": 1339,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1344,
+          "cash": 4,
+          "stock": 0,
+          "sold": 388,
+          "wages": 450,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1339,
+            "facility": 229,
+            "ward": 2,
+            "capital": 6,
+            "opening": 0,
+            "closing": 6,
+            "personalBefore": 96,
+            "personalAfter": 90,
+            "time": {
+              "week": 1339,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1345,
+          "cash": 4,
+          "stock": 10,
+          "sold": 388,
+          "wages": 450,
+          "paidWorkers": [],
+          "ownersCapital": {
+            "week": 1339,
+            "facility": 229,
+            "ward": 2,
+            "capital": 6,
+            "opening": 0,
+            "closing": 6,
+            "personalBefore": 96,
+            "personalAfter": 90,
+            "time": {
+              "week": 1339,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1346,
+          "cash": 40,
+          "stock": 0,
+          "sold": 398,
+          "wages": 456,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1346,
+            "facility": 229,
+            "ward": 2,
+            "capital": 2,
+            "opening": 4,
+            "closing": 6,
+            "personalBefore": 88,
+            "personalAfter": 86,
+            "time": {
+              "week": 1346,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1347,
+          "cash": 1,
+          "stock": 0,
+          "sold": 398,
+          "wages": 462,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1346,
+            "facility": 229,
+            "ward": 2,
+            "capital": 2,
+            "opening": 4,
+            "closing": 6,
+            "personalBefore": 88,
+            "personalAfter": 86,
+            "time": {
+              "week": 1346,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1348,
+          "cash": 1,
+          "stock": 11,
+          "sold": 398,
+          "wages": 462,
+          "paidWorkers": [],
+          "ownersCapital": {
+            "week": 1346,
+            "facility": 229,
+            "ward": 2,
+            "capital": 2,
+            "opening": 4,
+            "closing": 6,
+            "personalBefore": 88,
+            "personalAfter": 86,
+            "time": {
+              "week": 1346,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1349,
+          "cash": 44,
+          "stock": 0,
+          "sold": 409,
+          "wages": 468,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1349,
+            "facility": 229,
+            "ward": 2,
+            "capital": 5,
+            "opening": 1,
+            "closing": 6,
+            "personalBefore": 92,
+            "personalAfter": 87,
+            "time": {
+              "week": 1349,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1350,
+          "cash": 11,
+          "stock": 0,
+          "sold": 409,
+          "wages": 474,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1349,
+            "facility": 229,
+            "ward": 2,
+            "capital": 5,
+            "opening": 1,
+            "closing": 6,
+            "personalBefore": 92,
+            "personalAfter": 87,
+            "time": {
+              "week": 1349,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1351,
+          "cash": 38,
+          "stock": 0,
+          "sold": 418,
+          "wages": 480,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1349,
+            "facility": 229,
+            "ward": 2,
+            "capital": 5,
+            "opening": 1,
+            "closing": 6,
+            "personalBefore": 92,
+            "personalAfter": 87,
+            "time": {
+              "week": 1349,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1352,
+          "cash": 6,
+          "stock": 0,
+          "sold": 419,
+          "wages": 486,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1349,
+            "facility": 229,
+            "ward": 2,
+            "capital": 5,
+            "opening": 1,
+            "closing": 6,
+            "personalBefore": 92,
+            "personalAfter": 87,
+            "time": {
+              "week": 1349,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        },
+        {
+          "week": 1353,
+          "cash": 40,
+          "stock": 0,
+          "sold": 429,
+          "wages": 492,
+          "paidWorkers": [
+            58
+          ],
+          "ownersCapital": {
+            "week": 1349,
+            "facility": 229,
+            "ward": 2,
+            "capital": 5,
+            "opening": 1,
+            "closing": 6,
+            "personalBefore": 92,
+            "personalAfter": 87,
+            "time": {
+              "week": 1349,
+              "day": 1,
+              "start": 24,
+              "units": 4,
+              "ward": 2,
+              "kind": "coarse owner business action"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

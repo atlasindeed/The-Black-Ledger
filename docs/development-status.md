@@ -8,6 +8,26 @@ The actual year-20 city was examined under the existing policy and the optional 
 
 [Full five-year comparison and chart](mature-portfolio-five-year.md) · [Annual evidence](provision-outlet-mature-5y-data.json).
 
+## Stocked outlet payroll review · 27 December 2026
+
+Reviewed source [7faabe0](https://github.com/atlasindeed/The-Black-Ledger/tree/7faabe021609baaf35b7424758107f02d7c1fe00): 732 engine and 46 connected-client checks, six map checks and two separately enabled long-observer checks. The selected year-two save opens in Godot 4.8 unchanged.
+
+A stocked outlet can have no usable payroll despite an actual inventory, previous paid sales and a resident prepared to work. The independent `outlet-payroll-review` option requires `outlet-portfolio-review`; it lets controlling local owners use the shared ordinary investment preference, actual recent paid work and previous paid regional demand to assess the finite payroll shortfall. The existing portfolio choice remains unchanged.
+
+In the actual year-25 starting save (week 1301), Beard's outlet held twelve food portions and 5d, while its controlling owner had 162d. Its existing worker had five days of recorded attendance but was unpaid. In the matched following year, the selected policy retains actual paid work for 45 weeks, pays 270d to the worker and sells 250 additional portions. The owner contributes 24d in seven dated transactions. The business accounts reconcile: 1,000d sales, 24d capital, 270d wages, 717d wholesale input and 2d municipal tax; cash increases from 5d to 40d. Without the policy, it remains at 5d, the worker leaves, and the stock spoils. Cumulative hunger is 3,259→3,255 and paid named industrial resident-weeks 2,047→2,064.
+
+| Fresh 104-week matched campaign | Hunger person-weeks | Paid industrial resident-weeks | Outlet wages | Paid portions | Closures |
+|---|---:|---:|---:|---:|---:|
+| 1851 | 2,516→2,422 | 8,118→8,238 | 5,994→6,738d | 6,754→7,148 | 24→18 |
+| 1853 | 2,233→2,164 | 8,413→8,539 | 6,328→6,654d | 7,184→7,654 | 36→36 |
+
+The twelve-option comparison saves match their previous exact bytes; the additional option is separately selectable. Each run conserves 6,033,006d, with exact save and next-week replay.
+
+[Matched annual evidence](simulator-outlet-payroll-2026-12-27.json).
+
+![Actual outlet payroll recovery, paid sales and cash over the matched year](outlet-payroll-recovery.png)
+
+
 ## Shared ordinary tool controls · 27 December 2026
 
 Source [083bd69](https://github.com/atlasindeed/The-Black-Ledger/tree/083bd692a8ad49093740b333993ec6bd7c2a3461) exposes the existing local tool offer and carried-tool commands in Daybook → Possessions. No new prices, production, wear or purchasing rules. A sixpence character earned 31d, walked to Northfields and bought an actual 8d farm hoe from Riverbend Farm Implements (stock 16→15). Purchase used two quarter-hours, then select and clear each used one. Godot 4.8 emitted those exact commands from the visible tool controls, the bridge and direct terminal actions produced identical full states, and the main client reopened the selected-tool save without changing its bytes. Both new projection tests and all 46 connected-client checks pass. Two fresh 104-week twelve-option campaigns match all prior year/next hashes and final save bytes, conserving 6,033,006d in both seeds. The 731-engine baseline is unchanged by the read-only tool projection. The separate commuter tool-access policy is still under matched review.

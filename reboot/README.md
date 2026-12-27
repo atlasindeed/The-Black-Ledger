@@ -46,6 +46,12 @@ node reboot/play.mjs blackwater-enterprise.json --integrated-experimental --expe
 | route-restart | Finite proprietor-authorized payroll trial for a dormant route; ordinary continuation still needs receipts |
 | ward-household-wallets | Fresh ward cohort cash backed by actual wages, funding food and clothing without drawing from employer capital |
 | reopening-evidence | Ordinary proprietor inspects current local inputs before repeating unsuccessful capital investment |
+| municipal-budget-review | Named council approval of finite collected Town rent appropriations |
+| outlet-portfolio-review | Review existing paid outlet capacity before further capital investment |
+| outlet-payroll-review | Stocked outlet owner reviews viable funded payroll; requires outlet-portfolio-review |
+| industrial-applications | Timed voluntary industrial applications and reciprocal cooperative transfers |
+| industrial-wage-offers | Owners post truly funded competitive wage offers; requires industrial-applications |
+| industrial-input-wage-offers | Local industrial input trading receipts can fund wage offers; requires industrial-wage-offers |
 | recorded-enterprise-obligations | Require a valid recorded counterparty and current authority for fictional enterprise ledger transfers |
 
 Resume the saved game without selectors. Annual observers and fresh prototype launchers accept the same repeated experiment names. The native client opens an existing selected campaign with `node presentation/living/launch.mjs --life-save /absolute/path/to/save.json`.

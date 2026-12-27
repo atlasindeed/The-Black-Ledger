@@ -380,3 +380,23 @@ Reproduced the original farm-implement liquidity failure against the twelve-opti
 
 At 104 weeks, all six arms conserve 6,033,006d. Existing→extended stock-aware: seed 1851 hunger 2,711→2,476, paid industrial resident-weeks 8,073→8,129, closures 14→19, tool purchases 6→6; seed 1853 hunger 2,396→2,473, paid industrial resident-weeks 8,472→7,778, closures 47→52, tool purchases 13→9. Both extended processors are unstaffed at year two, though their raw stock is now zero. Existing and extended selections both differ from the reviewed twelve-option control, so do not infer a universal welfare improvement. The targeted physical accounting tests pass; the extended candidate is not merged. Further work must address actual paid service capacity, owner scheduling and replacement demand, not simply inventory limits.
 
+## Stocked outlet payroll review · 27 December 2026
+
+Reviewed source [7faabe0](https://github.com/atlasindeed/The-Black-Ledger/tree/7faabe021609baaf35b7424758107f02d7c1fe00): 732 engine and 46 connected-client checks, six map checks and two separately enabled long-observer checks. The selected year-two save opens in Godot 4.8 unchanged.
+
+A stocked outlet can have no usable payroll despite an actual inventory, previous paid sales and a resident prepared to work. The independent `outlet-payroll-review` option requires `outlet-portfolio-review`; it lets controlling local owners use the shared ordinary investment preference, actual recent paid work and previous paid regional demand to assess the finite payroll shortfall. The existing portfolio choice remains unchanged.
+
+In the actual year-25 starting save (week 1301), Beard's outlet held twelve food portions and 5d, while its controlling owner had 162d. Its existing worker had five days of recorded attendance but was unpaid. In the matched following year, the selected policy retains actual paid work for 45 weeks, pays 270d to the worker and sells 250 additional portions. The owner contributes 24d in seven dated transactions. The business accounts reconcile: 1,000d sales, 24d capital, 270d wages, 717d wholesale input and 2d municipal tax; cash increases from 5d to 40d. Without the policy, it remains at 5d, the worker leaves, and the stock spoils. Cumulative hunger is 3,259→3,255 and paid named industrial resident-weeks 2,047→2,064.
+
+| Fresh 104-week matched campaign | Hunger person-weeks | Paid industrial resident-weeks | Outlet wages | Paid portions | Closures |
+|---|---:|---:|---:|---:|---:|
+| 1851 | 2,516→2,422 | 8,118→8,238 | 5,994→6,738d | 6,754→7,148 | 24→18 |
+| 1853 | 2,233→2,164 | 8,413→8,539 | 6,328→6,654d | 7,184→7,654 | 36→36 |
+
+The twelve-option comparison saves match their previous exact bytes; the additional option is separately selectable. Each run conserves 6,033,006d, with exact save and next-week replay.
+
+[Matched annual evidence](../docs/simulator-outlet-payroll-2026-12-27.json).
+
+![Actual outlet payroll recovery, paid sales and cash over the matched year](../docs/outlet-payroll-recovery.png)
+
+
