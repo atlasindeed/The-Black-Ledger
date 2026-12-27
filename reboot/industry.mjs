@@ -3,7 +3,7 @@ import {qualityByBase,chooseWorkmanship,recordWorkmanshipChoice} from './maker-q
 import {inventoryReserveQuote,recordInventoryReserve} from './ordinary-inventory-reserve.mjs';
 import {industryPayrollRate,industrialWageForUnits,closedIndustrialWork,settleIndustrialFormerClaims} from './industrial-wage-claims.mjs';
 import {ownerInputAttendance} from './owner-input-attendance.mjs';
-import {beneficialTitleAccount} from './title-holder.mjs';
+import {beneficialTitleAccount,heldRepresentative} from './title-holder.mjs';
 import {remoteCoreSponsor} from './provision-sponsorship.mjs';
 import {recordPaidToolWork} from './ordinary-tool.mjs';
 import {eligibleRepairOrders,performDurableRepair} from './durable-repair.mjs';
@@ -49,7 +49,7 @@ const workerOk=(s,p,id)=>!!p&&(capable(p)||(s.industry.facilities[id].outside&&p
 const lawfulLocal=f=>!!f&&!f.outside&&industryPolicy(f).local;
 const lawfulRate=f=>industryPolicy(f).rate;
 function industryWorkerPool(s,f,workAccess=false){
-  const owned=new Set(s.firms.map(b=>b.owner));
+  const owned=new Set(s.firms.filter(b=>!b.corporateCustody).map(b=>b.owner));
   return s.people.filter(p=>!(s.industrialEarnedExit===true&&f.formerWageClaims?.some(x=>x.person===p.id&&x.earnedWeek>=s.week-1))).filter(p=>workAccess&&lawfulLocal(f)&&ordinaryOpportunityEnabled(s)?ordinaryCoarseCandidate(s,p,{owner:f.owner,funded:f.cash>=lawfulRate(f)}):(f.outside?p.departed===-1&&p.age<65:capable(p))&&p.id!==s.playerId&&p.id!==f.owner&&p.industryJob==null&&!p.civicJob&&p.transitJob==null&&!p.rep&&p.id>=66&&!owned.has(p.id)&&implicitRecruitmentAllowed(s,p));
 }
 function staffing(s,f,preferred=[],workAccess=false,openingPreference=null){
@@ -85,7 +85,7 @@ export function lawfulJobsView(s,p){
  return ['PUBLIC WAGE NOTICES · last observed',...rows.map(x=>`[${x.facility}] ${x.name} · ${x.rate}d/week full attendance · ward ${x.ward} · week ${x.week}`),...(rows.length?[]:['No observed funded vacancies.'])].join('\n');
 }
 const freeForLawful=(s,p,f)=>capable(p)&&!p.civicJob&&p.transitJob==null&&p.id!==f.owner&&
- (p.industryJob==null||lawfulLocal(s.industry.facilities[p.industryJob]))&&(ordinaryOpportunityEnabled(s)?ordinaryTitleAvailable(s,p):!s.firms.some(b=>b.owner===p.id));
+ (p.industryJob==null||lawfulLocal(s.industry.facilities[p.industryJob]))&&(ordinaryOpportunityEnabled(s)?ordinaryTitleAvailable(s,p):!s.firms.some(b=>heldRepresentative(b,p)));
 export function applyLawfulJob(s,p,f){
  const notice=p.knownLawfulJobs?.[f?.id],here=p.locationWard??p.homeWard;
  if(!f||!notice||notice.ward!==here||notice.week!==s.week||notice.rate!==lawfulRate(f)||

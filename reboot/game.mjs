@@ -1,5 +1,6 @@
+import {settleCorporateCustody} from './corporate-custody.mjs';
 import {prepareVentureExpansion} from './venture-expansion.mjs';
-import {beneficialTitleAccount} from './title-holder.mjs';
+import {beneficialTitleAccount,heldRepresentative,personalFirmTitle} from './title-holder.mjs';
 import {aggregateEmploymentEvidence} from './aggregate-employment-evidence.mjs';
 import {closeAggregateRegionalFood} from './aggregate-regional-food.mjs';
 import {settleAutonomousRepairDemand} from './autonomous-repair.mjs';
@@ -31,6 +32,7 @@ import {prepareKinProvision} from './kin-provision.mjs';
 import {payNamedWage,payNamedDividend} from './named-income.mjs';
 import {settleLocalTextile,prepareLocalTextileOrders,closeLocalTextileBudget} from './local-textile.mjs';
 import {beginAggregateRegionalTextiles,acquireAggregateFibre,exportAggregateTextiles,closeAggregateRegionalTextiles} from './aggregate-regional-textiles.mjs';
+import {settleStandingFirmClaims,outstandingFirmWages} from './standing-firm-claims.mjs';
 import {settleStandingPayroll} from './standing-payroll.mjs';
 import {requestHouseholdRelief} from './household-relief.mjs';
 import {FORMATION_COMMANDS,prepareFormation,formationEnabled} from "./formation.mjs";
@@ -320,11 +322,13 @@ function work(s, b, p) {
   );
 }
 function operate(s, b, rng) {
+  if(settleCorporateCustody(s,b))return;
   const { town, region, people } = s;
   // Preserve legacy campaign accounting; full-world ordinary physical bread has explicit end-buyer records.
   const observedBreadOnly=!!s.clock&&s.incidentResponsePolicy&&s.premiseWorld?.enabled&&b.market==='bread'&&lawfulStandaloneFirm(b);
   if (b.closed) {
     b.sales = 0;
+    settleStandingFirmClaims(s,b);
     if(s.premiseWorld?.enabled)return; // no involuntary title transfer
     if (--b.closed === 0) {
       const investor = people.find(
@@ -497,6 +501,7 @@ function operate(s, b, rng) {
       fine,
     });
   }
+  settleStandingFirmClaims(s,b);
   b.net = observedBreadOnly?b.sales-Object.entries(b.pending?.spent||{}).filter(([k])=>k!=='dividend').reduce((n,[,v])=>n+v,0):(serviced?serviceAccounts(b).net:0)+b.cash - before - (b.shiftCost || 0);
   b.shiftCost = 0;
   // Distributions are earned from current operating surplus, not working
@@ -506,7 +511,7 @@ function operate(s, b, rng) {
   b.retainedEarnings=Math.max(0,(b.retainedEarnings||0)+b.net);
   const ordinary=Math.max(0,b.net);
   const special=s.week%13===0?Math.max(0,b.retainedEarnings-ordinary)*.5:0;
-  const pool=Math.floor(Math.min(b.retainedEarnings,ordinary+special,Math.max(0,b.cash-(b.branch?120:420)))*.8);
+  const pool=Math.floor(Math.min(b.retainedEarnings,ordinary+special,Math.max(0,b.cash-(b.branch?120:420)-outstandingFirmWages(b)))*.8);
   let distributed=0;
   for (const [id, share] of Object.entries(b.shares)) {
     const d = payNamedDividend(
@@ -613,7 +618,7 @@ function tick(s) {
           !p.sick &&
           p.job === null &&
           !constructionOccupied(s,p) && !lawfulIndustryPaid(s,p) && implicitRecruitmentAllowed(s,p) &&
-          !s.firms.some((b) => b.owner === p.id),
+          !s.firms.some((b) => heldRepresentative(b,p)),
       ),
   );
   for (const b of rng.shuffle([...s.firms])) {
@@ -663,6 +668,7 @@ function tick(s) {
   settleLateEstablishedKinProvision(s);
   closeAggregateRegionalFood(s);
   if(s.clock)finishConstruction(s);
+  for(const b of s.firms)if(b.firmWageClaims?.length)settleStandingFirmClaims(s,b);
   closeBooks(s);
   syncPropertySites(s);
   syncPremises(s);
@@ -842,7 +848,7 @@ function perform(s, line) {
     case "loan":
       check(!p.debt, "Clear the old balance first");
       const credit =
-        p.cash >= 100 || s.firms.some((f) => f.shares[s.playerId]) ? 60 : 40;
+        p.cash >= 100 || s.firms.some((f) => personalFirmTitle(s,f,p)&&f.shares[s.playerId]) ? 60 : 40;
       pay(s.bank, p, credit);
       p.bankDebt = credit + 8;
       p.debt = credit + 8;

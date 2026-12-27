@@ -1,4 +1,5 @@
 // Advice only. Execution, validation and transfers stay in the existing commands.
+import {heldRepresentative} from './title-holder.mjs';
 import { disposition } from "./disposition.mjs";
 
 export const FOUND_CAPITAL = 100;
@@ -93,7 +94,7 @@ export function appraise(s, p, { cost, site, market, experience = 0, worker = fa
 // exclusion in the countdown control. Qualifications and wages still settle
 // through the ordinary firm labor market.
 export function availableForFirmWork(s, p) {
-  return !s.firms.some(b => b.owner === p.id && (!s.premiseWorld?.enabled || !b.closed));
+  return !s.firms.some(b => heldRepresentative(b,p) && (!s.premiseWorld?.enabled || !b.closed));
 }
 
 // Advice for a *lawful local* capital opportunity whose caller has acquired

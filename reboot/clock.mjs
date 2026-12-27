@@ -95,7 +95,7 @@ function choose(p,owned,s){
  const premise=choosePremise(s,p);if(premise)return premise;
  const formation=chooseFormation(s,p);if(formation)return formation;
  if(s.incidentResponsePolicy){const response=chooseIncidentResponse(s,p,{beforeWork:true});if(response&&day+(response.units??actionUnits(response))<=68)return response;}
- const employment=employmentIdentity(s,p);let firm=employment?.scheduleKey??null,goal=employment?.ward??null;
+ const existingEmployment=employmentIdentity(s,p),employment=existingEmployment?.kind==='firm'&&s.firms[existingEmployment.id]?.corporateCustody?null:existingEmployment;owned=owned?.filter(id=>!s.firms[id]?.corporateCustody);let firm=employment?.scheduleKey??null,goal=employment?.ward??null;
  if(firm==null&&owned?.length){firm=owned[t.day%owned.length];goal=s.wards.findIndex(w=>w.name===s.firms[firm]?.ward);}
  if(firm!=null&&t.weekday<=WORK_DAYS_PER_WEEK&&day>=(earlySleep?.awake?earlySleep.wake:24)&&day<68&&a.workDayUnits<32&&
   (employment?.kind!=='ward'||day<32||day+actionUnits('work')<=64&&a.workDayUnits+actionUnits('work')<=32)){

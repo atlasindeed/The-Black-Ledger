@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 import {startCampaign} from './campaign-start.mjs';
 import {act,census} from './game.mjs';
 import {authorize,mandateView} from './delegation.mjs';
+import {enableCorporateTitleCustody} from './corporate-custody.mjs';
 import {controls} from './commerce.mjs';
 import {save,load} from './save.mjs';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 const control=(s,p)=>{s.playerId=p.id;s.dynasty=[p.id];p.residence??={kind:'unrecorded'};};
-function actualCompany(seed){
+function actualCompany(seed,withCustody=false){
  const s=startCampaign(seed),chief=s.people[14],member=s.people[13],heir=s.people[16],money=census(s).money;
+ if(withCustody)enableCorporateTitleCustody(s);
  control(s,chief);
  for(const cmd of ['loan','charter company MossTrade','dues 58','recruit 13','sleep 8h','branch freight 3'])act(s,cmd);
  const b=s.firms.at(-1),g=s.orgs.at(-1);assert.equal(b.corporate,true);assert.equal(b.illicit,false);assert.equal(b.owner,chief.id);assert.equal(g.leader,chief.id);
@@ -38,5 +40,20 @@ for(const seed of [1851,1853])for(const mode of ['withdraw','death'])test('actua
   const open=[member.cash,b.cash,g.cash];authorize(s,member,'firm:'+b.id,manager.id,11);
   assert.equal(b.authority.owner,member.id);assert.equal(b.authority.manager,manager.id);assert.equal(b.authority.limit,11);assert.equal(b.authority.total,0);assert.deepEqual([member.cash,b.cash,g.cash],open);assert.equal(census(s).money,money);
   save(s,dir+'/new-mandate');assert.deepEqual(load(dir+'/new-mandate'),s);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+for(const seed of [1851,1853])test('corporate-only title remains organization property under actual active office succession, seed '+seed,()=>{
+ const {s,chief,member,manager,heir,b,g,money}=actualCompany(seed,true),org=g.id,initialAuthority=structuredClone(b.authority);
+ chief.health.ageWeeks=chief.health.baseline*52;
+ const dir=mkdtempSync(tmpdir()+'/corp-office-integrated-');
+ try{
+  save(s,dir+'/before');const replay=load(dir+'/before');act(s,'next');act(replay,'next');assert.deepEqual(s,replay);
+  assert.ok(s.people[chief.id].dead);assert.equal(s.playerId,heir.id);assert.equal(s.estateRegistry.at(-1).settlement.recipient,heir.id);
+  assert.ok(!s.estateRegistry.at(-1).estate.firmHoldings.some(f=>f.firm===b.id));assert.ok(s.estateRegistry.at(-1).corporateRepresentations.some(x=>x.firm===b.id&&x.organization===org));
+  assert.equal(g.active,true);assert.equal(g.leader,member.id);assert.equal(b.owner,member.id);assert.deepEqual(b.shares,{[member.id]:100});assert.equal(b.corporate,true);assert.equal(b.corporateCustody,undefined);
+  assert.equal(b.authority,undefined);const records=s.events.filter(e=>e[2].kind==='succession'&&e[2].org===org).flatMap(e=>e[2].representativeChanges??[]).filter(x=>x.firm===b.id&&x.expiredAuthority);
+  assert.equal(records.length,1);assert.equal(records[0].ownerBefore,chief.id);assert.equal(records[0].ownerAfter,member.id);assert.equal(records[0].expiredAuthority.owner,chief.id);assert.equal(records[0].expiredAuthority.manager,manager.id);assert.equal(records[0].expiredAuthority.limit,initialAuthority.limit);
+  assert.equal(controls(s,heir,b),false);assert.equal(controls(s,member,b),true);assert.equal(census(s).money,money);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });

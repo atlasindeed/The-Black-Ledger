@@ -133,7 +133,7 @@ function show(rlStarted = false) {
   );
   for (const b of s.firms) {
     const title = b.corporate
-      ? group(s, b.org) + " (trustee " + person(s, b.owner) + ")"
+      ? group(s, b.org) + (b.corporateCustody?" (dormant custody)":" (trustee " + person(s, b.owner) + ")")
       : person(s, b.owner);
     console.log(
       "[" +

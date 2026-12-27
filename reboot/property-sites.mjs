@@ -1,3 +1,4 @@
+import {outstandingFirmWages} from './standing-firm-claims.mjs';
 import {developmentHolder} from './development-parcels.mjs';
 import {initSpatialLayout} from './spatial-layout.mjs';
 import {resign} from './careers.mjs';
@@ -69,7 +70,7 @@ export function claimCommercialSite(s,b,site=availableCommercialSite(s,b.ward,b.
 export function releasableCommercialSite(s,p,b){
   if(!s.premiseWorld?.enabled||s.people[p?.id]!==p||p.dead||p.departed||
      p.age<18||p.sick||b?.owner!==p.id||b.corporate||b.shares?.[p.id]!==100||
-     !b.closed||!b.premise||b.premise.retirement||b.asset?.project||b.contract||b.repairDebt>0||
+     !b.closed||!b.premise||b.premise.retirement||b.asset?.project||b.contract||b.repairDebt>0||outstandingFirmWages(b)>0||
      s.wards[p.locationWard]?.name!==b.ward||
      Object.values(b.stock||{}).some(q=>q>0)||(b.loaves||0)>0||
      (b.freight||[]).some(d=>d.qty>0)||s.crossings.some(c=>c.firm===b.id))return null;

@@ -1,3 +1,4 @@
+import {freezeCorporateHoldings} from './corporate-custody.mjs';
 import { pay } from "./market.mjs";
 import {settleCombinedDebt} from "./liability-settlement.mjs";
 import {event, bond} from "./actor-records.mjs";
@@ -207,17 +208,18 @@ export function split(s, p, name) {
   });
 }
 function dissolve(s, g) {
-  const chief = s.people[g.leader];
-  pay(g, chief?.rep ? chief : s.town, g.cash);
+  const chief = s.people[g.leader],sites=holdings(s,g),custody=freezeCorporateHoldings(s,g,sites);
+  if(!custody)pay(g, chief?.rep ? chief : s.town, g.cash);
   for (const p of members(s, g)) p.house = 0;
-  for (const b of holdings(s, g)) {
+  for (const b of sites) {
+    if(custody&&b.corporate)continue;
     b.org = null;
     b.house = 0;
     b.corporate = false;
   }
   g.active = false;
   g.leader = null;
-  event(s, g.name + " dissolved", "dissolution", [], { org: g.id });
+  event(s, g.name + " dissolved", "dissolution", [], { org: g.id,...(custody?{corporateCustody:custody}:{}) });
 }
 export function organizations(s) {
   for (const g of s.orgs.slice(1)) {

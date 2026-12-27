@@ -129,6 +129,7 @@ export function eligibleHeirs(s,p) {
 function newResident(s) {
   const p=immigration(s);if(p)initHealth(s,p);return p;
 }
+import {personalFirmTitle} from './title-holder.mjs';
 import {settleNotes,inheritNotes} from './private-credit.mjs';
 import {captureEstate,archiveEstate,playerSuccessionText} from './estate-evidence.mjs';
 import {inheritSavings,custodyUnclaimedSavings} from './savings.mjs';
@@ -138,7 +139,7 @@ import {held,transfer} from "./custody.mjs";
 // third-party claims and stock also lack an unclaimed-estate settlement.
 export function cleanPersonalEstate(s,p){
   const titled=a=>a.owner===p.id||a.shares?.[p.id]!=null;
-  return !(s.firms??[]).some(titled)&&!(s.industry?.facilities??[]).some(titled)
+  return !(s.firms??[]).some(b=>personalFirmTitle(s,b,p))&&!(s.industry?.facilities??[]).some(titled)
     &&!(p.debt||p.bankDebt)&&!Object.values(p.tableDebt??{}).some(n=>n>0)
     &&!(s.privateNotes??[]).some(n=>n.balance>0&&(n.lender===p.id||n.borrower===p.id))
     &&!p.repairRequest&&!(s.industry?.forwardOrders??[]).some(o=>o.cash>0&&[o.buyerOwner,o.sellerOwner,o.carrierOwner].includes(p.id))
@@ -178,6 +179,7 @@ export function death(s,p,cause,{weeklySettlement=false}={}) {
   if(p.partner!=null)s.people[p.partner].partner=null;
   const titles=[];
   for(const b of s.firms){
+    if(s.corporateTitleCustodyPolicy===true&&b.corporate){if(b.deputy===p.id)b.deputy=null;continue;}
     if(b.owner===p.id){
       b.owner=heir.id;
       // Corporate title will be reconciled by the organization's own leadership rules.
