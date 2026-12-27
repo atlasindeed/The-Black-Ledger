@@ -361,8 +361,8 @@
           "name": "Independent businesses",
           "status": "partial",
           "scope": "Enterprises can enter and exit based on opportunity rather than a lifetime branch cap.",
-          "evidence": "Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial. Optional prior input evidence lets an owner defer another unsupported reopening; long viability remains unresolved. A mature voluntary portfolio review reduces new provision outlets 27 to 1 with essentially unchanged actual sales and wages.",
-          "source": "../reboot/simulation-integrations-report.md"
+          "evidence": "Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial. Optional prior input evidence lets an owner defer another unsupported reopening; long viability remains unresolved. A mature voluntary portfolio review reduces new provision outlets 27 to 1 with essentially unchanged actual sales and wages. In the actual five-year mature trial, 205 new outlets become 39, with 9,900d less in never-sold stalls.",
+          "source": "../docs/mature-portfolio-five-year.md"
         },
         {
           "id": "managers",
@@ -574,7 +574,7 @@
         "name": "Viable everyday economy",
         "status": "open",
         "short": "Fifty-year exact historical comparison: early food gains reverse, paid industrial work falls.",
-        "evidence": "Actual 50-year core V3 records 1,336 closure events across 58 firms, 1,215 without paid labor. Separate optional portfolio trials measurably reduce redundant new outlets; durable livelihoods and funded trade remain unresolved.",
+        "evidence": "The historical 50-year V3 audit shows 1,336 closure events across 58 firms and lost paid industrial jobs. A later matched five-year portfolio trial reduces new redundant provision outlets205 to39, idle capital by9,900d and hunger6.1%, with slight actual sales and outlet wage losses. Overall funded livelihoods remain open.",
         "acceptance": "Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.",
         "source": "../docs/economy-50-year-verification.md"
       },

@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development map](development-map.md) · [Bounties](../BOUNTIES.md)
 
+## Five-year mature-city investment comparison
+
+The actual year-20 city was examined under the existing policy and the optional outlet portfolio review through year 25. Additional outlets fall 205→39; 9,900d less resides in open never-sold stalls. Actual sales and paid outlet wages decline 3.7% and 2.3%, while cumulative hunger falls 6.1% and paid industrial attendance rises slightly. Both arms conserve all money and replay their annual saves exactly.
+
+[Full five-year comparison and chart](mature-portfolio-five-year.md) · [Annual evidence](provision-outlet-mature-5y-data.json).
+
 ## Reviewed reciprocal industrial employment · 27 December 2026
 
 Reviewed source [83da1c3](https://github.com/atlasindeed/The-Black-Ledger/tree/83da1c39ed60ddf7ecbcf1728db31d60c1129af8) passes 727 native engine checks, 41 connected-client checks, six development-map checks and both separately enabled long-observer cases. An actual Godot 4.8 import opened the existing ten-option year-two campaign without changing its complete saved state.
