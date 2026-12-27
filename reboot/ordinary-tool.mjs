@@ -54,6 +54,10 @@ export function settleOrdinaryToolDemand(s){
 
 export function toolOffers(s,p){if(s.ordinaryTools!==true||!present(s,p))return [];return s.industry.chains.flatMap(c=>{const q=c.durableRetail,d=q&&def(q.product),f=d&&s.industry.facilities[c.facilities.at(-1)];if(!f||f.closed||facilityWard(f)!==p.locationWard)return [];const open=staffed(s,f);return [{facility:f.id,seller:f.name,product:d.product,label:d.label,stock:f.stock[d.product]||0,price:q.price,staffed:open,available:open&&available(s,p)&&p.cash>=q.price&&(f.stock[d.product]||0)>0&&durablePurchaseSpace(s,p,d,{fittedFor:p.id}).affordable},...ordinaryCounterOffers(s,p,c,d,{directStaffed:open})];});}
 export function toolView(s,p){return (p.durables??[]).filter(x=>def(x.item)&&x.owner===p.id).map(x=>({id:x.id,label:x.label,selected:p.selectedTool===x.id,due:due(s,x),conditionUnits:x.wearUse?.weightedUnits??0,canSelect:available(s,p)&&owned(p,x.id)===x&&!due(s,x)&&p.selectedTool!==x.id}));}
+export function toolAccessView(s,p){
+ if(s.ordinaryTools!==true)return null;
+ return {offers:toolOffers(s,p).map(({facility,seller,product,label,stock,price,staffed,available})=>({facility,seller,product,label,stock,price,staffed,available})),owned:toolView(s,p),canClear:available(s,p)&&p.selectedTool!=null};
+}
 export function ordinaryToolAction(s,p,line,advance){const [cmd,arg,product,...rest]=line.trim().split(/\s+/);if(s.ordinaryTools!==true||!available(s,p)||rest.length)throw Error('Ordinary tool action unavailable');
  const before=clockUnits(s),temporary=!p.rep&&!p.schedule;
  if(cmd==='buytool'){const q=toolOffers(s,p).find(q=>String(q.facility)===arg&&q.product===product&&q.available);if(!q)throw Error('Need actual local tool stock, funds and carrying room');advance(p,{action:'prepare'},2);if(temporary&&!p.schedule?.current)delete p.schedule;if(clockUnits(s)!==before+2||!present(s,p))return {status:'interrupted'};const current=toolOffers(s,p).find(r=>r.facility===q.facility&&r.product===q.product&&r.available);if(!current)return {status:'unavailable'};return purchaseTool(s,p,current,'explicit');}

@@ -77,6 +77,10 @@ var local_work_ward:String=""
 var development_note: Label
 const DevelopmentContext=preload("res://development_context.gd")
 var food_bulletin: Label
+var tool_panel:VBoxContainer
+var tool_shop:OptionButton
+var tool_owned:OptionButton
+var tool_details:Label
 var monthly_provision: Label
 var family_food_row: VBoxContainer
 var family_food_contacts: OptionButton
@@ -214,6 +218,29 @@ func _ready():
  possessions_panel.add_child(gear_swatch)
  actions["buygear"]=btn("Buy selected item",func():order.emit("buygear",gear_product))
  possessions_panel.add_child(actions["buygear"])
+ tool_panel=VBoxContainer.new()
+ possessions_panel.add_child(tool_panel)
+ tool_panel.add_child(label("Tools",17))
+ tool_shop=OptionButton.new()
+ tool_shop.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+ tool_panel.add_child(tool_shop)
+ tool_shop.item_selected.connect(func(_index):update_tool_actions())
+ actions["buytool"]=btn("Buy selected tool",func():
+  if tool_shop.selected>=0:order.emit("buytool",str(tool_shop.get_item_metadata(tool_shop.selected))))
+ tool_panel.add_child(actions["buytool"])
+ tool_owned=OptionButton.new()
+ tool_owned.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+ tool_panel.add_child(tool_owned)
+ tool_owned.item_selected.connect(func(_index):update_tool_actions())
+ tool_details=label("",15)
+ tool_panel.add_child(tool_details)
+ var tool_controls=HBoxContainer.new()
+ tool_panel.add_child(tool_controls)
+ actions["selecttool"]=btn("Select tool",func():
+  if tool_owned.selected>=0:order.emit("selecttool",str(tool_owned.get_item_metadata(tool_owned.selected))))
+ actions["cleartool"]=btn("Clear selected tool",func():order.emit("cleartool",""))
+ tool_controls.add_child(actions["selecttool"])
+ tool_controls.add_child(actions["cleartool"])
  outfit_details=label("",15)
  possessions_panel.add_child(outfit_details)
  redraw()
@@ -368,6 +395,7 @@ func update_possessions():
  set_action_disabled(actions["buyshoes"],not offer.get("available",false) or view.get("ended",false))
  update_possession_actions()
  update_gear_shop()
+ update_tools()
 
 func update_gear_shop():
  var shop:Dictionary=view.get("wardrobe",{})
@@ -403,6 +431,53 @@ func update_gear_actions():
  gear_swatch.visible=gear_shop.visible and visual.has("color")
  if gear_swatch.visible:gear_swatch.color=Color(visual.color)
  set_action_disabled(actions["buygear"],not selected.get("available",false) or view.get("ended",false))
+
+func update_tools():
+ if tool_panel==null:return
+ var tools:Dictionary=view.get("tools",{})
+ tool_panel.visible=not tools.is_empty()
+ if tools.is_empty():return
+ var offer_id:String="" if tool_shop.selected<0 else str(tool_shop.get_item_metadata(tool_shop.selected))
+ var owned_id:String="" if tool_owned.selected<0 else str(tool_owned.get_item_metadata(tool_owned.selected))
+ tool_shop.clear()
+ tool_owned.clear()
+ var offer_index:int=-1
+ var owned_index:int=-1
+ for x in tools.get("offers",[]):
+  var id:String=str(int(x.facility))+" "+str(x.product)
+  var n:int=tool_shop.item_count
+  tool_shop.add_item("%s · %s · %dd · %d in stock"%[x.label,x.seller,int(x.price),int(x.stock)])
+  tool_shop.set_item_metadata(n,id)
+  if id==offer_id:offer_index=n
+ for x in tools.get("owned",[]):
+  var n:int=tool_owned.item_count
+  tool_owned.add_item(str(x.label)+(" · selected" if x.selected else "")+(" · replacement due" if x.due else ""))
+  tool_owned.set_item_metadata(n,x.id)
+  if str(x.id)==owned_id:owned_index=n
+ if tool_shop.item_count>0:tool_shop.select(max(0,offer_index))
+ if tool_owned.item_count>0:tool_owned.select(max(0,owned_index))
+ tool_shop.visible=tool_shop.item_count>0
+ actions["buytool"].visible=tool_shop.visible
+ tool_owned.visible=tool_owned.item_count>0
+ update_tool_actions()
+
+func update_tool_actions():
+ if tool_panel==null or not tool_panel.visible:return
+ var tools:Dictionary=view.get("tools",{})
+ var offer:Dictionary={}
+ var owned:Dictionary={}
+ if tool_shop.selected>=0:
+  var id:String=str(tool_shop.get_item_metadata(tool_shop.selected))
+  for x in tools.get("offers",[]):
+   if str(int(x.facility))+" "+str(x.product)==id:offer=x;break
+ if tool_owned.selected>=0:
+  var id:String=str(tool_owned.get_item_metadata(tool_owned.selected))
+  for x in tools.get("owned",[]):
+   if str(x.id)==id:owned=x;break
+ tool_details.text="No carried tools." if owned.is_empty() else "%s · %d recorded use units"%[owned.label,int(owned.conditionUnits)]
+ set_action_disabled(actions["buytool"],not offer.get("available",false) or view.get("ended",false))
+ set_action_disabled(actions["selecttool"],not owned.get("canSelect",false) or view.get("ended",false))
+ set_action_disabled(actions["cleartool"],not tools.get("canClear",false) or view.get("ended",false))
 
 func update_possession_actions():
  var selected:Dictionary={}

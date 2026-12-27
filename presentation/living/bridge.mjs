@@ -309,6 +309,9 @@ export function dayOrder(s, action, arg) {
   else if(action==='counterwait')line='idle 15m';
   else if(action==='inspectcounter'&&before.local_market.counters.some(x=>String(x.firm)===arg))line=action+' '+arg;
   else if(['localbuy','localsell'].includes(action)&&/^\d+ [1-9]\d*$/.test(arg??'')&&before.local_market.counters.some(x=>x.offer&&String(x.firm)===arg.split(' ')[0]))line=action+' '+arg;
+  else if(action==='buytool'&&before.tools?.offers.some(x=>x.facility+' '+x.product===arg&&x.available))line='buytool '+arg;
+  else if(action==='selecttool'&&before.tools?.owned.some(x=>x.id===arg&&x.canSelect))line='selecttool '+arg;
+  else if(action==='cleartool'&&!arg&&before.tools?.canClear)line='cleartool';
   else if (action==="buygear" &&before.wardrobe.offers.some(x=>x.product===arg&&x.available)) line="buygear "+arg;
   else if (["equipitem","putawayitem","collectitem"].includes(action)&&/^(item-\d+|legacy-footwear-\d+-\d+)$/.test(arg??"")) line=action+" "+arg;
   else if (["bankdeposit","bankwithdraw"].includes(action) && /^\d+$/.test(arg??"")) line=action+" "+arg;
@@ -367,6 +370,9 @@ export function dayOrder(s, action, arg) {
   if(action==="consultclinic"&&result?.status==="completed")return "Consulted "+result.providerName+" for "+result.fee+"d. A receipt is in your medical record.";
   if(action==="consultclinic")return "Consultation interrupted; no fee paid.";
   if(["bankdeposit","bankwithdraw"].includes(action)&&result?.kind)return (result.kind==="deposit"?"Deposited ":"Withdrew ")+result.amount+"d · savings "+result.balance+"d.";
+  if(action==='buytool')return result?.item&&result.paid?'Tool purchased for '+result.paid+'d.':'Tool purchase interrupted or unavailable.';
+  if(action==='selecttool')return result?.selected?'Selected the carried tool.':'Tool selection interrupted.';
+  if(action==='cleartool')return result?.selected===false?'Cleared the selected tool.':'Tool selection unchanged.';
   if(action==="buygear"&&result?.paid)return "Bought "+result.label+" for "+result.paid+"d.";
   if(action==="buyshoes"&&result?.paid)return "Bought a pair of shoes for "+result.paid+"d.";
   if(["equipitem","putawayitem","collectitem"].includes(action)&&result?.item)return "Possession updated.";
