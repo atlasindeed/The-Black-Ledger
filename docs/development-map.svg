@@ -4,8 +4,8 @@
 <rect x="0" y="0" width="1600" height="1312" fill="#172029" rx="8"/>
 <text x="20" y="34" font-size="30" font-weight="700" letter-spacing=".65">THE BLACK LEDGER  /  DEVELOPMENT &amp; RELEASE READINESS</text>
 <text x="20" y="61" font-size="20" fill="#f1d4a3" font-weight="700">Playable prototype — not release-ready</text>
-<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence 8021cef</text>
-<text x="20" y="85" font-size="16" fill="#dbe2e7">Reviewed simulator has natural 62-year adult succession, matched 50-year core audit, and optional investment, tenure, transport and budget policies. Sustained paid work, crime agency and graphical release remain open.</text>
+<text x="1580" y="61" font-size="17" text-anchor="end" fill="#f1d4a3" font-weight="700">5 release gates open · evidence 83da1c3</text>
+<text x="20" y="85" font-size="16" fill="#dbe2e7">Reviewed simulator has a natural 62-year adult succession, matched 50-year core audit, measured optional investment and reciprocal employment policies, and connected saved-campaign verification. Sustained paid work, crime agency and graphical release remain open.</text>
 <g id="gate-opening-week"><title>A playable first week — PASSED. The regular post route and a separate casual worker route cover wages, food, introductions and housing. Native and terminal saves agree after every order. One branch records a shop loss, a later bootleg liquor conviction, an 18d fine and loss of the room. One seed and one employer. Acceptance: Two substantially different seven-day lives through ordinary UI actions, with food, lodging, paid work, relationships, a meaningful choice and persistent consequences; save/reopen and alternatives verified.</title>
 <rect x="20" y="105" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="34" y="132" font-size="20" font-weight="700">A playable first week</text>
@@ -48,7 +48,7 @@
 <text x="558" y="293" font-size="17" fill="#dbe2e7">interactions, keyboard access and performance</text>
 <text x="558" y="314" font-size="17" fill="#dbe2e7">remain open.</text>
 </g>
-<g id="gate-release-gate"><title>Desktop release &amp; onboarding — OPEN. Reviewed Linux source passes 725 engine and 41 connected-client checks, six map checks and both long-observer cases. Windows packaging and user-facing release remain open. Acceptance: Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.</title>
+<g id="gate-release-gate"><title>Desktop release &amp; onboarding — OPEN. Reviewed Linux source passes 727 engine and 41 connected-client checks, six map checks and both long-observer cases. Actual nine- and ten-option saves open in Godot without mutation. Windows packaging and user-facing release remain open. Acceptance: Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.</title>
 <rect x="1068" y="220" width="512" height="104" fill="#27343e" stroke="#6f7d86" stroke-width="1" rx="5"/>
 <text x="1082" y="247" font-size="20" font-weight="700">Desktop release &amp; onboarding</text>
 <rect x="1492" y="229" width="74" height="25" fill="#9a692e" rx="3"/>
@@ -170,7 +170,7 @@
 <text x="419" y="904.46" font-size="22" font-weight="700">chains</text>
 <text x="419" y="942.968" font-size="12" font-weight="700" opacity=".95" letter-spacing=".5">PROVEN SLICE</text>
 </g>
-<g id="unit-lawful-access"><title>Reachable lawful jobs — Demonstrated slice. Actual named employment, local funded vacancies, timed application/resignation, paid attendance and voluntary transitions from documented unpaid roles. Evidence: Actual two named unpaid workers physically visit, resign unreachable or unfunded appointments, observe and apply at real local funded cooperative. First incomplete week0d; next four paid 6d each, both fed; controls remained unpaid/hungry. Shared exact player/NPC action. Optional protected autonomy 260 matched weeks, 151 actual choices, 150 surviving retained, one death, no unexplained loss; mixed aggregate welfare, default unchanged.</title>
+<g id="unit-lawful-access"><title>Reachable lawful jobs — Demonstrated slice. Actual named employment, local funded vacancies, timed application/resignation, paid attendance and voluntary transitions from documented unpaid roles. Evidence: Actual two named unpaid workers physically visit, resign unreachable or unfunded appointments, observe and apply at real local funded cooperative. First incomplete week0d; next four paid 6d each, both fed; controls remained unpaid/hungry. Shared exact player/NPC action. Optional protected autonomy 260 matched weeks, 151 actual choices, 150 surviving retained, one death, no unexplained loss; mixed aggregate welfare, default unchanged. Optional reciprocal applications let an actual cooperative worker accept a locally observed industrial vacancy in four quarters, preserve the former earned duty and receive later actual wages.</title>
 <rect x="179" y="956.968" width="111.5" height="152.016" fill="#365664" stroke="#101820" stroke-width="1" rx="2"/>
 <text x="188" y="1012.976" font-size="17" font-weight="700">Reachable</text>
 <text x="188" y="1032.976" font-size="17" font-weight="700">lawful</text>

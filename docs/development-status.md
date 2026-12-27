@@ -2,6 +2,14 @@
 
 [Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development map](development-map.md) · [Bounties](../BOUNTIES.md)
 
+## Reviewed reciprocal industrial employment · 27 December 2026
+
+Reviewed source [83da1c3](https://github.com/atlasindeed/The-Black-Ledger/tree/83da1c39ed60ddf7ecbcf1728db31d60c1129af8) passes 727 native engine checks, 41 connected-client checks, six development-map checks and both separately enabled long-observer cases. An actual Godot 4.8 import opened the existing ten-option year-two campaign without changing its complete saved state.
+
+The selectable industrial-applications policy uses the current local publicly acquired vacancy and a four-quarter-hour application, with a worker's actual prior earned claims preserved. In a mature city a resident who had received 5d accepted an observed 6d industrial opening after 23 weeks, collected the previous employer's fully earned 6d, received zero new-job pay at the immediate boundary and then 6d in each of three subsequent industrial payrolls. Controlled actor-swapped player/NPC application agrees in time, eligibility and prior pay.
+
+Two actual 104-week selected runs record 16 reciprocal transfers involving nine distinct actors and two acceptances involving two individuals (one reciprocal), respectively. Some applicants encounter a changed vacancy; earnings remain based on actual attendance. Both nine-selection comparison arms match existing annual state and next hashes exactly. Selected hunger results are 2,468 unchanged and 2,359→2,244; actual paid industrial weeks 8,281→8,253 and 8,402→8,533. The ordinary campaign is unchanged. [Structured employment evidence](simulator-employment-2026-12-27.json) · [Implementation evidence](../reboot/simulation-integrations-report.md).
+
 ## Completed matched 50-year historical core audit
 
 The exact repaired-core prototype and integrated V3 seed-1851 campaigns both reached year 50 and independently replayed their final saved state. Both conserve 6,033,006d. Cumulative hungry resident-weeks were 174,210→177,216, actual paid industrial resident-weeks 172,750→86,802, and closure events 1,008→1,336 (58 distinct closing firms in V3, 1,278 repeated events; 1,215 with no paid labor). Earlier twenty-year household improvements do not persist to the full horizon. The later selectable investment review has separate actual mature-city evidence below.

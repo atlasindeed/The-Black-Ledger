@@ -1,0 +1,1129 @@
+{
+  "runtimeFingerprint": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+  "reviewed": {
+    "private": "80e219856e1be71f816578e8be2b8a313fa091f4",
+    "public": "83da1c39ed60ddf7ecbcf1728db31d60c1129af8"
+  },
+  "native": {
+    "node": "24.24.0",
+    "enginePass": 727,
+    "engineDeliberateLongSkip": 1,
+    "connectedClientPass": 41,
+    "mapPass": 6,
+    "longObserverPass": 2,
+    "fullExit": 0
+  },
+  "optionAdded": "industrial-applications",
+  "matched104Weeks": {
+    "1851-off": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "585bb29110c4c35cda42aa0570842be84b885d92abdc92c105ac532cdc59b8e6",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27312,
+          "town": 1877784,
+          "local": 119775,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5572,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "348f48def661aeea83aa3fd09735b81fc1aa1dce11ec757d104dc9a4a3d56e18",
+        "nextHash": "83f7287a9eb4684a708d7da957d1dfa676316f054b5d72281a038a76fb691a78",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 796,
+          "unfulfilledNamedPersonWeeks": 744,
+          "namedIndustrialPaidPersonWeeks": 4651
+        },
+        "money": 6033006,
+        "hungry": 17,
+        "open": 11,
+        "closures": 10,
+        "reopens": 2,
+        "cash": {
+          "people": 46318,
+          "town": 1860864,
+          "local": 117670,
+          "region": 1745766,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5645,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "4c474275efc95d07ef8f809e757d9f876bcf5ec0b09f3bcd0ead53d29a7b1cde",
+        "nextHash": "7e9fc39f3b3d19fcb9d85b9932e6b51568ecd2243e08a278718f7c116de098b0",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2468,
+          "unfulfilledNamedPersonWeeks": 2402,
+          "namedIndustrialPaidPersonWeeks": 8281
+        },
+        "money": 6033006,
+        "hungry": 28,
+        "open": 13,
+        "closures": 22,
+        "reopens": 9,
+        "cash": {
+          "people": 79270,
+          "town": 1844829,
+          "local": 112386,
+          "region": 1734220,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5716,
+          "savings": 0
+        }
+      }
+    ],
+    "1851-options": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "fbc97186f29b99dcb0f81841e71dc99d4503bbe4424c42891be5ee9096c1347d",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27312,
+          "town": 1877784,
+          "local": 119775,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5572,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "bba53f11d258888937d8b0690995c1a69820288a386f67a9145b112811d1b333",
+        "nextHash": "890dd2450ff7a56a334109f61f8faab0191071ef9193a949b3eaf0adc7c8922e",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 780,
+          "unfulfilledNamedPersonWeeks": 728,
+          "namedIndustrialPaidPersonWeeks": 4643
+        },
+        "money": 6033006,
+        "hungry": 14,
+        "open": 11,
+        "closures": 10,
+        "reopens": 2,
+        "cash": {
+          "people": 46117,
+          "town": 1860854,
+          "local": 117598,
+          "region": 1745821,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5645,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "5ceeeb6d567d7eee6092f5e31f6ca0ee2a5beb82806c2c11f67f7d9b5db82e00",
+        "nextHash": "e53cfc75bc1f7d7639a14f08c8829680fbdd0cd6ad90687bc60338e4f608d528",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2468,
+          "unfulfilledNamedPersonWeeks": 2402,
+          "namedIndustrialPaidPersonWeeks": 8253
+        },
+        "money": 6033006,
+        "hungry": 23,
+        "open": 15,
+        "closures": 18,
+        "reopens": 7,
+        "cash": {
+          "people": 85065,
+          "town": 1837310,
+          "local": 112221,
+          "region": 1734527,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6764,
+          "savings": 0
+        }
+      }
+    ],
+    "1853-off": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "3acbbd69fb2b6739c7af072f2213ccfd936b174466f75d3769bf6ad7275fc6f2",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27200,
+          "town": 1877838,
+          "local": 119900,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5345,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "9338f6f7ba230ac83ca0d3e37f578bb14b74779209dab88a50a26b8ee57d6f69",
+        "nextHash": "72ef71d0ec8aed506363f1a558676e389d5f0101e8c81fbf249746a40bf29ff9",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 647,
+          "unfulfilledNamedPersonWeeks": 616,
+          "namedIndustrialPaidPersonWeeks": 4700
+        },
+        "money": 6033006,
+        "hungry": 13,
+        "open": 14,
+        "closures": 18,
+        "reopens": 12,
+        "cash": {
+          "people": 37829,
+          "town": 1868297,
+          "local": 118305,
+          "region": 1746109,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5830,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "68c8741a03785cf62fd7b7c451b2879e4eaa41d63094c85d9f6467fc858e8e6b",
+        "nextHash": "313b0f2190ad9dcbc032c37e684e65f775f17c7eac144b851d35032b51cfa307",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2359,
+          "unfulfilledNamedPersonWeeks": 2267,
+          "namedIndustrialPaidPersonWeeks": 8402
+        },
+        "money": 6033006,
+        "hungry": 29,
+        "open": 16,
+        "closures": 35,
+        "reopens": 24,
+        "cash": {
+          "people": 66652,
+          "town": 1856420,
+          "local": 113497,
+          "region": 1734671,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6152,
+          "savings": 0
+        }
+      }
+    ],
+    "1853-options": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "ffccecce593de57b402fa837f5962feed1cc3335d0e9c0cb6d37234de42a579f",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27200,
+          "town": 1877838,
+          "local": 119900,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5345,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "6f5e5a3c2342ac0f166d4dd454061980882c361720bebeb65bf467cb68ec2d35",
+        "nextHash": "f4c0adf9414eb1d62fa1c976ecb2e42952f5595c92764a68729d59124bc69a5b",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 630,
+          "unfulfilledNamedPersonWeeks": 602,
+          "namedIndustrialPaidPersonWeeks": 4676
+        },
+        "money": 6033006,
+        "hungry": 15,
+        "open": 13,
+        "closures": 18,
+        "reopens": 11,
+        "cash": {
+          "people": 38581,
+          "town": 1867990,
+          "local": 118098,
+          "region": 1746332,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5654,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "44922e3e803712b10d4ca5adfb205be6b82f4470f21ad3577b3cf88a51b1c5c2",
+        "stateHash": "be5a581a4f7f5df0da7e99559009b80df5e72c8b15c3b694af215bed19186bc5",
+        "nextHash": "3a49e9c20d0c6081270d5844933af7b8a42e3ae0fa987ce179ebba908c10367e",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2244,
+          "unfulfilledNamedPersonWeeks": 2149,
+          "namedIndustrialPaidPersonWeeks": 8533
+        },
+        "money": 6033006,
+        "hungry": 32,
+        "open": 14,
+        "closures": 35,
+        "reopens": 22,
+        "cash": {
+          "people": 64359,
+          "town": 1860851,
+          "local": 113365,
+          "region": 1732964,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5420,
+          "savings": 0
+        }
+      }
+    ]
+  },
+  "retainedAcceptedEvents": {
+    "1851": [
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          158,
+          221
+        ],
+        "block": 746,
+        "unit": 11940,
+        "week": 18,
+        "facility": 27,
+        "fromWard": 3,
+        "ward": 3,
+        "rate": 2,
+        "start": 11936,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          221,
+          160
+        ],
+        "block": 1124,
+        "unit": 17988,
+        "week": 27,
+        "facility": 39,
+        "fromWard": 3,
+        "ward": 3,
+        "rate": 6,
+        "start": 17984,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          185,
+          70
+        ],
+        "block": 2006,
+        "unit": 32100,
+        "week": 48,
+        "facility": 3,
+        "fromWard": 6,
+        "ward": 6,
+        "rate": 2,
+        "start": 32096,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          78,
+          70
+        ],
+        "block": 2132,
+        "unit": 34116,
+        "week": 51,
+        "facility": 3,
+        "fromWard": 6,
+        "ward": 6,
+        "rate": 2,
+        "start": 34112,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          256,
+          15
+        ],
+        "block": 2132,
+        "unit": 34116,
+        "week": 51,
+        "facility": 50,
+        "fromWard": 7,
+        "ward": 7,
+        "rate": 6,
+        "start": 34112,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          78,
+          70
+        ],
+        "block": 2468,
+        "unit": 39492,
+        "week": 59,
+        "facility": 3,
+        "fromWard": 6,
+        "ward": 6,
+        "rate": 2,
+        "start": 39488,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          78,
+          38
+        ],
+        "block": 2594,
+        "unit": 41508,
+        "week": 62,
+        "facility": 51,
+        "fromWard": 6,
+        "ward": 6,
+        "rate": 6,
+        "start": 41504,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          6,
+          51
+        ],
+        "block": 2888,
+        "unit": 46212,
+        "week": 69,
+        "facility": 28,
+        "fromWard": 3,
+        "ward": 3,
+        "rate": 6,
+        "start": 46208,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          181,
+          71
+        ],
+        "block": 2930,
+        "unit": 46884,
+        "week": 70,
+        "facility": 4,
+        "fromWard": 3,
+        "ward": 3,
+        "rate": 2,
+        "start": 46880,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          181,
+          71
+        ],
+        "block": 3056,
+        "unit": 48900,
+        "week": 73,
+        "facility": 4,
+        "fromWard": 3,
+        "ward": 3,
+        "rate": 2,
+        "start": 48896,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          181,
+          71
+        ],
+        "block": 3182,
+        "unit": 50916,
+        "week": 76,
+        "facility": 4,
+        "fromWard": 3,
+        "ward": 3,
+        "rate": 2,
+        "start": 50912,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          181,
+          71
+        ],
+        "block": 3308,
+        "unit": 52932,
+        "week": 79,
+        "facility": 4,
+        "fromWard": 3,
+        "ward": 3,
+        "rate": 2,
+        "start": 52928,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          181,
+          51
+        ],
+        "block": 3434,
+        "unit": 54948,
+        "week": 82,
+        "facility": 28,
+        "fromWard": 3,
+        "ward": 3,
+        "rate": 6,
+        "start": 54944,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          4,
+          101
+        ],
+        "block": 3560,
+        "unit": 56964,
+        "week": 85,
+        "facility": 18,
+        "fromWard": 5,
+        "ward": 5,
+        "rate": 6,
+        "start": 56960,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          150,
+          38
+        ],
+        "block": 3728,
+        "unit": 59652,
+        "week": 89,
+        "facility": 51,
+        "fromWard": 6,
+        "ward": 6,
+        "rate": 6,
+        "start": 59648,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          181,
+          51
+        ],
+        "block": 4106,
+        "unit": 65700,
+        "week": 98,
+        "facility": 28,
+        "fromWard": 3,
+        "ward": 3,
+        "rate": 6,
+        "start": 65696,
+        "status": "accepted"
+      }
+    ],
+    "1853": [
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          35,
+          51
+        ],
+        "block": 536,
+        "unit": 8580,
+        "week": 13,
+        "facility": 27,
+        "fromWard": null,
+        "ward": 3,
+        "rate": 2,
+        "start": 8576,
+        "status": "accepted"
+      },
+      {
+        "kind": "industrial appointment acceptance",
+        "actors": [
+          224,
+          285
+        ],
+        "block": 2552,
+        "unit": 40836,
+        "week": 61,
+        "facility": 28,
+        "fromWard": 3,
+        "ward": 3,
+        "rate": 6,
+        "start": 40832,
+        "status": "accepted"
+      }
+    ]
+  },
+  "actualMatureTrial": [
+    {
+      "week": 1822,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1823,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1824,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1825,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1826,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1827,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1828,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1829,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1830,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1831,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1832,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1833,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1834,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1835,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1836,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1837,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1838,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1839,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1840,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1841,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1842,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1843,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1844,
+      "decisions": 0,
+      "wardTransfers": 0,
+      "last": [],
+      "actors": []
+    },
+    {
+      "week": 1845,
+      "decisions": 1,
+      "wardTransfers": 1,
+      "last": [
+        {
+          "kind": "industrial appointment acceptance",
+          "actors": [
+            4,
+            105
+          ],
+          "block": 77438,
+          "unit": 1239012,
+          "week": 1844,
+          "facility": 19,
+          "fromWard": 5,
+          "ward": 5,
+          "rate": 6,
+          "start": 1239008,
+          "status": "accepted"
+        }
+      ],
+      "actors": [
+        {
+          "id": 4,
+          "ward": 5,
+          "industrialJob": 19,
+          "lastWardPay": {
+            "week": 1845,
+            "ward": 5,
+            "amount": 6,
+            "units": 160,
+            "fullWage": 6
+          },
+          "lastLawfulPay": {
+            "week": 1845,
+            "facility": 19,
+            "amount": 0
+          },
+          "lastIndustrialApplication": {
+            "week": 1844,
+            "facility": 19,
+            "fromWard": 5,
+            "ward": 5,
+            "rate": 6,
+            "start": 1239008,
+            "unit": 1239012,
+            "status": "accepted"
+          },
+          "lastAppointmentDecision": {
+            "week": 1844,
+            "started": 1239008,
+            "home": 5,
+            "destination": 5,
+            "kind": "industrial-application",
+            "employer": 19,
+            "phase": "industrial-completion",
+            "opportunity": {
+              "facility": 19,
+              "ward": 5,
+              "rate": 6,
+              "fromWard": 5,
+              "previousPaid": 5
+            },
+            "temporarySchedule": false,
+            "status": "accepted local funded industrial appointment",
+            "ended": 1239012,
+            "location": 5,
+            "actualAppointment": {
+              "facility": 19,
+              "week": 1844
+            }
+          }
+        }
+      ]
+    },
+    {
+      "week": 1846,
+      "decisions": 1,
+      "wardTransfers": 1,
+      "last": [
+        {
+          "kind": "industrial appointment acceptance",
+          "actors": [
+            4,
+            105
+          ],
+          "block": 77438,
+          "unit": 1239012,
+          "week": 1844,
+          "facility": 19,
+          "fromWard": 5,
+          "ward": 5,
+          "rate": 6,
+          "start": 1239008,
+          "status": "accepted"
+        }
+      ],
+      "actors": [
+        {
+          "id": 4,
+          "ward": 5,
+          "industrialJob": 19,
+          "lastWardPay": {
+            "week": 1845,
+            "ward": 5,
+            "amount": 6,
+            "units": 160,
+            "fullWage": 6
+          },
+          "lastLawfulPay": {
+            "week": 1846,
+            "facility": 19,
+            "amount": 6
+          },
+          "lastIndustrialApplication": {
+            "week": 1844,
+            "facility": 19,
+            "fromWard": 5,
+            "ward": 5,
+            "rate": 6,
+            "start": 1239008,
+            "unit": 1239012,
+            "status": "accepted"
+          },
+          "lastAppointmentDecision": {
+            "week": 1844,
+            "started": 1239008,
+            "home": 5,
+            "destination": 5,
+            "kind": "industrial-application",
+            "employer": 19,
+            "phase": "industrial-completion",
+            "opportunity": {
+              "facility": 19,
+              "ward": 5,
+              "rate": 6,
+              "fromWard": 5,
+              "previousPaid": 5
+            },
+            "temporarySchedule": false,
+            "status": "accepted local funded industrial appointment",
+            "ended": 1239012,
+            "location": 5,
+            "actualAppointment": {
+              "facility": 19,
+              "week": 1844
+            }
+          }
+        }
+      ]
+    },
+    {
+      "week": 1847,
+      "decisions": 1,
+      "wardTransfers": 1,
+      "last": [
+        {
+          "kind": "industrial appointment acceptance",
+          "actors": [
+            4,
+            105
+          ],
+          "block": 77438,
+          "unit": 1239012,
+          "week": 1844,
+          "facility": 19,
+          "fromWard": 5,
+          "ward": 5,
+          "rate": 6,
+          "start": 1239008,
+          "status": "accepted"
+        }
+      ],
+      "actors": [
+        {
+          "id": 4,
+          "ward": 5,
+          "industrialJob": 19,
+          "lastWardPay": {
+            "week": 1845,
+            "ward": 5,
+            "amount": 6,
+            "units": 160,
+            "fullWage": 6
+          },
+          "lastLawfulPay": {
+            "week": 1847,
+            "facility": 19,
+            "amount": 6
+          },
+          "lastIndustrialApplication": {
+            "week": 1844,
+            "facility": 19,
+            "fromWard": 5,
+            "ward": 5,
+            "rate": 6,
+            "start": 1239008,
+            "unit": 1239012,
+            "status": "accepted"
+          },
+          "lastAppointmentDecision": {
+            "week": 1844,
+            "started": 1239008,
+            "home": 5,
+            "destination": 5,
+            "kind": "industrial-application",
+            "employer": 19,
+            "phase": "industrial-completion",
+            "opportunity": {
+              "facility": 19,
+              "ward": 5,
+              "rate": 6,
+              "fromWard": 5,
+              "previousPaid": 5
+            },
+            "temporarySchedule": false,
+            "status": "accepted local funded industrial appointment",
+            "ended": 1239012,
+            "location": 5,
+            "actualAppointment": {
+              "facility": 19,
+              "week": 1844
+            }
+          }
+        }
+      ]
+    },
+    {
+      "week": 1848,
+      "decisions": 1,
+      "wardTransfers": 1,
+      "last": [
+        {
+          "kind": "industrial appointment acceptance",
+          "actors": [
+            4,
+            105
+          ],
+          "block": 77438,
+          "unit": 1239012,
+          "week": 1844,
+          "facility": 19,
+          "fromWard": 5,
+          "ward": 5,
+          "rate": 6,
+          "start": 1239008,
+          "status": "accepted"
+        }
+      ],
+      "actors": [
+        {
+          "id": 4,
+          "ward": 5,
+          "industrialJob": 19,
+          "lastWardPay": {
+            "week": 1845,
+            "ward": 5,
+            "amount": 6,
+            "units": 160,
+            "fullWage": 6
+          },
+          "lastLawfulPay": {
+            "week": 1848,
+            "facility": 19,
+            "amount": 6
+          },
+          "lastIndustrialApplication": {
+            "week": 1844,
+            "facility": 19,
+            "fromWard": 5,
+            "ward": 5,
+            "rate": 6,
+            "start": 1239008,
+            "unit": 1239012,
+            "status": "accepted"
+          },
+          "lastAppointmentDecision": {
+            "week": 1844,
+            "started": 1239008,
+            "home": 5,
+            "destination": 5,
+            "kind": "industrial-application",
+            "employer": 19,
+            "phase": "industrial-completion",
+            "opportunity": {
+              "facility": 19,
+              "ward": 5,
+              "rate": 6,
+              "fromWard": 5,
+              "previousPaid": 5
+            },
+            "temporarySchedule": false,
+            "status": "accepted local funded industrial appointment",
+            "ended": 1239012,
+            "location": 5,
+            "actualAppointment": {
+              "facility": 19,
+              "week": 1844
+            }
+          }
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "money": 6033006,
+      "next": 1849
+    }
+  ]
+}
