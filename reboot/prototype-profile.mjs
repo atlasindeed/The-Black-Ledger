@@ -7,6 +7,7 @@ import {potteryScenario} from './entry-scenario.mjs';
 import {enableOrdinaryExternal} from './ordinary-external.mjs';
 import {enableOrdinarySharedCounters} from './ordinary-counter.mjs';
 import {enableAutonomousDurableRepair} from './autonomous-repair.mjs';
+import {enableOrdinaryMakerProvenance} from './maker-provenance.mjs';
 const authored=JSON.parse(readFileSync(new URL('./industry-source-catalog.json',import.meta.url),'utf8'));
 const prototypeField=JSON.parse(readFileSync(new URL('./prototype-source-field.json',import.meta.url),'utf8'));
 export const prototypeProfileName='blackwater-unified-prototype-1';
@@ -22,7 +23,7 @@ export function startPrototype(seed=1851){
  return s;
 }
 
-export const integratedExperimentalProfileName='blackwater-integrated-experimental-1';
+export const integratedExperimentalProfileName='blackwater-integrated-experimental-2';
 export function startIntegratedExperimental(seed=1851){
  const s=startPrototype(seed);
  // Keep policy activation and interdependent switches in one constructor.
@@ -41,6 +42,9 @@ export function startIntegratedExperimental(seed=1851){
  s.transitReplacementAutonomy=true;
  s.aggregateEmploymentReporting=true;
  s.ordinaryStandingDurableListings=true;
+ s.cooperativeEarnedDutyClaims=true;
+ s.industrialEarnedExit=true;
+ enableOrdinaryMakerProvenance(s);
  if(!s.clock||!s.appointmentExitAutonomy||!s.ordinaryTools||!s.ordinaryDurableRepair||!s.workshops||!s.ordinaryExternal)throw Error('Experimental profile dependencies are missing');
  return s;
 }

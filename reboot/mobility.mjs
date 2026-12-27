@@ -207,6 +207,20 @@ export function coarseAttendance(s,p,work=workWard(s,p)){
  if(s.chronologicalCommutes===true&&(physicalCommuteEnabled(s,p)||p.lastCommute?.week===s.week&&p.lastCommute.mode==='timed'))return 0;
  const hops=path(homeWard(s,p),work).length-1;const travel=hops*2*actionUnits({action:'travel',route:null});return hops>=0&&budget(['sleep','work','work','eat','prepare','shop',travel])<=UNITS_PER_DAY?1:0;
 }
+// Choose the wage attendance mode of the completed period, not the actor's
+// resolution tier after a mid-settlement estate promotion.
+function coarseTransitWageAttendance(s,p,r){
+ return (p.ordinaryTransitHireWeek!=null||r.voluntaryHiring||activeWageContract(r,p.id,s.week))?
+   (p.ordinaryTransitHireWeek===s.week||p.transitApplication?.week===s.week-1?0:p.lastCommute?.week===s.week&&p.lastCommute.work===r.wards[0]?coarseAttendance(s,p):0):
+   coarseAttendance(s,p);
+}
+export function preservePromotedTransitAttendance(s,p){
+ const r=s.transport?.routes[p.transitJob];
+ if(p.rep||!r||!r.workers.includes(p.id)||p.lastCommute?.week!==s.week||p.lastCommute.work!==r.wards[0]||r.capacityExpansion?.worker===p.id||r.replacementAppointments?.[p.id])return;
+ // Only the actual already recorded current period is eligible. The normal
+ // coarse wage rule still excludes any new appointment not yet payable.
+ p.transitPromotionAttendance={week:s.week,route:r.id,fraction:coarseTransitWageAttendance(s,p,r)};
+}
 export function transitWeek(s){
  if(!s.transport)return;
  // Repair old orphaned transit titles before any new dividends. At death the
@@ -225,7 +239,7 @@ export function transitWeek(s){
   if(r.capacityExpansion)delete r.capacityExpansion.activatedWeek;
   for(const [id,row] of Object.entries(r.replacementAppointments||{})){if(!r.workers.includes(Number(id)))delete r.replacementAppointments[id];else delete row.activePaidWeek;}
   r.capacity=r.capacityExpansion||r.replacementAppointments?transitOperatingCapacity(r):r.workers.length*30;
-  let wages=settleFormerTransitWages(s,r);for(const i of r.workers){const p=s.people[i],fraction=p.rep||r.capacityExpansion?.worker===i||r.replacementAppointments?.[i]?Math.min(1,(p.schedule?.work?.['transit:'+r.id]||0)/(WORK_DAYS_PER_WEEK*2)):(p.ordinaryTransitHireWeek!=null||r.voluntaryHiring||activeWageContract(r,p.id,s.week))?(p.ordinaryTransitHireWeek===s.week||p.transitApplication?.week===s.week-1?0:p.lastCommute?.week===s.week&&p.lastCommute.work===r.wards[0]?coarseAttendance(s,p):0):coarseAttendance(s,p);const wage=Math.floor(transitFullWage(r,p,s.week)*fraction);let actual=0;if(wage&&r.cash>=wage){actual=payNamedWage(s,r,p,wage,'omnibus payroll','omnibus',r.id);if(!p.rep&&p.lastCommute?.week===s.week&&p.lastCommute.work===r.wards[0])recordDurableActivity(s,p,'work',Math.floor(fraction*WORK_DAYS_PER_WEEK*32),{settlement:'transit:'+r.id});wages+=wage;if(r.replacementAppointments?.[i]&&actual>0){const replacement=r.replacementAppointments[i];replacement.firstPaidWeek??=s.week;replacement.activePaidWeek=s.week;r.capacity=transitOperatingCapacity(r);}if(r.capacityExpansion?.worker===p.id&&r.capacityExpansion.activatedWeek==null&&r.workers.length>3&&actual>0){r.capacityExpansion.firstActivatedWeek??=s.week;r.capacityExpansion.activatedWeek=s.week;r.capacity=transitOperatingCapacity(r);}}recordAppointmentAssessment(s,p,'transit',r.id,fraction,wage,actual);}
+  let wages=settleFormerTransitWages(s,r);for(const i of r.workers){const p=s.people[i],prior=p.transitPromotionAttendance?.week===s.week&&p.transitPromotionAttendance.route===r.id?p.transitPromotionAttendance:null,fraction=prior?prior.fraction:p.rep||r.capacityExpansion?.worker===i||r.replacementAppointments?.[i]?Math.min(1,(p.schedule?.work?.['transit:'+r.id]||0)/(WORK_DAYS_PER_WEEK*2)):coarseTransitWageAttendance(s,p,r);const wage=Math.floor(transitFullWage(r,p,s.week)*fraction);let actual=0;if(wage&&r.cash>=wage){actual=payNamedWage(s,r,p,wage,'omnibus payroll','omnibus',r.id);if((!p.rep||prior)&&p.lastCommute?.week===s.week&&p.lastCommute.work===r.wards[0])recordDurableActivity(s,p,'work',Math.floor(fraction*WORK_DAYS_PER_WEEK*32),{settlement:'transit:'+r.id});wages+=wage;if(r.replacementAppointments?.[i]&&actual>0){const replacement=r.replacementAppointments[i];replacement.firstPaidWeek??=s.week;replacement.activePaidWeek=s.week;r.capacity=transitOperatingCapacity(r);}if(r.capacityExpansion?.worker===p.id&&r.capacityExpansion.activatedWeek==null&&r.workers.length>3&&actual>0){r.capacityExpansion.firstActivatedWeek??=s.week;r.capacityExpansion.activatedWeek=s.week;r.capacity=transitOperatingCapacity(r);}}recordAppointmentAssessment(s,p,'transit',r.id,fraction,wage,actual);if(prior)delete p.transitPromotionAttendance;}
   const surplus=r.weeklyRevenue-wages;
   r.retainedEarnings=Math.max(0,(r.retainedEarnings||0)+surplus);
   const ordinary=Math.max(0,surplus)*.5,prior=Math.max(0,r.retainedEarnings-Math.max(0,surplus));
@@ -234,6 +248,7 @@ export function transitWeek(s){
   r.retainedEarnings-=r.lastDistributions.reduce((n,x)=>n+x.amount,0);
   r.lastWeekRides=r.weekly;r.lastRevenue=r.weeklyRevenue;r.lastWages=wages;r.lastDividend=pool;r.lastRiders=r.riders;r.weekly=0;r.weeklyRevenue=0;r.riders=[];if(r.displacedJourneys){r.lastDisplacedJourneys=Object.values(r.displacedJourneys);delete r.displacedJourneys;}else if(r.lastDisplacedJourneys)r.lastDisplacedJourneys=[];
  }
+ for(const p of s.people)if(p.transitPromotionAttendance?.week<=s.week)delete p.transitPromotionAttendance;
  if(s.week%13===0){const r=s.transport.routes.find(r=>postedTransitSeller(s,r));if(r){const p=s.people.filter(p=>alive(p)&&p.age>=18&&p.id!==s.playerId&&p.cash>=routeQuote(r)+40).sort((a,b)=>(b.traits?.greed??.4)-(a.traits?.greed??.4)||a.id-b.id)[0];const listing=postedTransitSeller(s,r);if(p&&listing&&listing.id!==String(p.id))buyTransit(s,p,r);}}
 }
 export function transitSuccession(s,p,heir){

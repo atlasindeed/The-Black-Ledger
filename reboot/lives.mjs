@@ -4,7 +4,7 @@ import {seededDisposition} from './disposition.mjs';
 import {event,chance,bond} from './actor-records.mjs';
 export {event,chance,bond} from './actor-records.mjs'; // compatibility only; implementation lives in one shared module.
 import {reconcileBankDebt,settleCombinedDebt} from './liability-settlement.mjs';
-import { transitSuccession } from './mobility.mjs';
+import { transitSuccession,preservePromotedTransitAttendance } from './mobility.mjs';
 import { industrySuccession } from './industry.mjs';
 import { schedule } from './action-time.mjs';
 import { identity, related, marriageNames, newbornName, adoptName, immigration } from './genealogy.mjs';
@@ -144,7 +144,7 @@ export function cleanPersonalEstate(s,p){
     &&!p.repairRequest&&!(s.industry?.forwardOrders??[]).some(o=>o.cash>0&&[o.buyerOwner,o.sellerOwner,o.carrierOwner].includes(p.id))
     &&!Object.values(p.stock??{}).some(n=>n>0)&&!held(s,'person',p.id).length;
 }
-export function death(s,p,cause) {
+export function death(s,p,cause,{weeklySettlement=false}={}) {
   if(p.dead||s.people[p.id]!==p)return;
   const wasPlayer=p.id===s.playerId && !s.gameOver;
   const successor=wasPlayer?eligibleHeirs(s,p)[0]:null;
@@ -156,7 +156,7 @@ export function death(s,p,cause) {
   if(!heir&&!unclaimed)throw Error("No estate custodian available");
   if(heir)reconcileBankDebt(s,heir);
   const probate=captureEstate(s,p,{mode:"detailed",heir,successor});
-  if(heir&&!heir.rep)detail(heir);
+  if(heir&&!heir.rep){if(weeklySettlement)preservePromotedTransitAttendance(s,heir);detail(heir);}
   const industryTransfers=industrySuccession(s,p,heir,{recipientBasis:legalHeir?'legal-heir':'legacy-fallback'});transitSuccession(s,p,heir);
   const estate=p.cash;
   let unclaimedSavings=0,unclaimedPossessions=[];
@@ -212,7 +212,7 @@ export function lives(s) {
   for (const p of active) {
     if (s.people[p.id]!==p || p.dead) continue;
     const cause=healthWeek(s,p,(msg,kind,actors,facts)=>event(s,msg,kind,actors,facts));
-    if(cause){death(s,p,cause);continue;}
+    if(cause){death(s,p,cause,{weeklySettlement:true});continue;}
     if (p.barred) p.barred--;
     if (p.sick) p.sick--;
     else if (rng.next() < 0.005) {

@@ -1,15 +1,13 @@
 // Contractual completed ward shifts are distinct from next settlement's raw
 // volume. Collect actual dated receivables, never an assumed coarse workweek.
-import {payNamedWage} from './named-income.mjs';
-import {pay} from './market.mjs';
+import {validEarnedWageClaim,earnedWageOutstanding as outstanding,creditEarnedWageReceipt,settleEarnedWagePayment} from './earned-wage-payment.mjs';
 import {actionUnits,WORK_DAYS_PER_WEEK} from './action-time.mjs';
 export const WARD_DUTY_RATE=6,WARD_DUTY_FULL_UNITS=WORK_DAYS_PER_WEEK*32;
 const whole=n=>Number.isSafeInteger(n)&&n>=0;
 const alive=p=>p&&!p.dead&&!p.departed;
 const amountFor=units=>Math.floor(WARD_DUTY_RATE*units/WARD_DUTY_FULL_UNITS);
-const outstanding=c=>c.amount-c.paid;
 function book(w){return w.earnedDuty??={claims:[],closedThroughWeek:0,closedClaims:0,closedPaid:0};}
-function valid(c){return [c.person,c.earnedWeek,c.units,c.amount,c.paid].every(whole)&&c.earnedWeek>0&&c.dueWeek===c.earnedWeek+1&&c.units<=WARD_DUTY_FULL_UNITS&&c.units%actionUnits('work')===0&&c.amount===amountFor(c.units)&&c.paid<=c.amount&&[c.ordinaryPaid??0,c.extraPaid??0].every(whole)&&c.paid===(c.ordinaryPaid??0)+(c.extraPaid??0)&&(c.paid?whole(c.lastPaidWeek)&&c.lastPaidWeek>=c.dueWeek:c.lastPaidWeek===undefined);}
+function valid(c){return validEarnedWageClaim(c)&&[c.earnedWeek,c.units].every(whole)&&c.earnedWeek>0&&c.dueWeek===c.earnedWeek+1&&c.units<=WARD_DUTY_FULL_UNITS&&c.units%actionUnits('work')===0&&c.amount===amountFor(c.units)&&[c.ordinaryPaid??0,c.extraPaid??0].every(whole)&&c.paid===(c.ordinaryPaid??0)+(c.extraPaid??0)&&(c.paid?whole(c.lastPaidWeek)&&c.lastPaidWeek>=c.dueWeek:c.lastPaidWeek===undefined);}
 function check(b){if(!b||!Array.isArray(b.claims)||!whole(b.closedThroughWeek)||!whole(b.closedClaims)||!whole(b.closedPaid)||b.claims.some(c=>!valid(c)))throw Error('Invalid cooperative earned duty ledger');const keys=b.claims.map(c=>c.person+':'+c.earnedWeek);if(new Set(keys).size!==keys.length)throw Error('Duplicate cooperative earned duty claim');}
 export function outstandingWardDutyClaims(w,throughWeek=Infinity){const b=w.earnedDuty;if(!b)return 0;check(b);return b.claims.reduce((n,c)=>n+(c.dueWeek<=throughWeek?outstanding(c):0),0);}
 export function recordWardDutyClaim(s,p,i){
@@ -38,8 +36,8 @@ export function creditWardDutyOrdinaryPayment(s,i,p,paid){
  const b=s.wards[i].earnedDuty;
  const c=b?.claims.find(c=>c.person===p.id&&c.dueWeek===s.week);
  if(!c)return;
- const matched=Math.min(paid,outstanding(c));
- if(matched){c.paid+=matched;c.ordinaryPaid=(c.ordinaryPaid??0)+matched;c.lastPaidWeek=s.week;}
+ const matched=creditEarnedWageReceipt(c,paid);
+ if(matched){c.ordinaryPaid=(c.ordinaryPaid??0)+matched;c.lastPaidWeek=s.week;}
 }
 function recipient(s,id){
  const visited=new Set();let actor=s.people[id],estate;
@@ -62,12 +60,9 @@ export function settleWardDutyClaims(s,i,budgetAfterOrdinary){
  let paidTotal=0,applied=0;const payments=[];
  const due=b.claims.filter(c=>c.dueWeek<=s.week).sort((a,b)=>a.dueWeek-b.dueWeek||a.person-b.person);
  for(const c of due){
-  if(!outstanding(c))continue;
-  const target=recipient(s,c.person),amount=Math.min(w.cash,outstanding(c));if(!target||!amount)continue;
-  const p=s.people[c.person];
-  if(target.estate)pay(w,target.account,amount,'cooperative earned duty estate');
-  else payNamedWage(s,w,p,amount,'cooperative earned duty payroll','cooperative',i);
-  c.paid+=amount;c.extraPaid=(c.extraPaid??0)+amount;c.lastPaidWeek=s.week;
+  const paid=settleEarnedWagePayment(s,w,c,{resolve:id=>{const target=recipient(s,id);return target?{...target,direct:!target.estate}:null;},namedCategory:'cooperative earned duty payroll',estateCategory:'cooperative earned duty estate',channel:'cooperative',employerId:i});if(!paid)continue;
+  const {target,amount}=paid,p=s.people[c.person];
+  c.extraPaid=(c.extraPaid??0)+amount;c.lastPaidWeek=s.week;
   paidTotal+=amount;
   // A newly due claim shares the same representative current payroll
   // envelope if it remains. An older arrear is separate from this week's

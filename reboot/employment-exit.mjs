@@ -3,7 +3,7 @@ import {TRANSIT_BASE_WAGE,TRANSIT_BASE_STAFF,transitStaffLimit,TRANSIT_CASH_RESE
 import {contractedWage} from './wage-contract.mjs';
 import {currentAppointmentNotice} from './appointment-notice.mjs';
 // Voluntary appointment exit. No new job or wages are awarded by resigning.
-import {releaseTransitJob,unappointed,attachRosterEmployment} from './employment.mjs';import {actionUnits,clockUnits,forced,isOccupied,WORK_DAYS_PER_WEEK} from './action-time.mjs';import {event} from './actor-records.mjs';import {payNamedWage} from './named-income.mjs';import {pay} from './market.mjs';
+import {releaseTransitJob,unappointed,attachRosterEmployment} from './employment.mjs';import {actionUnits,clockUnits,forced,isOccupied,WORK_DAYS_PER_WEEK} from './action-time.mjs';import {event} from './actor-records.mjs';import {settleEarnedWagePayment} from './earned-wage-payment.mjs';
 export const TRANSIT_EXIT_COMMANDS=new Set(['transitresign','transitretire','transitjobs','transitapply']);
 export const transitFullWage=(r,p=null,week=Infinity)=>p?contractedWage(r,p.id,week,TRANSIT_BASE_WAGE):TRANSIT_BASE_WAGE;
 const alive=p=>p&&!p.dead&&!p.departed;
@@ -44,10 +44,9 @@ export function finishTransitExit(s,p,a){
 }
 export function settleFormerTransitWages(s,r){
  if(!r.formerWageClaims)return 0;let total=0;
- for(const x of r.formerWageClaims){if(x.dueWeek>s.week||x.paid===x.amount)continue;const p=s.people[x.person],paid=Math.min(r.cash,x.amount-x.paid);if(!paid)continue;
-  if(alive(p))payNamedWage(s,r,p,paid,'omnibus former payroll','omnibus',r.id);
-  else {const e=s.estateRegistry?.filter(v=>v.subject?.id===x.person).at(-1),heir=s.people[e?.settlement?.recipient];pay(r,alive(heir)?heir:s.town,paid,'omnibus former wage estate');}
-  x.paid+=paid;total+=paid;x.paidWeek=s.week;
+ for(const x of r.formerWageClaims){
+  const paid=settleEarnedWagePayment(s,r,x,{resolve:id=>{const p=s.people[id];if(alive(p))return {account:p,direct:true};const e=s.estateRegistry?.filter(v=>v.subject?.id===id).at(-1),heir=s.people[e?.settlement?.recipient];return {account:alive(heir)?heir:s.town,direct:false};},namedCategory:'omnibus former payroll',estateCategory:'omnibus former wage estate',channel:'omnibus',employerId:r.id});if(!paid)continue;
+  total+=paid.amount;x.paidWeek=s.week;
  }
  // Keep one durable witness per paid exit; unpaid claims remain real liabilities.
  return total;

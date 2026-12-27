@@ -1,6 +1,5 @@
 import {WORK_DAYS_PER_WEEK,clockUnits} from './action-time.mjs';
-import {pay} from './market.mjs';
-import {payNamedWage} from './named-income.mjs';
+import {validEarnedWageClaim,settleEarnedWagePayment} from './earned-wage-payment.mjs';
 import {eligibleRelation} from './estate-evidence.mjs';
 const FULL_WEEK=WORK_DAYS_PER_WEEK*32;
 const valid=n=>Number.isSafeInteger(n)&&n>=0;
@@ -47,19 +46,15 @@ function verifyClaims(f,c){
  const seen=new Set(),periods=new Map();
  for(const row of f.formerWageClaims){
   const key=[row.person,row.earnedWeek].join(':'),exit=[key,row.exitUnit].join(':'),prior=periods.get(key)??{units:0,amount:0,rate:row.rate};
-  if(![row.person,row.amount,row.paid,row.dueWeek,row.earnedWeek,row.exitUnit,row.workUnits,row.cumulativeWorkUnits,row.rate].every(valid)||row.paid>row.amount||row.dueWeek!==row.earnedWeek+1||row.facility!==f.id||row.chain!==c.id||seen.has(exit)||row.rate!==prior.rate||row.cumulativeWorkUnits>FULL_WEEK||row.cumulativeWorkUnits-prior.units!==row.workUnits||industrialWageForUnits(row.rate,row.cumulativeWorkUnits)-prior.amount!==row.amount||!Array.isArray(row.payments)||row.payments.some(x=>![x.week,x.unit,x.amount,x.recipient].every(valid)||x.amount===0||x.week<row.dueWeek||!['worker','estate'].includes(x.kind))||row.payments.reduce((n,x)=>n+x.amount,0)!==row.paid)throw Error('Invalid industrial former wage ledger');
+  if(!validEarnedWageClaim(row)||![row.earnedWeek,row.exitUnit,row.workUnits,row.cumulativeWorkUnits,row.rate].every(valid)||row.dueWeek!==row.earnedWeek+1||row.facility!==f.id||row.chain!==c.id||seen.has(exit)||row.rate!==prior.rate||row.cumulativeWorkUnits>FULL_WEEK||row.cumulativeWorkUnits-prior.units!==row.workUnits||industrialWageForUnits(row.rate,row.cumulativeWorkUnits)-prior.amount!==row.amount||!Array.isArray(row.payments)||row.payments.some(x=>![x.week,x.unit,x.amount,x.recipient].every(valid)||x.amount===0||x.week<row.dueWeek||!['worker','estate'].includes(x.kind))||row.payments.reduce((n,x)=>n+x.amount,0)!==row.paid)throw Error('Invalid industrial former wage ledger');
   seen.add(exit);periods.set(key,{units:row.cumulativeWorkUnits,amount:prior.amount+row.amount,rate:row.rate});
  }
 }
 export function settleIndustrialFormerClaims(s,f,c){
  if(!f.formerWageClaims?.length)return 0;verifyClaims(f,c);let total=0;
  for(const row of f.formerWageClaims){
-  if(row.dueWeek>s.week||row.paid===row.amount)continue;
-  if(!valid(f.cash))throw Error('Invalid industrial employer cash');
-  const to=recipient(s,row.person),amount=Math.min(f.cash,row.amount-row.paid);if(!to||!amount)continue;
-  if(to.kind==='worker')payNamedWage(s,f,to.person,amount,'industrial former payroll','industrial',f.id);
-  else pay(f,to.person,amount,'industrial former wage estate');
-  row.paid+=amount;row.payments.push({week:s.week,unit:clockUnits(s),amount,recipient:to.person.id,kind:to.kind,...(to.estate?{estate:to.estate}:{})});total+=amount;
+  const paid=settleEarnedWagePayment(s,f,row,{resolve:id=>{const to=recipient(s,id);return to?{...to,account:to.person,direct:to.kind==='worker'}:null;},namedCategory:'industrial former payroll',estateCategory:'industrial former wage estate',channel:'industrial',employerId:f.id});if(!paid)continue;
+  const {target:to,amount}=paid;row.payments.push({week:s.week,unit:clockUnits(s),amount,recipient:to.person.id,kind:to.kind,...(to.estate?{estate:to.estate}:{})});total+=amount;
  }
  c.wages+=total;return total;
 }

@@ -13,12 +13,13 @@ import {ledgerAccounts} from './ledger-accounts.mjs';
 import {employmentConflicts} from './employment.mjs';
 import {verifyOrdinaryExternal} from './ordinary-external.mjs';
 import {verifyPossessions} from './possessions.mjs';
+import {verifyMakerProvenance} from './maker-provenance.mjs';
 import {verifySavings} from './savings.mjs';
 import {parseCampaignArguments} from './campaign-arguments.mjs';
-const options={chronologicalCommutes:true,transitExpansion:true,aggregateRegionalTextiles:true,ordinaryExternalAutonomy:true,ordinarySharedCounters:true,transitServicePolicy:'windows',aggregateRegionalFood:true,affordableCommutes:true,aggregateRegionalFoodProcurement:true,aggregateTextilePartialProvision:true,autonomousDurableRepair:true,ordinaryNetAppointmentChoice:true,transitReplacementAutonomy:true,aggregateEmploymentReporting:true,ordinaryStandingDurableListings:true};
+const options={chronologicalCommutes:true,transitExpansion:true,aggregateRegionalTextiles:true,ordinaryExternalAutonomy:true,ordinarySharedCounters:true,transitServicePolicy:'windows',aggregateRegionalFood:true,affordableCommutes:true,aggregateRegionalFoodProcurement:true,aggregateTextilePartialProvision:true,autonomousDurableRepair:true,ordinaryNetAppointmentChoice:true,transitReplacementAutonomy:true,aggregateEmploymentReporting:true,ordinaryStandingDurableListings:true,cooperativeEarnedDutyClaims:true,industrialEarnedExit:true,ordinaryMakerProvenance:true};
 const paths={cli:new URL('./play.mjs',import.meta.url).pathname,launch:new URL('./prototype-launch.mjs',import.meta.url).pathname};
 const run=(script,args,input='quit\n')=>spawnSync(process.execPath,[paths[script],...args],{input,encoding:'utf8',timeout:90000});
-function invariants(s){const accounts=ledgerAccounts(s);assert.equal(accounts.length,new Set(accounts.map(a=>a.account)).size);assert.ok(accounts.every(({account:a})=>Number.isSafeInteger(a.cash)&&a.cash>=0));assert.equal(census(s).money,6033006);assert.deepEqual(employmentConflicts(s),[]);assert.ok(verifyOrdinaryExternal(s)&&verifyPossessions(s)&&verifySavings(s));}
+function invariants(s){const accounts=ledgerAccounts(s);assert.equal(accounts.length,new Set(accounts.map(a=>a.account)).size);assert.ok(accounts.every(({account:a})=>Number.isSafeInteger(a.cash)&&a.cash>=0));assert.equal(census(s).money,6033006);assert.deepEqual(employmentConflicts(s),[]);assert.ok(verifyOrdinaryExternal(s)&&verifyPossessions(s)&&verifyMakerProvenance(s)&&verifySavings(s));}
 for(const seed of [1851,1853])test('named experimental profile: actual fresh CLI, exact prior audited flag ensemble, 13-week replay '+seed,{timeout:240000},()=>{
  const d=mkdtempSync(join(tmpdir(),'blackwater-experimental-'));try{
   const p=join(d,'launch.save'),q=join(d,'play.save');const launch=run('launch',[p,String(seed),'--integrated-experimental']);assert.equal(launch.status,0,launch.stderr);assert.equal(JSON.parse(launch.stdout).profile,integratedExperimentalProfileName);
