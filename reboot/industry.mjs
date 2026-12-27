@@ -1,3 +1,4 @@
+import {industryPayrollRate,industrialWageForUnits,closedIndustrialWork,settleIndustrialFormerClaims} from './industrial-wage-claims.mjs';
 import {ownerInputAttendance} from './owner-input-attendance.mjs';
 import {beneficialTitleAccount} from './title-holder.mjs';
 import {remoteCoreSponsor} from './provision-sponsorship.mjs';
@@ -48,7 +49,7 @@ function staffing(s,f,preferred=[],workAccess=false){
   f.workers=f.workers.filter(id=>workerOk(s,s.people[id],f.id));
   if(f.workers.length>=f.capacityWorkers)return;
   const owned=new Set(s.firms.map(b=>b.owner));
-  const selected=new Set(f.workers);const pool=s.people.filter(p=>workAccess&&lawfulLocal(f)&&ordinaryOpportunityEnabled(s)?ordinaryCoarseCandidate(s,p,{owner:f.owner,funded:f.cash>=lawfulRate(f)}):(f.outside?p.departed===-1&&p.age<65:capable(p))&&p.id!==s.playerId&&p.id!==f.owner&&p.industryJob==null&&!p.civicJob&&p.transitJob==null&&!p.rep&&p.id>=66&&!owned.has(p.id)&&implicitRecruitmentAllowed(s,p));
+  const selected=new Set(f.workers);const pool=s.people.filter(p=>!(s.industrialEarnedExit===true&&f.formerWageClaims?.some(x=>x.person===p.id&&x.earnedWeek>=s.week-1))).filter(p=>workAccess&&lawfulLocal(f)&&ordinaryOpportunityEnabled(s)?ordinaryCoarseCandidate(s,p,{owner:f.owner,funded:f.cash>=lawfulRate(f)}):(f.outside?p.departed===-1&&p.age<65:capable(p))&&p.id!==s.playerId&&p.id!==f.owner&&p.industryJob==null&&!p.civicJob&&p.transitJob==null&&!p.rep&&p.id>=66&&!owned.has(p.id)&&implicitRecruitmentAllowed(s,p));
   const rng=new Rng((s.seed^Math.imul(f.id+1,0x9e3779b1))>>>0);
   let candidates=[...pool.filter(p=>preferred.includes(p.id)),...rng.shuffle(pool.filter(p=>!preferred.includes(p.id)))];
   if(workAccess){
@@ -230,7 +231,7 @@ function markIdleLawfulPay(s,f){
 }
 function wage(s,f,c,forward=null,{toolUse=true}={}){
   const lawful=lawfulLocal(f)&&!!s.clock;if(!lawful)staffing(s,f);else f.weeklyWeek=s.week;if(lawful&&f.closed){f.weekly=[];f.weeklyEffort=0;return 0;}
-  const paid=[],rate=c.wageRate??(c.localRetail?6:2);let effort=0;for(const id of f.workers){const p=s.people[id];if(id===forward?.worker||!workerOk(s,p,f.id))continue;const actual=p.lastCommute?.week===s.week&&p.lastCommute.work===facilityWard(f)?coarseAttendance(s,p,facilityWard(f)):0;const fraction=f.outside||!s.clock?1:p.rep?Math.min(1,(p.schedule?.work?.['industry:'+f.id]||0)/(WORK_DAYS_PER_WEEK*2)):lawful?actual:coarseAttendance(s,p);const wage=Math.floor(rate*fraction);if(lawful)p.lastLawfulPay={week:s.week,facility:f.id,amount:0};let actualPaid=0;if(wage&&f.cash>=wage){actualPaid=payNamedWage(s,f,p,wage,'industrial payroll','industrial',f.id);if(lawful)p.lastLawfulPay.amount=wage;if(lawful&&!p.rep&&p.lastCommute?.week===s.week)recordDurableActivity(s,p,'work',Math.floor(fraction*WORK_DAYS_PER_WEEK*32),{settlement:'industrial:'+f.id});if(lawful&&toolUse&&s.ordinaryTools===true)recordPaidToolWork(s,p,f,Math.floor(fraction*WORK_DAYS_PER_WEEK*32),actualPaid);paid.push(id);c.wages+=wage;effort+=fraction;}if(!f.outside&&!f.construction)recordAppointmentAssessment(s,p,'industry',f.id,fraction,wage,actualPaid);}
+  const paid=[],rate=industryPayrollRate(c);let effort=0;for(const id of f.workers){const p=s.people[id];if(id===forward?.worker||!workerOk(s,p,f.id))continue;const actual=p.lastCommute?.week===s.week&&p.lastCommute.work===facilityWard(f)?coarseAttendance(s,p,facilityWard(f)):0;let fraction=f.outside||!s.clock?1:p.rep?Math.min(1,(p.schedule?.work?.['industry:'+f.id]||0)/(WORK_DAYS_PER_WEEK*2)):lawful?actual:coarseAttendance(s,p);let wage=Math.floor(rate*fraction);const closed=closedIndustrialWork(f,p.id,s.week-1);if(closed.rows.length){const units=Math.min(WORK_DAYS_PER_WEEK*32,(p.schedule?.work?.['industry:'+f.id]||0)*16);if(!Number.isSafeInteger(units)||units<closed.units)throw Error('Current industrial payroll lost previously closed attendance');fraction=(units-closed.units)/(WORK_DAYS_PER_WEEK*32);wage=industrialWageForUnits(rate,units)-closed.amount;if(wage<0)throw Error('Duplicate industrial wage claim');}if(lawful)p.lastLawfulPay={week:s.week,facility:f.id,amount:0};let actualPaid=0;if(wage&&f.cash>=wage){actualPaid=payNamedWage(s,f,p,wage,'industrial payroll','industrial',f.id);if(lawful)p.lastLawfulPay.amount=wage;if(lawful&&!p.rep&&p.lastCommute?.week===s.week)recordDurableActivity(s,p,'work',Math.floor(fraction*WORK_DAYS_PER_WEEK*32),{settlement:'industrial:'+f.id});if(lawful&&toolUse&&s.ordinaryTools===true)recordPaidToolWork(s,p,f,Math.floor(fraction*WORK_DAYS_PER_WEEK*32),actualPaid);paid.push(id);c.wages+=wage;effort+=fraction;}if(!f.outside&&!f.construction)recordAppointmentAssessment(s,p,'industry',f.id,fraction,wage,actualPaid);}
   f.weekly=forward?[forward.worker,...paid]:paid;f.weeklyEffort=effort+(forward?1:0);return effort;
 }
 function move(s,c,from,to,item,wanted,kind,details=null){
@@ -816,6 +817,9 @@ export function finishStapleRetail(s){
 }
 export function industryWeek(s){
   const d=s.industry;if(!d)return;
+  // Settle already-earned former obligations against actual facility cash
+  // before new operations. No former worker becomes present production.
+  for(const c of d.chains)for(const id of c.facilities)settleIndustrialFormerClaims(s,d.facilities[id],c);
   const primaryPlans=planProcessorPrimary(s);
   for(const c of d.chains){
     if(c.directSource){directSourceWeek(s,c,d.facilities[c.facilities[0]]);continue;}
@@ -825,7 +829,15 @@ export function industryWeek(s){
     if(forward){receipt(s,c,'forward raw delivery',carrier.name,processor.name,c.raw,forward.quantity,forward.materials,[carrier.owner,processor.owner,forward.worker],{order:forward.id});receipt(s,c,'forward order finished',processor.name,processor.name,forward.item,forward.quantity,forward.paid,[forward.worker,processor.owner],{order:forward.id});}
     const plan=primaryPlans.get(processor.id),primaryLimit=plan?.primaryLimit??PROCESSOR_PRIMARY_LIMIT;const desired=Math.max(0,Math.min(c.limit-((c.localRetail||c.businessInput?.item===c.main||c.durableRetail?.product===c.main?processor:s.region).stock[c.main]||0),primaryLimit));
     // The preexisting carrier inventory is delivered; newly sourced lots wait for the next weekly settlement.
-    const inbound=Math.min(Math.floor(pc*PROCESSOR_RAW_PER_WORKER),carrier.stock[c.raw]||0);
+    const paidCapacity=Math.floor(pc*PROCESSOR_RAW_PER_WORKER),legacyInbound=Math.min(paidCapacity,carrier.stock[c.raw]||0);
+    // Optional local staple reorder: consume held inputs first and buy only
+    // the unmet raw requirement of this actual paid shift. Forward orders
+    // have already settled through their own reservation and are unchanged.
+    const secondaryRoom=Math.max(0,PROCESSOR_SECONDARY_LIMIT-(processor.stock[c.goods[1]]||0));
+    const currentRawRequirement=Math.min(paidCapacity,desired+secondaryRoom);
+    const inbound=s.ordinaryStockAwareProcurement===true&&c.localRetail
+      ?Math.min(legacyInbound,Math.max(0,currentRawRequirement-(processor.stock[c.raw]||0)))
+      :legacyInbound;
     if(c.transportPolicy)carrierMove(s,c,carrier,carrier,processor,c.raw,inbound,'delivered');else move(s,c,carrier,processor,c.raw,inbound,'delivered');
     const raw=processor.stock[c.raw]||0;
     const n=Math.min(raw,Math.floor(pc*PROCESSOR_RAW_PER_WORKER),desired);

@@ -13,6 +13,7 @@ import { wardrobeDesign, wardrobeProducts, batchProducts } from './wardrobe.mjs'
 import { purchaseDurable } from './possessions.mjs';
 import { demandDefinition } from './industry-definitions.mjs';
 import {eligibleRepairOrders,performDurableRepair} from './durable-repair.mjs';
+import {beginMakerWork,recordMakerInput,recordMakerLabour,recordMakerOutput,visibleMakerOrigin,transferMakerOrigin} from './maker-provenance.mjs';
 
 const patterns = {
   footwear: {
@@ -289,6 +290,7 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
   for (const f of shops(s, item)) {
     if (f.closed) continue;
     const b = f.workshop;
+    beginMakerWork(s,f,d.input);
     f.weekly = [];
     f.weeklyEffort = 0;
     f.weeklyWeek = s.week;
@@ -333,6 +335,7 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
     if (item === 'footwear' && !source.stock.leather) source = s.region;
     if (source && !source.closed && source.stock[d.input] > 0 && lots > f.stock[d.input]) {
       const bought = trade(source, f, d.input, d.cost, lots - f.stock[d.input]);
+      recordMakerInput(s,f,d.input,source,bought,d.cost);
       receipt(
         s,
         chain,
@@ -363,6 +366,7 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
     b.wages += ledger.wages;
     for (const id of f.weekly) b.paid[id] = (b.paid[id] || 0) + s.people[id].lastLawfulPay.amount;
     if (f.footwear) f.footwear.wages += ledger.wages;
+    const priorCredit=b.credit||0,workers=recordMakerLabour(s,f);
     b.credit = (b.credit || 0) + ledger.wages * d.effort;
     const paidRepairs = ledger.wages >= d.rate && f.weekly.length ? repairs : [];
     const capacity = Math.floor((f.capacity-total(f)+f.stock[d.input]+paidRepairs.length)/d.yield);
@@ -384,6 +388,7 @@ export function operate(s, item, source, { wage, markIdleLawfulPay, chain, recei
           for(const repair of paidRepairs)performDurableRepair(s,f,repair,f.weekly,d.input);
         }
       }
+      recordMakerOutput(s,f,d.input,goods,{workers,priorCredit,weeklyWages:ledger.wages,effort:d.effort,plannedBatches:made,batchOrdinal:n+1,repairs:paidRepairs.length});
       for (const k of goods) {
         f.stock[k] = (f.stock[k] || 0) + 1;
         b.made++;
@@ -430,6 +435,7 @@ export function offers(s, p, coarse = false) {
       product,
       price: definition(s, product).price + b.ask - patterns[b.item].base,
       stock: f.stock[product] || 0,
+      ...(visibleMakerOrigin(s,f,product)?{makerOrigin:visibleMakerOrigin(s,f,product)}:{}),
     }));
   });
 }
@@ -454,6 +460,7 @@ export function order(s, p, q, wearer = p, coarse = false) {
     b = f.workshop,
     d = definition(s, q.product);
   const shoe = d.category === 'footwear';
+  beginMakerWork(s,f,patterns[b.item].input);
   const x = purchaseDurable(s, {
     payer: p,
     recipient: wearer,
@@ -468,6 +475,7 @@ export function order(s, p, q, wearer = p, coarse = false) {
       ? s.week + (wearer.age < 18 ? Math.ceil(d.serviceWeeks / 2) : d.serviceWeeks)
       : null,
   });
+  transferMakerOrigin(s,f,patterns[b.item].input,q.product,x);
   if (coarse) spend(s, p, visit);
   b.sold++;
   b.receipts += q.price;
@@ -496,6 +504,7 @@ export function order(s, p, q, wearer = p, coarse = false) {
     item: x.id,
     product: q.product,
     price: q.price,
+    ...(x.makerOrigin?{makerOrigin:{maker:x.makerOrigin.maker,madeWeek:x.makerOrigin.week,batch:x.makerOrigin.batch,unit:x.makerOrigin.unit}}:{}),
   };
   b.lastSale = receipt;
   if (!f.footwear) {
@@ -527,7 +536,7 @@ export function visitWorkshop(s, p, line, advance) {
     return {
       text:
         list
-          .map((q) => q.facility + ' ' + q.seller + ' · ' + q.product + ' ' + q.price + 'd × ' + q.stock)
+          .map((q) => q.facility + ' ' + q.seller + ' · ' + q.product + ' ' + q.price + 'd × ' + q.stock+(q.makerOrigin?' · next article made week '+q.makerOrigin.madeWeek:''))
           .join('\n') || 'No open workshops',
     };
   }

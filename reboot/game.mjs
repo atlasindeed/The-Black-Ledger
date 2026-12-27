@@ -280,7 +280,7 @@ function commerce(s) {
     if(!aggregateRegionalTextiles)region.stock.textiles = 0; // legacy aggregate external consumption
     const budget=Math.min(w.cash, raw * 200);
     const labor=s.clock?wardWorkers(s,i,raw,budget):{workers:[],wage:0};
-    const aggregateWages=pay(w,town,budget-labor.wage,"aggregate cooperative payroll");
+    const aggregateWages=pay(w,town,Math.min(w.cash,budget-labor.wage-(labor.earnedDutyBudgetApplied??0)),"aggregate cooperative payroll");
     // Preserve the original pre-play opening settlement; playable weeks use
     // exact funded portions rather than buying anonymous whole lots first.
     let meals;
@@ -291,7 +291,7 @@ function commerce(s) {
       meals={portions:food*50,namedConsumed:0,paid:0,customers:[],aggregateConsumed:food*50};
     }
     productionRecord(s,i,{raw,produced:raw,exported,...(s.clock?{domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})}:{}),aggregateWages,...labor,...meals});
-    settleWardFinance(w,s.week,{opening,inputCosts,exportReceipts,namedPayroll:labor.wage,aggregatePayroll:aggregateWages,rawLots:raw,exportedLots:exported,openingTextiles,domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})});
+    settleWardFinance(w,s.week,{opening,inputCosts,exportReceipts,namedPayroll:labor.wage,aggregatePayroll:aggregateWages,...(labor.earnedDutyPayroll?{earnedDutyPayroll:labor.earnedDutyPayroll,earnedDutyBudgetApplied:labor.earnedDutyBudgetApplied}:{}),rawLots:raw,exportedLots:exported,openingTextiles,domesticLots:domestic.lots,domesticReceipts:domestic.paid,...(domestic.denomination?{domesticAllotments:domestic.allotments,domesticUnitRemainder:domestic.denomination.closing}:{})});
   }
   settlePooledRegionalFood(s);
   if(aggregateRegionalTextiles)closeAggregateRegionalTextiles(s,aggregateRegionalTextiles);

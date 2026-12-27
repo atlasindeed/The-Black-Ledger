@@ -13,6 +13,10 @@ Voluntary engineering challenges. The linked issues track the current scope, cla
 
 Include the source revision, seed, horizon, Node/Godot version and commands in every report. Compare like-for-like runs and report conservation alongside other economic measurements. The [development status](docs/development-status.md) records the relevant measured outcomes for this branch.
 
+### Current simulator development reference
+
+See [simulation integration evidence](reboot/simulation-integrations-report.md) for the latest development experiments. For #22, trace actual receipts and funded orders rather than merely raising quotas; for #24, distinguish actual household sponsorship and purchase timing from lack of income; for #25, measure stock, paid wear/replacement and repair against the pinned comparison. Keep the issue's historical benchmark unchanged when reproducing its results.
+
 ## Available challenges
 
 | Priority | Claimable issue | Deliverable |

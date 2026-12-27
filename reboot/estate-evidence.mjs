@@ -38,3 +38,11 @@ export function probateRelationship(e,q){
   return 'other relation';
 }
 export const eligibleRelation=(e,q)=>['legal child','adopted child','current spouse','legal sibling'].includes(probateRelationship(e,q))&&!q.dead&&!q.departed&&(e.mode==='background'||!e.excluded.includes(q.id));
+
+// Control succession and the actual estate recipient can be different people.
+// Keep historic participant names from the settlement's own recorded facts.
+export function playerSuccessionText(successorName,recipientName,sameRecipient,custody){
+  if(sameRecipient)return successorName+" inherited the family estate and is now the player character";
+  const outcome=recipientName?"The estate settlement named "+recipientName+" as recipient":custody==='town'?"The unclaimed estate entered town custody":"No separate estate recipient was recorded";
+  return successorName+" is now the player character. "+outcome;
+}

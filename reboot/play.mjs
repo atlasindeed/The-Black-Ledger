@@ -329,7 +329,7 @@ for await (const line of rl) {
       );
     }
     console.log(
-      "Eligible adult heirs · " +
+      "Adult children eligible for player succession · " +
         (eligibleHeirs(s, me)
           .map((q) => q.name)
           .join(", ") || "none"),

@@ -32,7 +32,7 @@ npm run test:long
 npm run audit:century
 ```
 
-The held Engine240 reference passed 240 ordinary tests and a separate 200-year extended run. Dev is undergoing a behavior-preserving refactor; see the current architecture and development status for the exact gates. Reports: [shared clock](quarter-hour-report.md), [paid provision](lawful-food-corrected-report.md), [funded orders](funded-lawful-order-report.md), [civic eligibility](civic-closed-school-report.md). Economic stability remains a separate development goal.
+The [simulation integration report](simulation-integrations-report.md) records matched campaigns, actual wages and provision transactions, exact save continuations and focused test results. Separate historical reports cover the [shared clock](quarter-hour-report.md), [paid provision](lawful-food-corrected-report.md), [funded orders](funded-lawful-order-report.md) and [civic eligibility](civic-closed-school-report.md).
 
 The [Godot source preview](../presentation/release-preview/README.md) uses the same runtime. Start fresh or use the documented supported save workflow; the historical browser prototypes are not interchangeable with this campaign.
 

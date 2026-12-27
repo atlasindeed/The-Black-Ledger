@@ -1,3 +1,4 @@
+import {WARD_DUTY_RATE as WAGE,WARD_DUTY_FULL_UNITS as FULL_WORK_UNITS,recordWardDutyClaim,outstandingWardDutyClaims,prepareWardDutyClaims,creditWardDutyOrdinaryPayment,settleWardDutyClaims} from './ward-duty-claims.mjs';
 import {beginAggregateRegionalFood,quoteAggregateRegionalFood,recordAggregateRegionalFoodSale,deferAggregateRegionalFood,beginPooledRegionalFoodOrders,closePooledRegionalFoodOrders} from './aggregate-regional-food.mjs';
 import {recordDurableActivity} from './durable-use.mjs';
 import {directProvisionKin,directProvisionSponsor} from './provision-sponsorship.mjs';
@@ -14,7 +15,6 @@ import {event} from './actor-records.mjs';
 import {currentAppointmentNotice} from './appointment-notice.mjs';
 import {disposition} from './disposition.mjs';
 const alive=p=>!!p&&!p.dead&&!p.departed;
-const WAGE=6, FULL_WORK_UNITS=WORK_DAYS_PER_WEEK*32;
 export const wardScheduleKey=i=>'ward:'+i;
 const postedSlots=(s,i)=>{const last=s.wards[i]?.production?.last;return last?Math.min(Math.floor(last.raw),Math.floor((last.wage+last.aggregateWages)/WAGE)):0;};
 const priorDuty=(p,i,week)=>(p.wardWorkEarned?.week===week&&p.wardWorkEarned.ward===i?p.wardWorkEarned.units:0);
@@ -22,7 +22,7 @@ export function fundedWardVacancy(s,i,{settlement=false}={}){
  const w=s.wards[i],workedWeek=s.week-(settlement?1:0),last=w?.production?.last;
  if(!w||!last||last.week!==workedWeek)return false;
  const used=s.people.filter(p=>alive(p)&&(p.wardJob?.ward===i||priorDuty(p,i,workedWeek)>0)).length;
- return w.cash>=WAGE*(used+1)&&used<postedSlots(s,i);
+ return w.cash>=WAGE*(used+1)+(s.cooperativeEarnedDutyClaims?outstandingWardDutyClaims(w,workedWeek):0)&&used<postedSlots(s,i);
 }
 const localVacancy=(s,i)=>fundedWardVacancy(s,i);
 export function wardApplicationWindow(s,p,prior=null){
@@ -71,7 +71,7 @@ export function finishWardWork(s,p,activity){
  const start=activity.start,until=activity.until,t=timeOf(start);
  if(t.weekday>WORK_DAYS_PER_WEEK||t.dayUnit<32||t.dayUnit+(until-start)>64||until!==clockUnits(s)||until-start!==actionUnits('work'))return;
  const r=p.wardWorkEarned?.week===s.week?p.wardWorkEarned:{week:s.week,ward:i,units:0};if(r.ward!==i)return;
- r.units=Math.min(FULL_WORK_UNITS,r.units+until-start);p.wardWorkEarned=r;
+ r.units=Math.min(FULL_WORK_UNITS,r.units+until-start);p.wardWorkEarned=r;recordWardDutyClaim(s,p,i);
 }
 const eligible=p=>alive(p)&&p.age>=18&&p.age<65&&noOtherAppointment(p);
 function chooseWardWorkers(s,i,raw,budget){
@@ -87,6 +87,7 @@ export function seedWardJobs(s){
 }
 export function wardWorkers(s,i,raw,budget){
  const ward=s.wards[i],previous=s.week-1;
+ prepareWardDutyClaims(s,i);
  const former=s.people.filter(p=>alive(p)&&p.wardWorkEarned?.week===previous&&p.wardWorkEarned.ward===i&&p.wardJob?.ward!==i);
  const formerSlots=Math.min(raw,Math.floor(budget/WAGE),former.length);
  const chosen=chooseWardWorkers(s,i,raw-formerSlots,budget-formerSlots*WAGE);
@@ -104,10 +105,10 @@ export function wardWorkers(s,i,raw,budget){
   const units=p.rep||formerEmployee||newlyExplicit?(p.wardWorkEarned?.week===previous&&p.wardWorkEarned.ward===i?p.wardWorkEarned.units:0):Math.floor(FULL_WORK_UNITS*coarseAttendance(s,p,i));
   const amount=Math.floor(WAGE*Math.min(1,units/FULL_WORK_UNITS));
   if(p.wardJob?.ward===i){p.wardJob.wage=WAGE;p.wardJob.earned+=amount;}
-  if(amount>0){payNamedWage(s,ward,p,amount,'named cooperative payroll','cooperative',i);if(!p.rep&&!formerEmployee&&!newlyExplicit&&p.lastCommute?.week===s.week)recordDurableActivity(s,p,'work',units,{settlement:'ward:'+i});wage+=amount;paid.push(p.id);payroll.push({person:p.id,amount});}
+  if(amount>0){payNamedWage(s,ward,p,amount,'named cooperative payroll','cooperative',i);creditWardDutyOrdinaryPayment(s,i,p,amount);if(!p.rep&&!formerEmployee&&!newlyExplicit&&p.lastCommute?.week===s.week)recordDurableActivity(s,p,'work',units,{settlement:'ward:'+i});wage+=amount;paid.push(p.id);payroll.push({person:p.id,amount});}
   if(p.rep||formerEmployee||explicitAppointment)p.lastWardPay={week:s.week,ward:i,amount,units,fullWage:WAGE};
  }
- return {workers:paid,wage,...(chosen.some(p=>p.rep)||former.length?{appointments:chosen.map(p=>p.id),namedPayroll:payroll}:{})};
+ return {workers:paid,wage,...(chosen.some(p=>p.rep)||former.length?{appointments:chosen.map(p=>p.id),namedPayroll:payroll}:{}),...settleWardDutyClaims(s,i,budget-wage)};
 }
 const REGIONAL_PORTION_PRICE=4, LOCAL_PORTION_PRICE=3, PORTIONS_PER_LOT=50;
 export function initWardFood(s){
@@ -266,7 +267,7 @@ export function settleLateTransitProvision(s){
 }
 export function productionRecord(s,i,flow){
   const w=s.wards[i];w.production??={weeks:0,fibre:0,textiles:0,exported:0,food:0,namedWages:0,namedFood:0,foodPayments:0};const a=w.production;
-  a.weeks++;a.fibre+=flow.raw;a.textiles+=flow.produced;a.exported+=flow.exported;a.food+=flow.portions;a.namedWages+=flow.wage;a.namedFood+=flow.namedConsumed;a.foodPayments+=flow.paid;
+  a.weeks++;a.fibre+=flow.raw;a.textiles+=flow.produced;a.exported+=flow.exported;a.food+=flow.portions;a.namedWages+=flow.wage;if(flow.earnedDutyPayroll)a.earnedDutyPayroll=(a.earnedDutyPayroll||0)+flow.earnedDutyPayroll;a.namedFood+=flow.namedConsumed;a.foodPayments+=flow.paid;
   a.provision??={demand:0,localNamed:0,regionalNamed:0,localAggregate:0,regionalAggregate:0,unmetNamed:0,unmetAggregate:0};
   if(flow.localStaple!==undefined){a.provision.localStaple??=0;a.provision.paidStaple??=0;}
   if(flow.localOwnProvision!==undefined)a.provision.localOwnProvision??=0;
@@ -282,6 +283,8 @@ export function productionView(s,i){
   'Fibre acquired '+f.raw+' lots · textiles produced '+f.produced+' lots · exported '+f.exported+' lots',
   ...(f.domesticLots===undefined?[]:[f.domesticAllotments===undefined?'Local textile replacement '+f.domesticLots+' lots · actual household payment '+f.domesticReceipts+'d':'Local textile replacement '+f.domesticAllotments+' allotments · '+f.domesticLots+' opened lots · '+f.domesticUnitRemainder+' retained allotments · '+f.domesticReceipts+'d paid']),
   'Named wages '+f.wage+'d · aggregate wages '+f.aggregateWages+'d',
+  ...(f.earnedDutyPayroll?['Previously earned duty paid '+f.earnedDutyPayroll+'d']:[]),
+  ...(w.earnedDuty?.last?.outstanding?['Outstanding earned duty '+w.earnedDuty.last.outstanding+'d']:[]),
   'Named employees: '+f.workers.map(id=>'['+id+'] '+s.people[id]?.name).join(', '),
   'Food portions '+f.portions+' · named provisions '+f.namedConsumed+' · remaining aggregate consumption '+f.aggregateConsumed+' · real household spending '+f.paid+'d',
   ...(f.demand===undefined?[]:['Provision need '+f.demand+' · local '+(f.localNamed+f.localAggregate)+' · imported '+(f.regionalNamed+f.regionalAggregate)+' · unmet '+(f.unmetNamed+f.unmetAggregate)]),

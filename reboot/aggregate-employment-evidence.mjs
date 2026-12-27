@@ -27,15 +27,16 @@ export function cooperativeEmploymentEvidence(s,i){
  const roster={ward:i,name:w.name,nominalCooperativeRoster:w.workers,currentNamedCooperativeAppointments:namedCooperativeAppointments,currentNominalPooledRoster:Math.max(0,w.workers-namedCooperativeAppointments)};
  if(!f||!p||!whole(f.week)||f.week!==p.week||f.week>s.week)return {...roster,status:'unavailable',reason:'No matching dated physical and financial settlement'};
  if(!Array.isArray(p.workers))return {...roster,status:'unavailable',week:f.week,reason:'No recorded cooperative paid-worker identities'};
- const paidActors=p.workers,workLotCapacity=f.rawLots*WORKER_EQUIVALENTS_PER_LOT,plannedPayroll=f.rawLots*PLANNED_PAYROLL_PER_LOT,totalPaid=f.namedPayroll+f.aggregatePayroll;
- if(![f.rawLots,f.namedPayroll,f.aggregatePayroll,workLotCapacity,plannedPayroll,totalPaid].every(whole)||paidActors.some(id=>!whole(id)||!s.people[id])||new Set(paidActors).size!==paidActors.length||f.namedPayroll<paidActors.length||!!f.namedPayroll!==!!paidActors.length||
-  p.raw!==f.rawLots||p.produced!==f.rawLots||p.wage!==f.namedPayroll||p.aggregateWages!==f.aggregatePayroll||workLotCapacity>w.workers||totalPaid>plannedPayroll)
+ const paidActors=p.workers,workLotCapacity=f.rawLots*WORKER_EQUIVALENTS_PER_LOT,plannedPayroll=f.rawLots*PLANNED_PAYROLL_PER_LOT,earnedDutyPayroll=f.earnedDutyPayroll??0,dutyApplied=f.earnedDutyBudgetApplied??0,totalPaid=f.namedPayroll+f.aggregatePayroll+dutyApplied;
+ if(![f.rawLots,f.namedPayroll,f.aggregatePayroll,workLotCapacity,plannedPayroll,totalPaid,earnedDutyPayroll,dutyApplied].every(whole)||paidActors.some(id=>!whole(id)||!s.people[id])||new Set(paidActors).size!==paidActors.length||f.namedPayroll<paidActors.length||!!f.namedPayroll!==!!paidActors.length||
+  p.raw!==f.rawLots||p.produced!==f.rawLots||p.wage!==f.namedPayroll||p.aggregateWages!==f.aggregatePayroll||(p.earnedDutyPayroll??0)!==earnedDutyPayroll||(p.earnedDutyBudgetApplied??0)!==dutyApplied||dutyApplied>earnedDutyPayroll||earnedDutyPayroll&&(!Array.isArray(p.earnedDutyPayments)||p.earnedDutyPayments.some(x=>!x||![x.person,x.paid,x.applied].every(whole)||x.applied>x.paid)||sum(p.earnedDutyPayments,'paid')!==earnedDutyPayroll||sum(p.earnedDutyPayments,'applied')!==dutyApplied)||workLotCapacity>w.workers||totalPaid>plannedPayroll)
   return {...roster,status:'unreconciled',week:f.week,reason:'Physical input or paid wage witnesses disagree'};
  const food=foodRecord(p);
  return {...roster,status:'settled',week:f.week,rawLots:f.rawLots,physicalProductionCapacityEquivalents:workLotCapacity,productionCapacityGapEquivalents:w.workers-workLotCapacity,
-  plannedPayroll,actualNamedPayroll:f.namedPayroll,actualPooledPayroll:f.aggregatePayroll,actualTotalPayroll:totalPaid,productionPayrollGap:plannedPayroll-totalPaid,paidCooperativeWageEquivalents:totalPaid/POOLED_WAGE_EQUIVALENT,
+  plannedPayroll,actualNamedPayroll:f.namedPayroll+dutyApplied,actualPooledPayroll:f.aggregatePayroll,actualTotalPayroll:totalPaid,productionPayrollGap:plannedPayroll-totalPaid,paidCooperativeWageEquivalents:totalPaid/POOLED_WAGE_EQUIVALENT,
   pooledPaidWageEquivalents:f.aggregatePayroll/POOLED_WAGE_EQUIVALENT,nominalRosterLessPaidWageEquivalents:w.workers-totalPaid/POOLED_WAGE_EQUIVALENT,
   namedPaidCooperativeActors:[...paidActors],namedPaidCooperativeActorCount:paidActors.length,
+  ...(s.cooperativeEarnedDutyClaims||earnedDutyPayroll?{regularNamedPayroll:f.namedPayroll,earnedDutyPayroll,earnedDutyBudgetApplied:dutyApplied,earnedDutyPaidOutsideCurrentBudget:earnedDutyPayroll-dutyApplied,actualWardWageOutlay:f.namedPayroll+f.aggregatePayroll+earnedDutyPayroll,earnedDutyOutstanding:w.earnedDuty?.last?.week===f.week?w.earnedDuty.last.outstanding:0,priorEarnedDutyPayments:p.earnedDutyPayments??[]}:{}),
   ...(food?{food:{...food,pooledPayLessFoodOutlay:f.aggregatePayroll-food.paid,foodOutlayAbovePooledPay:Math.max(0,food.paid-f.aggregatePayroll)}}:{food:null})};
 }
 export function aggregateEmploymentEvidence(s,legacy){
@@ -46,6 +47,7 @@ export function aggregateEmploymentEvidence(s,legacy){
  const observedLivingNamedWageRecipients=week===null?null:s.people.filter(p=>alive(p)&&p.namedWageEvidence?.some(r=>r.week===week&&r.paid>0)).length;
  const totals=settled?Object.fromEntries(['nominalCooperativeRoster','currentNamedCooperativeAppointments','currentNominalPooledRoster','rawLots','physicalProductionCapacityEquivalents','productionCapacityGapEquivalents','plannedPayroll','actualNamedPayroll','actualPooledPayroll','actualTotalPayroll','productionPayrollGap','paidCooperativeWageEquivalents','pooledPaidWageEquivalents','nominalRosterLessPaidWageEquivalents'].map(k=>[k,sum(wards,k)])):null;
  if(totals){
+  if(s.cooperativeEarnedDutyClaims||wards.some(w=>w.earnedDutyPayroll))for(const k of ['regularNamedPayroll','earnedDutyPayroll','earnedDutyBudgetApplied','earnedDutyPaidOutsideCurrentBudget','actualWardWageOutlay','earnedDutyOutstanding'])totals[k]=wards.reduce((n,w)=>n+(w[k]??0),0);
   totals.namedPaidCooperativeActorCount=new Set(wards.flatMap(w=>w.namedPaidCooperativeActors)).size;
   totals.townLedgerPooledPayroll=datedLedger?datedLedger.received['aggregate cooperative payroll']??0:null;
   totals.townLedgerPooledPayrollReconciles=datedLedger?totals.townLedgerPooledPayroll===totals.actualPooledPayroll:null;

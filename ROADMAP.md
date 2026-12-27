@@ -18,11 +18,15 @@ Build a crime-first Victorian sandbox in one persistent city. Every person, ente
 
 | Order | Scope | Acceptance |
 |---|---|---|
-| 1 | Criminal economy and organizations | Diverse illicit businesses, shared markets, named livelihoods, independent disputes, leadership and succession; cross-system emergent scenario tests. |
-| 2 | Economic health and careers | Measure demand, firm viability, capital circulation, public institutions, funded work and household resources. |
-| 3 | Time, location, information and skills | Shared actor eligibility, actual attendance, finite transport, acquired facts, meaningful specialization and life transitions. |
-| 4 | Death, ownership and property | Persistent affected people, legal consequences, estates, title, construction, infrastructure and current known property conditions. |
-| 5 | Presentation and integration | Connected scene plates and a public city diagram already work. The Daybook supports a complete worked day. Expand native city geometry, contextual scenes and distribution. |
+| 1 | Economic circulation and firm viability | Funded household demand, actual wages, receipts, production and reserves; matched multi-seed and longer audits. |
+| 2 | Ordinary economy depth | Reusable industries, careers, services, actual attendance and finite transport. |
+| 3 | Criminal economy and organizations | Shared market and organizational rules, independent fictional disputes, leadership, knowledge and lasting consequences. |
+| 4 | Dynasty, ownership and property | Real title, estate and succession; paid construction and infrastructure; recorded city evolution. |
+| 5 | Presentation and integration | Connected scenes, observed actors, contextual interactions, accessibility, Windows launch and save verification. |
+
+The order follows dependencies. Independent verification and presentation can proceed in parallel.
+
+[Current simulator evidence](reboot/simulation-integrations-report.md) tracks the integrated experimental campaigns and the remaining economic gates.
 
 ## Acceptance standard
 

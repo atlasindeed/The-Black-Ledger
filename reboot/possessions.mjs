@@ -1,3 +1,4 @@
+import {verifyMakerProvenance} from './maker-provenance.mjs';
 import {verifyRepairHistory} from './durable-repair.mjs';
 import {durableUseDue,validateWearProfile,durableWearProfile,verifyDurableWear} from './durable-use.mjs';
 import {durableExpiry,durableReplacementDue} from './durable-lifecycle.mjs';
@@ -69,7 +70,7 @@ export function purchaseDurable(s,{payer,recipient=payer,seller,definition,price
  transfer(s,x,household?'household':'person',recipient.id,price);
  x.history.at(-1).owner=recipient.id;
  if(household)x.ward=home(recipient);
- if(old){x.replaced=old.id;retire(s,recipient,old);if(householdOld){(s.retiredPossessions.household??={})[old.id]={id:old.id,item:old.item,owner:old.owner,origin:old.origin,boughtWeek:old.boughtWeek,replaceWeek:old.replaceWeek??null,ward:old.ward,paid:old.paid,replacedBy:x.id,history:structuredClone(old.history)};}}
+ if(old){x.replaced=old.id;retire(s,recipient,old);if(householdOld){(s.retiredPossessions.household??={})[old.id]={id:old.id,item:old.item,owner:old.owner,origin:old.origin,boughtWeek:old.boughtWeek,replaceWeek:old.replaceWeek??null,ward:old.ward,paid:old.paid,...(old.makerOrigin?{makerOrigin:structuredClone(old.makerOrigin)}:{}),replacedBy:x.id,history:structuredClone(old.history)};}}
  (recipient.durables??=[]).push(x);
  if(wearNow)wear(recipient,x);
  return x;
@@ -100,6 +101,7 @@ export function possessionView(s,p){
  return items(p).map(x=>({id:x.id,label:x.label,kind:x.item,slot:x.slot,equipped:x.equipped,
   custody:x.type==='person'?'carried':x.type==='estate'?'estate custody':x.type==='repair'?'repair workshop custody':'household custody',
   ...(x.type==='person'?{}:{ward:x.ward,wardName:s.wards[x.ward]?.name??'Unknown'}),
+  ...(x.makerOrigin?{maker:x.makerOrigin.maker,madeWeek:x.makerOrigin.week}:{}),
   condition:x.replaceWeek!=null&&s.week>=x.replaceWeek||durableUseDue(s,x)?"worn":"serviceable",conditionPercent:garmentCondition(s,x),source:x.sellerName??"Earlier possession",variant:itemDesign(x).variant??x.item,material:itemDesign(x).material??null,fit:x.fit??null,comfort:itemDesign(x).comfort??null,warmth:itemDesign(x).warmth??null,formality:itemDesign(x).formality??null,
   canCollect:available&&x.type!=='person'&&!(x.type==='repair'&&p.repairRequest?.item===x.id)&&x.ward===p.locationWard&&carryingRemaining(p)>=durableVolume(x),
   canEquip:available&&x.type==='person'&&x.holder===p.id&&!!x.slot&&!x.equipped&&fitMatches(p,x)&&carryingRemaining(p)+durableVolume(x)>=displaced(p,x).reduce((n,y)=>n+durableVolume(y),0),
@@ -147,5 +149,5 @@ export function verifyPossessions(s){
   }
  }
  for(const [id,r] of Object.entries(s.retiredPossessions?.household??{})){if(id!==r.id||ids.has(id)||r.history?.at(-1)?.type!=='retired'||r.history.at(-1).id!==null||r.replacedBy===id||typeof r.replacedBy!=='string')throw Error('Invalid retired household possession');}
- return true;
+ return verifyMakerProvenance(s);
 }

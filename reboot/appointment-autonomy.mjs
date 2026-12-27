@@ -1,3 +1,4 @@
+import {industrialEarnedExitPreview} from './industrial-wage-claims.mjs';
 import {observedAppointmentNet} from './work-journey.mjs';
 // Opt-in ordinary employment decisions. A named worker reacts only to their
 // own actual dated work/pay assessment and visible local funded notice.
@@ -30,7 +31,7 @@ export function beginAppointmentJourney(s,p){
  const jobs=employmentRecords(s,p),j=jobs[0];if(jobs.length!==1||!j.active||!['transit','industry'].includes(j.kind))return false;
  // Industrial departure cannot yet settle accrued unpaid current-week work.
  // Respect that existing shared validator before starting a wasted journey.
- if(s.ordinaryNetAppointmentChoice===true&&j.kind==='industry'&&(p.schedule?.work?.[j.scheduleKey]||0)>0)return false;
+ if(s.ordinaryNetAppointmentChoice===true&&j.kind==='industry'&&(p.schedule?.work?.[j.scheduleKey]||0)>0&&!industrialEarnedExitPreview(s,p,s.industry.facilities[j.id]))return false;
  const rows=[s.week-1,s.week].map(week=>p.appointmentAssessments?.find(x=>x.week===week&&x.kind===j.kind&&x.employer===j.id));
  const existingZeroPay=rows.every(r=>r&&r.paid===0&&(r.due>0||r.attendance===0));
  if((!existingZeroPay&&!(s.ordinaryNetAppointmentChoice===true&&rows.every(r=>r&&r.paid>=0&&(r.paid>0||r.due>0||r.attendance===0))))||!(p.hungry||p.cash<16))return false;

@@ -41,8 +41,8 @@
           "name": "Heirs",
           "status": "verified",
           "scope": "Death, inherited holdings and generational continuity exist in the playable model.",
-          "evidence": "The century report traces living descendants and named businesses changing hands.",
-          "source": "../reboot/century-audit-report.md"
+          "evidence": "Actual ongoing estates retain purchased property and legal titles; paired disinheritance cases separate the playable adult descendant from the legal recipient. Voluntary departure must settle ordinary firm, industrial and route title. Exact save/replay.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "seeded-disposition",
@@ -57,8 +57,8 @@
           "name": "Personal gear",
           "status": "verified",
           "scope": "Stable physical item records, paid local stock-backed wardrobe variants, layered wearable slots, shared loose carrying space, title and estate custody.",
-          "evidence": "Ordinary Godot life bought two boot variants, waistcoat, belt and apron; equipped boot mesh material swapped using the same owned IDs. Named NPC purchase, estate collection and authored stock proven. Broader retail and garment silhouettes remain open. Optional nonfootwear actual NPC/player paid apron replacement after calendar expiry; prior worn item retained. Optional recorded equipped work/travel wear caused earlier paid footwear replacement in two 104-week runs; Optional actual staffed paid leather repairs preserve item ID, recorded wear and custody; Optional actual farm-hoe manufacture, finite paid local acquisition and selected lawful paid-work wear verified; other tools, autonomous repair and wider retail remain open.",
-          "source": "../reboot/evidence/ordinary-tool-lifecycle/REPORT.md"
+          "evidence": "Finite goods, paid lifecycle replacement and workshop repairs. Two matched 104-week continuations retire 344 actually replaced household vessels with unchanged sales, balances and wages. Optional maker histories trace 76 actual held workshop articles in two 13-week campaigns.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "local-counters",
@@ -78,8 +78,8 @@
           "name": "Funded named jobs",
           "status": "verified",
           "scope": "Named funded employment, acquired local offers, ordinary time-reserved work assignments, actual single wage and independently reviewed generic workplace events.",
-          "evidence": "Ordinary funded named roles and wage evidence. Voluntary omnibus exit/retirement, accrued paid work, observed local application, and dated private owner-approved/refused wages. Actual y60 2→6d manual offer, no forced replacement after opt-in. New full-world actual autonomous bargaining: 34 requests, 4 approvals, 4 refusals; route hungry person-weeks 474→434.",
-          "source": "../reboot/transit-employment-report.md"
+          "evidence": "Actual local funded appointments and earned work; optional resignation preserves 40 real former-worker liabilities (78d paid, 18d outstanding across two 26-week trials). Existing cooperative duty pays actual partial claims from employer cash; default state parity verified.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "chains",
@@ -95,8 +95,8 @@
           "status": "partial",
           "priority": 1,
           "scope": "Sustained funded demand, viable firms, capital circulation and meaningful fiscal responses in the same long-run audit. Cash concentration and buyer-use provenance are reported separately.",
-          "evidence": "Exact seed1853 century conserves 6,033,006d weekly; 101 annual checkpoints. Reopens 2,829→1,091 and Town cash +190,756d, but ordinary closures7→126, open firms30→19, cumulative missed provisions rise, municipal cash310d after loans. Actual named cash concentration and causal wage/food squeeze documented; welfare and viability remain partial.",
-          "source": "../reboot/evidence/century-f6f2514/README.md"
+          "evidence": "Two 104-week paired campaigns: hunger person-weeks 3,602→3,503 and 3,502→3,199; both experimental endpoints had 16 open firms. 6,033,006d conserved and quarter saves reopen exactly. Long-horizon firm, household and circulation viability remains partial.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "diversity",
@@ -161,8 +161,8 @@
           "name": "Named payroll",
           "status": "verified",
           "scope": "Actual named receipts across standing/casual commercial, industrial, construction, cooperative, public and omnibus wages.",
-          "evidence": "47,689 named transfers over 208 matched weekly states; separate actual 80d construction, 377 native. No wage-policy changes.",
-          "source": "../reboot/named-income-report.md"
+          "evidence": "Actual named wage and accrued-duty receipts date the person, employer, earned week and payment. Two actual ward playthroughs paid 2d obligations in funded 1d installments; industrial partial and unpaid claims persist. Nominal aggregate rosters and wage-equivalents are distinct.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "entitled-payroll-view",
@@ -222,8 +222,8 @@
           "name": "Operating transport",
           "status": "verified",
           "scope": "Named riders pay fares, workers receive pay, and owners can receive distributions.",
-          "evidence": "Actual named boardings debit finite seats and fares at start; return tickets use seats without duplicate fare; displaced journey evidence records real reservations; 261 native checks pass. Actual explicit current titleholder required for share transfer; no inferred opening owner, 52 default matched weeks exact.",
-          "source": "../reboot/transport-report.md"
+          "evidence": "Actual finite service seats, fares, named physical attendance and funded replacement hiring. Two 52-week integrated campaigns restore actual route capacity from 30/0 and 0/0 to 90/90 and 90/120; no seat added before replacement work. Household welfare varies by seed.",
+          "source": "../reboot/simulation-integrations-report.md"
         },
         {
           "id": "movement",
@@ -573,10 +573,10 @@
         "id": "economic-viability",
         "name": "Viable everyday economy",
         "status": "open",
-        "short": "Money reconciles; affordable necessities, durable employment and circulation remain mixed.",
-        "evidence": "The tested unified prototype conserves money, but the two-seed year-one histories report worse hunger than default; unattended tool and repair commerce remains incomplete. Real wages and market transactions are verified slices.",
+        "short": "Conserved currency; actual livelihoods and firm viability vary across matched policies.",
+        "evidence": "Two 104-week seed pairs conserved 6,033,006d and reopened exactly. Hungry-person-weeks 3,602→3,503 and 3,502→3,199; both experimental endpoints had 16 open firms. Real funded replacement hiring, late bakery transactions and earned wage claims are verified separately; wider viability remains open.",
         "acceptance": "Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.",
-        "source": "../reboot/evidence/unified-prototype/REPORT.md"
+        "source": "../reboot/simulation-integrations-report.md"
       },
       {
         "id": "crime-loop",

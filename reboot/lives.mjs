@@ -130,7 +130,7 @@ function newResident(s) {
   const p=immigration(s);if(p)initHealth(s,p);return p;
 }
 import {settleNotes,inheritNotes} from './private-credit.mjs';
-import {captureEstate,archiveEstate} from './estate-evidence.mjs';
+import {captureEstate,archiveEstate,playerSuccessionText} from './estate-evidence.mjs';
 import {inheritSavings,custodyUnclaimedSavings} from './savings.mjs';
 import {inheritPossessions} from './possessions.mjs';
 import {held,transfer} from "./custody.mjs";
@@ -192,7 +192,7 @@ export function death(s,p,cause) {
   else event(s,p.name+" died of "+cause+". Unclaimed personal estate placed in town custody.","estate",[p.id],{estate,titles,cause,custody:'town',unclaimedSavings});
   s.people[p.id]={id:p.id,name:p.name,gender:p.gender,givenName:p.givenName,surname:p.surname,birthSurname:p.birthSurname,marriages:p.marriages||[],age:Math.floor((p.health?.ageWeeks??p.age*52)/52),parents:p.parents||[],children:p.children||[],biologicalParents:p.biologicalParents||[],adopted:p.adopted||false,dead:s.week,cause,cash:0,debt:0,trust:p.trust||{},health:p.health,...(p.justiceCases?{justiceCases:p.justiceCases}:{}),...(p.incidentImpacts?{incidentImpacts:p.incidentImpacts}:{}),...(p.incidentArchive?{incidentArchive:p.incidentArchive}:{}),...(p.incidentSequence?{incidentSequence:p.incidentSequence}:{}),...(p.medicalReceipts?{medicalReceipts:p.medicalReceipts}:{}),excludedChildren:p.excludedChildren||[],estrangedFrom:p.estrangedFrom||[]};
   if(wasPlayer){
-    if(successor){s.playerId=successor.id;s.dynasty.push(successor.id);successor.residence??={kind:"unrecorded"};if(s.social)s.social.location="street";event(s,successor.name+" inherited the family estate and is now the player character","player succession",[p.id,successor.id],{cause});}
+    if(successor){s.playerId=successor.id;s.dynasty.push(successor.id);successor.residence??={kind:"unrecorded"};if(s.social)s.social.location="street";event(s,playerSuccessionText(successor.name,heir?.name,heir?.id===successor.id,unclaimed?'town':null),"player succession",[p.id,successor.id],{cause,playerSuccessor:successor.id,estateRecipient:heir?.id??null,...(unclaimed?{custody:'town'}:{})});}
     else{s.gameOver={week:s.week,player:p.id,cause};event(s,p.name+" died without a living adult child. The dynasty ended.","game over",[p.id],{cause});}
   }
 }

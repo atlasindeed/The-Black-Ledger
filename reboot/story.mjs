@@ -1,4 +1,5 @@
 import {propertyCards} from './property-cards.mjs';
+import {playerSuccessionText} from './estate-evidence.mjs';
 import { keyOf, inputs } from "./commerce.mjs";
 import {
   business,
@@ -473,6 +474,20 @@ export function describe(s, [week, raw, f]) {
           : "") +
         "."
       );
+    case "player succession": {
+      // Old structured events lacked the estate recipient, although some
+      // already have an exact archived settlement. Do not rewrite old saves
+      // or infer current title/name from a later world state.
+      if(!Object.hasOwn(f,'estateRecipient')){
+        const e=s.estateRegistry?.find(e=>e.subject.id===actor&&e.week===week&&e.settlement.playerSuccessor===other&&(f.unit==null||e.unit===f.unit));
+        if(e&&e.settlement.recipient!==other){
+          const successor=e.candidates.find(x=>x.id===other),recipient=e.candidates.find(x=>x.id===e.settlement.recipient);
+          if(successor&&(recipient||e.settlement.recipient==null))
+            return playerSuccessionText(successor.name,recipient?.name,false,e.settlement.custody)+".";
+        }
+      }
+      return expand(s,raw)+(/[.!?]$/.test(raw)?"":".");
+    }
     case "project":
     case "construction": {
       const kind = f.kindOfWork || raw.match(/completed (\w+) works/)?.[1];

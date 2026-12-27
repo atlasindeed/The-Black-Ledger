@@ -2,6 +2,22 @@
 
 [Home](../README.md) · [Roadmap](../ROADMAP.md) · [Development map](development-map.md) · [Bounties](../BOUNTIES.md)
 
+## Simulator development · 27 December 2026
+
+The integrated experimental profile combines finite transport, funded local appointments, regional food and textile supply, paid repairs and proprietor-authorized stock offers. It uses the same clock, custody and payment records as ordinary play.
+
+| Matched two-year campaign | Ordinary prototype | Integrated experimental |
+|---|---:|---:|
+| Seed 1851 hungry-person-weeks | 3,602 | 3,503 |
+| Seed 1853 hungry-person-weeks | 3,502 | 3,199 |
+| Currency throughout each campaign | 6,033,006d | 6,033,006d |
+
+Each campaign reopens from quarterly snapshots with exact continuation. Both experimental endpoints had 16 open firms. Household replacement and six missed affordable bakery purchases have direct transaction evidence; competing individual effects on livelihoods vary.
+
+Further development options preserve earned cooperative and industrial wages and trace finished workshop units to paid inputs and named labour. Actual two-seed industrial exit trials recorded 40 former-worker liabilities, with 78d paid and 18d still outstanding. Two provenance comparisons followed 76 purchased articles with the rest of the simulation state unchanged. Stock-aware procurement is separately selectable. Household departure now respects industrial and transport holdings, and the estate display distinguishes the actual legal recipient from the next playable descendant.
+
+[Simulation integration report](../reboot/simulation-integrations-report.md) · [Terminal campaign profiles](../reboot/README.md). The next release gate is combined economic viability and the exact current native regression.
+
 ## Opt-in native view
 
 [First-week evidence](../presentation/living/evidence/first-week/README.md) covers regular and casual employment on seed 1851. A choice at Cobb Bakery changes pay and legal exposure. Native and terminal replays agree on all four endings. Wider employer, seed and lifetime coverage remains open.
