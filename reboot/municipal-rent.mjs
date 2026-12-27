@@ -1,3 +1,4 @@
+import {municipalBudgetCharter,validMunicipalRentBudgetAuthority} from './municipal-budget-review.mjs';
 // Fictional reversible municipal appropriation of an existing rent/upkeep
 // stream. Firms are not charged an extra penny. Only actual rent received
 // by the existing town account may be appropriated; no invented tax base.
@@ -7,6 +8,7 @@ const RATE_NUMERATOR=1,RATE_DENOMINATOR=4,TERM=26;
 export function settleMunicipalRent(s){
  const g=s.government,p=g.rentPolicy;
  if(!s.clock||!p||s.week<p.effective||s.week>p.until)return null;
+ if((p.authority||p.caseId!=null||p.approvedBy)&&!validMunicipalRentBudgetAuthority(s,p))return null;
  const received=s.town.poolLedger?.pending?.received?.rent||0;
  const amount=Math.min(s.town.cash,Math.floor(received*RATE_NUMERATOR/RATE_DENOMINATOR));
  if(amount)pay(s.town,g,amount,'municipal rent appropriation');
@@ -15,6 +17,9 @@ export function settleMunicipalRent(s){
 }
 export function reviewMunicipalRent(s,reserve,treasury){
  const g=s.government;if(!s.clock||s.week%13!==0)return;
+ // Optional named charter is the exclusive authority for new rent law.
+ // Existing lawful legacy term may complete; no automatic renewal.
+ if(municipalBudgetCharter(s)){if(g.rentPolicy&&s.week>g.rentPolicy.until)delete g.rentPolicy;return;}
  if(g.rentPolicy&&s.week<g.rentPolicy.until)return;
  const prev=g.history.at(-1);
  const low=Number.isSafeInteger(prev?.treasury)&&prev.treasury<reserve&&treasury<reserve;

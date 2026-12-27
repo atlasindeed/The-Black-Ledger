@@ -768,12 +768,26 @@ export function outletPortfolioView(s,p){
  })};
 }
 
+// A proprietor may expand after its actual local outlets earned receipts and
+// reached a physical limit. A funded idle stall is not evidence for a second
+// allocation of capital. No permanent firm cap or change to manual title rights.
+export function localOutletExpansionReview(s,p,ward){
+ const existing=outlets(s).filter(f=>!f.closed&&f.owner===p.id&&f.shares?.[p.id]>0&&f.ward===ward);
+ const branches=existing.map(f=>{const a=f.outlet,r=a.previousExpansionPeriod;
+  const paidDemand=!!r&&r.week===s.week-1&&r.sold>0&&r.paidWork&&r.receipts>0;
+  const full=paidDemand&&(r.remainingUnits<2||r.stock+r.shipments>=f.capacity);
+  return {facility:f.id,observedWeek:r?.week??null,paidSold:r?.sold??0,paidWork:!!r?.paidWork,remainingUnits:r?.remainingUnits??null,stock:r?.stock??null,shipments:r?.shipments??null,full:!!full};
+ });
+ return {week:s.week,ward,branches,expand:branches.every(b=>b.full)};
+}
+
 // Coarse founders observe their own ward's public paid-import settlement.
 // A new neighboring firm may absorb part of that forecast before the next
 // shopping week. This is a forecast, not a guaranteed sale or a firm cap.
 function initOutlets(s){
  if(!s.clock)return;
  const wards=s.wards.map((w,i)=>({i,demand:outletDemand(s,i),travel:wardRoundTripUnits(MARKET_WARD,i)})).filter(w=>w.i!==MARKET_WARD&&w.demand>0&&Number.isFinite(w.travel)).sort((a,b)=>b.demand-a.demand||a.travel-b.travel||a.i-b.i);
+ let assumedSupply=s.ordinaryOutletPortfolioReview===true?(s.outletSupplyBulletin?.goods||[]).reduce((n,x)=>n+x.quantity,0):Infinity;
  const applicationUnits=actionUnits('openstall');
  if(budget(['sleep','work','work','eat','prepare','shop',applicationUnits])>UNITS_PER_DAY)return;
  const enterpriseInterest=p=>{if(s.ordinaryProprietorChoice)return householdBusinessBudget(s,p).risk;const r=new Rng(p.personalitySeed??p.id+813);r.next();return p.traits?.greed??r.next();};
@@ -784,9 +798,14 @@ function initOutlets(s){
   for(const founder of candidates){
    if(Math.min(OUTLET_LOAD,residual)*(STAPLE_PRICE-OUTLET_WHOLESALE)<=6)break;
    if(!surveyWholesale(s,founder,w.i))continue;
-   const available=observedSupply(s,founder),forecast=Math.min(OUTLET_LOAD,residual,available);
+   const available=observedSupply(s,founder),forecast=Math.min(OUTLET_LOAD,residual,available,assumedSupply);
    if(forecast*(STAPLE_PRICE-OUTLET_WHOLESALE)<=6)continue;
    const existing=outlets(s).find(f=>f.closed&&f.outlet.dormantSince!=null&&f.owner===founder.id&&f.shares[founder.id]===100&&f.ward===w.i);
+   if(s.ordinaryOutletPortfolioReview===true){
+    const review=localOutletExpansionReview(s,founder,w.i);
+    founder.lastOutletExpansionReview=review;
+    if(!review.expand)continue;
+   }
    let preference=null;
    if(s.ordinaryProprietorChoice){
     const offer={kind:existing?'reopen local staple outlet':'found local staple outlet',ward:w.i,demandWeek:s.week-1,supplyWeek:founder.outletWholesaleObservation.week,paidUnits:w.demand,offeredUnits:available,forecastUnits:forecast,capital:existing?Math.max(0,OUTLET_CAPITAL-existing.cash):OUTLET_CAPITAL,margin:STAPLE_PRICE-OUTLET_WHOLESALE,payroll:6};
@@ -798,6 +817,7 @@ function initOutlets(s){
    if(preference){founder.lastOrdinaryInvestmentDecision={...preference,facility:f.id,personalAfter:founder.cash,facilityAfter:f.cash};f.outlet.lastProprietorDecision=founder.lastOrdinaryInvestmentDecision;}
    f.outlet[existing?'reopeningTime':'foundingTime']={week:s.week,day:6,start:24+founder.outletSurveyTime.units,units:applicationUnits,ward:w.i};f.outlet.forecast={week:s.week-1,paidImportDemand:w.demand,observedSupply:available,observedWeek:s.week,projectedSales:forecast};
    residual-=OUTLET_LOAD;
+   if(s.ordinaryOutletPortfolioReview===true)assumedSupply-=forecast;
   }
  }
 }
@@ -805,6 +825,10 @@ const countStock=f=>Object.values(f.stock).reduce((n,v)=>n+v,0);
 function outletWeek(s,f){
  const a=f.outlet;
  if(a.householdReserve){const held=a.householdReserve,r=s.people[held.owner]?.sourceProvisionRequest;if(r?.kind==='outlet'&&r.status==='allocated'&&r.requestedUnit===held.requestUnit){r.status='released';r.endedWeek=s.week;}delete a.householdReserve;}
+ if(s.ordinaryOutletPortfolioReview===true){
+  const paidWork=a.openForWeek===s.week-1&&a.lastWork?.week===s.week-1&&a.lastWork.wage>0&&a.lastWork.availableUnits>0;
+  a.previousExpansionPeriod={week:s.week-1,sold:a.soldThisWeek,receipts:STAPLE_PRICE*a.soldThisWeek,paidWork,remainingUnits:a.remainingUnits,stock:countStock(f),shipments:a.inTransit.reduce((n,x)=>n+x.quantity,0)};
+ }
  const previousDemand=outletDemand(s,f.ward)+a.soldThisWeek;a.soldThisWeek=0;a.openForWeek=null;a.remainingUnits=0;f.weekly=[];f.weeklyEffort=0;
  // Already paid, physically dispatched stock arrives regardless of the
  // subsequent shop closure; no new retail sale or procurement while closed.

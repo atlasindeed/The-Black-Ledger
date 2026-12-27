@@ -1,3 +1,4 @@
+import {MUNICIPAL_RENT_BUDGET,municipalRentBudgetAvailable,municipalRentBudgetProposal,approveMunicipalRentBudget} from './municipal-budget-review.mjs';
 import {CENTRAL_APPROACH_POLICY,centralApproachSponsor,centralApproachPublicProposal,approveCentralApproach} from './central-approach.mjs';
 // Optional fictional civic charter. A filed local public case is not a law.
 // Two independently appointed office holders must consent in actual review
@@ -18,7 +19,7 @@ const available=(s,p)=>alive(p)&&s.people[p.id]===p&&p.age>=18&&!p.sick&&!(p.res
 const session=s=>{const t=timeOf(clockUnits(s));return s.week%13===12&&t.weekday===6&&t.dayUnit>=24&&t.dayUnit<68;};
 const lawFor=(s,c)=>board(s)?.proclamations.find(x=>x.id===c?.proclamation);
 const stageFor=(s,c)=>open(c,s.week)?'proposal':c?.status==='approved'&&c.kind===CENTRAL_APPROACH_POLICY&&s.centralApproach?.id===c.permit&&s.centralApproach.status==='approved'?'permit-notice':c?.status==='approved'&&lawFor(s,c)?.reviewWeek===s.week&&!lawFor(s,c)?.review?'scheduled-review':null;
-const proposal=(s,c)=>({id:c.id,kind:c.kind,requester:c.requester,filedWeek:c.filedWeek,revision:c.revision,expiresWeek:c.expiresWeek,stage:stageFor(s,c),...(c.kind===CENTRAL_APPROACH_POLICY?{approach:centralApproachPublicProposal(s,c),...(c.permit?{permit:c.permit}:{}),scope:'private central approach right and paid work'}:{scope:'ordinary local operating net; same 4% rate; six complete future fiscal periods'})});
+const proposal=(s,c)=>({id:c.id,kind:c.kind,requester:c.requester,filedWeek:c.filedWeek,revision:c.revision,expiresWeek:c.expiresWeek,stage:stageFor(s,c),...(c.kind===CENTRAL_APPROACH_POLICY?{approach:centralApproachPublicProposal(s,c),...(c.permit?{permit:c.permit}:{}),scope:'private central approach right and paid work'}:c.kind===MUNICIPAL_RENT_BUDGET?{budget:municipalRentBudgetProposal(s),scope:'finite appropriation of actual collected municipal rent; no new rates charged to firms'}:{scope:'ordinary local operating net; same 4% rate; six complete future fiscal periods'})});
 export const CIVIC_POLICY_ACTIONS=new Set(['readpolicy','reviewpolicy']);
 function publicEvidence(s){
  const g=s.government,l=g.poolLedger,p=g.publicSalaryLiability;
@@ -28,16 +29,18 @@ function publicEvidence(s){
   observedEarnedSalary:comparable?p.earned:null,observedRecurringReceipts:comparable?recurring:null,comparable,recordsSince:comparable?p.firstWeek:null};
 }
 export function fileCivicPolicy(s,p,line,advance){
- const [cmd,kind,arg,extra]=line.trim().split(/\s+/),approach=kind===CENTRAL_APPROACH_POLICY;
- if(!enabled(s)||cmd!=='filepolicy'||extra||kind!==POLICY&&!approach||kind===POLICY&&arg!=null||approach&&(!s.centralApproachWorks||!/^\d+$/.test(arg??'')))throw Error('No enabled civic policy charter; choose a supported public case');
+ const [cmd,kind,arg,extra]=line.trim().split(/\s+/),approach=kind===CENTRAL_APPROACH_POLICY,budgetCase=kind===MUNICIPAL_RENT_BUDGET;
+ if(!enabled(s)||cmd!=='filepolicy'||extra||kind!==POLICY&&!approach&&!budgetCase||(kind===POLICY||budgetCase)&&arg!=null||budgetCase&&!municipalRentBudgetAvailable(s)||approach&&(!s.centralApproachWorks||!/^\d+$/.test(arg??'')))throw Error('No enabled civic policy charter; choose a supported public case');
+ if(budgetCase&&!municipalRentBudgetProposal(s).valid)throw Error('Need a recorded public service shortfall with actual collected rent');
  const sponsor=approach?centralApproachSponsor(s,p,Number(arg)):null;
  if(approach&&(!sponsor||s.centralApproach))throw Error('Need actual controlling owner and funded central bridge for the proposed approach right');
  const existing=board(s);
- if(existing?.cases.some(c=>open(c,s.week)&&c.kind===kind)||!approach&&existing?.proclamations.some(x=>x.kind===POLICY&&x.until>=s.week))throw Error('This civic proposal already has a review');
+ if(existing?.cases.some(c=>open(c,s.week)&&c.kind===kind)||kind===POLICY&&existing?.proclamations.some(x=>x.kind===POLICY&&x.until>=s.week))throw Error('This civic proposal already has a review');
  const q=visitDesk(s,p,advance);
  const d=s.government.civicPolicyDocket??={nextId:1,cases:[],proclamations:[]};
- if(d.cases.some(c=>open(c,s.week)&&c.kind===kind)||!approach&&d.proclamations.some(x=>x.kind===POLICY&&x.until>=s.week))throw Error('This civic proposal is already under review');
+ if(d.cases.some(c=>open(c,s.week)&&c.kind===kind)||kind===POLICY&&d.proclamations.some(x=>x.kind===POLICY&&x.until>=s.week))throw Error('This civic proposal is already under review');
  if(approach&&(!centralApproachSponsor(s,p,sponsor.firm)||s.centralApproach))throw Error('The central approach sponsor changed during filing');
+ if(budgetCase&&!municipalRentBudgetProposal(s).valid)throw Error('The recorded municipal budget changed during filing');
  const c={id:d.nextId++,kind,status:'pending',revision:1,requester:p.id,clerk:q.id,filedWeek:s.week,filedUnit:clockUnits(s),ward:CITY_HALL,expiresWeek:s.week+26,filingPublicEvidence:publicEvidence(s),reviews:[],...(approach?{firm:sponsor.firm,bridgeContract:sponsor.bridgeContract}:{})};
  d.cases.push(c);p.lastCivicPolicyPetition={caseId:c.id,week:s.week,unit:c.filedUnit,clerk:q.id};
  event(s,approach?'A central approach right application was accepted by the public clerk':'An ordinary civic policy case was accepted by the public clerk','civic policy filing',[p.id,q.id],{caseId:c.id,policyKind:kind,unit:c.filedUnit});
@@ -75,6 +78,12 @@ function resolve(s,c,stage){
   event(s,'Named council reviewed the current finite ordinary tax proclamation','civic policy term review',law.review.reviewedBy,{caseId:c.id,proclamation:law.id,recommendation:law.review.recommendation,until:law.until});
   return;
  }
+ if(c.kind===MUNICIPAL_RENT_BUDGET){
+  const law=reviews.filter(x=>x.vote==='approve').length>=SEATS?approveMunicipalRentBudget(s,c,reviews):null;
+  if(law){board(s).proclamations.push(law);c.status='approved';c.proclamation=law.id;event(s,'Named council approved finite appropriation of actual received rent','civic policy proclamation',law.approvedBy,{caseId:c.id,proclamation:law.id,effectiveWeek:law.effectiveWeek,until:law.until});}
+  else c.status=reviews.some(x=>x.vote==='refuse')?'refused':'deferred';
+  c.resolvedWeek=s.week;c.resolvedUnit=clockUnits(s);return;
+ }
  if(c.kind===CENTRAL_APPROACH_POLICY){
   const permit=reviews.filter(x=>x.vote==='approve').length>=SEATS?approveCentralApproach(s,c,reviews):null;
   if(permit){c.status='approved';c.permit=permit.id;event(s,'Named council approved a local privately funded central approach right','civic approach permit',permit.approvedBy,{caseId:c.id,permit:permit.id,firm:c.firm});}
@@ -97,7 +106,7 @@ export function finishCivicPolicy(s,p,a){
  if(a.action==='readpolicy'){const n={...proposal(s,c),evidence:publicEvidence(s)};p.knownCivicPolicyCase=n;return n;}
  const n=p.knownCivicPolicyCase;
  if(a.action!=='reviewpolicy'||a.stage==='permit-notice'||!councilor(s,p)||!session(s)||n?.id!==c.id||n.revision!==c.revision||n.stage!==stageFor(s,c)||n.evidence.week!==s.week||c.reviews.some(x=>x.actor===p.id&&x.week===s.week))return null;
- const r={caseId:c.id,actor:p.id,role:'councilor',week:s.week,start:a.start,unit:a.until,stage:a.stage,vote:a.vote,evidence:structuredClone(n.evidence),...(c.kind===CENTRAL_APPROACH_POLICY?{approach:structuredClone(n.approach)}:{})};
+ const r={caseId:c.id,actor:p.id,role:'councilor',week:s.week,start:a.start,unit:a.until,stage:a.stage,vote:a.vote,evidence:structuredClone(n.evidence),...(c.kind===CENTRAL_APPROACH_POLICY?{approach:structuredClone(n.approach)}:c.kind===MUNICIPAL_RENT_BUDGET?{budget:structuredClone(n.budget)}:{})};
  c.reviews.push(r);p.lastCivicPolicyReview=r;
  event(s,'A named councilor reviewed the actual local public policy case','civic policy review',[p.id],{caseId:c.id,vote:r.vote,unit:r.unit});resolve(s,c,a.stage);return r;
 }
@@ -105,6 +114,7 @@ export function finishCivicPolicy(s,p,a){
 // a privileged census of private firms. This is a fictional charter choice.
 export function civicReviewVote(p,notice){
  const e=notice.evidence,d=disposition(p),stewardship=(d.tastes.savings+(1-d.traits.sloth)+d.traits.pride)/3;
+ if(notice.kind===MUNICIPAL_RENT_BUDGET){if(!notice.budget?.valid)return stewardship<.35?'refuse':'defer';return stewardship>=.55?'approve':stewardship>=.35?'defer':'refuse';}
  if(notice.kind===CENTRAL_APPROACH_POLICY){const a=notice.approach;if(!a?.valid||a.publicExpense!==0||a.permitPrice<=0)return 'refuse';return stewardship>=.55?'approve':stewardship>=.35?'defer':'refuse';}
  const need=(e.recordedOutstanding??0)>0||e.treasury<e.reserve||e.comparable&&e.observedEarnedSalary>e.observedRecurringReceipts;
  if(!need)return stewardship<.35?'refuse':'defer';

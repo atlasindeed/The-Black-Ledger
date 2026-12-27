@@ -316,3 +316,18 @@ The complete local development-map, native simulator and connected-client regres
 Four actual 104-week campaigns on seeds 1851 and 1853 compared the existing integrated profile against seven explicitly selected options. Both feature-off complete annual states and next-week hashes matched the previous reviewed profile exactly. All four held 6,033,006d and exact yearly save/replay. With the seven selected, cumulative hunger fell 2,510→2,422 and 2,317→2,191; paid industrial person-weeks changed 7,641→7,679 and 8,215→7,816. Open firms at year two changed 17→16 and 15→18, closures 15→19 and 28→43. The options have measurable activity and costs, but the mixed economic outcomes do not justify changing the default campaign. The separately named options are available to fresh campaign authors for further testing.
 
 The separately enabled long-observer suite also passed both cases, including identical direct versus resumed annual records, closure events and saved state.
+
+
+## Municipal budget review
+
+The optional municipal-budget-review campaign experiment uses the existing civic authority and rent appropriation mechanism. An actual council must approve a 26-week term from recorded receipts and real budget evidence; the approved law applies only to future settlement, and existing legacy terms remain intact. Two independent councils deferred; a third approved and the first qualifying settlement moved 45d of actual 182d Town rent receipts. No new charge, tax or currency was introduced. Historical authority is validated at payment. The findings remain separate from overall fiscal viability.
+
+## Existing provision outlet capacity and investment appraisal
+
+The actual year-28 city had 458 provision outlet records, 413 open, and 384 open outlets with no lifetime sale, retaining 23,004d. Repeated local founder entry used the same residual wholesale bulletin even while the same owner had idle existing stalls. The selectable outlet-portfolio-review experiment budgets projected new supply against the one actual public notice and requires real paid sales plus exhausted physical service or storage capacity in the existing open local portfolio before autonomous expansion. It does not cap ownership or remove voluntary manual investment. On the actual year-20 world, the next 26 weeks reduced new outlets from 27 to 1 and never-sold idle capital from 11,760d to 10,200d, preserving paid wages, cumulative hunger (488 resident-weeks), and actual final hunger (15); physical cumulative sales were 44,593 versus 44,588. Both runs conserved currency and reproduced exact saved continuation.
+
+## Optional investment and budget reviews: matched acceptance
+
+Exact runtime fingerprint `b0b8b02ffe4c8ebed187cb0c8ad280a11976158fc37e743a67be0dde06e7ec4f` passed 725 engine checks, 41 connected-client checks, six map checks and both separately enabled long-observer tests. The combined focused suite passed 16/16. The four actual 104-week runs with the previous seven selections and all nine now available preserved all 6,033,006d and exact annual continuation; seven-selection states and next-week hashes are identical to the preceding reviewed source for both seeds.
+
+With all nine selected, compared with the previous seven-selection runs, provision outlets fell 32→20 and 33→21, while actual outlet sales rose 6,275→7,160 and 6,342→7,349. Never-sold open outlets fell 10→1 and 10→0. Paid industrial person-weeks rose 7,679→8,281 and 7,816→8,402, while cumulative hunger increased 2,422→2,468 and 2,191→2,359. This is useful productive restructuring, not a general economic resolution. Both new experiments remain explicitly selectable.

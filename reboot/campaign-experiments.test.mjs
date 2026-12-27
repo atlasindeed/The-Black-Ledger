@@ -26,7 +26,7 @@ test('named experiment selection validates distinct selections, dependencies and
 });
 test('actual terminal and fresh prototype launcher select same persistent add-ons, resume retains actual state',()=>{
  const d=mkdtempSync(join(tmpdir(),'ledger-experiments-'));try{
-  const add=['standing-firm-wages','corporate-custody','venture-expansion','daytime-provision','posted-work-offers','central-approach-works','coproduct-allocation','exterior-bid-review','municipal-tenure','route-restart','ward-household-wallets','reopening-evidence','recorded-enterprise-obligations'];
+  const add=['standing-firm-wages','corporate-custody','venture-expansion','daytime-provision','posted-work-offers','central-approach-works','coproduct-allocation','exterior-bid-review','municipal-tenure','route-restart','ward-household-wallets','reopening-evidence','municipal-budget-review','outlet-portfolio-review','recorded-enterprise-obligations'];
   const switches=add.flatMap(id=>['--experiment',id]);
   const p=join(d,'a.save'),q=join(d,'b.save');
   const a=run(cli,['--integrated-experimental','--seed','1853',p,...switches]);assert.equal(a.status,0,a.stderr);
