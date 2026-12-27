@@ -190,7 +190,7 @@
           "name": "Public finances",
           "status": "verified",
           "scope": "Separate finite government accounts, funded taxes, salaries and conditional credit.",
-          "evidence": "Finite treasury, conditional loans, funded salaries and geographic accounts reconcile. Actual 36 financing overassessments (272d) diagnosed; shared journal now excludes capital, retains ordinary tax and levy. Actual optional independent named council case, finite prospective tax proclamation and expiry verified; default unchanged.",
+          "evidence": "Finite treasury, conditional loans, funded salaries and geographic accounts reconcile. Actual 36 financing overassessments (272d) diagnosed; shared journal now excludes capital, retains ordinary tax and levy. Actual optional independent named council case, finite prospective tax proclamation and expiry verified; default unchanged. Named council budget option records two actual deferrals and one prospective approved rent appropriation, with no additional tax.",
           "source": "../reboot/capital-tax-report.md"
         },
         {
@@ -361,7 +361,7 @@
           "name": "Independent businesses",
           "status": "partial",
           "scope": "Enterprises can enter and exit based on opportunity rather than a lifetime branch cap.",
-          "evidence": "Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial. Optional prior input evidence lets an owner defer another unsupported reopening; long viability remains unresolved.",
+          "evidence": "Definition-only family industries use existing kinship and funded registered sites; actual controller can voluntarily commission expansion through same owner/actor gate. Broad independent founding viability remains partial. Optional prior input evidence lets an owner defer another unsupported reopening; long viability remains unresolved. A mature voluntary portfolio review reduces new provision outlets 27 to 1 with essentially unchanged actual sales and wages.",
           "source": "../reboot/simulation-integrations-report.md"
         },
         {
@@ -557,8 +557,8 @@
   ],
   "readiness": {
     "stage": "Playable prototype — not release-ready",
-    "basis": "28bdfca54e4605a7e4ce0788fc2afd0f96a597f2",
-    "summary": "The reviewed simulator has a natural 62-year adult succession, paired 20-year core audit, and seven optional two-year policies tested on two seeds. Economic viability, divergent careers and graphical release remain open.",
+    "basis": "8021cef7eb5a86ed7766963b2ee29668345d6e06",
+    "summary": "Reviewed simulator has natural 62-year adult succession, exact core economy audit and measured optional investment, tenure, transport and budget policies. Economic viability, divergent careers and graphical release remain open.",
     "gates": [
       {
         "id": "opening-week",
@@ -574,7 +574,7 @@
         "name": "Viable everyday economy",
         "status": "open",
         "short": "Twenty-year exact comparison: less hunger, fewer paid industrial weeks and more closures.",
-        "evidence": "The corrected V3 core and optional seven-policy comparisons conserve all currency and replay every recorded annual state. Household access, paid work and closure outcomes are mixed; recurring funded trade and operating survivability remain open.",
+        "evidence": "A mature matched trial eliminates 26 redundant new outlets while preserving nearly identical sales, wages and household hunger. Two-year combined options improve paid labor but increase cumulative hunger; sustained funded livelihoods remain open.",
         "acceptance": "Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.",
         "source": "../reboot/simulation-integrations-report.md"
       },
@@ -610,7 +610,7 @@
         "name": "Desktop release & onboarding",
         "status": "open",
         "short": "Linux native checks pass; Windows launch, packaged play and user experience remain unverified.",
-        "evidence": "Reviewed Linux source passes 721 engine and 41 connected-client checks, six map checks and both separate long-observer cases. Windows packaging and user-facing release remain open.",
+        "evidence": "Reviewed Linux source passes 725 engine and 41 connected-client checks, six map checks and both long-observer cases. Windows packaging and user-facing release remain open.",
         "acceptance": "Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.",
         "source": "../ROADMAP.md"
       }

@@ -1,5 +1,17 @@
 # Release verification
 
+## Reviewed investment and budget decisions · 27 December 2026
+
+Reviewed source [8021cef](https://github.com/atlasindeed/The-Black-Ledger/tree/8021cef7eb5a86ed7766963b2ee29668345d6e06) passes 725 native engine checks, 41 connected-client checks, six development-map checks and both separately enabled long-observer tests. Four actual 104-week campaigns on two seeds reproduce annual state and next-week hashes; the prior seven-selection states are unchanged when the two added options are not selected. All money reconciles.
+
+The observed year-28 world had 384 still-open provision outlets with no lifetime sale and 23,004d tied up in them. The existing founder review overlooked earlier idle branches. The optional portfolio review uses actual prior paid service and physical capacity before autonomous expansion. From the same year-20 save, the next 26 weeks reduced new outlets from 27 to 1, preserved 1,560d of working cash and produced nearly identical physical sales (1,178 versus 1,173), identical paid outlet wages (858d) and hungry resident-weeks (488). No numeric firm cap or prohibition on manual investment was added.
+
+[![Matched outlet portfolio evidence](provision-outlet-portfolio-trial.png)](provision-outlet-portfolio-trial.png)
+
+The optional named municipal review retains the existing actual rent share and requires real named council approval for a finite future term. Two councils deferred; a third independently approved and the first eligible settlement transferred 45d from 182d of actual rent. No new tax was charged.
+
+The nine-option two-year comparisons also improved actual paid outlet sales and industrial attendance, but cumulative hunger was higher than with the preceding seven-option profiles. These options remain selectable; ordinary campaign defaults and the viability gate are unchanged. [Structured verification](simulator-investment-2026-12-27.json) · [Implementation evidence](../reboot/simulation-integrations-report.md).
+
 ## Reviewed optional simulator integrations · 27 December 2026
 
 Reviewed source [28bdfca](https://github.com/atlasindeed/The-Black-Ledger/tree/28bdfca54e4605a7e4ce0788fc2afd0f96a597f2): Linux local regression passed 721 engine checks, 41 connected-client checks, six development-map checks, and both separately enabled long-observer cases. The original ordinary suite skips only that explicitly selected long case. Exact year-one and year-two state and continuation replay passed for both seeds with seven additional policies enabled and separately disabled; both disabled runs match the prior reviewed profile.
