@@ -1,3 +1,4 @@
+import {retailPremiseOffers,claimRetailPremise,releaseRetailPremise,payRetailRent,retailLeaseQuote} from './retail-premises.mjs';
 import {chooseAssortmentOffer,recordAssortmentPeriod} from './storefront-assortment.mjs';
 import {openingEstablishmentSizes,allocateCapacity,stageFacilities,openingMarket,rankNetworkSuppliers} from './establishment-priors.mjs';
 import {currentIndustrialHiringOffer,industrialNoticeRate,industrialPlannedPayroll,acceptIndustrialHiringOffer} from './industrial-hiring-offer.mjs';
@@ -687,7 +688,7 @@ function surveyWholesale(s,p,ward){
 export function openStapleOutlet(s,p,ward=p.locationWard??homeWard(s,p)){
  if(!s.clock||!canFoundOutlet(p)||p.cash<OUTLET_CAPITAL||!observedSupply(s,p)||ward===MARKET_WARD||!s.wards[ward]||!outletDemand(s,ward)||!Number.isFinite(wardRoundTripUnits(MARKET_WARD,ward))||(p.locationWard??homeWard(s,p))!==ward)throw Error('Need a funded local proprietor, published ward demand, a current wholesale notice and actual local presence');
  const f={id:s.industry.facilities.length,chain:'staple-outlet',stage:2,ward,name:p.surname+' Provision Cart and Stall',role:'cart and market worker',outside:false,owner:p.id,shares:{[p.id]:100},offered:0,capacityWorkers:1,capacity:OUTLET_STOCK,cash:0,stock:{},workers:[],weekly:[],closed:false,outlet:{localRetail:true,openingCapital:OUTLET_CAPITAL,founder:p.id,opened:s.week,purchased:0,arrived:0,sold:0,soldThisWeek:0,materialsPaid:0,wages:0,receipts:0,dividends:0,taxes:0,workerUnits:0,usedUnits:0,workByPerson:{},remainingUnits:0,openForWeek:null,inTransit:[],byGood:{}}};
- pay(p,f,OUTLET_CAPITAL,'outlet private capital');s.industry.facilities.push(f);event(s,p.name+' funded a neighborhood provision cart and stall','outlet founding',[p.id],{facility:f.id,ward,capital:OUTLET_CAPITAL,demand:outletDemand(s,ward)});return f;
+ pay(p,f,OUTLET_CAPITAL,'outlet private capital');s.industry.facilities.push(f);if(s.ordinaryRetailPremises===true)f.outlet.streetDistrict={ward,anchor:'ward:'+ward+':junction',kind:'itinerant provision cart'};event(s,p.name+' funded a neighborhood provision cart and stall','outlet founding',[p.id],{facility:f.id,ward,capital:OUTLET_CAPITAL,demand:outletDemand(s,ward)});return f;
 }
 // Empty, unfunded outlets are suspended only after repeated real failed
 // operating weeks. Existing title, funds, receipts and history remain intact.
@@ -703,6 +704,7 @@ export function reviewOutletDormancy(s,f){
  const released=[...f.workers];
  for(const id of released)clearEmploymentPointer(s.people[id],'industry',f.id);
  f.workers=[];delete f.missedCommutes;f.closed=true;
+ if(s.ordinaryRetailPremises===true&&a.site)releaseRetailPremise(s,f);
  a.dormantSince=s.week;a.dormancyReason='four empty, unfunded operating weeks';
  event(s,f.name+' suspended empty unfunded operations','outlet dormancy',[f.owner,...released.filter(id=>id!==f.owner)],{facility:f.id,ward:f.ward,unfundedWeeks:a.dormancyObservation.count,released});
  return true;
@@ -793,7 +795,7 @@ function fundCoarseOutletPayroll(s){
 export function reopenStapleOutlet(s,p,f){
  const {eligible,cost:needed}=outletReopeningQuote(s,p,f),a=f?.outlet;
  if(!eligible)throw Error('Need the local sole dormant outlet owner, actual recapitalization and observed demand/supply');
- pay(p,f,needed,'outlet recapitalization');a.recapitalized=(a.recapitalized||0)+needed;a.reopenedWeek=s.week;a.reopenings=(a.reopenings||0)+1;delete a.dormantSince;delete a.dormancyObservation;delete a.dormancyReason;f.closed=false;
+ pay(p,f,needed,'outlet recapitalization');if(s.ordinaryRetailPremises===true)a.streetDistrict??={ward:f.ward,anchor:'ward:'+f.ward+':junction',kind:'itinerant provision cart'};a.recapitalized=(a.recapitalized||0)+needed;a.reopenedWeek=s.week;a.reopenings=(a.reopenings||0)+1;delete a.dormantSince;delete a.dormancyObservation;delete a.dormancyReason;f.closed=false;
  event(s,p.name+' recapitalized their existing provision stall','outlet reopening',[p.id],{facility:f.id,ward:f.ward,capital:needed});
  return f;
 }
@@ -815,7 +817,7 @@ export function outletPortfolioView(s,p){
   let payrollBlock=ended?'The current life has ended.':'';
   if(payroll.eligible&&!payrollBlock)try{prepareOutletPayroll(s,{...p,schedule:p.schedule?{...p.schedule}:undefined},'fundstall '+f.id);}catch(e){payrollBlock=e.message;}
   return {id:f.id,name:f.name,ward:f.ward,wardName:s.wards[f.ward]?.name??'Unknown district',share:f.shares[p.id],proprietor:f.owner===p.id,
-   cash:f.cash,stock:Object.values(f.stock).reduce((n,v)=>n+v,0),...(s.ordinaryStorefrontAssortments?{products:Object.entries(a.byGood).map(([item,r])=>({item,stock:f.stock[item]||0,inTransit:a.inTransit.filter(x=>x.item===item).reduce((n,x)=>n+x.quantity,0),sold:r.sold,purchased:r.purchased,observed:a.assortment?.observed[item]||0}))}:{}),shipments:a.inTransit.reduce((n,x)=>n+x.quantity,0),workers:f.workers.length,status,
+   cash:f.cash,...(s.ordinaryRetailPremises===true?{premises:a.site??null,streetDistrict:a.streetDistrict??null,weeklyRent:a.rent??null,rentPaid:a.rentPaid||0,leaseAvailable:retailLeaseQuote(s,p,f).eligible}:{}),stock:Object.values(f.stock).reduce((n,v)=>n+v,0),...(s.ordinaryStorefrontAssortments?{products:Object.entries(a.byGood).map(([item,r])=>({item,stock:f.stock[item]||0,inTransit:a.inTransit.filter(x=>x.item===item).reduce((n,x)=>n+x.quantity,0),sold:r.sold,purchased:r.purchased,observed:a.assortment?.observed[item]||0}))}:{}),shipments:a.inTransit.reduce((n,x)=>n+x.quantity,0),workers:f.workers.length,status,
    titleWeek:a.opened,dormantSince:a.dormantSince??null,reopenedWeek:a.reopenedWeek??null,reopenings:a.reopenings||0,
    reopening:{...quote,available:quote.eligible&&!actorBlock,reason:quote.reason||actorBlock,durationUnits:actionUnits('reopenstall')},
    payrollFunding:{...payroll,available:payroll.eligible&&!payrollBlock,reason:payroll.reason||payrollBlock,durationUnits:actionUnits('fundstall')}};
@@ -890,6 +892,7 @@ function outletWeek(s,f){
  // subsequent shop closure; no new retail sale or procurement while closed.
  const pending=[],delivered=[];for(const shipment of a.inTransit){if(shipment.arrives>s.week){pending.push(shipment);continue;}if(countStock(f)+shipment.quantity>f.capacity)throw Error('Outlet transit capacity violated');f.stock[shipment.item]=(f.stock[shipment.item]||0)+shipment.quantity;a.arrived+=shipment.quantity;a.byGood[shipment.item].arrived+=shipment.quantity;delivered.push(shipment);markForwardArrival(s,f,shipment);const c=s.industry.chains.find(c=>c.goods.includes(shipment.item));receipt(s,c,'outlet delivery',s.industry.facilities[shipment.from].name,f.name,shipment.item,shipment.quantity,0,shipment.workers,{dispatchWeek:shipment.departed,arrivalWeek:s.week,ward:f.ward});}a.inTransit=pending;
  markIdleLawfulPay(s,f);
+ if(s.ordinaryRetailPremises===true&&a.site&&!f.closed&&!payRetailRent(s,f))return;
  if(f.closed||(!previousDemand&&!delivered.some(q=>q.mobileWard!=null))||f.cash<6)return;
  const available=()=>localStapleOffers(s,MARKET_WARD).filter(x=>!x.f.outlet&&x.item!=='milk');
  const ready=readyForwardOrder(s,f);if(!countStock(f)&&!available().length&&!ready)return;
@@ -954,6 +957,22 @@ export function planMobileOutletDispatches(s){
   if(sent){a.inTransit.push(...batches.values());a.lastWork.tripUnits+=round;a.lastWork.handlingUnits+=sent*2;a.remainingUnits-=round+sent*2;a.usedUnits+=round+sent*2;committed.add(target.ward);a.lastMobileDispatch={week:s.week,ward:target.ward,quantity:sent,tripUnits:round,workers:[...f.weekly],paidDemand:target.regional};}
  }
 }
+export function leaseOrdinaryOutlet(s,p,f){
+ const q=retailLeaseQuote(s,p,f);if(!q.eligible)throw Error(q.reason);
+ const site=claimRetailPremise(s,f,q.offer);
+ event(s,p.name+' leased a fixed neighborhood shop after actual paid cart demand','retail premises lease',[p.id],{facility:f.id,site:site.id,ward:f.ward,rent:q.offer.rent,forecast:q.forecast,reserve:q.reserve,unmet:q.unmet});
+ return site;
+}
+function reviewFixedRetailLeases(s){
+ if(s.ordinaryRetailPremises!==true)return;
+ for(const f of outlets(s)){
+  const p=s.people[f.owner],a=f.outlet;if(!p||p.rep||p.id===s.playerId||!canFoundOutlet(p)||p.outletLeaseTime?.week===s.week||p.outletSurveyTime?.week===s.week||p.schedule?.current)continue;
+  const q=retailLeaseQuote(s,p,f);if(!q.eligible||budget(['sleep','work','work','eat','prepare','shop',actionUnits('leaseoutlet')])>UNITS_PER_DAY)continue;
+  const pref=ordinaryInvestmentPreference(s,p,{kind:'retail lease',ward:f.ward,demandWeek:s.week-1,supplyWeek:s.week,paidUnits:q.forecast,offeredUnits:q.forecast,forecastUnits:q.forecast,capital:0,margin:STAPLE_PRICE-OUTLET_WHOLESALE,payroll:q.wage+q.offer.rent});
+  if(!pref.invest)continue;
+  p.outletLeaseTime={week:s.week,day:6,start:24,units:actionUnits('leaseoutlet'),ward:f.ward};leaseOrdinaryOutlet(s,p,f);
+ }
+}
 export function finishStapleRetail(s){
  if(!s.clock||!s.industry)return;
  // Existing periodic appetite is explicitly elective, one extra serving at
@@ -961,6 +980,7 @@ export function finishStapleRetail(s){
  for(const ward of s.wards.keys())settleWardElectiveStaples(s,ward);
  if(s.ordinaryMobileOutletVisits===true){planMobileOutletDispatches(s);publishWholesale(s);}
  for(const c of s.industry.chains.filter(c=>c.localRetail))for(const f of stageFacilities(s,c,'processor')){spoilStaples(s,c,f);dividend(s,f);}
+ reviewFixedRetailLeases(s);
  for(const f of s.industry.facilities.filter(f=>f.outlet&&!f.closed))dividend(s,f);
 }
 function settleIndustryHouseholds(s,c,h,localWorkshops){

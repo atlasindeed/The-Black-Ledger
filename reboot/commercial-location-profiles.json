@@ -1,0 +1,18 @@
+{
+  "neighborhood-provisions": {
+    "clientele": "households", "templates": ["commercial_row","commercial_corner","chamfer_corner","grocery_small","grocery_large","bakery_brick"],
+    "role": "ordinary daily groceries and household staples"
+  },
+  "clothier": {
+    "clientele": "households", "templates": ["commercial_row","commercial_corner","chamfer_corner","grocery_small","grocery_large","exchange_parapet"],
+    "role": "clothing, shoes and household goods"
+  },
+  "workplace-supplier": {
+    "clientele": "workplaces", "templates": ["commercial_row","commercial_corner","chamfer_corner","warehouse","grocery_small"],
+    "role": "work goods and ordinary employee services"
+  },
+  "freight-hub": {
+    "clientele": "freight", "templates": ["warehouse","sawtooth_works","commercial_corner"],
+    "role": "storage, connections and carrier handling"
+  }
+}

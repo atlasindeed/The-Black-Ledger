@@ -199,6 +199,10 @@ func _draw():
   draw_circle(center,7 if here else 4,Color("486b58") if here else INK)
   if chosen:draw_arc(center,12,0,TAU,40,Color("a55e36"),2,true)
   line_text(center+Vector2(-40,-20),w.name,INK,15)
+  var carts=packet.get("retailMarkers",[]).filter(func(m):return int(m.ward)==int(w.id))
+  if not carts.is_empty():
+   draw_circle(center+Vector2(17,12),8,Color("934f29"))
+   line_text(center+Vector2(13,16),str(carts.size()),PAPER,11)
  draw_rect(Rect2(950,92,312,650),Color("17282e"))
  line_text(Vector2(966,126),"YOUR CURRENT WARD",GOLD,16)
  var location=packet.wards.filter(func(w):return int(w.id)==int(packet.ward))
@@ -218,6 +222,11 @@ func _draw():
  else:line_text(Vector2(966,272),"Select a plot or ward",PAPER,17)
  line_text(Vector2(966,347),"REMEMBERED PUBLIC SIGNS",GOLD,15)
  var y=376
+ var nearby_carts=packet.get("retailMarkers",[]).filter(func(m):return int(m.ward)==selected_ward)
+ if not nearby_carts.is_empty():
+  line_text(Vector2(966,y),"%d working street carts"%nearby_carts.size(),PAPER,16)
+  line_text(Vector2(966,y+22),"District traders · no fixed shop",GOLD,13)
+  y+=45
  for sign in packet.remembered:
   if int(sign.ward)!=selected_ward:continue
   line_text(Vector2(966,y),sign.name,PAPER,17)

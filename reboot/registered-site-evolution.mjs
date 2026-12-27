@@ -13,6 +13,8 @@ export function registeredSiteEvolutionFrame(s){
  const sites=[...uniqueMap(s.propertySites.sites,'site').values()].sort((a,b)=>a.id.localeCompare(b.id));
  const rows=sites.map(site=>{
   const occupant=site.occupant==null?null:firms.get(site.occupant);
+  const facility=s.ordinaryRetailPremises===true&&site.workshop!=null?s.industry.facilities[site.workshop]:null;
+  if(facility&&(facility.closed||s.wards[facility.ward]?.name!==site.ward||(!(facility.outlet?.site===site.id)&&!(facility.workshop?.site===site.id))||occupant))throw Error('Inconsistent occupied industry premise '+site.id);
   if(site.occupant!=null&&(!occupant||occupant.closed||occupant.ward!==site.ward))
    throw Error('Inconsistent occupied site '+site.id);
   const prior=site.priorFirm==null?null:firms.get(site.priorFirm);
@@ -28,9 +30,10 @@ export function registeredSiteEvolutionFrame(s){
   if(!Number.isInteger(site.revision)||site.revision<0||start<1)throw Error('Invalid site history '+site.id);
   return {siteId:site.id,buildingId:site.buildingId,ward:site.ward,slot:site.slot,
    level:site.level,revision:site.revision,
-   status:occupant?'operating-registered':retained?'vacant-retained-title':
+   status:occupant||facility?'operating-registered':retained?'vacant-retained-title':
       prior?'vacant-prior-firm-no-current-title':'vacant-no-prior-firm',
    occupant:occupant?{id:occupant.id,name:occupant.name,market:occupant.market}:null,
+   ...(facility?{facilityOccupant:{id:facility.id,name:facility.name,market:facility.outlet?'provisions':facility.workshop.item}}:{}),
    priorFirmId:site.priorFirm??null,retainedFirmId:retained?prior.id:null,
    project:site.project?clone(site.project):null,
    geometry:linked?{status:'authored-candidate-linked',template:plot.template,center:clone(plot.center),
@@ -71,10 +74,10 @@ export function registeredSiteEvolutionSequence(observations){
    histories.set(r.siteId,h);
    if(prev&&!prior.has(r.siteId))comparison.newlyObservedSiteIds.push(r.siteId);
    const p=prior.get(r.siteId);
-   if(p&&(p.status!==r.status||p.occupant?.id!==r.occupant?.id||p.retainedFirmId!==r.retainedFirmId||
+   if(p&&(p.status!==r.status||p.occupant?.id!==r.occupant?.id||p.facilityOccupant?.id!==r.facilityOccupant?.id||p.retainedFirmId!==r.retainedFirmId||
       p.level!==r.level||JSON.stringify(p.project)!==JSON.stringify(r.project)))
-    comparison.observedChanges.push({siteId:r.siteId,from:{status:p.status,firmId:p.occupant?.id??null,
-      retainedFirmId:p.retainedFirmId,level:p.level,project:p.project},to:{status:r.status,firmId:r.occupant?.id??null,
+    comparison.observedChanges.push({siteId:r.siteId,from:{status:p.status,firmId:p.occupant?.id??null,...(p.facilityOccupant?{facilityId:p.facilityOccupant.id}:{}),
+      retainedFirmId:p.retainedFirmId,level:p.level,project:p.project},to:{status:r.status,firmId:r.occupant?.id??null,...(r.facilityOccupant?{facilityId:r.facilityOccupant.id}:{}),
       retainedFirmId:r.retainedFirmId,level:r.level,project:r.project}});
    prior.delete(r.siteId);
   }

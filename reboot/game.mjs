@@ -64,7 +64,7 @@ import {usesLocalApplication,prepareLocalApplication} from './local-firm-applica
 import {prepareIndustrialApplication} from './industrial-application.mjs';
 import {prepareIndustrialHiringOffer} from './industrial-hiring-offer.mjs';
 import { initCivic,civicWeek,publicStudy,publicApply,publicResign,civicPetition,LOCAL_TRAINING_COMMANDS,prepareLocalTraining } from './civic.mjs';
-import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, investIndustry, buyFootwear, buyWardrobe, settleCityFootwear, prepareLawfulIndustry, lawfulIndustryPaid, applyLawfulJob, resignLawfulJob, finishStapleRetail, openStapleOutlet,reopenStapleOutlet,sourceRetentionRequest,commitSourceRetention } from './industry.mjs';
+import { initIndustry, industryWeek, exchangeShipment, settleNamedRetail, investIndustry, buyFootwear, buyWardrobe, settleCityFootwear, prepareLawfulIndustry, lawfulIndustryPaid, applyLawfulJob, resignLawfulJob, finishStapleRetail, openStapleOutlet,leaseOrdinaryOutlet,reopenStapleOutlet,sourceRetentionRequest,commitSourceRetention } from './industry.mjs';
 import {settleWardFinance} from './ward-finance.mjs';
 import {capitalBalances} from './ledger-accounts.mjs';
 import {enablePoolLedger} from './pool-ledger.mjs';
@@ -1191,6 +1191,7 @@ function actCore(s, line) {
   if(participants.some(id=>id!==p.id&&isOccupied(s.people[id],clockUnits(s))))throw Error('A participant is occupied with another action');
   if(cmd==='buybread'){if(extra)throw Error('buybread [portions]');buyBread(s,p,arg==null?1:n);}
   else if(cmd==='reopenstall'){if(!/^\d+$/.test(arg??'')||extra)throw Error('Choose a dormant outlet ID');reopenStapleOutlet(s,p,s.industry.facilities[n]);}
+  else if(cmd==='leaseoutlet'){if(!/^\d+$/.test(arg??'')||extra)throw Error('Choose an existing outlet ID');leaseOrdinaryOutlet(s,p,s.industry.facilities[n]);}
   else if(cmd==='openstall'){if(arg)throw Error('openstall at your current ward');openStapleOutlet(s,p);}
   else if(cmd==='buyprovision'){if(extra)throw Error('buyprovision [ITEM]');buyStaple(s,p,arg||null);}
   else if(cmd==='takeprovision'){if(!/^\d+$/.test(arg??'')||!extra||line.trim().split(/\s+/).length!==3)throw Error('takeprovision FACILITY ITEM');collectOwnProvision(s,p,n,extra);}
