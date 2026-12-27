@@ -557,7 +557,7 @@
   ],
   "readiness": {
     "stage": "Playable prototype \u2014 not release-ready",
-    "basis": "028d131dd37db4e534bdab75e407c315b97423b3",
+    "basis": "083bd692a8ad49093740b333993ec6bd7c2a3461",
     "summary": "Reviewed simulator has a natural 62-year adult succession, matched 50-year core audit, measured optional investment and reciprocal employment and funded source-hiring and wage-offer policies, and connected saved-campaign and reservation replay. Sustained paid work, crime agency and graphical release remain open.",
     "gates": [
       {
@@ -601,7 +601,7 @@
         "name": "Connected scene experience",
         "status": "open",
         "short": "Selected venues and counters work; broader interactions, keyboard access and performance remain open.",
-        "evidence": "Observed people, a staffed counter, registered frontage and a paid building are connected to the real world. The registered view binds 50 of 65 opening plots; fifteen remain unbound. The waterfront is illustrative and the relief view is opt-in. A scheduled shift shortcut matches eleven actual ticks and both seven-day endings.",
+        "evidence": "Observed people, a staffed counter, registered frontage and a paid building are connected to the real world. The registered view binds 50 of 65 opening plots; fifteen remain unbound. The waterfront is illustrative and the relief view is opt-in. A scheduled shift shortcut matches eleven actual ticks and both seven-day endings. Actual local tool purchase, selection and clearing use the same terminal actions in native Daybook.",
         "acceptance": "A single canonical Daybook/scene/map client exposes the representative playable actions, accessible navigation, meaningful scene transitions and reusable art without requiring a one-to-one rendered city.",
         "source": "../presentation/living/evidence/relief-pass/README.md"
       },
@@ -610,7 +610,7 @@
         "name": "Desktop release & onboarding",
         "status": "open",
         "short": "Linux native checks pass; Windows launch, packaged play and user experience remain unverified.",
-        "evidence": "Reviewed Linux source passes 731 engine and 44 connected-client checks, six map checks and both long-observer cases. The twelve-option saved campaign and exact reservation replay open in Godot 4.8. Windows packaging and user-facing release remain open.",
+        "evidence": "Reviewed Linux source passes 731 engine and 46 connected-client checks, six map checks and both long-observer cases. The twelve-option saved campaign and exact reservation replay open in Godot 4.8. Windows packaging and user-facing release remain open. Two fresh 104-week controls match prior exact saves; actual tool client controls tested.",
         "acceptance": "Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.",
         "source": "../ROADMAP.md"
       }
