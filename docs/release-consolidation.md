@@ -1,5 +1,13 @@
 # Release verification
 
+## Reviewed industrial wage offers · 27 December 2026
+
+Reviewed source [3a99108](https://github.com/atlasindeed/The-Black-Ledger/tree/3a991082fbe7eb991e0f69982a263b5510fb4b93) passes 729 native engine checks, 41 connected-client checks, six development-map checks and both separately enabled long-observer cases. Godot 4.8 opened the actual eleven-option year-two campaign without changing its saved state.
+
+A local owner at the mature Market Dairy Works independently posted a funded 7d opening from 64d of real trading receipts. A cooperative worker receiving 6d independently accepted it and subsequently earned 7d through week 2354. The initial trial also exposed a repeated choice loop: a zero-penny opening settlement at a new 6d cooperative made a 3d offer appear superior. From the same actual week-53 save, the refined comparison retains the cooperative appointment and its six consecutive actual 6d payrolls; the old comparison produced two low-wage transfers and two resignations. Both runs replay exactly.
+
+Two 104-week matched comparisons retain all money and exact annual continuation. seed 1851: hunger 2,468→2,525, paid industrial resident-weeks 8,253→8,093, closures 18→23, reopenings 7→9; seed 1853: hunger 2,244→2,233, paid industrial resident-weeks 8,533→8,413, closures 35→36, reopenings 22→23. The ten-option comparison arms reproduce the preceding reviewed states byte-for-byte. The added closure events in seed 1851 comprise four penalty-loss events and one no-receipts event; seed 1853 has four fewer no-receipts events, two more penalty-loss events and three more operating-deficit events. These event categories do not establish a single causal chain from wage offers. The wage option remains selectable; its results are not a reason to change default economic policy. [Structured wage evidence](simulator-wage-2026-12-27.json).
+
 ## Reviewed reciprocal industrial employment · 27 December 2026
 
 Reviewed source [83da1c3](https://github.com/atlasindeed/The-Black-Ledger/tree/83da1c39ed60ddf7ecbcf1728db31d60c1129af8) passes 727 native engine checks, 41 connected-client checks, six development-map checks and both separately enabled long-observer cases. An actual Godot 4.8 import opened the existing ten-option year-two campaign without changing its complete saved state.

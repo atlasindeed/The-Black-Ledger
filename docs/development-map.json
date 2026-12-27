@@ -121,7 +121,7 @@
           "name": "Funded recovery",
           "status": "verified",
           "scope": "Funded means-tested broad and persistent-need relief, actual staffed desk requests, and earned owner distributions.",
-          "evidence": "Three matched two-year runs reduce cumulative named missed provisions 4,947→3,512, 5,133→3,563 and 4,795→3,220. Endpoint hunger is mixed; no invented money or immediate grant.",
+          "evidence": "Three matched two-year runs reduce cumulative named missed provisions 4,947\u21923,512, 5,133\u21923,563 and 4,795\u21923,220. Endpoint hunger is mixed; no invented money or immediate grant.",
           "source": "../reboot/third-foundation-report.md"
         },
         {
@@ -137,8 +137,8 @@
           "name": "Reachable lawful jobs",
           "status": "verified",
           "scope": "Actual named employment, local funded vacancies, timed application/resignation, paid attendance and voluntary transitions from documented unpaid roles.",
-          "evidence": "Actual two named unpaid workers physically visit, resign unreachable or unfunded appointments, observe and apply at real local funded cooperative. First incomplete week0d; next four paid 6d each, both fed; controls remained unpaid/hungry. Shared exact player/NPC action. Optional protected autonomy 260 matched weeks, 151 actual choices, 150 surviving retained, one death, no unexplained loss; mixed aggregate welfare, default unchanged. Optional reciprocal applications let an actual cooperative worker accept a locally observed industrial vacancy in four quarters, preserve the former earned duty and receive later actual wages.",
-          "source": "../reboot/evidence/voluntary-job-exit/ROOT-REPORT.md"
+          "evidence": "Actual two named unpaid workers physically visit, resign unreachable or unfunded appointments, observe and apply at real local funded cooperative. First incomplete week0d; next four paid 6d each, both fed; controls remained unpaid/hungry. Shared exact player/NPC action. Optional protected autonomy 260 matched weeks, 151 actual choices, 150 surviving retained, one death, no unexplained loss; mixed aggregate welfare, default unchanged. Optional reciprocal applications let an actual cooperative worker accept a locally observed industrial vacancy in four quarters, preserve the former earned duty and receive later actual wages. Funded owner offers and independent wage acceptance preserve actual payroll; an opening-period comparison fix prevents repeated low-wage transfers.",
+          "source": "../docs/development-status.md"
         },
         {
           "id": "footwear",
@@ -153,7 +153,7 @@
           "name": "Shift costs",
           "status": "verified",
           "scope": "Accumulate all actually paid same-week shift expenses before computing operating surplus and distributions.",
-          "evidence": "Ordinary two bakery shifts pay 25d; old cost retained only13d. Actual net92→80d and dividend73→64d; exact midweek reload and 104 unchanged unattended weekly hashes. Attendance reform remains open.",
+          "evidence": "Ordinary two bakery shifts pay 25d; old cost retained only13d. Actual net92\u219280d and dividend73\u219264d; exact midweek reload and 104 unchanged unattended weekly hashes. Attendance reform remains open.",
           "source": "../reboot/paid-shift-ledger-report.md"
         },
         {
@@ -161,7 +161,7 @@
           "name": "Named payroll",
           "status": "verified",
           "scope": "Actual named receipts across standing/casual commercial, industrial, construction, cooperative, public and omnibus wages.",
-          "evidence": "Actual named wage and accrued-duty receipts date the person, employer, earned week and payment. Two actual ward playthroughs paid 2d obligations in funded 1d installments; industrial partial and unpaid claims persist. Nominal aggregate rosters and wage-equivalents are distinct.",
+          "evidence": "Actual named wage and accrued-duty receipts date the person, employer, earned week and payment. Two actual ward playthroughs paid 2d obligations in funded 1d installments; industrial partial and unpaid claims persist. Nominal aggregate rosters and wage-equivalents are distinct. A mature independent owner/worker agreement pays the accepted 7d instead of 6d, and actual accrued wage claims survive exit.",
           "source": "../reboot/simulation-integrations-report.md"
         },
         {
@@ -177,7 +177,7 @@
           "name": "Textile demand",
           "status": "verified",
           "scope": "Funded domestic durable replacement orders use actual accumulated aggregate wage residual after food; real finite stock and cash, no second account.",
-          "evidence": "Paired century regional9,576→1,400,176d; retained residual trial +38,100d regional in 3 years. Named outcomes exact. 381 unique native tests. Optional physical subunit settlement: two104w comparisons +28 funded allotments, +168d paid, 422 real remaining units; wages/hunger identical, no purchasing-power increase.",
+          "evidence": "Paired century regional9,576\u21921,400,176d; retained residual trial +38,100d regional in 3 years. Named outcomes exact. 381 unique native tests. Optional physical subunit settlement: two104w comparisons +28 funded allotments, +168d paid, 422 real remaining units; wages/hunger identical, no purchasing-power increase.",
           "source": "../reboot/evidence/aggregate-denomination/REPORT.md"
         }
       ]
@@ -386,7 +386,7 @@
           "name": "Mandates & title transfers",
           "status": "verified",
           "scope": "Real named employee mandates with weekly funded bounds and voluntary industry/transit title transfers requiring attendance, money, authority and consent.",
-          "evidence": "Actual corporate office vacancy expires the previous owner’s personal mandate once; representative corporate assets do not enter personal estates. Real wage claims persist through controlling and minority title sales and later employer repayment.",
+          "evidence": "Actual corporate office vacancy expires the previous owner\u2019s personal mandate once; representative corporate assets do not enter personal estates. Real wage claims persist through controlling and minority title sales and later employer repayment.",
           "source": "../reboot/simulation-integrations-report.md"
         },
         {
@@ -509,7 +509,7 @@
           "name": "Relief game",
           "status": "verified",
           "scope": "Actual documented household need, bounded discretionary municipal awards and two recorded counterfactual weeks.",
-          "evidence": "26 real rounds, actual bounded allocation and paired outcomes; optional six-week administration with three sequential real dockets and parallel unchanged-grant baseline; 58d actual grants. Native 1280×800 proof.",
+          "evidence": "26 real rounds, actual bounded allocation and paired outcomes; optional six-week administration with three sequential real dockets and parallel unchanged-grant baseline; 58d actual grants. Native 1280\u00d7800 proof.",
           "source": "../poorhouse/godot/README.md"
         },
         {
@@ -517,7 +517,7 @@
           "name": "Appraisal game",
           "status": "verified",
           "scope": "Real four-week commercial accounts and a withheld subsequent 13-week owner-distribution benchmark.",
-          "evidence": "106 actual dossiers in two-seed verification; optional three simultaneous real firm comparison with historical and future windows aligned, separate estimates and ranking including ties. Actual distributions sealed until valid submission; 1280×800 native proof.",
+          "evidence": "106 actual dossiers in two-seed verification; optional three simultaneous real firm comparison with historical and future windows aligned, separate estimates and ranking including ties. Actual distributions sealed until valid submission; 1280\u00d7800 native proof.",
           "source": "../auctioneer/godot/README.md"
         },
         {
@@ -525,7 +525,7 @@
           "name": "Life deduction",
           "status": "verified",
           "scope": "Anonymized recorded adult actions and independent dated biographies with exactly one corroborated candidate.",
-          "evidence": "Native basic and rigorous cross-examination: three distinct recorded index citations and a concrete contradiction for every other candidate; incorrect proofs are graded as a whole. Separate persistent progress, 1280×800 layout proof.",
+          "evidence": "Native basic and rigorous cross-examination: three distinct recorded index citations and a concrete contradiction for every other candidate; incorrect proofs are graded as a whole. Separate persistent progress, 1280\u00d7800 layout proof.",
           "source": "../penny/README.md"
         },
         {
@@ -533,7 +533,7 @@
           "name": "Probate desk",
           "status": "verified",
           "scope": "Native Godot opened-document comparison and existing actual claim API, shared simulation.",
-          "evidence": "Actual archive, pinned evidence, ordinary finding plus full hearing of every real rival on eligible estates (9/10 default). Sealed collective validation, separate progress and both 1280×800 native layouts pass.",
+          "evidence": "Actual archive, pinned evidence, ordinary finding plus full hearing of every real rival on eligible estates (9/10 default). Sealed collective validation, separate progress and both 1280\u00d7800 native layouts pass.",
           "source": "../missing-heir/godot/README.md"
         },
         {
@@ -541,7 +541,7 @@
           "name": "Newsroom",
           "status": "verified",
           "scope": "Recorded headlines arranged into a native Godot front page; limited slots and existing score validator.",
-          "evidence": "Weekly archive and three consecutive real editions; cite shared recorded person/firm, correct a false citation at one later page slot, and reveal followups only at the actual archive cutoff. Native 1280×800 proof, persistent progress.",
+          "evidence": "Weekly archive and three consecutive real editions; cite shared recorded person/firm, correct a false citation at one later page slot, and reveal followups only at the actual archive cutoff. Native 1280\u00d7800 proof, persistent progress.",
           "source": "../gazette/godot/README.md"
         },
         {
@@ -549,16 +549,16 @@
           "name": "Dispatch desk",
           "status": "verified",
           "scope": "Native Godot actual worker time-budget visualization and remaining boardings, shared scoring.",
-          "evidence": "Actual 1280×800 comparative sheet, named submitted/benchmark time budgets and seat/route explanations, rejects oversold plans, persists grade; sealed benchmark never shown before valid assessment.",
+          "evidence": "Actual 1280\u00d7800 comparative sheet, named submitted/benchmark time budgets and seat/route explanations, rejects oversold plans, persists grade; sealed benchmark never shown before valid assessment.",
           "source": "../last-train/godot/README.md"
         }
       ]
     }
   ],
   "readiness": {
-    "stage": "Playable prototype — not release-ready",
-    "basis": "83da1c39ed60ddf7ecbcf1728db31d60c1129af8",
-    "summary": "Reviewed simulator has a natural 62-year adult succession, matched 50-year core audit, measured optional investment and reciprocal employment policies, and connected saved-campaign verification. Sustained paid work, crime agency and graphical release remain open.",
+    "stage": "Playable prototype \u2014 not release-ready",
+    "basis": "3a991082fbe7eb991e0f69982a263b5510fb4b93",
+    "summary": "Reviewed simulator has a natural 62-year adult succession, matched 50-year core audit, measured optional investment and reciprocal employment and funded wage-offer policies, and connected saved-campaign verification. Sustained paid work, crime agency and graphical release remain open.",
     "gates": [
       {
         "id": "opening-week",

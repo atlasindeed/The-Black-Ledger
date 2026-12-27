@@ -58,7 +58,7 @@ The registered view draws 50 of the opening city's 65 records. The remaining foo
 
 ## Development
 
-The reviewed simulator source at [83da1c3](https://github.com/atlasindeed/The-Black-Ledger/tree/83da1c39ed60ddf7ecbcf1728db31d60c1129af8) passes 727 native engine and 41 connected-client checks. Voluntary local employment transitions, funded investment and municipal reviews have [actual matched evidence](docs/development-status.md). The [completed 50-year core audit](docs/economy-50-year-verification.md) identifies repeated closures and lost paid industrial work. A separate [five-year mature investment trial](docs/mature-portfolio-five-year.md) reduces redundant outlet openings.
+The reviewed simulator source at [3a99108](https://github.com/atlasindeed/The-Black-Ledger/tree/3a991082fbe7eb991e0f69982a263b5510fb4b93) passes 729 native engine and 41 connected-client checks. Funded industrial wage offers, voluntary employment transitions, investment and municipal reviews have [actual matched evidence](docs/development-status.md). The [completed 50-year core audit](docs/economy-50-year-verification.md) identifies repeated closures and lost paid industrial work. A separate [five-year mature investment trial](docs/mature-portfolio-five-year.md) reduces redundant outlet openings.
 
 [![Development map](docs/development-map.svg)](docs/development-map.md)
 

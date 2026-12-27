@@ -1,0 +1,1568 @@
+{
+  "runtimeFingerprint": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+  "reviewed": {
+    "private": "ab985b980ba1b897a84ff7aede10b25ebb0e4ba1",
+    "public": "3a991082fbe7eb991e0f69982a263b5510fb4b93"
+  },
+  "native": {
+    "node": "24.24.0",
+    "enginePass": 729,
+    "engineDeliberateLongSkip": 1,
+    "connectedClientPass": 41,
+    "mapPass": 6,
+    "longObserverPass": 2,
+    "fullExit": 0
+  },
+  "optionAdded": "industrial-wage-offers",
+  "matched104Weeks": {
+    "1851-off": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "fbc97186f29b99dcb0f81841e71dc99d4503bbe4424c42891be5ee9096c1347d",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27312,
+          "town": 1877784,
+          "local": 119775,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5572,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "bba53f11d258888937d8b0690995c1a69820288a386f67a9145b112811d1b333",
+        "nextHash": "890dd2450ff7a56a334109f61f8faab0191071ef9193a949b3eaf0adc7c8922e",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 780,
+          "unfulfilledNamedPersonWeeks": 728,
+          "namedIndustrialPaidPersonWeeks": 4643
+        },
+        "money": 6033006,
+        "hungry": 14,
+        "open": 11,
+        "closures": 10,
+        "reopens": 2,
+        "cash": {
+          "people": 46117,
+          "town": 1860854,
+          "local": 117598,
+          "region": 1745821,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5645,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "5ceeeb6d567d7eee6092f5e31f6ca0ee2a5beb82806c2c11f67f7d9b5db82e00",
+        "nextHash": "e53cfc75bc1f7d7639a14f08c8829680fbdd0cd6ad90687bc60338e4f608d528",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2468,
+          "unfulfilledNamedPersonWeeks": 2402,
+          "namedIndustrialPaidPersonWeeks": 8253
+        },
+        "money": 6033006,
+        "hungry": 23,
+        "open": 15,
+        "closures": 18,
+        "reopens": 7,
+        "cash": {
+          "people": 85065,
+          "town": 1837310,
+          "local": 112221,
+          "region": 1734527,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6764,
+          "savings": 0
+        }
+      }
+    ],
+    "1851-selected": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "339294262c37035368e6a1decdebe026021bd64df2315c56bd56032c0a222667",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27312,
+          "town": 1877784,
+          "local": 119775,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5572,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "06e71a937088fabd6015a0aeb27e177a749284fbd4fa1514f832c1d159b0116d",
+        "nextHash": "1f9bb31662b8241bd55945a74372f16f75b2e447c2d7e37ff449cee3650ae76a",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 804,
+          "unfulfilledNamedPersonWeeks": 752,
+          "namedIndustrialPaidPersonWeeks": 4625
+        },
+        "money": 6033006,
+        "hungry": 11,
+        "open": 11,
+        "closures": 10,
+        "reopens": 2,
+        "cash": {
+          "people": 46601,
+          "town": 1860870,
+          "local": 117546,
+          "region": 1746171,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5639,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "4ba0fd0649498d45c3b6e9f7af15953c7fe7b1d08808707de77fb6babbb01988",
+        "nextHash": "4ba6e7fc423cc958202e55c517863395f2c006fcd485d0da85eb16aaf66d200c",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2525,
+          "unfulfilledNamedPersonWeeks": 2459,
+          "namedIndustrialPaidPersonWeeks": 8093
+        },
+        "money": 6033006,
+        "hungry": 21,
+        "open": 12,
+        "closures": 23,
+        "reopens": 9,
+        "cash": {
+          "people": 79413,
+          "town": 1845099,
+          "local": 112699,
+          "region": 1735058,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5113,
+          "savings": 0
+        }
+      }
+    ],
+    "1853-off": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "ffccecce593de57b402fa837f5962feed1cc3335d0e9c0cb6d37234de42a579f",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27200,
+          "town": 1877838,
+          "local": 119900,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5345,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "6f5e5a3c2342ac0f166d4dd454061980882c361720bebeb65bf467cb68ec2d35",
+        "nextHash": "f4c0adf9414eb1d62fa1c976ecb2e42952f5595c92764a68729d59124bc69a5b",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 630,
+          "unfulfilledNamedPersonWeeks": 602,
+          "namedIndustrialPaidPersonWeeks": 4676
+        },
+        "money": 6033006,
+        "hungry": 15,
+        "open": 13,
+        "closures": 18,
+        "reopens": 11,
+        "cash": {
+          "people": 38581,
+          "town": 1867990,
+          "local": 118098,
+          "region": 1746332,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5654,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "be5a581a4f7f5df0da7e99559009b80df5e72c8b15c3b694af215bed19186bc5",
+        "nextHash": "3a49e9c20d0c6081270d5844933af7b8a42e3ae0fa987ce179ebba908c10367e",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2244,
+          "unfulfilledNamedPersonWeeks": 2149,
+          "namedIndustrialPaidPersonWeeks": 8533
+        },
+        "money": 6033006,
+        "hungry": 32,
+        "open": 14,
+        "closures": 35,
+        "reopens": 22,
+        "cash": {
+          "people": 64359,
+          "town": 1860851,
+          "local": 113365,
+          "region": 1732964,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5420,
+          "savings": 0
+        }
+      }
+    ],
+    "1853-selected": [
+      {
+        "year": 0,
+        "week": 1,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "997d21bc67fdc480d4c0821b6f08661baca6392b7dd743e5b12eeec9a26d5608",
+        "nextHash": null,
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 0,
+          "unfulfilledNamedPersonWeeks": 0,
+          "namedIndustrialPaidPersonWeeks": 0
+        },
+        "money": 6033006,
+        "hungry": 0,
+        "open": 14,
+        "closures": 0,
+        "reopens": 0,
+        "cash": {
+          "people": 27200,
+          "town": 1877838,
+          "local": 119900,
+          "region": 1748597,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 5345,
+          "savings": 0
+        }
+      },
+      {
+        "year": 1,
+        "week": 53,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "0ea47451de6eaffe60f8465dc321f64989ff0fc39bade3aceec8e9faef4c5cbf",
+        "nextHash": "479de10262c8d37adc2cf80b3897469aaa108e52b7c61ff13f693e5f1e529232",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 623,
+          "unfulfilledNamedPersonWeeks": 592,
+          "namedIndustrialPaidPersonWeeks": 4692
+        },
+        "money": 6033006,
+        "hungry": 8,
+        "open": 11,
+        "closures": 19,
+        "reopens": 11,
+        "cash": {
+          "people": 39225,
+          "town": 1868256,
+          "local": 118118,
+          "region": 1745780,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 4991,
+          "savings": 0
+        }
+      },
+      {
+        "year": 2,
+        "week": 105,
+        "sourceHash": "dfd304e96826daf2962d0765b3020da5419293ccc7d2f5abe9d98d11bfca586e",
+        "stateHash": "cfa8e7860f2c4f195725482b26c0cdb984b1686b440e62df09a50d180169e8f0",
+        "nextHash": "a117e8764507df21b8db23060afa787201b68c9e6e10e95b113555aeb3adffec",
+        "observed": {
+          "fromYear": 1,
+          "hungryPersonWeeks": 2233,
+          "unfulfilledNamedPersonWeeks": 2141,
+          "namedIndustrialPaidPersonWeeks": 8413
+        },
+        "money": 6033006,
+        "hungry": 32,
+        "open": 13,
+        "closures": 36,
+        "reopens": 23,
+        "cash": {
+          "people": 64254,
+          "town": 1858476,
+          "local": 112912,
+          "region": 1735399,
+          "federal": 250000,
+          "wards": 1992600,
+          "firms": 6393,
+          "savings": 0
+        }
+      }
+    ]
+  },
+  "finalSaveSha256": {
+    "1851-off": "5ceeeb6d567d7eee6092f5e31f6ca0ee2a5beb82806c2c11f67f7d9b5db82e00",
+    "1851-selected": "4ba0fd0649498d45c3b6e9f7af15953c7fe7b1d08808707de77fb6babbb01988",
+    "1853-off": "be5a581a4f7f5df0da7e99559009b80df5e72c8b15c3b694af215bed19186bc5",
+    "1853-selected": "cfa8e7860f2c4f195725482b26c0cdb984b1686b440e62df09a50d180169e8f0"
+  },
+  "retainedWageEvents": {
+    "1851-off": {},
+    "1851-selected": {
+      "industrial wage offer": 8
+    },
+    "1853-off": {},
+    "1853-selected": {
+      "industrial wage offer": 35
+    }
+  },
+  "closureReasons": {
+    "1851-off": {
+      "no receipts": 15,
+      "operating deficit": 2,
+      "penalty loss": 1
+    },
+    "1851-selected": {
+      "no receipts": 16,
+      "operating deficit": 2,
+      "penalty loss": 5
+    },
+    "1853-off": {
+      "no receipts": 27,
+      "operating deficit": 3,
+      "penalty loss": 5
+    },
+    "1853-selected": {
+      "no receipts": 23,
+      "operating deficit": 6,
+      "penalty loss": 7
+    }
+  },
+  "sameSavedCycle": {
+    "initial": {
+      "variant": "initial",
+      "initial": 53,
+      "money": 6033006,
+      "rows": [
+        {
+          "week": 54,
+          "job": 4,
+          "ward": null,
+          "industrialPay": {
+            "week": 54,
+            "facility": 4,
+            "amount": 2
+          },
+          "wardPay": {
+            "week": 53,
+            "ward": 3,
+            "amount": 0,
+            "units": 0,
+            "fullWage": 6
+          },
+          "hungry": false,
+          "lastApplication": {
+            "week": 53,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 35456,
+            "unit": 35460,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 53,
+            "started": 35456,
+            "home": 3,
+            "destination": 3,
+            "kind": "industrial-application",
+            "employer": 4,
+            "phase": "industrial-completion",
+            "opportunity": {
+              "facility": 4,
+              "ward": 3,
+              "rate": 3,
+              "fromWard": 3,
+              "previousPaid": 0
+            },
+            "temporarySchedule": true,
+            "status": "accepted local funded industrial appointment",
+            "ended": 35460,
+            "location": 3,
+            "actualAppointment": {
+              "facility": 4,
+              "week": 53
+            }
+          }
+        },
+        {
+          "week": 55,
+          "job": 4,
+          "ward": null,
+          "industrialPay": {
+            "week": 55,
+            "facility": 4,
+            "amount": 3
+          },
+          "wardPay": {
+            "week": 53,
+            "ward": 3,
+            "amount": 0,
+            "units": 0,
+            "fullWage": 6
+          },
+          "hungry": false,
+          "lastApplication": {
+            "week": 53,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 35456,
+            "unit": 35460,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 53,
+            "started": 35456,
+            "home": 3,
+            "destination": 3,
+            "kind": "industrial-application",
+            "employer": 4,
+            "phase": "industrial-completion",
+            "opportunity": {
+              "facility": 4,
+              "ward": 3,
+              "rate": 3,
+              "fromWard": 3,
+              "previousPaid": 0
+            },
+            "temporarySchedule": true,
+            "status": "accepted local funded industrial appointment",
+            "ended": 35460,
+            "location": 3,
+            "actualAppointment": {
+              "facility": 4,
+              "week": 53
+            }
+          }
+        },
+        {
+          "week": 56,
+          "job": null,
+          "ward": 3,
+          "industrialPay": {
+            "week": 55,
+            "facility": 4,
+            "amount": 3
+          },
+          "wardPay": {
+            "week": 56,
+            "ward": 3,
+            "amount": 0,
+            "units": 0,
+            "fullWage": 6
+          },
+          "hungry": true,
+          "lastApplication": {
+            "week": 53,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 35456,
+            "unit": 35460,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 55,
+            "started": 36800,
+            "home": 3,
+            "destination": 3,
+            "kind": "industry",
+            "employer": 4,
+            "phase": "applying",
+            "notice": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 55
+            },
+            "assessments": [
+              {
+                "week": 54,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 2,
+                "paid": 2
+              },
+              {
+                "week": 55,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 3,
+                "paid": 3
+              }
+            ],
+            "observedNet": [
+              {
+                "week": 54,
+                "paid": 2,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 2
+              },
+              {
+                "week": 55,
+                "paid": 3,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 3
+              }
+            ],
+            "alternative": {
+              "rate": 6,
+              "residentWard": 3,
+              "regularCommuteUnits": 0,
+              "journeyUnits": 6
+            },
+            "temporarySchedule": true,
+            "departed": true,
+            "reobserved": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 55
+            },
+            "status": "accepted local funded appointment",
+            "ended": 36806,
+            "location": 3,
+            "actualAppointment": {
+              "ward": 3,
+              "since": 55
+            }
+          }
+        },
+        {
+          "week": 57,
+          "job": 4,
+          "ward": null,
+          "industrialPay": {
+            "week": 57,
+            "facility": 4,
+            "amount": 2
+          },
+          "wardPay": {
+            "week": 56,
+            "ward": 3,
+            "amount": 0,
+            "units": 0,
+            "fullWage": 6
+          },
+          "hungry": true,
+          "lastApplication": {
+            "week": 56,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 37472,
+            "unit": 37476,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 56,
+            "started": 37472,
+            "home": 3,
+            "destination": 3,
+            "kind": "industrial-application",
+            "employer": 4,
+            "phase": "industrial-completion",
+            "opportunity": {
+              "facility": 4,
+              "ward": 3,
+              "rate": 3,
+              "fromWard": 3,
+              "previousPaid": 0
+            },
+            "temporarySchedule": true,
+            "status": "accepted local funded industrial appointment",
+            "ended": 37476,
+            "location": 3,
+            "actualAppointment": {
+              "facility": 4,
+              "week": 56
+            }
+          }
+        },
+        {
+          "week": 58,
+          "job": 4,
+          "ward": null,
+          "industrialPay": {
+            "week": 58,
+            "facility": 4,
+            "amount": 3
+          },
+          "wardPay": {
+            "week": 56,
+            "ward": 3,
+            "amount": 0,
+            "units": 0,
+            "fullWage": 6
+          },
+          "hungry": false,
+          "lastApplication": {
+            "week": 56,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 37472,
+            "unit": 37476,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 56,
+            "started": 37472,
+            "home": 3,
+            "destination": 3,
+            "kind": "industrial-application",
+            "employer": 4,
+            "phase": "industrial-completion",
+            "opportunity": {
+              "facility": 4,
+              "ward": 3,
+              "rate": 3,
+              "fromWard": 3,
+              "previousPaid": 0
+            },
+            "temporarySchedule": true,
+            "status": "accepted local funded industrial appointment",
+            "ended": 37476,
+            "location": 3,
+            "actualAppointment": {
+              "facility": 4,
+              "week": 56
+            }
+          }
+        },
+        {
+          "week": 59,
+          "job": null,
+          "ward": 3,
+          "industrialPay": {
+            "week": 58,
+            "facility": 4,
+            "amount": 3
+          },
+          "wardPay": {
+            "week": 59,
+            "ward": 3,
+            "amount": 0,
+            "units": 0,
+            "fullWage": 6
+          },
+          "hungry": true,
+          "lastApplication": {
+            "week": 56,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 37472,
+            "unit": 37476,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 58,
+            "started": 38816,
+            "home": 3,
+            "destination": 3,
+            "kind": "industry",
+            "employer": 4,
+            "phase": "applying",
+            "notice": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 58
+            },
+            "assessments": [
+              {
+                "week": 57,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 2,
+                "paid": 2
+              },
+              {
+                "week": 58,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 3,
+                "paid": 3
+              }
+            ],
+            "observedNet": [
+              {
+                "week": 57,
+                "paid": 2,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 2
+              },
+              {
+                "week": 58,
+                "paid": 3,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 3
+              }
+            ],
+            "alternative": {
+              "rate": 6,
+              "residentWard": 3,
+              "regularCommuteUnits": 0,
+              "journeyUnits": 6
+            },
+            "temporarySchedule": true,
+            "departed": true,
+            "reobserved": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 58
+            },
+            "status": "accepted local funded appointment",
+            "ended": 38822,
+            "location": 3,
+            "actualAppointment": {
+              "ward": 3,
+              "since": 58
+            }
+          }
+        }
+      ],
+      "events": [
+        {
+          "kind": "industrial wage agreement",
+          "actors": [
+            43,
+            71
+          ],
+          "block": 2216,
+          "unit": 35460,
+          "facility": 4,
+          "offerId": "4:34800",
+          "rate": 3,
+          "effectiveSettlementWeek": 55,
+          "budget": {
+            "affordable": true,
+            "receipts": 16,
+            "reserve": 5,
+            "cash": 436,
+            "unpaidClaims": 0,
+            "otherCosts": 8,
+            "plannedPayroll": 5,
+            "operatingResidual": 3
+          }
+        },
+        {
+          "kind": "industrial appointment acceptance",
+          "actors": [
+            43,
+            71
+          ],
+          "block": 2216,
+          "unit": 35460,
+          "week": 53,
+          "facility": 4,
+          "fromWard": 3,
+          "ward": 3,
+          "rate": 3,
+          "start": 35456,
+          "status": "accepted"
+        },
+        {
+          "kind": "industrial appointment exit",
+          "actors": [
+            43,
+            71
+          ],
+          "block": 2300,
+          "unit": 36802,
+          "week": 55,
+          "facility": 4,
+          "ward": 3,
+          "earnedCurrentWork": 0
+        },
+        {
+          "kind": "ward job application",
+          "actors": [
+            43
+          ],
+          "block": 2300,
+          "unit": 36806,
+          "ward": 3,
+          "rate": 6
+        },
+        {
+          "kind": "industrial wage agreement",
+          "actors": [
+            43,
+            71
+          ],
+          "block": 2342,
+          "unit": 37476,
+          "facility": 4,
+          "offerId": "4:36816",
+          "rate": 3,
+          "effectiveSettlementWeek": 58,
+          "budget": {
+            "affordable": true,
+            "receipts": 16,
+            "reserve": 5,
+            "cash": 446,
+            "unpaidClaims": 0,
+            "otherCosts": 8,
+            "plannedPayroll": 5,
+            "operatingResidual": 3
+          }
+        },
+        {
+          "kind": "industrial appointment acceptance",
+          "actors": [
+            43,
+            71
+          ],
+          "block": 2342,
+          "unit": 37476,
+          "week": 56,
+          "facility": 4,
+          "fromWard": 3,
+          "ward": 3,
+          "rate": 3,
+          "start": 37472,
+          "status": "accepted"
+        },
+        {
+          "kind": "industrial appointment exit",
+          "actors": [
+            43,
+            71
+          ],
+          "block": 2426,
+          "unit": 38818,
+          "week": 58,
+          "facility": 4,
+          "ward": 3,
+          "earnedCurrentWork": 0
+        },
+        {
+          "kind": "ward job application",
+          "actors": [
+            43
+          ],
+          "block": 2426,
+          "unit": 38822,
+          "ward": 3,
+          "rate": 6
+        }
+      ],
+      "final": "a2f03f63cefee8e778bc369d559818f0f18a1d91df027b788526603bc2d91578",
+      "next": "7b91b0d09b62a83d4cb9aa611d4c8a364ef202c4b4f71c5828049c7f2d857dea",
+      "verified": true
+    },
+    "refined": {
+      "variant": "refined",
+      "initial": 53,
+      "money": 6033006,
+      "rows": [
+        {
+          "week": 54,
+          "job": null,
+          "ward": 3,
+          "industrialPay": {
+            "week": 52,
+            "facility": 4,
+            "amount": 3
+          },
+          "wardPay": {
+            "week": 54,
+            "ward": 3,
+            "amount": 6,
+            "units": 160,
+            "fullWage": 6
+          },
+          "hungry": false,
+          "lastApplication": {
+            "week": 50,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 33440,
+            "unit": 33444,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 52,
+            "started": 34784,
+            "home": 3,
+            "destination": 3,
+            "kind": "industry",
+            "employer": 4,
+            "phase": "applying",
+            "notice": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "assessments": [
+              {
+                "week": 51,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 2,
+                "paid": 2
+              },
+              {
+                "week": 52,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 3,
+                "paid": 3
+              }
+            ],
+            "observedNet": [
+              {
+                "week": 51,
+                "paid": 2,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 2
+              },
+              {
+                "week": 52,
+                "paid": 3,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 3
+              }
+            ],
+            "alternative": {
+              "rate": 6,
+              "residentWard": 3,
+              "regularCommuteUnits": 0,
+              "journeyUnits": 6
+            },
+            "temporarySchedule": true,
+            "departed": true,
+            "reobserved": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "status": "accepted local funded appointment",
+            "ended": 34790,
+            "location": 3,
+            "actualAppointment": {
+              "ward": 3,
+              "since": 52
+            }
+          }
+        },
+        {
+          "week": 55,
+          "job": null,
+          "ward": 3,
+          "industrialPay": {
+            "week": 52,
+            "facility": 4,
+            "amount": 3
+          },
+          "wardPay": {
+            "week": 55,
+            "ward": 3,
+            "amount": 6,
+            "units": 160,
+            "fullWage": 6
+          },
+          "hungry": false,
+          "lastApplication": {
+            "week": 50,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 33440,
+            "unit": 33444,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 52,
+            "started": 34784,
+            "home": 3,
+            "destination": 3,
+            "kind": "industry",
+            "employer": 4,
+            "phase": "applying",
+            "notice": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "assessments": [
+              {
+                "week": 51,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 2,
+                "paid": 2
+              },
+              {
+                "week": 52,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 3,
+                "paid": 3
+              }
+            ],
+            "observedNet": [
+              {
+                "week": 51,
+                "paid": 2,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 2
+              },
+              {
+                "week": 52,
+                "paid": 3,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 3
+              }
+            ],
+            "alternative": {
+              "rate": 6,
+              "residentWard": 3,
+              "regularCommuteUnits": 0,
+              "journeyUnits": 6
+            },
+            "temporarySchedule": true,
+            "departed": true,
+            "reobserved": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "status": "accepted local funded appointment",
+            "ended": 34790,
+            "location": 3,
+            "actualAppointment": {
+              "ward": 3,
+              "since": 52
+            }
+          }
+        },
+        {
+          "week": 56,
+          "job": null,
+          "ward": 3,
+          "industrialPay": {
+            "week": 52,
+            "facility": 4,
+            "amount": 3
+          },
+          "wardPay": {
+            "week": 56,
+            "ward": 3,
+            "amount": 6,
+            "units": 160,
+            "fullWage": 6
+          },
+          "hungry": false,
+          "lastApplication": {
+            "week": 50,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 33440,
+            "unit": 33444,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 52,
+            "started": 34784,
+            "home": 3,
+            "destination": 3,
+            "kind": "industry",
+            "employer": 4,
+            "phase": "applying",
+            "notice": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "assessments": [
+              {
+                "week": 51,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 2,
+                "paid": 2
+              },
+              {
+                "week": 52,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 3,
+                "paid": 3
+              }
+            ],
+            "observedNet": [
+              {
+                "week": 51,
+                "paid": 2,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 2
+              },
+              {
+                "week": 52,
+                "paid": 3,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 3
+              }
+            ],
+            "alternative": {
+              "rate": 6,
+              "residentWard": 3,
+              "regularCommuteUnits": 0,
+              "journeyUnits": 6
+            },
+            "temporarySchedule": true,
+            "departed": true,
+            "reobserved": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "status": "accepted local funded appointment",
+            "ended": 34790,
+            "location": 3,
+            "actualAppointment": {
+              "ward": 3,
+              "since": 52
+            }
+          }
+        },
+        {
+          "week": 57,
+          "job": null,
+          "ward": 3,
+          "industrialPay": {
+            "week": 52,
+            "facility": 4,
+            "amount": 3
+          },
+          "wardPay": {
+            "week": 57,
+            "ward": 3,
+            "amount": 6,
+            "units": 160,
+            "fullWage": 6
+          },
+          "hungry": false,
+          "lastApplication": {
+            "week": 50,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 33440,
+            "unit": 33444,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 52,
+            "started": 34784,
+            "home": 3,
+            "destination": 3,
+            "kind": "industry",
+            "employer": 4,
+            "phase": "applying",
+            "notice": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "assessments": [
+              {
+                "week": 51,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 2,
+                "paid": 2
+              },
+              {
+                "week": 52,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 3,
+                "paid": 3
+              }
+            ],
+            "observedNet": [
+              {
+                "week": 51,
+                "paid": 2,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 2
+              },
+              {
+                "week": 52,
+                "paid": 3,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 3
+              }
+            ],
+            "alternative": {
+              "rate": 6,
+              "residentWard": 3,
+              "regularCommuteUnits": 0,
+              "journeyUnits": 6
+            },
+            "temporarySchedule": true,
+            "departed": true,
+            "reobserved": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "status": "accepted local funded appointment",
+            "ended": 34790,
+            "location": 3,
+            "actualAppointment": {
+              "ward": 3,
+              "since": 52
+            }
+          }
+        },
+        {
+          "week": 58,
+          "job": null,
+          "ward": 3,
+          "industrialPay": {
+            "week": 52,
+            "facility": 4,
+            "amount": 3
+          },
+          "wardPay": {
+            "week": 58,
+            "ward": 3,
+            "amount": 6,
+            "units": 160,
+            "fullWage": 6
+          },
+          "hungry": false,
+          "lastApplication": {
+            "week": 50,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 33440,
+            "unit": 33444,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 52,
+            "started": 34784,
+            "home": 3,
+            "destination": 3,
+            "kind": "industry",
+            "employer": 4,
+            "phase": "applying",
+            "notice": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "assessments": [
+              {
+                "week": 51,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 2,
+                "paid": 2
+              },
+              {
+                "week": 52,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 3,
+                "paid": 3
+              }
+            ],
+            "observedNet": [
+              {
+                "week": 51,
+                "paid": 2,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 2
+              },
+              {
+                "week": 52,
+                "paid": 3,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 3
+              }
+            ],
+            "alternative": {
+              "rate": 6,
+              "residentWard": 3,
+              "regularCommuteUnits": 0,
+              "journeyUnits": 6
+            },
+            "temporarySchedule": true,
+            "departed": true,
+            "reobserved": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "status": "accepted local funded appointment",
+            "ended": 34790,
+            "location": 3,
+            "actualAppointment": {
+              "ward": 3,
+              "since": 52
+            }
+          }
+        },
+        {
+          "week": 59,
+          "job": null,
+          "ward": 3,
+          "industrialPay": {
+            "week": 52,
+            "facility": 4,
+            "amount": 3
+          },
+          "wardPay": {
+            "week": 59,
+            "ward": 3,
+            "amount": 6,
+            "units": 160,
+            "fullWage": 6
+          },
+          "hungry": false,
+          "lastApplication": {
+            "week": 50,
+            "facility": 4,
+            "fromWard": 3,
+            "ward": 3,
+            "rate": 3,
+            "start": 33440,
+            "unit": 33444,
+            "status": "accepted"
+          },
+          "decision": {
+            "week": 52,
+            "started": 34784,
+            "home": 3,
+            "destination": 3,
+            "kind": "industry",
+            "employer": 4,
+            "phase": "applying",
+            "notice": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "assessments": [
+              {
+                "week": 51,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 2,
+                "paid": 2
+              },
+              {
+                "week": 52,
+                "kind": "industry",
+                "employer": 4,
+                "attendance": 1,
+                "due": 3,
+                "paid": 3
+              }
+            ],
+            "observedNet": [
+              {
+                "week": 51,
+                "paid": 2,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 2
+              },
+              {
+                "week": 52,
+                "paid": 3,
+                "workFare": null,
+                "recordedWorkTravelUnits": null,
+                "conservativeNet": 3
+              }
+            ],
+            "alternative": {
+              "rate": 6,
+              "residentWard": 3,
+              "regularCommuteUnits": 0,
+              "journeyUnits": 6
+            },
+            "temporarySchedule": true,
+            "departed": true,
+            "reobserved": {
+              "ward": 3,
+              "name": "Market Ward textile cooperative",
+              "rate": 6,
+              "week": 52
+            },
+            "status": "accepted local funded appointment",
+            "ended": 34790,
+            "location": 3,
+            "actualAppointment": {
+              "ward": 3,
+              "since": 52
+            }
+          }
+        }
+      ],
+      "events": [],
+      "final": "173937f8523b9222965fba57844ab082cbd624581b1102f5ae77d564fe94c1cb",
+      "next": "3353ed6a21a967b26708d724485997629e2e0e9d730e3d7954ad8a7143aad076",
+      "verified": true
+    }
+  },
+  "matureWage": {
+    "weekOffer": 2341,
+    "weekAcceptance": 2342,
+    "formerPaid": 6,
+    "newPaid": 7,
+    "lastVerifiedWeek": 2354,
+    "nextWeek": 2355,
+    "money": 6033006
+  },
+  "nativeSave": {
+    "godot": "4.8",
+    "seed": 1851,
+    "clock": {
+      "unit": 69888,
+      "week": 105,
+      "day": 729,
+      "hour": 0,
+      "minute": 0
+    },
+    "player": {
+      "name": "Kit Finch",
+      "age": 20
+    },
+    "cash": 13,
+    "sha256": "4ba0fd0649498d45c3b6e9f7af15953c7fe7b1d08808707de77fb6babbb01988"
+  }
+}
