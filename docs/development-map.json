@@ -557,7 +557,7 @@
   ],
   "readiness": {
     "stage": "Playable prototype \u2014 not release-ready",
-    "basis": "06fa4870564ee318e98b1de8b11d69dbc73a344b",
+    "basis": "cdcda8d33e3d28714007412add3e1a33e03b553e",
     "summary": "Reviewed simulator has a natural 62-year adult succession, matched 50-year core audit, measured optional investment and reciprocal employment and funded source-hiring and wage-offer policies, and connected saved-campaign and reservation replay. Sustained paid work, crime agency and graphical release remain open.",
     "gates": [
       {
@@ -574,7 +574,7 @@
         "name": "Viable everyday economy",
         "status": "open",
         "short": "Fifty-year exact historical comparison: early food gains reverse, paid industrial work falls.",
-        "evidence": "The historical 50-year V3 audit shows 1,336 closure events across 58 firms and lost paid industrial jobs. A later matched five-year portfolio trial reduces new redundant provision outlets205 to39, idle capital by9,900d and hunger6.1%, with slight actual sales and outlet wage losses. The subsequent optional year-25 payroll review restores 45 paid weeks, 270d real wages and 250 portions at one existing outlet; two fresh matched seeds show improved cumulative hunger and paid industrial work. Overall funded livelihoods remain open. Independent forward orders support up to four separately funded workers but do not resolve long-run welfare. Historically weighted competing establishments preserve finite capacity; two-year welfare and employment are mixed.",
+        "evidence": "The historical 50-year V3 audit shows 1,336 closure events across 58 firms and lost paid industrial jobs. A later matched five-year portfolio trial reduces new redundant provision outlets205 to39, idle capital by9,900d and hunger6.1%, with slight actual sales and outlet wage losses. The subsequent optional year-25 payroll review restores 45 paid weeks, 270d real wages and 250 portions at one existing outlet; two fresh matched seeds show improved cumulative hunger and paid industrial work. Overall funded livelihoods remain open. Independent forward orders support up to four separately funded workers but do not resolve long-run welfare. Historically weighted competing establishments preserve finite capacity; two-year welfare and employment are mixed. Joint opening title financed by family savings and actual sales; mixed household results.",
         "acceptance": "Matched ordinary-world trials show sustainable funded demand, livelihoods and actual staffing/receipts, and explain closures and inventories without fabricated buyers or capital. Longer-horizon audits diagnose failures, not release completion.",
         "source": "../docs/economy-50-year-verification.md"
       },
@@ -610,7 +610,7 @@
         "name": "Desktop release & onboarding",
         "status": "open",
         "short": "Linux native checks pass; Windows launch, packaged play and user experience remain unverified.",
-        "evidence": "Reviewed Linux source passes 741 engine and 47 connected-client checks, six map checks and both long-observer cases. The twelve-option saved campaign and exact reservation replay open in Godot 4.8. Windows packaging and user-facing release remain open. Two fresh 104-week controls match prior exact saves; actual tool client controls tested. The separate thirteen-option stocked-outlet campaign also opens with unchanged save bytes. Actual industrial owner statement opens unchanged in Godot; two further selected 104-week histories replay exactly. Plural order option: 741 engine, 47 connected, six map, two long observer checks; fresh two-year states remain equal beyond option fields. Optional competitive networks and generic forward template; both thirteen-option 104-week controls replay byte-identically.",
+        "evidence": "Reviewed Linux source passes 743 engine and 47 connected-client checks, six map checks and both long-observer cases. The twelve-option saved campaign and exact reservation replay open in Godot 4.8. Windows packaging and user-facing release remain open. Two fresh 104-week controls match prior exact saves; actual tool client controls tested. The separate thirteen-option stocked-outlet campaign also opens with unchanged save bytes. Actual industrial owner statement opens unchanged in Godot; two further selected 104-week histories replay exactly. Plural order option: 741 engine, 47 connected, six map, two long observer checks; fresh two-year states remain equal beyond option fields. Optional competitive networks and generic forward template; both thirteen-option 104-week controls replay byte-identically. Family opening policy, two exact unselected 104-week controls.",
         "acceptance": "Fresh install/launch on supported desktop targets, real interactive save/load and accessibility, measured performance, comprehensible onboarding, and a reviewed release artifact with known limitations.",
         "source": "../ROADMAP.md"
       }

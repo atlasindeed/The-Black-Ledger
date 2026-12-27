@@ -1,0 +1,251 @@
+{
+  "sourceHash": "256b7e0309165ab54c60fed15a8cd7ddb2674086f7b98a424570e502ed223649",
+  "selection": "historical-source-partnerships",
+  "requires": "competitive-staple-network",
+  "tests": {
+    "engine": 743,
+    "connected": 47,
+    "map": 6,
+    "observer": 2
+  },
+  "campaigns": {
+    "1851": {
+      "name": "Parke Flax Farm 55",
+      "owners": [
+        {
+          "person": 246,
+          "share": 60,
+          "cashBefore": 80,
+          "cashAfter": 20,
+          "reserve": 8,
+          "land": 24,
+          "capital": 36,
+          "name": "Forrest Parke"
+        },
+        {
+          "person": 247,
+          "share": 40,
+          "cashBefore": 80,
+          "cashAfter": 40,
+          "reserve": 8,
+          "land": 16,
+          "capital": 24,
+          "name": "Catalina Parke"
+        }
+      ],
+      "land": "agriculture:6:01",
+      "localBuyers": [
+        11
+      ],
+      "produced": 572,
+      "delivered": 548,
+      "paidInputs": 1081,
+      "soldToLocalBuyer": 546,
+      "wages": 1128,
+      "endingCash": 27,
+      "selected": [
+        {
+          "week": 1,
+          "money": 6033006,
+          "stateHash": "ccc0750cc9cfa5f5e14b3dc830454f7feb1125aa998350ec18aca33de79ea85c",
+          "nextHash": null,
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 0,
+            "unfulfilledNamedPersonWeeks": 0,
+            "namedIndustrialPaidPersonWeeks": 0
+          },
+          "closures": 0
+        },
+        {
+          "week": 53,
+          "money": 6033006,
+          "stateHash": "c095f3e0b7e87e136226c742909bab2cf8694acf210570c27ea0d8b61c0e5f1a",
+          "nextHash": "8b60437bdf8ca68596bfb6c0b8d0c2d4e64cee9ebbd6cd0ec67dbda0fb1eba12",
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 796,
+            "unfulfilledNamedPersonWeeks": 746,
+            "namedIndustrialPaidPersonWeeks": 4506
+          },
+          "closures": 8
+        },
+        {
+          "week": 105,
+          "money": 6033006,
+          "stateHash": "875b8a9b49f65aa155755bee2f7289b823525e084d46b547c0c395eb9e194679",
+          "nextHash": "6940f3a02d1ed9d63611abc02459d3ca2273222cf64697c32a0f22536e4e8443",
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 2361,
+            "unfulfilledNamedPersonWeeks": 2294,
+            "namedIndustrialPaidPersonWeeks": 7719
+          },
+          "closures": 15
+        }
+      ],
+      "control": [
+        {
+          "week": 1,
+          "money": 6033006,
+          "stateHash": "73ecff51921faf410e03f46e5c4e15455ec7a86102601a03e178035c1885c4c9",
+          "nextHash": null,
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 0,
+            "unfulfilledNamedPersonWeeks": 0,
+            "namedIndustrialPaidPersonWeeks": 0
+          },
+          "closures": 0
+        },
+        {
+          "week": 53,
+          "money": 6033006,
+          "stateHash": "ce4686004dca1814d09be7299b48eef7f5f189dbc37771eab729aec38716b31d",
+          "nextHash": "fd677ff8b1cde9045d0f1a4e29eec3fed7bd1cde78e7f9874af32596e05cf4a6",
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 773,
+            "unfulfilledNamedPersonWeeks": 723,
+            "namedIndustrialPaidPersonWeeks": 4646
+          },
+          "closures": 10
+        },
+        {
+          "week": 105,
+          "money": 6033006,
+          "stateHash": "b53a7eb66a9b367f85c4160506748958b3359f9734010a8592f82f0225538a56",
+          "nextHash": "6eb5c3fac38202b674212511ba45a6e41c3724c165664917fa5c93169a6f1826",
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 2294,
+            "unfulfilledNamedPersonWeeks": 2213,
+            "namedIndustrialPaidPersonWeeks": 7902
+          },
+          "closures": 14
+        }
+      ],
+      "selectedSaveSha256": "875b8a9b49f65aa155755bee2f7289b823525e084d46b547c0c395eb9e194679",
+      "controlSaveSha256": "b53a7eb66a9b367f85c4160506748958b3359f9734010a8592f82f0225538a56"
+    },
+    "1853": {
+      "name": "Sheehan Flax Farm 56",
+      "owners": [
+        {
+          "person": 180,
+          "share": 60,
+          "cashBefore": 86,
+          "cashAfter": 26,
+          "reserve": 8,
+          "land": 24,
+          "capital": 36,
+          "name": "Wiley Sheehan"
+        },
+        {
+          "person": 185,
+          "share": 40,
+          "cashBefore": 80,
+          "cashAfter": 40,
+          "reserve": 8,
+          "land": 16,
+          "capital": 24,
+          "name": "Katharyn Sheehan"
+        }
+      ],
+      "land": "agriculture:6:01",
+      "localBuyers": [
+        11
+      ],
+      "produced": 608,
+      "delivered": 584,
+      "paidInputs": 1200,
+      "soldToLocalBuyer": 582,
+      "wages": 1248,
+      "endingCash": 26,
+      "selected": [
+        {
+          "week": 1,
+          "money": 6033006,
+          "stateHash": "cb549aebc0671b1bca95ae793f1793773e7b2017097c287dd5547379f6e45440",
+          "nextHash": null,
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 0,
+            "unfulfilledNamedPersonWeeks": 0,
+            "namedIndustrialPaidPersonWeeks": 0
+          },
+          "closures": 0
+        },
+        {
+          "week": 53,
+          "money": 6033006,
+          "stateHash": "bb3ae0aaa5cd46710cf3351f838472648c1bf99f68eb83becd412241b099a6d1",
+          "nextHash": "e357818ccd1d19d5f14c7a21cf61a9ec77415132cc61db7a3356a88910b791fd",
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 727,
+            "unfulfilledNamedPersonWeeks": 691,
+            "namedIndustrialPaidPersonWeeks": 4588
+          },
+          "closures": 17
+        },
+        {
+          "week": 105,
+          "money": 6033006,
+          "stateHash": "2c0da9f659a170577427095a658119ffa11ee1ca9080e4e9aa3207c643c80571",
+          "nextHash": "e6091f26116984a4bce43af5887bb2198542bd87ae00f14e21444e12ce89d3e6",
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 2386,
+            "unfulfilledNamedPersonWeeks": 2282,
+            "namedIndustrialPaidPersonWeeks": 7997
+          },
+          "closures": 38
+        }
+      ],
+      "control": [
+        {
+          "week": 1,
+          "money": 6033006,
+          "stateHash": "69c591004cd16795d9eda43feb669dbe9fb316e68f90d9d59f95eb697df3cbfd",
+          "nextHash": null,
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 0,
+            "unfulfilledNamedPersonWeeks": 0,
+            "namedIndustrialPaidPersonWeeks": 0
+          },
+          "closures": 0
+        },
+        {
+          "week": 53,
+          "money": 6033006,
+          "stateHash": "68d641b94012d0977f08a6bb71dd52de7dd4e7206471bea6a5cb16875a0b4649",
+          "nextHash": "0f86ba16b47626f80868da4f73eb3b7ef63a414071ed68388462fc91a4bf371b",
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 699,
+            "unfulfilledNamedPersonWeeks": 652,
+            "namedIndustrialPaidPersonWeeks": 4751
+          },
+          "closures": 17
+        },
+        {
+          "week": 105,
+          "money": 6033006,
+          "stateHash": "03b50adc143e41c4db8f51f9612f103f9fcb9460c67985ebea23165ef06e0892",
+          "nextHash": "c4814d9dff9534c60f4d839d2d17ce7a5c806aabb7ab807591fc90ab580217b0",
+          "observed": {
+            "fromYear": 1,
+            "hungryPersonWeeks": 2236,
+            "unfulfilledNamedPersonWeeks": 2159,
+            "namedIndustrialPaidPersonWeeks": 8185
+          },
+          "closures": 38
+        }
+      ],
+      "selectedSaveSha256": "2c0da9f659a170577427095a658119ffa11ee1ca9080e4e9aa3207c643c80571",
+      "controlSaveSha256": "03b50adc143e41c4db8f51f9612f103f9fcb9460c67985ebea23165ef06e0892"
+    }
+  }
+}

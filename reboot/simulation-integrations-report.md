@@ -443,3 +443,22 @@ The optional market structure and ownership/stock accounting work; these outcome
 
 [Matched saved-state and establishment evidence](../docs/competitive-market-network-2026-12-27.json).
 
+## Independently financed family farms · 27 December 2026
+
+Reviewed source [cdcda8d](https://github.com/atlasindeed/The-Black-Ledger/tree/cdcda8d33e3d28714007412add3e1a33e03b553e): 743 native engine, 47 connected-client, six map and two long-observer checks.
+
+The optional `historical-source-partnerships` opening policy chooses eligible related adults who have actual savings and a nearby funded firm using the source product. They put up 60/40 contributions to land and working capital, individually retain household reserves, and obtain corresponding title. It uses ordinary source holdings, sales and worker accounting. In both opening seeds the farmers jointly pay 100d: 40d for a recorded land right and 60d working capital, without creating new money.
+
+| Actual 104-week result | Parke farm (1851) | Sheehan farm (1853) |
+|---|---:|---:|
+| Flax lots produced | 572 | 608 |
+| Lots delivered | 548 | 584 |
+| Sold to existing local buyer | 546 | 582 |
+| Paid receipts from existing buyer | 1,081d | 1,200d |
+| Wages actually paid | 1,128d | 1,248d |
+| Closing firm cash | 27d | 26d |
+
+Both selected worlds conserve 6,033,006d; both unselected fresh 104-week saves match the previous reviewed selected market byte for byte. The existing mill remains open at 104 weeks in both selected runs; the baseline seed 1851 mill was closed. Household outcomes are mixed: adding the family farms raises hungry resident-weeks from 2,294 to 2,361 and 2,236 to 2,386, while paid industrial resident-weeks fall from 7,902 to 7,719 and 8,185 to 7,997. This is opening infrastructure for a historically plausible distribution of ownership, not a recommendation to change the default. Dynamic joint founding and sustained viability remain open.
+
+[Matched family-holding evidence](../docs/historical-partnership-2026-12-27.json) · [Opening competition audit](../docs/opening-competition-audit.md)
+
