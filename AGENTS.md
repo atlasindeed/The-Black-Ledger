@@ -17,6 +17,8 @@ External contributors work from their own forks and use isolated branches. Maint
 
 These requirements apply across the project. Design each feature for reuse and verify its extension.
 
+See [product design governance](docs/design-governance.md) and [gameplay parity](docs/gameplay-parity.md) for the project-wide design and evidence standard.
+
 - Identify the authoritative state, reusable definition/template, shared execution contract, and extension points. An ordinary new variant must be authorable through data, bindings, or composition of existing components; if it requires bespoke engine code, describe the new capability and establish the corresponding reusable primitive first.
 - Shared world-building templates must generate or bind named entities, coherent histories and relationships, valid premises and funded economic records. Model demand, shortages and conflicts with explicit sources and shared state.
 - **Harvest bespoke work:** dissect each unique implementation or asset into reusable primitives, definitions, parts, scene components, validation and tests. Identify other consumers across the project, replace their overlapping implementations where applicable, and verify the extension before accepting the original work. Reuse the shared parts wherever they serve existing consumers; keep domain-specific features local.
