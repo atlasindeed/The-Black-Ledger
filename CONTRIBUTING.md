@@ -1,6 +1,8 @@
 # Contributing
 
-Contributions are welcome and entirely voluntary.
+**Development closed — December 29, 2026.** This experiment did not provide the results we were looking for, and we will be pursuing a different path. The existing source and development history remain available as a record of the experiment. Contributions and new work claims are closed. The instructions below are retained as historical context.
+
+Past contributions were entirely voluntary.
 
 - Start with the [bounty board](BOUNTIES.md). Claim a task on the [public issue board](https://github.com/atlasindeed/The-Black-Ledger/issues) and wait for maintainer confirmation before implementing. Atlas-directed work has priority; see the [claim procedure](AGENTS.md#work-claims-required-before-implementation).
 - Discuss substantial changes before beginning work.

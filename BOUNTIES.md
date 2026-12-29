@@ -1,8 +1,10 @@
 # The Black Ledger — Contributor bounty board
 
+**Development closed — December 29, 2026.** This experiment did not provide the results we were looking for, and we will be pursuing a different path. The existing source and development history remain available as a record of the experiment. No new claims are being accepted; the existing board is retained for reference.
+
 [Home](README.md) · [Roadmap](ROADMAP.md) · [Development map](docs/development-map.md) · [Live issues](https://github.com/atlasindeed/The-Black-Ledger/issues/)
 
-Voluntary engineering challenges. The linked issues track the current scope, claims and status.
+Historical voluntary engineering challenges. Linked issues retain their last recorded scope, claims and status.
 
 ## Start here
 

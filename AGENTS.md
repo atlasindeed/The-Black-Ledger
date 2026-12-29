@@ -1,5 +1,7 @@
 # Engineering handbook (humans and AI)
 
+**Development closed — December 29, 2026.** This experiment did not provide the results we were looking for, and we will be pursuing a different path. The existing source and development history remain available as a record of the experiment. Do not begin or resume project work, claim issues, or merge development changes unless Atlas explicitly reopens the project. The requirements below remain as historical engineering guidance.
+
 Start with [README](README.md), the [current roadmap](ROADMAP.md), [bounty board](BOUNTIES.md), and [source map](docs/architecture.md). Inspect relevant live source, tests, issues and scenario reports. Consult the current source and roadmap for active work; journal entries record earlier decisions.
 
 ## Work claims (required before implementation)

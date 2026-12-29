@@ -1,5 +1,7 @@
 # The Black Ledger — Roadmap
 
+**Development closed — December 29, 2026.** This experiment did not provide the results we were looking for, and we will be pursuing a different path. The existing source and development history remain available as a record of the experiment. The roadmap below is historical, not a commitment to further development.
+
 [Home](README.md) · [Development status](docs/development-status.md) · [Development map](docs/development-map.md) · [Architecture](docs/architecture.md) · [Bounties](BOUNTIES.md)
 
 Build a crime-first Victorian sandbox in one persistent city. Every person, enterprise, family, institution and physical object should participate in the same world. Player and NPC actions share knowledge, location, time, costs and consequences. Careers emerge from opportunities and decisions.

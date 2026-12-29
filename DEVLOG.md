@@ -1,5 +1,9 @@
 # Development log
 
+## December 29, 2026 — Development closed
+
+**Development closed — December 29, 2026.** This experiment did not provide the results we were looking for, and we will be pursuing a different path. The existing source and development history remain available as a record of the experiment.
+
 ## Contextual browsing in the etched view
 
 [Native relief gallery and replay](presentation/living/evidence/relief-pass/README.md). A live quote can stage the clerk, customer and supported goods. Looking at the registered tavern and selecting a market visitor preserve the full save. The optional plate turn uses the previous native viewport. No simulation rule or save migration changed.

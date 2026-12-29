@@ -6,11 +6,13 @@
 
 *Begin with sixpence. Leave behind a dynasty.*
 
-[Play locally](#play-locally) · [What you can do](#what-you-can-do) · [Development](#development) · [Contribute](CONTRIBUTING.md)
+[Play locally](#play-locally) · [What you can do](#what-you-can-do) · [Development](#development) · [Contribution status](CONTRIBUTING.md)
 
-![Status: active prototype](https://img.shields.io/badge/status-active%20prototype-b58a4e) ![Runtime: Node%2022%2B](https://img.shields.io/badge/runtime-Node%2022%2B-63a69a) ![Mode: singleplayer](https://img.shields.io/badge/mode-singleplayer-34443c)
+![Status: development closed](https://img.shields.io/badge/status-development%20closed-777777) ![Runtime: Node%2022%2B](https://img.shields.io/badge/runtime-Node%2022%2B-63a69a) ![Mode: singleplayer](https://img.shields.io/badge/mode-singleplayer-34443c)
 
 </div>
+
+**Development closed — December 29, 2026.** This experiment did not provide the results we were looking for, and we will be pursuing a different path. The existing source and development history remain available as a record of the experiment.
 
 ## Blackwater
 
